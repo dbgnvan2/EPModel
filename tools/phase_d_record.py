@@ -107,8 +107,7 @@ def verdict_row(part: int, cid: str, workers: int, fixed: int | None = None, fra
 
     criterion = criteria_for(part)[cid]
     if fixed is None:  # the near-limit rerun keeps its declared count at any fraction (tools/seed_fraction.py)
-        run_rules = seed_fraction.scaled_rules(rules(), fraction)
-        criterion = seed_fraction.scaled_criterion(criterion, fraction)
+        run_rules = seed_fraction.scaled_rules(rules(), fraction)  # a criterion's own seed count is kept (T-301 (2))
     else:
         run_rules = detection_limit.rerun_rules(rules(), fixed)  # M17.A.1, T-018
     verdict = run_criterion(criterion, run_rules, workers=workers)

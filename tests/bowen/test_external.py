@@ -519,3 +519,19 @@ def test_m1e7e_t297_a_sided_coach_lends_on_contact_moves_and_a_retired_one_acts_
                 found = {r.mechanism for r in apply_landed_contacts(state, delivered(state, "STAY-IN-CONTACT", target, 0),
                                                                      PARAMS)}
             assert found == (set() if retired else {expected}), (retired, expected)
+
+
+def test_m2a0k_t301_a_retired_coachs_move_in_flight_shifts_nothing():
+    """Revision 72, T-301 (1): a coach not on Marta's side sends her an OVERFUNCTION and retires (``inactive``) before
+    it lands; the move shifts nothing. Adversarial: the active coach's same move shifts functioning."""
+    from src.bowen.engine.moves import apply_move_effects
+
+    for retired in (False, True):
+        state = fresh()
+        state.tick = 10
+        over = sent(state, HALIM, MARTA, 10, index=0)
+        object.__setattr__(over, "kind", "OVERFUNCTION")
+        state.people[HALIM].inactive = retired
+        shifted = apply_move_effects(state, (Delivery(11, over.id, MARTA, Role.TARGET, emitted_tick=10, latency=1),),
+                                     PARAMS)
+        assert bool(shifted) is not retired, retired

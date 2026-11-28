@@ -54,4 +54,4 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 
 - T-298 · 2026-11-25 · `M11.C.52`'s carriers and perceived-cue report (2026-11-25) · [record](docs/todo/2026-11-25_revision_70_t295_e2.md)
 - T-300 · 2026-11-26 · Revision 70's nine borderline verdict moves, at the … · [record](docs/todo/2026-11-25_revision_70_t295_e2.md)
-- T-301 · 2026-11-26 · Revision 71's minor review items (2026-11-26) · [record](docs/todo/2026-11-25_revision_70_t295_e2.md)
+- T-302 · 2026-11-28 · Revision 72's minor review items (2026-11-28) · [record](docs/todo/2026-11-25_revision_70_t295_e2.md)

@@ -17,8 +17,7 @@
 > one class fails at load. `coach_lending` (revision 71, T-297 (1)) must lie within `external_repertoire`, or the
 > file fails at load. Its members are the owner's decision of 2026-11-27 ("all but cutoff", Claude's recommendation;
 > Kerr, KS18.5 [K]: the client gains pseudo-self from perceiving the coach as on their side, and a cutoff cannot
-> carry that perception). The row's "pending owner review" is superseded by this note; it changes with the next
-> engine batch, since the row's text is in the engine hash.
+> carry that perception); the row records it since revision 72 (T-301 (4)).
 
 | class | acts | used by |
 |---|---|---|
@@ -30,4 +29,4 @@
 | position_outside | DISTANCE, CUTOFF | `criteria.OUTSIDE_ACTS`: the acts that take the outside position, read by `M11.C.44` and `M11.C.45` [I] |
 | position_inside | TRIANGLE, PURSUE | `criteria.INSIDE_ACTS`: the acts that seek the inside position, read by `M11.C.44` and `M11.C.45` [I] |
 | capacity_consuming | CONFLICT | `stress_response.consume_conflict`: the acts whose choice lowers their sender's functioning, `M4.D.3d` (revision 68, T-261 (1)) [I] |
-| coach_lending | STAY-IN-CONTACT, I-POSITION, OVERFUNCTION, TRIANGLE | `external.apply_landed_contacts`: the moves of an external agent on a member's side that lend that member pseudo-self (`M1.E.7e`); its `CUTOFF` withdraws contact and lends nothing (revision 71, T-297 (1), Claude's decision, pending owner review) [I] |
+| coach_lending | STAY-IN-CONTACT, I-POSITION, OVERFUNCTION, TRIANGLE | `external.apply_landed_contacts`: the moves of an external agent on a member's side that lend that member pseudo-self (`M1.E.7e`); its `CUTOFF` withdraws contact and lends nothing (revision 71, T-297 (1); the owner's decision 2026-11-27, "all but cutoff") [I] |

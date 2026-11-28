@@ -1388,7 +1388,8 @@ reviewed by the owner one at a time on 2026-10-17 (`docs/archive/implementation_
   move lends (`coach_lending`: `STAY-IN-CONTACT`, `I-POSITION`, `OVERFUNCTION`, `TRIANGLE`); his `CUTOFF` withdraws
   contact and lends nothing, because borrowed self is negotiated in the relationship (*FTCP* Ch. 16 ¶64 `[B]`) and
   comes from being seen as on her side (KS18.5 `[K]`); the class is `[I]`; the owner chose it on 2026-11-27 ("all but cutoff", Claude's recommendation).
-  A move still in flight when he retires (`M2.A.0k`) neither lends nor lands. `[I]` in form; the rule
+  A move still in flight when he retires (`M2.A.0k`) neither lends nor lands, nor (since revision 72, T-301) shifts
+  anything for a member he is not sided with. `[I]` in form; the rule
   that a sided coach "does not count" is §13.1's `[T]`. P9 described the sided coach as drawn in by a `TRIANGLE`, but
   a family member's moves toward a professional are `SPLIT`, `FRAME_AMBIGUITY` and `DISPLACE` (§5.7), so `SPLIT` is
   the reading. He has no move that declines, so he always goes along: a declared premise of test 7's sided arm, not a
@@ -2180,7 +2181,8 @@ Version 2's stage 2 builds the constant sweep (`M17.E.1`) and the detection-limi
   adopt the same rule (`tools/detection_limit.py`, shared with the sweep): a criterion whose first verdict is near the
   limit on fewer than 200 seeds is run again in one block of 200, its verdict is the second run's, and the record's
   seed cell prints both counts and the first verdict. Since revision 71 (T-297) the two mutation records do the same
-  for each mutant's row, the rerun under the same mutant with the block and cap at 200 at any seed fraction.
+  for each mutant's row, the rerun under the same mutant with the block and cap at 200 at any seed fraction. Since
+  revision 72 (T-301) a seed fraction leaves a criterion's own seed count (`M11.C.10`'s 600, `M11.C.48`'s 200) as it is.
 - **Per-seed readouts** (`M17.B` · C28, C29, C39, C40, C41; DL §7.10(f)). Each seed is classified — the arms
   agreed, one converted, one reversed; the trajectory settled, oscillated, or had not resolved — instead of
   averaging across seeds. A time-to-event report must not collapse a two-peaked distribution into one

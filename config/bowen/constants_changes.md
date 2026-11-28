@@ -14,6 +14,9 @@
 > moved out of the code into `act_classes.md` (`M8.3`, `M5.B.4`, `M5.B.5`) are lists of act names, not constants, and
 > their contents did not change.
 >
+> **Spec revision 72 (2026-11-28, T-301) changed no constant.** `act_classes.md`'s `coach_lending` row records the
+> owner's decision of 2026-11-27; its members did not change.
+>
 > **Spec revision 71 (2026-11-26, T-297) changed no constant.** It adds the `coach_lending` class to `act_classes.md`,
 > a list of act names (`STAY-IN-CONTACT`, `I-POSITION`, `OVERFUNCTION`, `TRIANGLE`): the moves of a sided coach that
 > lend, which until now were all its moves, `CUTOFF` included.

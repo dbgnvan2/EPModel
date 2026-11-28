@@ -4,10 +4,11 @@ Purpose: after an engine batch the two slow records, the Phase D part II ensembl
          record, are rerun at a fraction F of their seeds (``--seed-fraction F``); every other record runs in full.
          ``docs/review/2026-11-26_short_rerun_test.md`` measured what this catches. At F the ensemble rules'
          ``ensemble_block`` and ``ensemble_cap`` are multiplied by F and ``ensemble_precision`` divided by √F (the
-         adaptive stop then needs about F as many seeds, since the half-width falls as 1/√n), and a criterion's fixed
-         seed count (``M11.C.10``'s 600, ``M11.C.48``'s 200) by F. ``M17.A.1``'s near-limit rerun keeps its declared
-         count: a row near the detection limit is the borderline case, so it gets full precision (a criterion that
-         fixes its own seed count is not rerun, so at F it stays at F of that count).
+         adaptive stop then needs about F as many seeds, since the half-width falls as 1/√n). A criterion that fixes
+         its own seed count (``M11.C.10``'s 600, ``M11.C.48``'s 200) keeps it at any F, in its central record and its
+         mutant rows: it is never rerun at the detection limit, so a scaled count would never be restored (revision
+         72, T-301 (2)). ``M17.A.1``'s near-limit rerun keeps its declared count: a row near the detection limit is
+         the borderline case, so it gets full precision.
          Nothing here is in the engine hash. A result at F is cached under its own key (``definition``), so a full
          run never reads it; the record states F in its header (``note``), and a rebuild from the cache reads F back
          from the committed record (``declared``).
@@ -24,13 +25,12 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 
-# The seed settings a fraction scales: (file, the line's start, how). The value after the start is replaced.
+# The seed settings a fraction scales: (file, the line's start, how). The value after the start is replaced. A
+# criterion's own seed count is not one of them (T-301 (2)).
 SCALED_CONFIG = (
     ("config/bowen/constants.md", "| `ensemble_block` | ", "times"),
     ("config/bowen/constants.md", "| `ensemble_cap` | ", "times"),
     ("config/bowen/constants.md", "| `ensemble_precision` | ", "over_root"),
-    ("config/bowen/criteria.md", "| M11.C.10 | seeds | ", "times"),
-    ("config/bowen/criteria.md", "| M11.C.48 | seeds | ", "times"),
 )
 NOTE = re.compile(r"`--seed-fraction ([0-9.]+)`")
 
@@ -54,13 +54,6 @@ def scaled_rules(rules: dict, fraction: float) -> dict:
     return {**rules, "ensemble_block": int(scaled_value(rules["ensemble_block"], "times", fraction)),
             "ensemble_cap": int(scaled_value(rules["ensemble_cap"], "times", fraction)),
             "ensemble_precision": float(scaled_value(rules["ensemble_precision"], "over_root", fraction))}
-
-
-def scaled_criterion(criterion, fraction: float):
-    """A criterion that fixes its own seed count runs ``fraction`` of it."""
-    if fraction == 1 or criterion.seeds is None:
-        return criterion
-    return dataclasses.replace(criterion, seeds=int(scaled_value(criterion.seeds, "times", fraction)))
 
 
 def definition(base: dict | None, fraction: float) -> dict | None:

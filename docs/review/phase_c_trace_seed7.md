@@ -13,7 +13,7 @@
 |---|---|
 | seed | 7 |
 | config hash | `ca257e867c9540c4bd0f0e44a433173d75f54c3dd29d5da895eca39014035b87` |
-| spec revision | 2.0, revision 71 |
+| spec revision | 2.0, revision 72 |
 | family instance | phase_c |
 | activation | synchronous_activation v1 (synchronous) |
 | visibility | household_conductance_visibility v1 |

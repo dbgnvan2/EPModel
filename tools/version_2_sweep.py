@@ -64,14 +64,13 @@ from tools.phase_d_mutation_record import engine_hash as phase_d_engine_hash  # 
 from tools.phase_d_record import VERDICT_NOTES, noted  # noqa: E402  (a known defect beside a verdict, review MR-3)
 from tools.record_cache import CHILD, ERRORED, Cache, engine_hash, exit_status, result_key, run_cached, timeout_for  # noqa: E402
 from tools.record_json import record_json  # noqa: E402
-from tools.detection_limit import near_limit  # noqa: E402  (revision 70, T-018: shared with the records)
+from tools.detection_limit import near_limit, rerun_mutant  # noqa: E402  (revision 70, T-018; T-301 (3): one rerun's edits)
 from tools.sweep_config import SHARE_BOUND, Range, Ratio, central_values, load_config, not_run_keys  # noqa: E402
 
 RECORD = REPO / "docs" / "version_2_sweep_record.md"
 SWEEP_REQUIREMENTS = REPO / "requirements-sweep.txt"  # the sweep machines' NumPy pin; CI installs requirements.txt
 CACHE_NAME = "sweep_v2"
 CONSTANTS = "config/bowen/constants.md"
-STOPPING_ROWS = ("ensemble_block", "ensemble_cap")  # the runner's block and cap, both set to the fixed count (D8)
 ENSEMBLE_RECORDS = (REPO / "docs" / "phase_c_ensemble_record.md", REPO / "docs" / "phase_d_ensemble_record.md",
                     REPO / "docs" / "phase_d2_ensemble_record.md")
 PASS, UNDETERMINED = "PASS", "UNDETERMINED"
@@ -145,14 +144,6 @@ def sample_mutant(key: str, index: int, sample: dict[str, int | float], central:
     what = ", ".join(f"{name}={format_value(v)}" for name, v in sample.items())
     return Mutant(f"{key} sample {index}", "sweep", (key,), *edits[0], f"{key} sample {index}: {what}",
                   tuple(edits[1:]))
-
-
-def rerun_mutant(first: Mutant, seeds: int, central: dict[str, str]) -> Mutant:
-    """The same sample with the runner's block and cap both set to ``seeds``: ``run_criterion`` then takes one block of
-    exactly that many seeds (D8)."""
-    extra = tuple(_row_edit(name, central, str(seeds)) for name in STOPPING_ROWS)
-    return Mutant(f"{first.id} at {seeds} seeds", first.kind, first.criteria, first.file, first.old, first.new,
-                  f"{first.what}; {STOPPING_ROWS[0]}={seeds}, {STOPPING_ROWS[1]}={seeds}", first.also + extra)
 
 
 # --- the rule and the fraction ----------------------------------------------------------------------------------
@@ -238,7 +229,7 @@ def sweep_criterion(cache: Cache, key: str, ranges: list[Range], rules: dict, ce
                 print(f"{key}: refused at the rerun: {refusal_text(index, fixed, own)}", flush=True)
                 return {"criterion": key, "refused": {"sample": index, "seeds": fixed, "own_seeds": own},
                         "samples": len(rows), "constants": _constants(drawn), "rows": rows}
-            second = _result(cache, rerun_mutant(mutant, fixed, central), key, workers, engine, child)
+            second = _result(cache, rerun_mutant(mutant, fixed), key, workers, engine, child)
             if second["outcome"] not in ERRORED and second["seeds"] != fixed:
                 raise SystemExit(f"{key} sample {index}: the rerun took {second['seeds']} seeds, not {fixed}; the criterion "
                                  "fixes its own seed count (config/bowen/criteria.md), which the runner reads before the "

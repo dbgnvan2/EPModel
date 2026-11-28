@@ -185,7 +185,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M2.A.0h | done | `tests/bowen/test_objects.py::test_m1a20_identifiers_are_declared_not_counted`<br>`tests/bowen/test_family.py::test_m21_family_declared_in_markdown` | identifiers come from declarations, with no counter or global state, and a display name is refused as a `PersonId` (`test_m1a20_identifiers_are_declared_not_counted`); no person's name or identifier appears in `src/bowen` (`test_m21_family_declared_in_markdown`) |
 | M2.A.0i | done | `tests/bowen/test_family.py::test_m1a21_sex_must_be_declared`<br>`tests/bowen/test_family.py::test_m2a_values_match_the_spec_table`<br>`tests/bowen/test_family.py::test_m2a_phase_d_family_matches_spec_table`<br>`tests/bowen/test_family.py::test_m2a0i_leo_declared_male` | each member's sex matches the spec table (`test_m2a_phase_d_family_matches_spec_table`; Dr Halim is exempt from the table check); Leo is male (`test_m2a0i_leo_declared_male`); the loader refuses an undeclared sex (`test_m1a21_sex_must_be_declared`), so Dr Halim's `female` must be declared for the family to load |
 | M2.A.0j | done | `tests/bowen/test_life_course.py::test_m2a0j_a_gap_must_put_the_anchor_at_zero`<br>`tests/bowen/test_life_course.py::test_m2a0j_ages_come_from_the_three_settings`<br>`tests/bowen/test_life_course.py::test_m2a0j_changing_a_setting_changes_only_ages` | — |
-| M2.A.0k | done | `tests/bowen/test_life_course.py::test_m2a0k_successor_enters_at_retirement_and_learning_is_kept`<br>`tests/bowen/test_life_course.py::test_m2a0k_the_coachees_investment_leaves_the_retired_coach` | — |
+| M2.A.0k | done | `tests/bowen/test_external.py::test_m2a0k_t301_a_retired_coachs_move_in_flight_shifts_nothing`<br>`tests/bowen/test_life_course.py::test_m2a0k_successor_enters_at_retirement_and_learning_is_kept`<br>`tests/bowen/test_life_course.py::test_m2a0k_the_coachees_investment_leaves_the_retired_coach` | — |
 | M2.A.1 | partial | — | built, no test: `config/bowen/family_phase_d.md` gives Marta–Iris bond energy 35 and Ravi–Dario 55, loaded by `src/bowen/scenario/family.py::build_family`; no field declares contact frequency and no test compares the two ties' contact; `M11.C.4` ran on its own dyad fixture |
 | M2.A.2 | partial | `tests/bowen/test_phase_d2_criteria.py::test_m11c2_symptom_concentrates_on_projection_target_in_the_twelve_person_family`<br>`tests/bowen/test_life_course.py::test_m7e1c_birth_situations_add_focus_not_a_target` | through `M11.C.2`, partial on this page (FAIL on the Phase D family; the twelve-person family passed at version 1 and fails since revision 36's regeneration of 2026-10-23, a new result for the owner's review, T-122); no target is assigned at initialisation and birth situations add focus, not a target (`test_m7e1c_birth_situations_add_focus_not_a_target`); no test shows Nadia becoming the target |
 | M2.B.1 | done | `tests/bowen/test_family.py::test_m2b1_only_declared_ties_are_instantiated` | — |
@@ -642,7 +642,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M17.G.2 | not done | — | no test named for it; Phase E builds it and is not built yet |
 | M17.G.3 | not done | — | no test named for it; Phase E builds it and is not built yet |
 
-## Tests named for no spec ID (378)
+## Tests named for no spec ID (379)
 
 Their names embed no requirement ID, so they count only where an override cites them (marked *cited*). The rest check spec documents, tooling or helpers.
 
@@ -794,6 +794,7 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/bowen/test_script.py::test_m13_without_removes_one_kind_only`
 - `tests/bowen/test_seed_fraction.py::test_t299_a_fraction_scales_the_seed_settings_and_one_is_the_full_run`
 - `tests/bowen/test_seed_fraction.py::test_t299_a_short_record_states_its_fraction_and_rebuilds_from_it`
+- `tests/bowen/test_seed_fraction.py::test_t301_a_criterion_that_fixes_its_own_seeds_keeps_them_at_any_fraction`
 - `tests/bowen/test_spec_index.py::test_b1_cited_spec_ids_respect_id_boundaries`
 - `tests/bowen/test_spec_index.py::test_b1_code_names_an_existing_definition`
 - `tests/bowen/test_spec_index.py::test_b1_fields_are_read_from_a_fixture`

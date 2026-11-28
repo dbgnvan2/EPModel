@@ -23,13 +23,10 @@ REPO = sf.REPO
 
 
 def test_t299_a_fraction_scales_the_seed_settings_and_one_is_the_full_run(tmp_path):
-    from src.bowen.ensemble.criteria_d2 import CRITERIA_D2
-
     rules = {"ensemble_block": 50, "ensemble_cap": 500, "ensemble_precision": 0.25, "other": 3}
     assert sf.scaled_rules(rules, 1) is rules and sf.definition(None, 1) is None
     assert sf.scaled_rules(rules, 0.2) == {"ensemble_block": 10, "ensemble_cap": 100, "ensemble_precision": 0.559,
                                            "other": 3}
-    assert sf.scaled_criterion(CRITERIA_D2["M11.C.10"], 0.2).seeds == CRITERIA_D2["M11.C.10"].seeds // 5
     mutant = Mutant("m", "k", ("M11.C.6",), "config/bowen/criteria.md", "| M11.C.48 | seeds | ",
                     "| M11.C.48 | seeds | ", "no-op")
     assert sf.scaled_mutant(mutant, 1) is mutant
@@ -67,3 +64,22 @@ def test_t299_a_short_record_states_its_fraction_and_rebuilds_from_it(tmp_path, 
         record.write_text(text, encoding="utf-8")
         assert sf.declared(record) == 0.2
         assert _tool.build(2, Cache("d2")) == text  # the rebuild reads the record's fraction
+
+
+def test_t301_a_criterion_that_fixes_its_own_seeds_keeps_them_at_any_fraction():
+    """Revision 72, T-301 (2): ``M11.C.10``'s and ``M11.C.48``'s own counts are not scaled, in the central record's
+    child (``verdict_row``) or a mutant's copy (``config_edits``), since neither is ever rerun at the detection limit.
+    Mutation: scale ``criterion.seeds`` in ``verdict_row`` or a criteria.md row in ``SCALED_CONFIG`` and this fails."""
+    from src.bowen.ensemble.criteria_d2 import CRITERIA_D2
+
+    assert all(file == "config/bowen/constants.md" for file, _old, _new in sf.config_edits(0.2))
+    seen = []
+
+    def stub(criterion, rules, workers=1):
+        seen.append(criterion.seeds)
+        return _stub_verdict(criterion, rules, workers)
+
+    with mock.patch("src.bowen.ensemble.runner.run_criterion", stub):
+        for cid in ("M11.C.10", "M11.C.48"):
+            _tool.verdict_row(2, cid, 1, None, 0.2)
+    assert seen == [CRITERIA_D2["M11.C.10"].seeds, CRITERIA_D2["M11.C.48"].seeds] and None not in seen

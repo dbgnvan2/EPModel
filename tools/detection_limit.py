@@ -44,8 +44,8 @@ def limits() -> tuple[float, int]:
 def needs_rerun(first: dict, own_seeds: int | None, multiple: float, fixed: int) -> bool:
     """A criterion's first verdict is run again when it is near the limit on fewer than ``fixed`` seeds. A criterion
     that fixes its own seed count (``own_seeds``) is not: the runner reads that count before the block and cap, and the
-    records' fixed counts (600 and 200) are at or above the declared one. Under a seed fraction those counts are
-    scaled too and such a criterion is still not rerun, in its central record and its mutant rows alike (T-297)."""
+    records' fixed counts (600 and 200) are at or above the declared one, and a seed fraction does not scale them
+    (revision 72, T-301 (2))."""
     return own_seeds is None and first["seeds"] < fixed and near_limit(first, multiple)
 
 

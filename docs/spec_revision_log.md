@@ -6,6 +6,21 @@ The spec holds the current rules; this file holds how they got there. Until revi
 
 The sections `### Revision 34` to `### Revision 5` and the undated section are the spec's text as it stood, moved whole; a statement inside one of them (revision 34's, that revisions 13 to 33 are "not here") was true when written, before the bodies' narratives were moved under their own revisions. Those narratives are the bullets `- \`ID\`: sentence`, each the sentence as it stood in the body, under the revision it names, in sections titled "inline narratives moved from the bodies at revision 35" where no section existed.
 
+### Revision 72 — T-301, revision 71's minor items, 2026-11-28 ⟦rev72 · T-301⟧
+
+The engine hash moves from `ef5d457c3acc` (see `docs/STATUS.md` for the new one). Item (1) changes what a run computes
+only where a retired coach's move is still in flight to a member it is not sided with; (2) changes the run mix's
+short runs only; (3) and (4) change no run (item 4's row text is in the engine hash).
+
+- **`M1.E.7e`, T-301 (1).** A move delivered after its sender became `inactive` (a retired coach, `M2.A.0k`) makes no
+  move effect either (`moves.apply_move_effects`: no `M6.I.4` shift or transfer), as lending and landing already did.
+- **`M17.A.1`, T-301 (2).** Under a seed fraction, `M11.C.10` and `M11.C.48` keep their own seed counts (600 and 200),
+  in the central Phase D part II record and in the mutant rows: neither is rerun at the detection limit, so a scaled
+  count stood as the verdict's.
+- **`M17.A.1`, T-301 (3).** The constant sweep builds its rerun with `detection_limit.rerun_mutant`, the records' one.
+- **`M1.E.7e`, T-301 (4).** `act_classes.md`'s `coach_lending` row records the owner's decision of 2026-11-27, "all
+  but cutoff", in place of "pending owner review".
+
 ### Revision 71 — T-297, revision 70's minor items, 2026-11-26 ⟦rev71 · T-297, item 1 the owner's decision 2026-11-27 ("all but cutoff", Claude's recommendation)⟧
 
 The engine hash moves from `9a7c6f9d7e0d` to `ef5d457c3acc`. Items (1) and (2) change what a run computes only where a

@@ -605,7 +605,11 @@ def iposition_effect(state: RunState, event: Event, tie: Relationship, target: P
 def apply_move_effects(state: RunState, batch: tuple[Delivery, ...], params: EngineParams) -> list[EffectRecord]:
     """Purpose: apply each delivered move's own effect, in canonical delivery order.
     Spec:    docs/bowen_agent_model_spec_v2.md#M1.D.2a, #M1.C.1, #M1.B.5, #M5.B.3, #M1.F.8
-    Tests:   tests/bowen/test_moves.py
+    Tests:   tests/bowen/test_moves.py,
+             tests/bowen/test_external.py::test_m2a0k_t301_a_retired_coachs_move_in_flight_shifts_nothing
+
+    A move from a sender who is ``inactive`` (a coach retired while it was in flight, `M2.A.0k`) has no effect, as
+    lending and landing already skip it (revision 72, T-301 (1)).
     """
     records: list[EffectRecord] = []
     for delivery in sorted(batch):
@@ -615,6 +619,8 @@ def apply_move_effects(state: RunState, batch: tuple[Delivery, ...], params: Eng
         if event.mechanism is not Mechanism.MOVE or event.sender is None:
             continue
         if not (state.people[event.sender].alive and state.people[delivery.recipient].alive):
+            continue
+        if state.people[event.sender].inactive:  # T-301 (1): a retired coach's move in flight acts on no one (M2.A.0k)
             continue
         tie = state.tie_between(event.sender, delivery.recipient)
         if tie is None:

@@ -23,6 +23,7 @@ from unittest import mock
 
 import pytest
 
+import tools.detection_limit as detection_limit
 import tools.record_cache as record_cache
 import tools.sweep_config as sweep_config
 import tools.version_2_sweep as tool
@@ -142,8 +143,8 @@ def test_m17a1_s2_1_a_near_limit_sample_is_rerun_at_the_fixed_count(tmp_path):
     reruns = [c.args[0] for c in ran.call_args_list if _is_rerun(c.args[0])]
     assert len(reruns) == 2 * len(RERUNS)  # two criteria
     for mutant in reruns:
-        stopping = {old.split("`")[1]: new for _f, old, new in mutant.also if "ensemble_" in old}
-        assert stopping == {"ensemble_block": "| `ensemble_block` | 200 | ", "ensemble_cap": "| `ensemble_cap` | 200 | "}
+        stopping = {old.split("`")[1]: new.split(" | ")[1] for _f, old, new in mutant.also if "ensemble_" in old}
+        assert stopping == {"ensemble_block": "200", "ensemble_cap": "200"}
     assert f"{RERUN_SEEDS}" in text and "yes (first PASS)" in text
 
 
@@ -520,11 +521,11 @@ def test_m17e1_s2_7_a_sample_edits_each_constant_row_once(tmp_path):
         mutant = tool.sample_mutant(key, 0, sample, central)
         assert len(mutant.definition()["edits"]) == len(declared)
         assert all(file == tool.CONSTANTS for file, _o, _n in mutant.definition()["edits"])
-        apply(root, tool.rerun_mutant(mutant, 200, central))
+        apply(root, detection_limit.rerun_mutant(mutant, 200))
         after = (root / tool.CONSTANTS).read_text(encoding="utf-8").splitlines()
         changed = {i for i, (a, b) in enumerate(zip(before, after)) if a != b}
         real = sum(1 for _f, old, new in mutant.definition()["edits"] if old != new)  # a draw equal to the central value edits nothing
-        assert len(after) == len(before) and len(changed) == real + len(tool.STOPPING_ROWS)
+        assert len(after) == len(before) and len(changed) == real + len(detection_limit.STOPPING_KEYS)
         written = sweep_config.central_values(root / tool.CONSTANTS)
         for r in declared:
             assert written[r.constant] == tool.format_value(sample[r.constant])

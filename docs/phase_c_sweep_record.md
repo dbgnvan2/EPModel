@@ -9,7 +9,7 @@ the mutation record's **reversed**, which needs every gating interval wholly on 
 readout reported beside the verdict and never tested is marked *(report only)*. Plan D9's fourth
 constant, each criterion's dominant constant, is not swept: plan §3 names none.
 
-engine_hash: ef5d457c3acc8bcd72a9f1116fd9e6843592c6d66fc1433a2af992f722179782
+engine_hash: 265af31de9ec8e77e3598c72c33af4f3eb42cc014e44a9f3828fabefbf40aef3
 
 Results are cached by `tools/mutant_runner.py` (`docs/records_cache/sweep.json`); this file is rendered
 from that cache.

@@ -1,59 +1,5 @@
 {
- "00d9409f322b49d527373a3cb0b4110c8f93d69535826cf0ff91ba70f945d04f": {
-  "cls": "composite",
-  "counts": {},
-  "criterion": "M11.C.23",
-  "fallback_by_person": {
-   "c1": 0.0,
-   "c2": 0.0,
-   "f": 0.0,
-   "m": 0.0,
-   "pf": 0.0,
-   "pm": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "PASS",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.2078243363368914,
-    "direction": 1,
-    "half_width": 0.028802983513804305,
-    "holds": true,
-    "mean_difference": 0.045,
-    "n_nonzero": 9,
-    "nonzero_share": 0.045,
-    "p": 0.001953125,
-    "pooled_sd": 0.14695399751940968,
-    "readout": "relapses",
-    "w_plus": 45.0
-   }
-  ],
-  "scripted": {
-   "baseline": {
-    "dead": 0,
-    "made": 10395,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 5,
-    "rewritten": 0,
-    "target dead": 0
-   },
-   "treatment": {
-    "dead": 0,
-    "made": 10394,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 4,
-    "rewritten": 2,
-    "target dead": 0
-   }
-  },
-  "seeds": 200
- },
- "014edd46bf426d5490bac17db74431f7a809024222dd652150cb14c997ebb454": {
+ "09573396d4ae46ce80ff57119de5b27a2db2042bfd52c93cc98ec8a718652c0a": {
   "cls": "mixed",
   "counts": {},
   "criterion": "M11.C.34",
@@ -88,13 +34,121 @@
   "scripted": {},
   "seeds": 200
  },
- "0cc4c45f38171ccd72ec93d324604a29bce945aa53670c68386d90aa46087432": {
-  "cls": "premise",
+ "0b5822d205326a18d6e6c14a9f5cbd0e9daf80d726aa0842fa7de0303abbe3ba": {
+  "cls": "mixed",
   "counts": {},
-  "criterion": "M11.C.14[firmness]",
+  "criterion": "M11.C.7[joint over one spouse]",
   "fallback_by_person": {
-   "c1": 0.0,
-   "c2": 0.0,
+   "ana": 0.0,
+   "bruno": 0.0,
+   "halim": 0.0,
+   "marta": 0.0,
+   "nadia": 0.0,
+   "pia": 0.0,
+   "ravi": 0.0,
+   "sofia": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "FAIL",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.4031012376386469,
+    "direction": 1,
+    "half_width": 0.09515845815524122,
+    "holds": false,
+    "mean_difference": 0.05964860114987215,
+    "n_nonzero": 141,
+    "nonzero_share": 1.0,
+    "p": 0.14412680163222696,
+    "pooled_sd": 0.4293905417632141,
+    "readout": "deviation_fall",
+    "w_plus": 5522.0
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 3.4529823701145865,
+    "direction": 1,
+    "half_width": 0.680629327067991,
+    "mean_difference": -1.4533333333333334,
+    "nonzero_share": 0.9066666666666666,
+    "pooled_sd": 3.3685145658454854,
+    "readout": "landed_contacts",
+    "report_only": true
+   }
+  ],
+  "scripted": {},
+  "seeds": 150
+ },
+ "0b67350c02a2386569059464aa6c6b624438387964f60b4c8d8db511d193c554": {
+  "cls": "mixed",
+  "counts": {},
+  "criterion": "M11.C.7[joint over sided]",
+  "fallback_by_person": {
+   "ana": 0.0,
+   "bruno": 0.0,
+   "halim": 0.0,
+   "marta": 0.0,
+   "nadia": 0.0,
+   "pia": 0.0,
+   "ravi": 0.0,
+   "sofia": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "FAIL",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.41871250355123607,
+    "direction": 1,
+    "half_width": 0.09697911895482444,
+    "holds": false,
+    "mean_difference": 0.03197751576602171,
+    "n_nonzero": 136,
+    "nonzero_share": 1.0,
+    "p": 0.15806117689310928,
+    "pooled_sd": 0.4367963069645553,
+    "readout": "deviation_fall",
+    "w_plus": 5120.0
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 3.281873475974394,
+    "direction": 1,
+    "half_width": 0.525209140545415,
+    "holds": true,
+    "mean_difference": 8.966666666666667,
+    "n_nonzero": 150,
+    "nonzero_share": 1.0,
+    "p": 1.0169336420576875e-26,
+    "pooled_sd": 2.32063498985776,
+    "readout": "landed_contacts",
+    "w_plus": 11325.0
+   }
+  ],
+  "scripted": {
+   "baseline": {
+    "dead": 0,
+    "made": 9600,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 0,
+    "rewritten": 0,
+    "target dead": 0
+   }
+  },
+  "seeds": 150
+ },
+ "19fe36147759912c862bf33e58ed5391c3d982f230a7dd9baf932385432ac674": {
+  "cls": "check",
+  "counts": {},
+  "criterion": "M11.C.18",
+  "fallback_by_person": {
+   "c": 0.0,
    "f": 0.0,
    "m": 0.0,
    "pf": 0.0,
@@ -103,49 +157,130 @@
   "fallback_rate": 0.0,
   "flagged": [],
   "missing_moves": [],
-  "outcome": "PASS",
+  "outcome": "FAIL",
   "readouts": [
    {
-    "assay_limit": false,
     "baseline_position": null,
-    "baseline_sd": 67.64604195538617,
-    "bound_side": 1,
-    "direction": 0,
-    "equivalence_bound": 33.82302097769308,
-    "half_width": 15.350328447369483,
-    "mean_difference": 25.662966015140828,
-    "nonzero_share": 1.0,
-    "pooled_sd": 74.83170646591688,
-    "readout": "child_symptom_load",
-    "within_bound": true
+    "baseline_sd": 0.0,
+    "direction": 1,
+    "half_width": 0.0,
+    "holds": false,
+    "mean_difference": 0.0,
+    "n_nonzero": 0,
+    "nonzero_share": 0.0,
+    "p": 1.0,
+    "pooled_sd": 0.0,
+    "readout": "rise",
+    "w_plus": 0.0
    }
   ],
   "scripted": {
    "baseline": {
     "dead": 0,
-    "made": 5199,
+    "made": 1750,
     "not legal": 0,
     "not reached": 0,
-    "owed a step": 1,
+    "owed a step": 0,
     "rewritten": 0,
     "target dead": 0
    },
    "treatment": {
     "dead": 0,
-    "made": 5198,
-    "not legal": 0,
+    "made": 114,
+    "not legal": 1633,
     "not reached": 0,
-    "owed a step": 1,
-    "rewritten": 1,
+    "owed a step": 3,
+    "rewritten": 0,
     "target dead": 0
    }
   },
-  "seeds": 100
+  "seeds": 50
  },
- "102f09697e46c4b1eda0aecb77ed248855df3a6dcb9fa30cfbae35136f9cecf5": {
+ "24ded817898d4b25ed88b362a0b41457b06c50eed6efb62a88176a9bf648d25f": {
+  "cls": "mixed",
+  "counts": {},
+  "criterion": "M11.C.7[joint over one spouse]",
+  "fallback_by_person": {
+   "ana": 0.0,
+   "bruno": 0.0,
+   "halim": 0.0,
+   "marta": 0.0,
+   "nadia": 0.0,
+   "pia": 0.0,
+   "ravi": 0.0,
+   "sofia": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "FAIL",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.4085472037750779,
+    "direction": 1,
+    "half_width": 0.0815170482602473,
+    "holds": false,
+    "mean_difference": 0.04604790060497289,
+    "n_nonzero": 185,
+    "nonzero_share": 1.0,
+    "p": 0.1574404897360478,
+    "pooled_sd": 0.4220309171849832,
+    "readout": "deviation_fall",
+    "w_plus": 9336.0
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 3.4783465141302137,
+    "direction": 1,
+    "half_width": 0.5883347790682669,
+    "mean_difference": -1.64,
+    "nonzero_share": 0.905,
+    "pooled_sd": 3.3609044008956577,
+    "readout": "landed_contacts",
+    "report_only": true
+   }
+  ],
+  "scripted": {},
+  "seeds": 200
+ },
+ "2909c40732f3832b9b7abd3cfc48b8153e276499b04db2ea34fdfa5c10a6fe23": {
   "cls": "composite",
   "counts": {},
-  "criterion": "M11.C.21",
+  "criterion": "M11.C.12",
+  "fallback_by_person": {
+   "a": 0.0,
+   "b": 0.0,
+   "pa": 0.0,
+   "pb": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "FAIL",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 4.3038507540493685,
+    "direction": 1,
+    "half_width": 1.2830460196286213,
+    "holds": false,
+    "mean_difference": 1.58,
+    "n_nonzero": 94,
+    "nonzero_share": 0.94,
+    "p": 0.06208576896879302,
+    "pooled_sd": 5.3518523178730595,
+    "readout": "marital_conflict",
+    "w_plus": 2640.0
+   }
+  ],
+  "scripted": {},
+  "seeds": 100
+ },
+ "29b410b3806b1725a3013195d69415f5aaced3e327d34e244a048c6ab352ff3d": {
+  "cls": "mixed",
+  "counts": {},
+  "criterion": "M11.C.34",
   "fallback_by_person": {
    "c1": 0.0,
    "c2": 0.0,
@@ -161,42 +296,71 @@
   "readouts": [
    {
     "baseline_position": null,
-    "baseline_sd": 2.986510763341147,
-    "direction": 1,
-    "half_width": 0.45125864209274535,
+    "baseline_sd": 0.5042991903404924,
+    "direction": -1,
+    "half_width": 0.16729731245052704,
     "holds": false,
-    "mean_difference": -0.9317119131100803,
-    "n_nonzero": 56,
-    "nonzero_share": 0.79,
-    "p": 0.9999849262099254,
-    "pooled_sd": 2.600196815021636,
-    "readout": "target_rise",
-    "w_plus": 287.0
+    "mean_difference": 0.23333333333333334,
+    "n_nonzero": 81,
+    "nonzero_share": 0.54,
+    "p": 0.9956608541388985,
+    "pooled_sd": 0.74804742100457,
+    "readout": "automatic_reaction",
+    "w_plus": 1134.0
    }
   ],
-  "scripted": {
-   "baseline": {
-    "dead": 0,
-    "made": 2598,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 1,
-    "rewritten": 1,
-    "target dead": 0
-   },
-   "treatment": {
-    "dead": 0,
-    "made": 2598,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 1,
-    "rewritten": 1,
-    "target dead": 0
-   }
-  },
-  "seeds": 100
+  "scripted": {},
+  "seeds": 150
  },
- "31ea2f5e22ddbc61086c64157c591f778ad8dfc6b0cf8c747ddece68621368a3": {
+ "6f99b004ece50004442a5b55282b80aca2b5471c36f986a918feae28a8aaddd3": {
+  "cls": "composite",
+  "counts": {},
+  "criterion": "M11.C.17",
+  "fallback_by_person": {
+   "ana": 0.0,
+   "bruno": 0.0,
+   "halim": 0.5,
+   "marta": 0.0,
+   "nadia": 0.0,
+   "pia": 0.0,
+   "ravi": 0.0,
+   "sofia": 0.0
+  },
+  "fallback_rate": 0.008771929824561403,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "PASS",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.00942792770339522,
+    "direction": 1,
+    "half_width": 0.003310086660015717,
+    "holds": true,
+    "mean_difference": 0.0026563216391561006,
+    "n_nonzero": 19,
+    "nonzero_share": 0.095,
+    "p": 0.016170501708984375,
+    "pooled_sd": 0.01679067343470763,
+    "readout": "coached_rise",
+    "w_plus": 148.0
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.0026936936295414915,
+    "direction": 1,
+    "half_width": 0.0009457390457187761,
+    "mean_difference": 0.0007589490397588858,
+    "nonzero_share": 0.095,
+    "pooled_sd": 0.004797335267059322,
+    "readout": "family_rise",
+    "report_only": true
+   }
+  ],
+  "scripted": {},
+  "seeds": 200
+ },
+ "755b72f41ac16a5e34c242c7596e8f12782ca1730791d138db33c23f71fbb0fa": {
   "cls": "check",
   "counts": {},
   "criterion": "M11.C.20",
@@ -260,17 +424,19 @@
   },
   "seeds": 50
  },
- "3c83ef13e80731481c6d681b66f673aa54d19868433035860a68a270e297c8f0": {
-  "cls": "check",
+ "791a2fb8b6bf175bde76a746652571bd9d0c39ac1f7e08cc529ea73ff85417ce": {
+  "cls": "premise",
   "counts": {},
-  "criterion": "M11.C.31",
+  "criterion": "M11.C.40",
   "fallback_by_person": {
-   "c1": 0.0,
-   "c2": 0.0,
-   "f": 0.0,
-   "m": 0.0,
-   "pf": 0.0,
-   "pm": 0.0
+   "ana": 0.0,
+   "bruno": 0.0,
+   "halim": 0.0,
+   "marta": 0.0,
+   "nadia": 0.0,
+   "pia": 0.0,
+   "ravi": 0.0,
+   "sofia": 0.0
   },
   "fallback_rate": 0.0,
   "flagged": [],
@@ -279,33 +445,204 @@
   "readouts": [
    {
     "baseline_position": null,
-    "baseline_sd": 16.704238635841286,
+    "baseline_sd": 0.016180515805193658,
     "direction": 1,
-    "half_width": 2.6732349317003856,
+    "half_width": 0.015583084833704118,
     "holds": true,
-    "mean_difference": 36.16097513870766,
+    "mean_difference": 0.3469194038358565,
     "n_nonzero": 150,
     "nonzero_share": 1.0,
-    "p": 1.1358930483109819e-26,
-    "pooled_sd": 11.811680413961698,
-    "readout": "budget_rise",
+    "p": 1.1614203074307053e-26,
+    "pooled_sd": 0.06802198963153588,
+    "readout": "automatic_entropy_fall",
     "w_plus": 11325.0
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.34393184030202023,
+    "direction": 1,
+    "half_width": 0.06660868496568646,
+    "mean_difference": 0.558830602788671,
+    "nonzero_share": 1.0,
+    "pooled_sd": 0.3377660755746001,
+    "readout": "automatic_less_self",
+    "report_only": true
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.34442181688568824,
+    "direction": 0,
+    "half_width": 0.06411744654670098,
+    "mean_difference": -0.21191119895281452,
+    "nonzero_share": 0.9866666666666667,
+    "pooled_sd": 0.3297526052371372,
+    "readout": "self_entropy_fall",
+    "report_only": true
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.2822885064873428,
+    "direction": 0,
+    "half_width": 0.058278823748761005,
+    "mean_difference": -0.04,
+    "nonzero_share": 0.13333333333333333,
+    "pooled_sd": 0.24947371898724,
+    "readout": "empty_windows",
+    "report_only": true
    }
   ],
   "scripted": {},
   "seeds": 150
  },
- "3f4925cc5eb8c87b1ad5cd77602aed7d9ceb9e6646077f44c43d937903d94fe6": {
-  "cls": "premise",
-  "counts": {
-   "baseline": {
-    "(drivings booked)": 600
+ "7970932ca3f87d3dc18c22268bfea9db13a6bbd087c2d8123eab781ae4fcdc18": {
+  "cls": "mixed",
+  "counts": {},
+  "criterion": "M11.C.7[one spouse over sided]",
+  "fallback_by_person": {
+   "ana": 0.0,
+   "bruno": 0.0,
+   "halim": 0.0,
+   "marta": 0.0,
+   "nadia": 0.0,
+   "pia": 0.0,
+   "ravi": 0.0,
+   "sofia": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "FAIL",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.41940737995006516,
+    "direction": 1,
+    "half_width": 0.07481186457265622,
+    "holds": false,
+    "mean_difference": -0.011903613301996706,
+    "n_nonzero": 192,
+    "nonzero_share": 1.0,
+    "p": 0.6130546600988391,
+    "pooled_sd": 0.41401290322223855,
+    "readout": "deviation_fall",
+    "w_plus": 9043.0
    },
-   "treatment": {
-    "(drivings booked)": 600
+   {
+    "baseline_position": null,
+    "baseline_sd": 3.4783465141302137,
+    "direction": 1,
+    "half_width": 0.4820742318617804,
+    "holds": true,
+    "mean_difference": 10.54,
+    "n_nonzero": 200,
+    "nonzero_share": 1.0,
+    "p": 6.275146291439748e-35,
+    "pooled_sd": 2.4595624074580633,
+    "readout": "landed_contacts",
+    "w_plus": 20100.0
+   }
+  ],
+  "scripted": {
+   "baseline": {
+    "dead": 0,
+    "made": 12800,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 0,
+    "rewritten": 0,
+    "target dead": 0
    }
   },
-  "criterion": "M11.C.26",
+  "seeds": 200
+ },
+ "7d4e3efb73af79aec048abb9fd65216029324c3337d2b9b62021cc77b6a63540": {
+  "cls": "mixed",
+  "counts": {},
+  "criterion": "M11.C.22",
+  "fallback_by_person": {
+   "c1": 0.319017094017094,
+   "c2": 0.0,
+   "f": 0.0,
+   "m": 0.0,
+   "pf": 0.0,
+   "pm": 0.0
+  },
+  "fallback_rate": 0.05316951566951567,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "FAIL",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 18.49101750454103,
+    "direction": 1,
+    "half_width": 3.2444807536164406,
+    "holds": true,
+    "mean_difference": 35.42713471025786,
+    "n_nonzero": 150,
+    "nonzero_share": 1.0,
+    "p": 2.0776403651133408e-26,
+    "pooled_sd": 17.025637790177964,
+    "readout": "mild_removal_effect",
+    "w_plus": 11296.0
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 18.49101750454103,
+    "direction": -1,
+    "half_width": 3.475659863253423,
+    "holds": false,
+    "mean_difference": 21.68775963408857,
+    "n_nonzero": 143,
+    "nonzero_share": 1.0,
+    "p": 1.0,
+    "pooled_sd": 16.12946567999026,
+    "readout": "severe_removal_effect",
+    "w_plus": 448.0
+   }
+  ],
+  "scripted": {},
+  "seeds": 150
+ },
+ "7d6822c018bef352cb7120dfbab018e79c7db1c36c080537b0a1bd1df7a50065": {
+  "cls": "mixed",
+  "counts": {},
+  "criterion": "M11.C.11",
+  "fallback_by_person": {
+   "c1": 0.4899107142857143,
+   "c2": 0.0,
+   "f": 0.0,
+   "m": 0.0,
+   "pf": 0.0,
+   "pm": 0.0
+  },
+  "fallback_rate": 0.08165178571428572,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "PASS",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 16.213328607661097,
+    "direction": 1,
+    "half_width": 3.922502091177877,
+    "holds": true,
+    "mean_difference": 10.522212520559469,
+    "n_nonzero": 94,
+    "nonzero_share": 1.0,
+    "p": 5.115797856801568e-07,
+    "pooled_sd": 16.39909418731896,
+    "readout": "disturbance",
+    "w_plus": 3529.0
+   }
+  ],
+  "scripted": {},
+  "seeds": 100
+ },
+ "88511db699dc4404a1d730ec00ff35264d9460d9ff605d2e9e6c6b92f26858c6": {
+  "cls": "composite",
+  "counts": {},
+  "criterion": "M11.C.23",
   "fallback_by_person": {
    "c1": 0.0,
    "c2": 0.0,
@@ -321,173 +658,42 @@
   "readouts": [
    {
     "baseline_position": null,
-    "baseline_sd": 0.14168760314304887,
+    "baseline_sd": 0.2078243363368914,
     "direction": 1,
-    "half_width": 0.03824446796574962,
+    "half_width": 0.028802983513804305,
     "holds": true,
-    "mean_difference": 0.36333333333333334,
-    "n_nonzero": 148,
-    "nonzero_share": 0.74,
-    "p": 1.798745590757458e-27,
-    "pooled_sd": 0.17188643622173116,
-    "readout": "belief_to_sink",
-    "w_plus": 10985.0
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.14168760314304887,
-    "direction": 1,
-    "half_width": 0.03824446796574962,
-    "mean_difference": 0.36333333333333334,
-    "nonzero_share": 0.74,
-    "pooled_sd": 0.17188643622173116,
-    "readout": "sink_to_belief",
-    "report_only": true
+    "mean_difference": 0.045,
+    "n_nonzero": 9,
+    "nonzero_share": 0.045,
+    "p": 0.001953125,
+    "pooled_sd": 0.14695399751940968,
+    "readout": "relapses",
+    "w_plus": 45.0
    }
   ],
   "scripted": {
    "baseline": {
     "dead": 0,
-    "made": 31193,
+    "made": 10395,
     "not legal": 0,
     "not reached": 0,
     "owed a step": 5,
-    "rewritten": 2,
+    "rewritten": 0,
     "target dead": 0
    },
    "treatment": {
     "dead": 0,
-    "made": 31193,
+    "made": 10394,
     "not legal": 0,
     "not reached": 0,
-    "owed a step": 5,
+    "owed a step": 4,
     "rewritten": 2,
     "target dead": 0
    }
   },
   "seeds": 200
  },
- "4349b74c1f50eedc36cea4698720235dd56579a45d8f4705a5a10e715af733f0": {
-  "cls": "check",
-  "counts": {},
-  "criterion": "M11.C.18",
-  "fallback_by_person": {
-   "c": 0.0,
-   "f": 0.0,
-   "m": 0.0,
-   "pf": 0.0,
-   "pm": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "FAIL",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.0,
-    "direction": 1,
-    "half_width": 0.0,
-    "holds": false,
-    "mean_difference": 0.0,
-    "n_nonzero": 0,
-    "nonzero_share": 0.0,
-    "p": 1.0,
-    "pooled_sd": 0.0,
-    "readout": "rise",
-    "w_plus": 0.0
-   }
-  ],
-  "scripted": {
-   "baseline": {
-    "dead": 0,
-    "made": 1750,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 0,
-    "rewritten": 0,
-    "target dead": 0
-   },
-   "treatment": {
-    "dead": 0,
-    "made": 114,
-    "not legal": 1633,
-    "not reached": 0,
-    "owed a step": 3,
-    "rewritten": 0,
-    "target dead": 0
-   }
-  },
-  "seeds": 50
- },
- "43b9daee01fafdf1eca4da3c950b42962bc5c5110b0c0dd032026d995f371292": {
-  "cls": "composite",
-  "counts": {},
-  "criterion": "M11.C.43",
-  "fallback_by_person": {
-   "c": 0.0,
-   "f": 0.0,
-   "m": 0.0,
-   "pf": 0.0,
-   "pm": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "FAIL",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 17.68611067872661,
-    "direction": 1,
-    "half_width": 3.7095867887145366,
-    "holds": false,
-    "mean_difference": -4.742004009439374,
-    "n_nonzero": 90,
-    "nonzero_share": 1.0,
-    "p": 0.985252836905938,
-    "pooled_sd": 15.801740426472605,
-    "readout": "loss_rise",
-    "w_plus": 1507.0
-   }
-  ],
-  "scripted": {},
-  "seeds": 100
- },
- "45e72a6b81d7356ebfd8a51c49fb9f86941f7928ae1dc887036828d9cdd3ceee": {
-  "cls": "composite",
-  "counts": {},
-  "criterion": "M11.C.12",
-  "fallback_by_person": {
-   "a": 0.0,
-   "b": 0.0,
-   "pa": 0.0,
-   "pb": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "PASS",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 4.144573251516485,
-    "direction": 1,
-    "half_width": 0.9144526550300224,
-    "holds": true,
-    "mean_difference": 2.05,
-    "n_nonzero": 186,
-    "nonzero_share": 0.93,
-    "p": 0.00011678372135369918,
-    "pooled_sd": 5.450033423898246,
-    "readout": "marital_conflict",
-    "w_plus": 11398.0
-   }
-  ],
-  "scripted": {},
-  "seeds": 200
- },
- "47f7745b61e007530a6c45d208a9ab1b7b1b817c93ce5602d566622849a5c258": {
+ "8e0e3c01fe735083ce7ee6d9dfc7770625024f76a37665394f76a93ac8ee6d11": {
   "cls": "composite",
   "counts": {},
   "criterion": "M11.C.17",
@@ -535,66 +741,49 @@
   "scripted": {},
   "seeds": 150
  },
- "57430c1e6da1e8ec013c08d227ae8d180089c4c5871d1f66be11b97bb1b8071b": {
-  "cls": "check",
+ "939ad37a10ebb2f4ce1fe7e32388d2c73f6b0992605f41e43550bd38cf55f841": {
+  "cls": "composite",
   "counts": {},
-  "criterion": "M11.C.36",
+  "criterion": "M11.C.2",
   "fallback_by_person": {
-   "c": 0.0,
-   "f": 0.0,
-   "m": 0.0,
-   "pf": 0.0,
-   "pm": 0.0
+   "ana": 0.0,
+   "bruno": 0.0,
+   "halim": 0.0,
+   "marta": 0.0,
+   "nadia": 0.0,
+   "pia": 0.0,
+   "ravi": 0.0,
+   "sofia": 0.0
   },
   "fallback_rate": 0.0,
   "flagged": [],
   "missing_moves": [],
-  "outcome": "PASS",
+  "outcome": "FAIL",
   "readouts": [
    {
     "baseline_position": null,
-    "baseline_sd": 0.19597015969537473,
+    "baseline_sd": 24.74852866437309,
     "direction": 1,
-    "half_width": 0.015461812098309352,
-    "holds": true,
-    "mean_difference": 3.0843967758002004,
-    "n_nonzero": 50,
-    "nonzero_share": 1.0,
-    "p": 3.894366758632691e-10,
-    "pooled_sd": 0.22421769285739068,
-    "readout": "witness_response",
-    "w_plus": 1275.0
+    "half_width": 1.45889184861224,
+    "holds": false,
+    "mean_difference": 0.26039781178748983,
+    "n_nonzero": 102,
+    "nonzero_share": 0.985,
+    "p": 0.4011530730704741,
+    "pooled_sd": 24.830601422420663,
+    "readout": "symptom_load",
+    "w_plus": 2702.0
    }
   ],
-  "scripted": {
-   "baseline": {
-    "dead": 0,
-    "made": 400,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 0,
-    "rewritten": 0,
-    "target dead": 0
-   },
-   "treatment": {
-    "dead": 0,
-    "made": 400,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 0,
-    "rewritten": 0,
-    "target dead": 0
-   }
-  },
-  "seeds": 50
+  "scripted": {},
+  "seeds": 200
  },
- "5febd2313676716093563674493fb5a6426d4731372067558e39f8e6638337bd": {
-  "cls": "mixed",
+ "97cfbee5434cd85851544689618674fd52a3303cd25766d9fa547e7b245caa29": {
+  "cls": "composite",
   "counts": {},
-  "criterion": "M11.C.34",
+  "criterion": "M11.C.43",
   "fallback_by_person": {
-   "c1": 0.0,
-   "c2": 0.0,
+   "c": 0.0,
    "f": 0.0,
    "m": 0.0,
    "pf": 0.0,
@@ -607,23 +796,137 @@
   "readouts": [
    {
     "baseline_position": null,
-    "baseline_sd": 0.5042991903404924,
-    "direction": -1,
-    "half_width": 0.16729731245052704,
+    "baseline_sd": 17.68611067872661,
+    "direction": 1,
+    "half_width": 3.7095867887145366,
     "holds": false,
-    "mean_difference": 0.23333333333333334,
-    "n_nonzero": 81,
-    "nonzero_share": 0.54,
-    "p": 0.9956608541388985,
-    "pooled_sd": 0.74804742100457,
-    "readout": "automatic_reaction",
-    "w_plus": 1134.0
+    "mean_difference": -4.742004009439374,
+    "n_nonzero": 90,
+    "nonzero_share": 1.0,
+    "p": 0.985252836905938,
+    "pooled_sd": 15.801740426472605,
+    "readout": "loss_rise",
+    "w_plus": 1507.0
    }
   ],
   "scripted": {},
-  "seeds": 150
+  "seeds": 100
  },
- "624b54628b5bf4327ae88a2216695c6e5e63342bf49fa59000df7c94494f12b5": {
+ "9d91ce30f82552978a2c708d953579ddb13f6e62299b5ce337abba71f640203a": {
+  "cls": "premise",
+  "counts": {},
+  "criterion": "M11.C.33",
+  "fallback_by_person": {
+   "c": 0.0,
+   "f": 0.0,
+   "m": 0.0,
+   "pf": 0.0,
+   "pm": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "FAIL",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.0,
+    "direction": 1,
+    "half_width": 0.0,
+    "holds": false,
+    "mean_difference": 0.0,
+    "n_nonzero": 0,
+    "nonzero_share": 0.0,
+    "p": 1.0,
+    "pooled_sd": 0.0,
+    "readout": "rise",
+    "w_plus": 0.0
+   }
+  ],
+  "scripted": {
+   "baseline": {
+    "dead": 0,
+    "made": 114,
+    "not legal": 1633,
+    "not reached": 0,
+    "owed a step": 3,
+    "rewritten": 0,
+    "target dead": 0
+   },
+   "treatment": {
+    "dead": 0,
+    "made": 114,
+    "not legal": 1633,
+    "not reached": 0,
+    "owed a step": 3,
+    "rewritten": 0,
+    "target dead": 0
+   }
+  },
+  "seeds": 50
+ },
+ "a3247d31f7d65a28fb2edd84516f618010aa41efb8d46d14f113029c98eb3453": {
+  "cls": "mixed",
+  "counts": {},
+  "criterion": "M11.C.7[joint over sided]",
+  "fallback_by_person": {
+   "ana": 0.0,
+   "bruno": 0.0,
+   "halim": 0.0,
+   "marta": 0.0,
+   "nadia": 0.0,
+   "pia": 0.0,
+   "ravi": 0.0,
+   "sofia": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "FAIL",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.41940737995006516,
+    "direction": 1,
+    "half_width": 0.08097758807211654,
+    "holds": false,
+    "mean_difference": 0.03414428730297617,
+    "n_nonzero": 183,
+    "nonzero_share": 1.0,
+    "p": 0.13683000747363394,
+    "pooled_sd": 0.42732418768666697,
+    "readout": "deviation_fall",
+    "w_plus": 9204.0
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 3.2392070498129306,
+    "direction": 1,
+    "half_width": 0.44893119303563883,
+    "holds": true,
+    "mean_difference": 8.9,
+    "n_nonzero": 200,
+    "nonzero_share": 1.0,
+    "p": 6.062132163975071e-35,
+    "pooled_sd": 2.290465270589994,
+    "readout": "landed_contacts",
+    "w_plus": 20100.0
+   }
+  ],
+  "scripted": {
+   "baseline": {
+    "dead": 0,
+    "made": 12800,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 0,
+    "rewritten": 0,
+    "target dead": 0
+   }
+  },
+  "seeds": 200
+ },
+ "a3303226d0f97664987a26be6c3a637faa6e68be47abb4a1a6b51b5330c10621": {
   "cls": "premise",
   "counts": {},
   "criterion": "M11.C.46",
@@ -698,386 +1001,10 @@
   },
   "seeds": 100
  },
- "676005b4adac02e62034d24cb5cf01c2a99ab700ea76803affd7d720a67acf42": {
+ "a4da600a3a0b0ce9c8ca000a0362eefeb84982bc02053bfdf82a0aff4881e8bf": {
   "cls": "composite",
   "counts": {},
-  "criterion": "M11.C.17",
-  "fallback_by_person": {
-   "ana": 0.0,
-   "bruno": 0.0,
-   "halim": 0.5,
-   "marta": 0.0,
-   "nadia": 0.0,
-   "pia": 0.0,
-   "ravi": 0.0,
-   "sofia": 0.0
-  },
-  "fallback_rate": 0.008771929824561403,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "PASS",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.00942792770339522,
-    "direction": 1,
-    "half_width": 0.003310086660015717,
-    "holds": true,
-    "mean_difference": 0.0026563216391561006,
-    "n_nonzero": 19,
-    "nonzero_share": 0.095,
-    "p": 0.016170501708984375,
-    "pooled_sd": 0.01679067343470763,
-    "readout": "coached_rise",
-    "w_plus": 148.0
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.0026936936295414915,
-    "direction": 1,
-    "half_width": 0.0009457390457187761,
-    "mean_difference": 0.0007589490397588858,
-    "nonzero_share": 0.095,
-    "pooled_sd": 0.004797335267059322,
-    "readout": "family_rise",
-    "report_only": true
-   }
-  ],
-  "scripted": {},
-  "seeds": 200
- },
- "6f73debc83c327a1155d39a290edd3e7dcc09c5e66368aa0934e527f4ad58548": {
-  "cls": "mixed",
-  "counts": {},
-  "criterion": "M11.C.7[one spouse over sided]",
-  "fallback_by_person": {
-   "ana": 0.0,
-   "bruno": 0.0,
-   "halim": 0.0,
-   "marta": 0.0,
-   "nadia": 0.0,
-   "pia": 0.0,
-   "ravi": 0.0,
-   "sofia": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "FAIL",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.41871250355123607,
-    "direction": 1,
-    "half_width": 0.08501878407172428,
-    "holds": false,
-    "mean_difference": -0.027671085383850425,
-    "n_nonzero": 143,
-    "nonzero_share": 1.0,
-    "p": 0.7466561886347172,
-    "pooled_sd": 0.41098100224703377,
-    "readout": "deviation_fall",
-    "w_plus": 4819.0
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 3.4529823701145865,
-    "direction": 1,
-    "half_width": 0.552592266643646,
-    "holds": true,
-    "mean_difference": 10.42,
-    "n_nonzero": 150,
-    "nonzero_share": 1.0,
-    "p": 1.0327368337658618e-26,
-    "pooled_sd": 2.441627249225621,
-    "readout": "landed_contacts",
-    "w_plus": 11325.0
-   }
-  ],
-  "scripted": {
-   "baseline": {
-    "dead": 0,
-    "made": 9600,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 0,
-    "rewritten": 0,
-    "target dead": 0
-   }
-  },
-  "seeds": 150
- },
- "7652b44f5b824fbd00f6984c5f435e1da75605e84e35abaca9a3bcb1a05c938f": {
-  "cls": "mixed",
-  "counts": {},
-  "criterion": "M11.C.11",
-  "fallback_by_person": {
-   "c1": 0.4899107142857143,
-   "c2": 0.0,
-   "f": 0.0,
-   "m": 0.0,
-   "pf": 0.0,
-   "pm": 0.0
-  },
-  "fallback_rate": 0.08165178571428572,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "PASS",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 16.213328607661097,
-    "direction": 1,
-    "half_width": 3.922502091177877,
-    "holds": true,
-    "mean_difference": 10.522212520559469,
-    "n_nonzero": 94,
-    "nonzero_share": 1.0,
-    "p": 5.115797856801568e-07,
-    "pooled_sd": 16.39909418731896,
-    "readout": "disturbance",
-    "w_plus": 3529.0
-   }
-  ],
-  "scripted": {},
-  "seeds": 100
- },
- "8686d8bb63d68396ab1a29a361d4226b1efefbae8dabcefefecdf88eeeeba11c": {
-  "cls": "mixed",
-  "counts": {},
-  "criterion": "M11.C.7[joint over sided]",
-  "fallback_by_person": {
-   "ana": 0.0,
-   "bruno": 0.0,
-   "halim": 0.0,
-   "marta": 0.0,
-   "nadia": 0.0,
-   "pia": 0.0,
-   "ravi": 0.0,
-   "sofia": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "FAIL",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.41871250355123607,
-    "direction": 1,
-    "half_width": 0.09697911895482444,
-    "holds": false,
-    "mean_difference": 0.03197751576602171,
-    "n_nonzero": 136,
-    "nonzero_share": 1.0,
-    "p": 0.15806117689310928,
-    "pooled_sd": 0.4367963069645553,
-    "readout": "deviation_fall",
-    "w_plus": 5120.0
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 3.281873475974394,
-    "direction": 1,
-    "half_width": 0.525209140545415,
-    "holds": true,
-    "mean_difference": 8.966666666666667,
-    "n_nonzero": 150,
-    "nonzero_share": 1.0,
-    "p": 1.0169336420576875e-26,
-    "pooled_sd": 2.32063498985776,
-    "readout": "landed_contacts",
-    "w_plus": 11325.0
-   }
-  ],
-  "scripted": {
-   "baseline": {
-    "dead": 0,
-    "made": 9600,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 0,
-    "rewritten": 0,
-    "target dead": 0
-   }
-  },
-  "seeds": 150
- },
- "9610b704c49f9b0abda1bdb7f41f3e7b69cc287ac7fa7bb4c335b0f3c4086aef": {
-  "cls": "mixed",
-  "counts": {},
-  "criterion": "M11.C.7[joint over one spouse]",
-  "fallback_by_person": {
-   "ana": 0.0,
-   "bruno": 0.0,
-   "halim": 0.0,
-   "marta": 0.0,
-   "nadia": 0.0,
-   "pia": 0.0,
-   "ravi": 0.0,
-   "sofia": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "FAIL",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.4085472037750779,
-    "direction": 1,
-    "half_width": 0.0815170482602473,
-    "holds": false,
-    "mean_difference": 0.04604790060497289,
-    "n_nonzero": 185,
-    "nonzero_share": 1.0,
-    "p": 0.1574404897360478,
-    "pooled_sd": 0.4220309171849832,
-    "readout": "deviation_fall",
-    "w_plus": 9336.0
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 3.4783465141302137,
-    "direction": 1,
-    "half_width": 0.5883347790682669,
-    "mean_difference": -1.64,
-    "nonzero_share": 0.905,
-    "pooled_sd": 3.3609044008956577,
-    "readout": "landed_contacts",
-    "report_only": true
-   }
-  ],
-  "scripted": {},
-  "seeds": 200
- },
- "980f280f0708b3a91f2e5ace520fd0c7c08f8168492000801b78e208f28c1c42": {
-  "cls": "premise",
-  "counts": {},
-  "criterion": "M11.C.40",
-  "fallback_by_person": {
-   "ana": 0.0,
-   "bruno": 0.0,
-   "halim": 0.0,
-   "marta": 0.0,
-   "nadia": 0.0,
-   "pia": 0.0,
-   "ravi": 0.0,
-   "sofia": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "PASS",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.016180515805193658,
-    "direction": 1,
-    "half_width": 0.015583084833704118,
-    "holds": true,
-    "mean_difference": 0.3469194038358565,
-    "n_nonzero": 150,
-    "nonzero_share": 1.0,
-    "p": 1.1614203074307053e-26,
-    "pooled_sd": 0.06802198963153588,
-    "readout": "automatic_entropy_fall",
-    "w_plus": 11325.0
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.34393184030202023,
-    "direction": 1,
-    "half_width": 0.06660868496568646,
-    "mean_difference": 0.558830602788671,
-    "nonzero_share": 1.0,
-    "pooled_sd": 0.3377660755746001,
-    "readout": "automatic_less_self",
-    "report_only": true
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.34442181688568824,
-    "direction": 0,
-    "half_width": 0.06411744654670098,
-    "mean_difference": -0.21191119895281452,
-    "nonzero_share": 0.9866666666666667,
-    "pooled_sd": 0.3297526052371372,
-    "readout": "self_entropy_fall",
-    "report_only": true
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.2822885064873428,
-    "direction": 0,
-    "half_width": 0.058278823748761005,
-    "mean_difference": -0.04,
-    "nonzero_share": 0.13333333333333333,
-    "pooled_sd": 0.24947371898724,
-    "readout": "empty_windows",
-    "report_only": true
-   }
-  ],
-  "scripted": {},
-  "seeds": 150
- },
- "99463fe456d71c61b220f2bafe85f2614df04ba2d9f2b5bf6e50151213ae19c4": {
-  "cls": "premise",
-  "counts": {},
-  "criterion": "M11.C.33",
-  "fallback_by_person": {
-   "c": 0.0,
-   "f": 0.0,
-   "m": 0.0,
-   "pf": 0.0,
-   "pm": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "FAIL",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.0,
-    "direction": 1,
-    "half_width": 0.0,
-    "holds": false,
-    "mean_difference": 0.0,
-    "n_nonzero": 0,
-    "nonzero_share": 0.0,
-    "p": 1.0,
-    "pooled_sd": 0.0,
-    "readout": "rise",
-    "w_plus": 0.0
-   }
-  ],
-  "scripted": {
-   "baseline": {
-    "dead": 0,
-    "made": 114,
-    "not legal": 1633,
-    "not reached": 0,
-    "owed a step": 3,
-    "rewritten": 0,
-    "target dead": 0
-   },
-   "treatment": {
-    "dead": 0,
-    "made": 114,
-    "not legal": 1633,
-    "not reached": 0,
-    "owed a step": 3,
-    "rewritten": 0,
-    "target dead": 0
-   }
-  },
-  "seeds": 50
- },
- "9c9a81adfffce2f56821b36e87080536f584f07d1f543527d037d3168310a887": {
-  "cls": "composite",
-  "counts": {},
-  "criterion": "M11.C.23",
+  "criterion": "M11.C.21",
   "fallback_by_person": {
    "c1": 0.0,
    "c2": 0.0,
@@ -1089,107 +1016,46 @@
   "fallback_rate": 0.0,
   "flagged": [],
   "missing_moves": [],
-  "outcome": "PASS",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 0.22545008425851168,
-    "direction": 1,
-    "half_width": 0.03607952770152074,
-    "holds": true,
-    "mean_difference": 0.05333333333333334,
-    "n_nonzero": 8,
-    "nonzero_share": 0.05333333333333334,
-    "p": 0.00390625,
-    "pooled_sd": 0.15941728339827213,
-    "readout": "relapses",
-    "w_plus": 36.0
-   }
-  ],
-  "scripted": {
-   "baseline": {
-    "dead": 0,
-    "made": 7795,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 5,
-    "rewritten": 0,
-    "target dead": 0
-   },
-   "treatment": {
-    "dead": 0,
-    "made": 7795,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 4,
-    "rewritten": 1,
-    "target dead": 0
-   }
-  },
-  "seeds": 150
- },
- "a5925e827e981f35aaf15097f9f9ae423cf7ea45f96b3cd632a6fb2ae5f4e499": {
-  "cls": "mixed",
-  "counts": {},
-  "criterion": "M11.C.7[joint over sided]",
-  "fallback_by_person": {
-   "ana": 0.0,
-   "bruno": 0.0,
-   "halim": 0.0,
-   "marta": 0.0,
-   "nadia": 0.0,
-   "pia": 0.0,
-   "ravi": 0.0,
-   "sofia": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
   "outcome": "FAIL",
   "readouts": [
    {
     "baseline_position": null,
-    "baseline_sd": 0.41940737995006516,
+    "baseline_sd": 2.986510763341147,
     "direction": 1,
-    "half_width": 0.08097758807211654,
+    "half_width": 0.45125864209274535,
     "holds": false,
-    "mean_difference": 0.03414428730297617,
-    "n_nonzero": 183,
-    "nonzero_share": 1.0,
-    "p": 0.13683000747363394,
-    "pooled_sd": 0.42732418768666697,
-    "readout": "deviation_fall",
-    "w_plus": 9204.0
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 3.2392070498129306,
-    "direction": 1,
-    "half_width": 0.44893119303563883,
-    "holds": true,
-    "mean_difference": 8.9,
-    "n_nonzero": 200,
-    "nonzero_share": 1.0,
-    "p": 6.062132163975071e-35,
-    "pooled_sd": 2.290465270589994,
-    "readout": "landed_contacts",
-    "w_plus": 20100.0
+    "mean_difference": -0.9317119131100803,
+    "n_nonzero": 56,
+    "nonzero_share": 0.79,
+    "p": 0.9999849262099254,
+    "pooled_sd": 2.600196815021636,
+    "readout": "target_rise",
+    "w_plus": 287.0
    }
   ],
   "scripted": {
    "baseline": {
     "dead": 0,
-    "made": 12800,
+    "made": 2598,
     "not legal": 0,
     "not reached": 0,
-    "owed a step": 0,
-    "rewritten": 0,
+    "owed a step": 1,
+    "rewritten": 1,
+    "target dead": 0
+   },
+   "treatment": {
+    "dead": 0,
+    "made": 2598,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 1,
+    "rewritten": 1,
     "target dead": 0
    }
   },
-  "seeds": 200
+  "seeds": 100
  },
- "a5d5a6a7ec4626906916523a2d00e30da4a91104029dafc4a5a5edecfe2747ba": {
+ "aed38a6ac393cdbede612abc79cff34e5ecb3a0d1f381c01757905243f06f0a6": {
   "cls": "premise",
   "counts": {},
   "criterion": "M11.C.30",
@@ -1224,114 +1090,7 @@
   "scripted": {},
   "seeds": 100
  },
- "a6d4527d93392221cc71aa16c640aa6dbc7bdff287cad2fc8e04e0527530ddfa": {
-  "cls": "composite",
-  "counts": {},
-  "criterion": "M11.C.2",
-  "fallback_by_person": {
-   "ana": 0.0,
-   "bruno": 0.0,
-   "halim": 0.0,
-   "marta": 0.0,
-   "nadia": 0.0,
-   "pia": 0.0,
-   "ravi": 0.0,
-   "sofia": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "PASS",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 15.173736751317932,
-    "direction": 1,
-    "half_width": 2.0550702945517925,
-    "holds": true,
-    "mean_difference": 2.3439806376579027,
-    "n_nonzero": 27,
-    "nonzero_share": 0.98,
-    "p": 0.0296500093560793,
-    "pooled_sd": 16.59721634793762,
-    "readout": "symptom_load",
-    "w_plus": 268.0
-   }
-  ],
-  "scripted": {},
-  "seeds": 50
- },
- "ab70e7279d5d7ef86ac5d04b35f7cd389e4f769a5a4402d41339f27be4098d3a": {
-  "cls": "composite",
-  "counts": {},
-  "criterion": "M11.C.12",
-  "fallback_by_person": {
-   "a": 0.0,
-   "b": 0.0,
-   "pa": 0.0,
-   "pb": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "FAIL",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 4.3038507540493685,
-    "direction": 1,
-    "half_width": 1.2830460196286213,
-    "holds": false,
-    "mean_difference": 1.58,
-    "n_nonzero": 94,
-    "nonzero_share": 0.94,
-    "p": 0.06208576896879302,
-    "pooled_sd": 5.3518523178730595,
-    "readout": "marital_conflict",
-    "w_plus": 2640.0
-   }
-  ],
-  "scripted": {},
-  "seeds": 100
- },
- "ac4d76e89dac63aaa3f6c74352ce74de0f9753737c1a4ed366e2a49ea66cbbe1": {
-  "cls": "composite",
-  "counts": {},
-  "criterion": "M11.C.2",
-  "fallback_by_person": {
-   "ana": 0.0,
-   "bruno": 0.0,
-   "halim": 0.0,
-   "marta": 0.0,
-   "nadia": 0.0,
-   "pia": 0.0,
-   "ravi": 0.0,
-   "sofia": 0.0
-  },
-  "fallback_rate": 0.0,
-  "flagged": [],
-  "missing_moves": [],
-  "outcome": "FAIL",
-  "readouts": [
-   {
-    "baseline_position": null,
-    "baseline_sd": 24.74852866437309,
-    "direction": 1,
-    "half_width": 1.45889184861224,
-    "holds": false,
-    "mean_difference": 0.26039781178748983,
-    "n_nonzero": 102,
-    "nonzero_share": 0.985,
-    "p": 0.4011530730704741,
-    "pooled_sd": 24.830601422420663,
-    "readout": "symptom_load",
-    "w_plus": 2702.0
-   }
-  ],
-  "scripted": {},
-  "seeds": 200
- },
- "b7875f456618219652af684f84f07c75ab31a3e84f9a68a31bf936d7c3790edb": {
+ "ba7372eccc1bfc9dfbffb71a030a21e2ad34a1a126800d423635fa6015368826": {
   "cls": "premise",
   "counts": {},
   "criterion": "M11.C.14[talking it out]",
@@ -1396,19 +1155,51 @@
   },
   "seeds": 100
  },
- "b94dea8fe69783460ca4aba2247651a14b772ae2d18c2d784f1e852709549205": {
-  "cls": "mixed",
+ "c00dce4bdb100673eb2d901cf62a31cb3f57f1a65e12f3a6e853dd9f4bcc392c": {
+  "cls": "check",
   "counts": {},
-  "criterion": "M11.C.7[one spouse over sided]",
+  "criterion": "M11.C.31",
   "fallback_by_person": {
-   "ana": 0.0,
-   "bruno": 0.0,
-   "halim": 0.0,
-   "marta": 0.0,
-   "nadia": 0.0,
-   "pia": 0.0,
-   "ravi": 0.0,
-   "sofia": 0.0
+   "c1": 0.0,
+   "c2": 0.0,
+   "f": 0.0,
+   "m": 0.0,
+   "pf": 0.0,
+   "pm": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "PASS",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 16.704238635841286,
+    "direction": 1,
+    "half_width": 2.6732349317003856,
+    "holds": true,
+    "mean_difference": 36.16097513870766,
+    "n_nonzero": 150,
+    "nonzero_share": 1.0,
+    "p": 1.1358930483109819e-26,
+    "pooled_sd": 11.811680413961698,
+    "readout": "budget_rise",
+    "w_plus": 11325.0
+   }
+  ],
+  "scripted": {},
+  "seeds": 150
+ },
+ "c10af6b5f87d8c8036a8c10f686ecd295027b9ccaf570987fa80f893652f5b28": {
+  "cls": "composite",
+  "counts": {},
+  "criterion": "M11.C.43",
+  "fallback_by_person": {
+   "c": 0.0,
+   "f": 0.0,
+   "m": 0.0,
+   "pf": 0.0,
+   "pm": 0.0
   },
   "fallback_rate": 0.0,
   "flagged": [],
@@ -1417,47 +1208,23 @@
   "readouts": [
    {
     "baseline_position": null,
-    "baseline_sd": 0.41940737995006516,
+    "baseline_sd": 17.21062763168723,
     "direction": 1,
-    "half_width": 0.07481186457265622,
+    "half_width": 2.701011540681994,
     "holds": false,
-    "mean_difference": -0.011903613301996706,
-    "n_nonzero": 192,
+    "mean_difference": -3.3869302521833897,
+    "n_nonzero": 181,
     "nonzero_share": 1.0,
-    "p": 0.6130546600988391,
-    "pooled_sd": 0.41401290322223855,
-    "readout": "deviation_fall",
-    "w_plus": 9043.0
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 3.4783465141302137,
-    "direction": 1,
-    "half_width": 0.4820742318617804,
-    "holds": true,
-    "mean_difference": 10.54,
-    "n_nonzero": 200,
-    "nonzero_share": 1.0,
-    "p": 6.275146291439748e-35,
-    "pooled_sd": 2.4595624074580633,
-    "readout": "landed_contacts",
-    "w_plus": 20100.0
+    "p": 0.9859498095598165,
+    "pooled_sd": 15.51816673723561,
+    "readout": "loss_rise",
+    "w_plus": 6686.0
    }
   ],
-  "scripted": {
-   "baseline": {
-    "dead": 0,
-    "made": 12800,
-    "not legal": 0,
-    "not reached": 0,
-    "owed a step": 0,
-    "rewritten": 0,
-    "target dead": 0
-   }
-  },
+  "scripted": {},
   "seeds": 200
  },
- "ba3b33356cfed959d4df5dea1e33756602e2345b78f48ccb9e2cec6aad74ab51": {
+ "c21e4f1ce93071d61568a08ba7b5c63ac2e5b4390552f705d33bc038796be400": {
   "cls": "premise",
   "counts": {},
   "criterion": "M11.C.24",
@@ -1523,12 +1290,20 @@
   },
   "seeds": 150
  },
- "bd89c82b294b22dbf742723ebeb7fe77b0fac9a0c5a95801e0eda8d59e90824e": {
-  "cls": "composite",
-  "counts": {},
-  "criterion": "M11.C.43",
+ "df8ccb5f36d2566dbc07b02305b205fe7f45c331ee67dce77a625323d75e2554": {
+  "cls": "premise",
+  "counts": {
+   "baseline": {
+    "(drivings booked)": 600
+   },
+   "treatment": {
+    "(drivings booked)": 600
+   }
+  },
+  "criterion": "M11.C.26",
   "fallback_by_person": {
-   "c": 0.0,
+   "c1": 0.0,
+   "c2": 0.0,
    "f": 0.0,
    "m": 0.0,
    "pf": 0.0,
@@ -1537,27 +1312,263 @@
   "fallback_rate": 0.0,
   "flagged": [],
   "missing_moves": [],
+  "outcome": "PASS",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.14168760314304887,
+    "direction": 1,
+    "half_width": 0.03824446796574962,
+    "holds": true,
+    "mean_difference": 0.36333333333333334,
+    "n_nonzero": 148,
+    "nonzero_share": 0.74,
+    "p": 1.798745590757458e-27,
+    "pooled_sd": 0.17188643622173116,
+    "readout": "belief_to_sink",
+    "w_plus": 10985.0
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.14168760314304887,
+    "direction": 1,
+    "half_width": 0.03824446796574962,
+    "mean_difference": 0.36333333333333334,
+    "nonzero_share": 0.74,
+    "pooled_sd": 0.17188643622173116,
+    "readout": "sink_to_belief",
+    "report_only": true
+   }
+  ],
+  "scripted": {
+   "baseline": {
+    "dead": 0,
+    "made": 31193,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 5,
+    "rewritten": 2,
+    "target dead": 0
+   },
+   "treatment": {
+    "dead": 0,
+    "made": 31193,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 5,
+    "rewritten": 2,
+    "target dead": 0
+   }
+  },
+  "seeds": 200
+ },
+ "e2293668dc031b152d2e546a493844421c2c0c32b640494a9edf6d1911afd3b8": {
+  "cls": "composite",
+  "counts": {},
+  "criterion": "M11.C.2",
+  "fallback_by_person": {
+   "ana": 0.0,
+   "bruno": 0.0,
+   "halim": 0.0,
+   "marta": 0.0,
+   "nadia": 0.0,
+   "pia": 0.0,
+   "ravi": 0.0,
+   "sofia": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "PASS",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 15.173736751317932,
+    "direction": 1,
+    "half_width": 2.0550702945517925,
+    "holds": true,
+    "mean_difference": 2.3439806376579027,
+    "n_nonzero": 27,
+    "nonzero_share": 0.98,
+    "p": 0.0296500093560793,
+    "pooled_sd": 16.59721634793762,
+    "readout": "symptom_load",
+    "w_plus": 268.0
+   }
+  ],
+  "scripted": {},
+  "seeds": 50
+ },
+ "e694453e147a30873b1eff792319ea30748ef5bdaa4a84ba65468c33eeee1f8e": {
+  "cls": "mixed",
+  "counts": {},
+  "criterion": "M11.C.7[one spouse over sided]",
+  "fallback_by_person": {
+   "ana": 0.0,
+   "bruno": 0.0,
+   "halim": 0.0,
+   "marta": 0.0,
+   "nadia": 0.0,
+   "pia": 0.0,
+   "ravi": 0.0,
+   "sofia": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
   "outcome": "FAIL",
   "readouts": [
    {
     "baseline_position": null,
-    "baseline_sd": 17.21062763168723,
+    "baseline_sd": 0.41871250355123607,
     "direction": 1,
-    "half_width": 2.701011540681994,
+    "half_width": 0.08501878407172428,
     "holds": false,
-    "mean_difference": -3.3869302521833897,
-    "n_nonzero": 181,
+    "mean_difference": -0.027671085383850425,
+    "n_nonzero": 143,
     "nonzero_share": 1.0,
-    "p": 0.9859498095598165,
-    "pooled_sd": 15.51816673723561,
-    "readout": "loss_rise",
-    "w_plus": 6686.0
+    "p": 0.7466561886347172,
+    "pooled_sd": 0.41098100224703377,
+    "readout": "deviation_fall",
+    "w_plus": 4819.0
+   },
+   {
+    "baseline_position": null,
+    "baseline_sd": 3.4529823701145865,
+    "direction": 1,
+    "half_width": 0.552592266643646,
+    "holds": true,
+    "mean_difference": 10.42,
+    "n_nonzero": 150,
+    "nonzero_share": 1.0,
+    "p": 1.0327368337658618e-26,
+    "pooled_sd": 2.441627249225621,
+    "readout": "landed_contacts",
+    "w_plus": 11325.0
    }
   ],
-  "scripted": {},
-  "seeds": 200
+  "scripted": {
+   "baseline": {
+    "dead": 0,
+    "made": 9600,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 0,
+    "rewritten": 0,
+    "target dead": 0
+   }
+  },
+  "seeds": 150
  },
- "dee97b8fc8355c7d61822e2e4ac64d807de7f4252d1b8e453ea6e0a568031e76": {
+ "f1dcd3940ebbba0854b0a2e616004be7234e07a8b3d882c630a1077fb7582bba": {
+  "cls": "composite",
+  "counts": {},
+  "criterion": "M11.C.23",
+  "fallback_by_person": {
+   "c1": 0.0,
+   "c2": 0.0,
+   "f": 0.0,
+   "m": 0.0,
+   "pf": 0.0,
+   "pm": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "PASS",
+  "readouts": [
+   {
+    "baseline_position": null,
+    "baseline_sd": 0.22545008425851168,
+    "direction": 1,
+    "half_width": 0.03607952770152074,
+    "holds": true,
+    "mean_difference": 0.05333333333333334,
+    "n_nonzero": 8,
+    "nonzero_share": 0.05333333333333334,
+    "p": 0.00390625,
+    "pooled_sd": 0.15941728339827213,
+    "readout": "relapses",
+    "w_plus": 36.0
+   }
+  ],
+  "scripted": {
+   "baseline": {
+    "dead": 0,
+    "made": 7795,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 5,
+    "rewritten": 0,
+    "target dead": 0
+   },
+   "treatment": {
+    "dead": 0,
+    "made": 7795,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 4,
+    "rewritten": 1,
+    "target dead": 0
+   }
+  },
+  "seeds": 150
+ },
+ "f3762c6403c3116bf5943dcbc36f511eee025404784575827797c44e2369b848": {
+  "cls": "premise",
+  "counts": {},
+  "criterion": "M11.C.14[firmness]",
+  "fallback_by_person": {
+   "c1": 0.0,
+   "c2": 0.0,
+   "f": 0.0,
+   "m": 0.0,
+   "pf": 0.0,
+   "pm": 0.0
+  },
+  "fallback_rate": 0.0,
+  "flagged": [],
+  "missing_moves": [],
+  "outcome": "PASS",
+  "readouts": [
+   {
+    "assay_limit": false,
+    "baseline_position": null,
+    "baseline_sd": 67.64604195538617,
+    "bound_side": 1,
+    "direction": 0,
+    "equivalence_bound": 33.82302097769308,
+    "half_width": 15.350328447369483,
+    "mean_difference": 25.662966015140828,
+    "nonzero_share": 1.0,
+    "pooled_sd": 74.83170646591688,
+    "readout": "child_symptom_load",
+    "within_bound": true
+   }
+  ],
+  "scripted": {
+   "baseline": {
+    "dead": 0,
+    "made": 5199,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 1,
+    "rewritten": 0,
+    "target dead": 0
+   },
+   "treatment": {
+    "dead": 0,
+    "made": 5198,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 1,
+    "rewritten": 1,
+    "target dead": 0
+   }
+  },
+  "seeds": 100
+ },
+ "fcb17a64d6472153d95904b09c6ba39f0438a48474bd0c9c8347a604d2ad7e79": {
   "cls": "composite",
   "counts": {},
   "criterion": "M11.C.39",
@@ -1602,101 +1613,90 @@
   "scripted": {},
   "seeds": 150
  },
- "e3b10f08fc8d8a63a70baf548e4f8fab2930a06d2eed33d2f30cc54735a23086": {
-  "cls": "mixed",
+ "fe30d9690a3d87b09958a3f260bc2ad59d87670a241b4c8b72e3d34137525170": {
+  "cls": "composite",
   "counts": {},
-  "criterion": "M11.C.7[joint over one spouse]",
+  "criterion": "M11.C.12",
   "fallback_by_person": {
-   "ana": 0.0,
-   "bruno": 0.0,
-   "halim": 0.0,
-   "marta": 0.0,
-   "nadia": 0.0,
-   "pia": 0.0,
-   "ravi": 0.0,
-   "sofia": 0.0
+   "a": 0.0,
+   "b": 0.0,
+   "pa": 0.0,
+   "pb": 0.0
   },
   "fallback_rate": 0.0,
   "flagged": [],
   "missing_moves": [],
-  "outcome": "FAIL",
+  "outcome": "PASS",
   "readouts": [
    {
     "baseline_position": null,
-    "baseline_sd": 0.4031012376386469,
+    "baseline_sd": 4.144573251516485,
     "direction": 1,
-    "half_width": 0.09515845815524122,
-    "holds": false,
-    "mean_difference": 0.05964860114987215,
-    "n_nonzero": 141,
-    "nonzero_share": 1.0,
-    "p": 0.14412680163222696,
-    "pooled_sd": 0.4293905417632141,
-    "readout": "deviation_fall",
-    "w_plus": 5522.0
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 3.4529823701145865,
-    "direction": 1,
-    "half_width": 0.680629327067991,
-    "mean_difference": -1.4533333333333334,
-    "nonzero_share": 0.9066666666666666,
-    "pooled_sd": 3.3685145658454854,
-    "readout": "landed_contacts",
-    "report_only": true
+    "half_width": 0.9144526550300224,
+    "holds": true,
+    "mean_difference": 2.05,
+    "n_nonzero": 186,
+    "nonzero_share": 0.93,
+    "p": 0.00011678372135369918,
+    "pooled_sd": 5.450033423898246,
+    "readout": "marital_conflict",
+    "w_plus": 11398.0
    }
   ],
   "scripted": {},
-  "seeds": 150
+  "seeds": 200
  },
- "ee6e37b25fe7cef5890c646c41c16b3b52270ea12fd16c3900b43ac3b5457626": {
-  "cls": "mixed",
+ "fefb10851f912478c790fe6eaf5fd4dd6256d9d1293627ad9fb5d09ca048d6ec": {
+  "cls": "check",
   "counts": {},
-  "criterion": "M11.C.22",
+  "criterion": "M11.C.36",
   "fallback_by_person": {
-   "c1": 0.319017094017094,
-   "c2": 0.0,
+   "c": 0.0,
    "f": 0.0,
    "m": 0.0,
    "pf": 0.0,
    "pm": 0.0
   },
-  "fallback_rate": 0.05316951566951567,
+  "fallback_rate": 0.0,
   "flagged": [],
   "missing_moves": [],
-  "outcome": "FAIL",
+  "outcome": "PASS",
   "readouts": [
    {
     "baseline_position": null,
-    "baseline_sd": 18.49101750454103,
+    "baseline_sd": 0.19597015969537473,
     "direction": 1,
-    "half_width": 3.2444807536164406,
+    "half_width": 0.015461812098309352,
     "holds": true,
-    "mean_difference": 35.42713471025786,
-    "n_nonzero": 150,
+    "mean_difference": 3.0843967758002004,
+    "n_nonzero": 50,
     "nonzero_share": 1.0,
-    "p": 2.0776403651133408e-26,
-    "pooled_sd": 17.025637790177964,
-    "readout": "mild_removal_effect",
-    "w_plus": 11296.0
-   },
-   {
-    "baseline_position": null,
-    "baseline_sd": 18.49101750454103,
-    "direction": -1,
-    "half_width": 3.475659863253423,
-    "holds": false,
-    "mean_difference": 21.68775963408857,
-    "n_nonzero": 143,
-    "nonzero_share": 1.0,
-    "p": 1.0,
-    "pooled_sd": 16.12946567999026,
-    "readout": "severe_removal_effect",
-    "w_plus": 448.0
+    "p": 3.894366758632691e-10,
+    "pooled_sd": 0.22421769285739068,
+    "readout": "witness_response",
+    "w_plus": 1275.0
    }
   ],
-  "scripted": {},
-  "seeds": 150
+  "scripted": {
+   "baseline": {
+    "dead": 0,
+    "made": 400,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 0,
+    "rewritten": 0,
+    "target dead": 0
+   },
+   "treatment": {
+    "dead": 0,
+    "made": 400,
+    "not legal": 0,
+    "not reached": 0,
+    "owed a step": 0,
+    "rewritten": 0,
+    "target dead": 0
+   }
+  },
+  "seeds": 50
  }
 }

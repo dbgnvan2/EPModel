@@ -6,7 +6,7 @@ reported, never gating and never counted as mutation proof (`tools/spec_coverage
 mutation records). Results are cached (`docs/records_cache/diagnostic.json`) under the engine hash, each
 variant's edits and each probe's own source.
 
-engine_hash: ef5d457c3acc8bcd72a9f1116fd9e6843592c6d66fc1433a2af992f722179782
+engine_hash: 265af31de9ec8e77e3598c72c33af4f3eb42cc014e44a9f3828fabefbf40aef3
 
 ## D1 · `d1-c29-third-person`
 

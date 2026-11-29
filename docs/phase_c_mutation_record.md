@@ -11,7 +11,7 @@ unimported name) is **broken** and proves nothing; an engine exception under a m
 representation mutant (`M11.1c`) should leave every verdict
 unchanged; a change is reported as an **encoding artefact**.
 
-engine_hash: ef5d457c3acc8bcd72a9f1116fd9e6843592c6d66fc1433a2af992f722179782
+engine_hash: 265af31de9ec8e77e3598c72c33af4f3eb42cc014e44a9f3828fabefbf40aef3
 
 Results are cached by `tools/mutant_runner.py` under the engine hash and each mutant's own edits
 (`docs/records_cache/mutation.json`); this file is rendered from that cache.

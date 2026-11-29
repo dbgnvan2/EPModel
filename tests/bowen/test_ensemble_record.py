@@ -796,20 +796,20 @@ def test_t189_c16_row_l0_sentence_follows_the_audit_record():
     import tools.c16_report as report
 
     committed = report.RENDERED["spec_row"]
-    # At revision 67 (T-266) the audit's L0 inversion turns it red and the removal as well is red (100 seeds).
-    assert "inverting availability turns it red (+0.000542 ± 0.0006, 100 seeds)" in committed
-    assert "with availability removed as well it is red, not still passing (+0.000285 ± 0.00055, 100 seeds)" in committed
+    # At revision 72 (T-300) the audit's L0 inversion turns it red and the removal as well is red (100 seeds).
+    assert "inverting availability turns it red (+0.000593 ± 0.00059, 100 seeds)" in committed
+    assert "with availability removed as well it is red, not still passing (+0.000278 ± 0.00052, 100 seeds)" in committed
     records = copy.deepcopy(report._records())
     same = report.render(*records, audit=_c16_audit(
         {"C7:availability-and-learner-removed": {"verdict": "reversed"},
          "C7:availability-level-inverted": {"verdict": "survived"}}))["spec_row"]
     assert "inverting availability leaves it passing" in same
-    assert "it is reversed, not still passing (+0.000285" in same
+    assert "it is reversed, not still passing (+0.000278" in same
     other = report.render(*records, audit=_c16_audit(
         {"C7:availability-and-learner-removed": {"verdict": "survived"},
          "C7:availability-level-inverted": {"verdict": "red"}}))["spec_row"]
     assert "inverting availability turns it red" in other
-    assert "it is still passing (+0.000285" in other
+    assert "it is still passing (+0.000278" in other
     mutants = copy.deepcopy(records[0])
     for row in mutants:
         if row["criterion"] == "M11.C.16" and row["mutant"] == "learner-disabled":

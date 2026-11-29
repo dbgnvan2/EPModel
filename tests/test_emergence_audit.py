@@ -385,7 +385,6 @@ def test_m111g_ea13_key_is_engine_and_edits():
 
 
 # --- EA-14 -----------------------------------------------------------------------------------------------------------
-@pytest.mark.xfail(strict=True, reason="T-296: spec revision 70 (2026-11-25) moved the engine hash, and the run mix of T-299 (docs/review/2026-11-26_short_rerun_test.md) leaves the emergence audit for the milestone run, so this record is revision 69's until then")
 def test_m111g_ea14_emergence_audit_record_is_current():
     try:
         rendered = ea.build(Cache(ea.CACHE))

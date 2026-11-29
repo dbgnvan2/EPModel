@@ -8,7 +8,7 @@ direction (`tools/mutation_record.py`'s `judge`). A mixed row is judged on its c
 is evidence for triage, not a defect by itself: the defect test is `M11.1d`'s, whether a rule that carries it
 names its outcome, and the owner decides it for each survivor.
 
-engine_hash: 4890083a6f0e8c3c48807c4f8c7302b222951756667a09b3eb51ee209483fdaa
+engine_hash: 48b443065660a63759502f9f7cdbf9e8dfc82904ecb3ec9551c7d32a165eb35e
 
 Stage: **carriers**. The carriers stage (plan §7 steps 4 and 6, owner 2026-11-04): L0 on every in-scope row and the two controls, and the carriers of each L0 survivor; L1 to L4 are not run.
 
@@ -24,19 +24,21 @@ Stage: **carriers**. The carriers stage (plan §7 steps 4 and 6, owner 2026-11-0
 
 ## Scope
 
-11 of 33 passing rows audited; 1 excluded; 21 out by class (a premise or a check passing, or a mixed row with no composite limb, is never a finding, `M11.5`).
+13 of 35 passing rows audited; 1 excluded; 21 out by class (a premise or a check passing, or a mixed row with no composite limb, is never a finding, `M11.5`).
 
 | Criterion | Class | Seeds at pass |
 |---|---|---|
 | `M11.C.16` | composite | 150 |
-| `M11.C.44` | composite | 100 |
-| `M11.C.27[unstable,add_third]` | composite | 50 |
+| `M11.C.44` | composite | 200 |
+| `M11.C.27[unstable,add_third]` | composite | 200 |
 | `M11.C.27[unstable,remove_one]` | composite | 50 |
+| `M11.C.51` | composite | 200 |
 | `M11.C.52` | composite | 100 |
-| `M11.C.17` | composite | 150 |
+| `M11.C.53` | composite | 200 |
+| `M11.C.17` | composite | 200 |
+| `M11.C.12` | composite | 200 |
 | `M11.C.11` | mixed | 100 |
-| `M11.C.23` | composite | 150 |
-| `M11.C.7[joint over sided]` | mixed | 150 |
+| `M11.C.23` | composite | 200 |
 | `M11.C.6` | composite | 150 |
 | `M11.C.55` | composite | 150 |
 
@@ -84,15 +86,17 @@ Never findings. The build refuses to render the record if either does not hold.
 
 | Criterion | Class | Ablation | Outcome | Seeds | Difference under ablation | Verdict |
 |---|---|---|---|---|---|---|
-| `M11.C.16` | composite | L0 | PASS | 150 | `repertoire_entropy` -0.0528 ± 0.0021; `top_move_share` +0.0554 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | L0 | PASS | 150 | `repertoire_entropy` -0.0531 ± 0.002; `top_move_share` +0.0552 ± 0.0018 (reported) | **survived** |
 | `M11.C.44` | composite | L0 | FAIL | 50 | `outside_inside_ratio` +0.000973 ± 0.017 | **red** |
 | `M11.C.27[unstable,add_third]` | composite | L0 | PASS | 50 | `pair_deviation` -0.0495 ± 0.038; `pair_deviation_week_1` -0.0495 ± 0.038 (reported); `pair_deviation_week_2` -0.00394 ± 0.045 (reported); `pair_deviation_week_3` +0.00814 ± 0.04 (reported); `pair_deviation_week_4` +0.0272 ± 0.036 (reported); `pair_deviation_week_5` +0.0635 ± 0.045 (reported); `pair_deviation_week_6` +0.0509 ± 0.05 (reported); `pair_deviation_week_7` +0.0561 ± 0.039 (reported); `pair_deviation_week_8` +0.0806 ± 0.036 (reported); `pair_deviation_week_9` +0.0746 ± 0.038 (reported); `pair_deviation_week_10` +0.0923 ± 0.045 (reported); `pair_deviation_week_11` +0.0611 ± 0.049 (reported); `pair_deviation_week_12` +0.0304 ± 0.048 (reported) | **survived** |
 | `M11.C.27[unstable,remove_one]` | composite | L0 | PASS | 50 | `pair_deviation` -0.388 ± 0.063; `pair_deviation_week_1` -0.388 ± 0.063 (reported); `pair_deviation_week_2` -0.298 ± 0.076 (reported); `pair_deviation_week_3` -0.23 ± 0.072 (reported); `pair_deviation_week_4` -0.122 ± 0.065 (reported); `pair_deviation_week_5` -0.0145 ± 0.062 (reported); `pair_deviation_week_6` +0.0504 ± 0.076 (reported); `pair_deviation_week_7` +0.113 ± 0.058 (reported); `pair_deviation_week_8` +0.0769 ± 0.068 (reported); `pair_deviation_week_9` +0.132 ± 0.073 (reported); `pair_deviation_week_10` +0.112 ± 0.071 (reported); `pair_deviation_week_11` +0.124 ± 0.064 (reported); `pair_deviation_week_12` +0.166 ± 0.064 (reported) | **survived** |
+| `M11.C.51` | composite | L0 | FAIL | 50 | `distance_conflict_share` +4.84e-05 ± 0.0043; `no_moves` +0 ± 0 (reported) | **red** |
 | `M11.C.52` | composite | L0 | PASS | 50 | `escalation` -94.2 ± 53 | **survived** |
+| `M11.C.53` | composite | L0 | FAIL | 50 | `too_little_on_marital_tie` +0.0115 ± 0.0051; `pursue_conflict_toward_stressed` -0.08 ± 0.18 | **red** |
 | `M11.C.17` | composite | L0 | FAIL | 50 | `coached_rise` +0 ± 0, p 1; `family_rise` +0 ± 0 (reported) | **red** |
+| `M11.C.12` | composite | L0 | PASS | 50 | `marital_conflict` +0.14 ± 0.14, p 0.046 | **survived** |
 | `M11.C.11` | mixed | L0 | FAIL | 100 | `disturbance` -7.19 ± 3.7, p 1 | **reversed** (premise limbs not declared (docs/version_1_dispositions.md, docs/version_2_dispositions.md), so judged on every limb) |
 | `M11.C.23` | composite | L0 | FAIL | 50 | `relapses` +0 ± 0, p 1 | **red** |
-| `M11.C.7[joint over sided]` | mixed | L0 | PASS | 150 | `deviation_fall` +0.0709 ± 0.049, p 1.1e-05; `landed_contacts` +12 ± 0.52, p 1e-26 (premise limb) | **survived** |
 | `M11.C.6` | composite | L0 | PASS | 150 | `development` -1.33 ± 0.025, p 1.2e-26; `projection_acts` +284 ± 5.5 (reported) | **survived** |
 | `M11.C.55` | composite | L0 | FAIL | 150 | `predicted_main_supplier` -0.0133 ± 0.018, p 1; `predicted_over_chance` -0.64 ± 0.015, p 1; `parents_supplied` +0 ± 0 (reported); `birth_order_hits` +0 ± 0 (reported) | **red** |
 
@@ -110,41 +114,42 @@ Not run yet:
 
 Carriers: **C1, C7:level-blind, C7:availability-level-independent, C7:availability-level-inverted, C7:availability-and-learner-removed, C7:c16-grounds-removed**.
 
-`M11.5` says it rests on: —. Note: *Checked 2026-10-08 from `M11.1d`'s mutants (`docs/phase_c_mutation_record.md`); class kept by owner decision. All nine level-reading rules listed at `M11.C.1` were run as deletion and inversion mutants, with the learner; this row's mutant results are generated by `tools/c16_report.py` from that record. No inversion run in that record reverses it. Inverting `M4.D.3a`'s layer availability leaves it passing (-0.151 ± 0.025), but that inversion equals the deletion at level 20 and below on both layers (83.9% of the lowered arm's member-weeks under it) and at 40 and below on layer 1 (99.8%; over the entropy's window, 98.5% and 100.0%; `docs/phase_c_level_occupancy.md`), so a stronger inversion might reverse it; none was tried. Removing availability alone leaves it passing and takes 14% of the entropy difference away. No other single rule's removal turns it red; the level-blind mutant, which removes all nine at once, leaves it passing (-0.004 ± 0.003). `M5.D.3`'s hold mutants both survive, each within the unmutated difference's half-width. With the learner disabled it still passes, and with availability removed as well. With all four learning paths removed (`M11.1g`'s L0, `docs/emergence_audit_record.md`), inverting availability turns it red (+0.000542 ± 0.0006, 100 seeds), and with availability removed as well it is red, not still passing (+0.000285 ± 0.00055, 100 seeds); the learner-disabled results above are the mutation record's runs, with `M4.D.6` disabled (150 seeds alone, 100 with availability removed). Composite rests on a reading: of the nine rules only availability names a narrower repertoire, so the premise definition's redundancy clause does not apply. The criterion row's own grounds (`M4.C.1a`'s KS03.2 text, `M1.C.3a`'s "stays fixed") could be read as stating it, which would make it a premise. Removing those two rules together (`c16-cited-grounds-removed`) leaves it passing; removing them with availability (`c16-grounds-removed`) turns it red, so the redundancy clause's proof holds only with availability in the set. The mutants fit both readings; the reading is the owner's. The row's rationale (learning produces the narrowing) and the mutation clause above are not met (see the criterion row). A same-day reclassification to premise, which read the availability inversion's cancellation as a flip, was withdrawn. Report §11.*
+`M11.5` says it rests on: —. Note: *Checked 2026-10-08 from `M11.1d`'s mutants (`docs/phase_c_mutation_record.md`); class kept by owner decision. All nine level-reading rules listed at `M11.C.1` were run as deletion and inversion mutants, with the learner; this row's mutant results are generated by `tools/c16_report.py` from that record. No inversion run in that record reverses it. Inverting `M4.D.3a`'s layer availability leaves it passing (-0.153 ± 0.025), but that inversion equals the deletion at level 20 and below on both layers (83.8% of the lowered arm's member-weeks under it) and at 40 and below on layer 1 (99.8%; over the entropy's window, 98.4% and 100.0%; `docs/phase_c_level_occupancy.md`), so a stronger inversion might reverse it; none was tried. Removing availability alone leaves it passing and takes 8% of the entropy difference away. No other single rule's removal turns it red; the level-blind mutant, which removes all nine at once, leaves no difference at all. `M5.D.3`'s hold mutants both survive, each within the unmutated difference's half-width. With the learner disabled it still passes, and with availability removed as well. With all four learning paths removed (`M11.1g`'s L0, `docs/emergence_audit_record.md`), inverting availability turns it red (+0.000593 ± 0.00059, 100 seeds), and with availability removed as well it is red, not still passing (+0.000278 ± 0.00052, 100 seeds); the learner-disabled results above are the mutation record's runs, with `M4.D.6` disabled (150 seeds alone, 200 with availability removed). Composite rests on a reading: of the nine rules only availability names a narrower repertoire, so the premise definition's redundancy clause does not apply. The criterion row's own grounds (`M4.C.1a`'s KS03.2 text, `M1.C.3a`'s "stays fixed") could be read as stating it, which would make it a premise. Removing those two rules together (`c16-cited-grounds-removed`) leaves it passing; removing them with availability (`c16-grounds-removed`) turns it red, so the redundancy clause's proof holds only with availability in the set. The mutants fit both readings; the reading is the owner's. The row's rationale (learning produces the narrowing) and the mutation clause above are not met (see the criterion row). A same-day reclassification to premise, which read the availability inversion's cancellation as a flip, was withdrawn. Report §11.*
 
 | Criterion | Class | Ablation | Outcome | Seeds | Difference under ablation | Verdict |
 |---|---|---|---|---|---|---|
-| `M11.C.16` | composite | C1 | FAIL | 100 | `repertoire_entropy` +0.000285 ± 0.00055; `top_move_share` +2.05e-05 ± 0.0016 (reported) | **red** |
-| `M11.C.16` | composite | C2 | PASS | 100 | `repertoire_entropy` -0.0409 ± 0.0015; `top_move_share` +0.048 ± 0.0024 (reported) | **survived** |
-| `M11.C.16` | composite | C3 | PASS | 150 | `repertoire_entropy` -0.0519 ± 0.0018; `top_move_share` +0.0531 ± 0.002 (reported) | **survived** |
-| `M11.C.16` | composite | C4 | PASS | 150 | `repertoire_entropy` -0.0531 ± 0.0021; `top_move_share` +0.0551 ± 0.002 (reported) | **survived** |
-| `M11.C.16` | composite | C5 | PASS | 150 | `repertoire_entropy` -0.0522 ± 0.0018; `top_move_share` +0.0548 ± 0.0018 (reported) | **survived** |
-| `M11.C.16` | composite | C6 | PASS | 150 | `repertoire_entropy` -0.052 ± 0.002; `top_move_share` +0.0547 ± 0.0019 (reported) | **survived** |
-| `M11.C.16` | composite | C7:steepness-level-independent | PASS | 100 | `repertoire_entropy` -0.0468 ± 0.0018; `top_move_share` +0.0521 ± 0.0023 (reported) | **survived** |
-| `M11.C.16` | composite | C7:mixing-weight-level-independent | PASS | 100 | `repertoire_entropy` -0.0409 ± 0.0015; `top_move_share` +0.048 ± 0.0024 (reported) | **survived** |
-| `M11.C.16` | composite | C7:learner-disabled | PASS | 150 | `repertoire_entropy` -0.0528 ± 0.0021; `top_move_share` +0.0554 ± 0.0019 (reported) | **survived** |
-| `M11.C.16` | composite | C7:threshold-level-independent | PASS | 100 | `repertoire_entropy` -0.055 ± 0.0024; `top_move_share` +0.0565 ± 0.0024 (reported) | **survived** |
-| `M11.C.16` | composite | C7:threshold-level-inverted | PASS | 100 | `repertoire_entropy` -0.0532 ± 0.0022; `top_move_share` +0.0558 ± 0.0026 (reported) | **survived** |
-| `M11.C.16` | composite | C7:standing-load-level-independent | PASS | 150 | `repertoire_entropy` -0.0523 ± 0.002; `top_move_share` +0.0549 ± 0.0019 (reported) | **survived** |
-| `M11.C.16` | composite | C7:standing-load-level-inverted | PASS | 150 | `repertoire_entropy` -0.053 ± 0.0021; `top_move_share` +0.0552 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | C1 | FAIL | 100 | `repertoire_entropy` +0.000278 ± 0.00052; `top_move_share` +0.000631 ± 0.0016 (reported) | **red** |
+| `M11.C.16` | composite | C2 | PASS | 100 | `repertoire_entropy` -0.0409 ± 0.0015; `top_move_share` +0.0483 ± 0.0025 (reported) | **survived** |
+| `M11.C.16` | composite | C3 | PASS | 150 | `repertoire_entropy` -0.0525 ± 0.0019; `top_move_share` +0.0534 ± 0.0021 (reported) | **survived** |
+| `M11.C.16` | composite | C4 | PASS | 150 | `repertoire_entropy` -0.0534 ± 0.002; `top_move_share` +0.0553 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | C5 | PASS | 150 | `repertoire_entropy` -0.0533 ± 0.0021; `top_move_share` +0.0554 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | C6 | PASS | 150 | `repertoire_entropy` -0.0526 ± 0.0021; `top_move_share` +0.0552 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | C7:steepness-level-independent | PASS | 100 | `repertoire_entropy` -0.0471 ± 0.0018; `top_move_share` +0.0527 ± 0.0023 (reported) | **survived** |
+| `M11.C.16` | composite | C7:mixing-weight-level-independent | PASS | 100 | `repertoire_entropy` -0.0409 ± 0.0015; `top_move_share` +0.0483 ± 0.0025 (reported) | **survived** |
+| `M11.C.16` | composite | C7:learner-disabled | PASS | 150 | `repertoire_entropy` -0.0531 ± 0.002; `top_move_share` +0.0552 ± 0.0018 (reported) | **survived** |
+| `M11.C.16` | composite | C7:threshold-level-independent | PASS | 100 | `repertoire_entropy` -0.0547 ± 0.0024; `top_move_share` +0.0565 ± 0.0024 (reported) | **survived** |
+| `M11.C.16` | composite | C7:threshold-level-inverted | PASS | 100 | `repertoire_entropy` -0.0542 ± 0.0022; `top_move_share` +0.0566 ± 0.0025 (reported) | **survived** |
+| `M11.C.16` | composite | C7:standing-load-level-independent | PASS | 150 | `repertoire_entropy` -0.0529 ± 0.002; `top_move_share` +0.0552 ± 0.0018 (reported) | **survived** |
+| `M11.C.16` | composite | C7:standing-load-level-inverted | PASS | 150 | `repertoire_entropy` -0.0528 ± 0.002; `top_move_share` +0.0551 ± 0.0018 (reported) | **survived** |
 | `M11.C.16` | composite | C7:level-blind | FAIL | 50 | `repertoire_entropy` +0.000129 ± 0.00011; `top_move_share` -0.000419 ± 0.0004 (reported) | **reversed** |
-| `M11.C.16` | composite | C7:availability-level-independent | FAIL | 100 | `repertoire_entropy` +0.000285 ± 0.00055; `top_move_share` +2.05e-05 ± 0.0016 (reported) | **red** |
-| `M11.C.16` | composite | C7:availability-level-inverted | FAIL | 100 | `repertoire_entropy` +0.000542 ± 0.0006; `top_move_share` -0.00222 ± 0.0017 (reported) | **red** |
-| `M11.C.16` | composite | C7:availability-and-learner-removed | FAIL | 100 | `repertoire_entropy` +0.000285 ± 0.00055; `top_move_share` +2.05e-05 ± 0.0016 (reported) | **red** |
-| `M11.C.16` | composite | C7:band-level-independent | PASS | 150 | `repertoire_entropy` -0.0522 ± 0.002; `top_move_share` +0.0552 ± 0.0019 (reported) | **survived** |
-| `M11.C.16` | composite | C7:band-level-inverted | PASS | 150 | `repertoire_entropy` -0.0513 ± 0.0019; `top_move_share` +0.0545 ± 0.002 (reported) | **survived** |
-| `M11.C.16` | composite | C7:outside-ness-level-independent | PASS | 100 | `repertoire_entropy` -0.0534 ± 0.0025; `top_move_share` +0.0554 ± 0.0025 (reported) | **survived** |
-| `M11.C.16` | composite | C7:outside-ness-level-inverted | PASS | 150 | `repertoire_entropy` -0.0531 ± 0.0021; `top_move_share` +0.0557 ± 0.002 (reported) | **survived** |
-| `M11.C.16` | composite | C7:routing-level-independent | PASS | 150 | `repertoire_entropy` -0.0527 ± 0.0019; `top_move_share` +0.0559 ± 0.002 (reported) | **survived** |
-| `M11.C.16` | composite | C7:routing-level-inverted | PASS | 150 | `repertoire_entropy` -0.054 ± 0.0021; `top_move_share` +0.0561 ± 0.0019 (reported) | **survived** |
-| `M11.C.16` | composite | C7:hold-level-independent | PASS | 150 | `repertoire_entropy` -0.0528 ± 0.0021; `top_move_share` +0.0553 ± 0.0019 (reported) | **survived** |
-| `M11.C.16` | composite | C7:hold-level-inverted | PASS | 150 | `repertoire_entropy` -0.0528 ± 0.0021; `top_move_share` +0.0553 ± 0.0019 (reported) | **survived** |
-| `M11.C.16` | composite | C7:c16-cited-grounds-removed | PASS | 100 | `repertoire_entropy` -0.0462 ± 0.0017; `top_move_share` +0.0511 ± 0.0024 (reported) | **survived** |
-| `M11.C.16` | composite | C7:c16-grounds-removed | FAIL | 50 | `repertoire_entropy` +0.00106 ± 0.00067; `top_move_share` -0.0036 ± 0.0022 (reported) | **reversed** |
-| `M11.C.16` | composite | C7:steepness-inverted | PASS | 100 | `repertoire_entropy` -0.0319 ± 0.002; `top_move_share` +0.0421 ± 0.0028 (reported) | **survived** |
-| `M11.C.16` | composite | C7:mixing-weight-inverted | PASS | 100 | `repertoire_entropy` -0.0246 ± 0.0018; `top_move_share` +0.0345 ± 0.0036 (reported) | **survived** |
-| `M11.C.16` | composite | C7:learner-inverted | PASS | 150 | `repertoire_entropy` -0.0528 ± 0.0021; `top_move_share` +0.0554 ± 0.0019 (reported) | **survived** |
-| `M11.C.16` | composite | C7:relief-less-expected-decay | PASS | 150 | `repertoire_entropy` -0.0528 ± 0.0021; `top_move_share` +0.0554 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | C7:availability-level-independent | FAIL | 100 | `repertoire_entropy` +0.000278 ± 0.00052; `top_move_share` +0.000631 ± 0.0016 (reported) | **red** |
+| `M11.C.16` | composite | C7:availability-level-inverted | FAIL | 100 | `repertoire_entropy` +0.000593 ± 0.00059; `top_move_share` -0.00236 ± 0.0017 (reported) | **red** |
+| `M11.C.16` | composite | C7:availability-and-learner-removed | FAIL | 100 | `repertoire_entropy` +0.000278 ± 0.00052; `top_move_share` +0.000631 ± 0.0016 (reported) | **red** |
+| `M11.C.16` | composite | C7:band-level-independent | PASS | 150 | `repertoire_entropy` -0.0529 ± 0.0021; `top_move_share` +0.0557 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | C7:band-level-inverted | PASS | 150 | `repertoire_entropy` -0.0532 ± 0.0021; `top_move_share` +0.0559 ± 0.0021 (reported) | **survived** |
+| `M11.C.16` | composite | C7:outside-ness-level-independent | PASS | 150 | `repertoire_entropy` -0.053 ± 0.002; `top_move_share` +0.0562 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | C7:outside-ness-level-inverted | PASS | 150 | `repertoire_entropy` -0.0537 ± 0.0022; `top_move_share` +0.056 ± 0.002 (reported) | **survived** |
+| `M11.C.16` | composite | C7:routing-level-independent | PASS | 150 | `repertoire_entropy` -0.053 ± 0.0019; `top_move_share` +0.0554 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | C7:routing-level-inverted | PASS | 150 | `repertoire_entropy` -0.0539 ± 0.002; `top_move_share` +0.0561 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | C7:hold-level-independent | PASS | 150 | `repertoire_entropy` -0.0531 ± 0.002; `top_move_share` +0.0552 ± 0.0018 (reported) | **survived** |
+| `M11.C.16` | composite | C7:hold-level-inverted | PASS | 150 | `repertoire_entropy` -0.0531 ± 0.002; `top_move_share` +0.0552 ± 0.0018 (reported) | **survived** |
+| `M11.C.16` | composite | C7:c16-cited-grounds-removed | PASS | 100 | `repertoire_entropy` -0.0464 ± 0.0018; `top_move_share` +0.0519 ± 0.0023 (reported) | **survived** |
+| `M11.C.16` | composite | C7:c16-grounds-removed | FAIL | 50 | `repertoire_entropy` +0.00111 ± 0.00067; `top_move_share` -0.00266 ± 0.0022 (reported) | **reversed** |
+| `M11.C.16` | composite | C7:steepness-inverted | PASS | 150 | `repertoire_entropy` -0.0322 ± 0.0017; `top_move_share` +0.0429 ± 0.0023 (reported) | **survived** |
+| `M11.C.16` | composite | C7:mixing-weight-inverted | PASS | 100 | `repertoire_entropy` -0.0244 ± 0.0018; `top_move_share` +0.0347 ± 0.0034 (reported) | **survived** |
+| `M11.C.16` | composite | C7:learner-inverted | PASS | 150 | `repertoire_entropy` -0.0531 ± 0.002; `top_move_share` +0.0552 ± 0.0018 (reported) | **survived** |
+| `M11.C.16` | composite | C7:acute-excess-severed | PASS | 150 | `repertoire_entropy` -0.0522 ± 0.002; `top_move_share` +0.0553 ± 0.0019 (reported) | **survived** |
+| `M11.C.16` | composite | C7:relief-less-expected-decay | PASS | 150 | `repertoire_entropy` -0.0531 ± 0.002; `top_move_share` +0.0552 ± 0.0018 (reported) | **survived** |
 
 ### `M11.C.27[unstable,add_third]`
 
@@ -162,6 +167,7 @@ Carriers: **C7:one-sided-deviation, C7:deviation-inverted**.
 | `M11.C.27[unstable,add_third]` | composite | C6 | PASS | 50 | `pair_deviation` -0.0413 ± 0.041; `pair_deviation_week_1` -0.0413 ± 0.041 (reported); `pair_deviation_week_2` -0.00216 ± 0.032 (reported); `pair_deviation_week_3` +0.0108 ± 0.04 (reported); `pair_deviation_week_4` +0.0283 ± 0.041 (reported); `pair_deviation_week_5` +0.0616 ± 0.039 (reported); `pair_deviation_week_6` +0.0712 ± 0.039 (reported); `pair_deviation_week_7` +0.0689 ± 0.033 (reported); `pair_deviation_week_8` +0.0693 ± 0.034 (reported); `pair_deviation_week_9` +0.0843 ± 0.034 (reported); `pair_deviation_week_10` +0.0933 ± 0.055 (reported); `pair_deviation_week_11` +0.0755 ± 0.046 (reported); `pair_deviation_week_12` +0.0598 ± 0.046 (reported) | **survived** |
 | `M11.C.27[unstable,add_third]` | composite | C7:one-sided-deviation | FAIL | 50 | `pair_deviation` +0.0771 ± 0.042; `pair_deviation_week_1` +0.0771 ± 0.042 (reported); `pair_deviation_week_2` +0.0626 ± 0.036 (reported); `pair_deviation_week_3` +0.06 ± 0.041 (reported); `pair_deviation_week_4` +0.0527 ± 0.045 (reported); `pair_deviation_week_5` +0.0583 ± 0.043 (reported); `pair_deviation_week_6` +0.0417 ± 0.046 (reported); `pair_deviation_week_7` +0.0397 ± 0.051 (reported); `pair_deviation_week_8` +0.0217 ± 0.052 (reported); `pair_deviation_week_9` +0.0176 ± 0.052 (reported); `pair_deviation_week_10` +0.0257 ± 0.043 (reported); `pair_deviation_week_11` +0.0233 ± 0.045 (reported); `pair_deviation_week_12` +0.0253 ± 0.049 (reported) | **reversed** |
 | `M11.C.27[unstable,add_third]` | composite | C7:deviation-inverted | FAIL | 50 | `pair_deviation` +0.0213 ± 0.033; `pair_deviation_week_1` +0.0213 ± 0.033 (reported); `pair_deviation_week_2` -0.0331 ± 0.031 (reported); `pair_deviation_week_3` -0.0511 ± 0.038 (reported); `pair_deviation_week_4` -0.0303 ± 0.033 (reported); `pair_deviation_week_5` -0.0426 ± 0.026 (reported); `pair_deviation_week_6` -0.0426 ± 0.038 (reported); `pair_deviation_week_7` -0.0495 ± 0.037 (reported); `pair_deviation_week_8` -0.0566 ± 0.041 (reported); `pair_deviation_week_9` -0.0306 ± 0.041 (reported); `pair_deviation_week_10` -0.0142 ± 0.033 (reported); `pair_deviation_week_11` -0.0199 ± 0.036 (reported); `pair_deviation_week_12` +0.000141 ± 0.04 (reported) | **red** |
+| `M11.C.27[unstable,add_third]` | composite | C7:tie-deviation-severed | PASS | 50 | `pair_deviation` -0.0619 ± 0.029; `pair_deviation_week_1` -0.0619 ± 0.029 (reported); `pair_deviation_week_2` +0.000145 ± 0.051 (reported); `pair_deviation_week_3` +0.0254 ± 0.029 (reported); `pair_deviation_week_4` +0.0435 ± 0.027 (reported); `pair_deviation_week_5` +0.0934 ± 0.062 (reported); `pair_deviation_week_6` +0.0946 ± 0.057 (reported); `pair_deviation_week_7` +0.0982 ± 0.059 (reported); `pair_deviation_week_8` +0.0878 ± 0.059 (reported); `pair_deviation_week_9` +0.0861 ± 0.052 (reported); `pair_deviation_week_10` +0.0722 ± 0.053 (reported); `pair_deviation_week_11` +0.0684 ± 0.046 (reported); `pair_deviation_week_12` +0.0689 ± 0.054 (reported) | **survived** |
 
 ### `M11.C.27[unstable,remove_one]`
 
@@ -179,12 +185,13 @@ Carriers: **C7:one-sided-deviation, C7:deviation-inverted**.
 | `M11.C.27[unstable,remove_one]` | composite | C6 | PASS | 50 | `pair_deviation` -0.341 ± 0.066; `pair_deviation_week_1` -0.341 ± 0.066 (reported); `pair_deviation_week_2` -0.301 ± 0.074 (reported); `pair_deviation_week_3` -0.245 ± 0.072 (reported); `pair_deviation_week_4` -0.169 ± 0.062 (reported); `pair_deviation_week_5` -0.0575 ± 0.068 (reported); `pair_deviation_week_6` +0.0246 ± 0.076 (reported); `pair_deviation_week_7` +0.0729 ± 0.062 (reported); `pair_deviation_week_8` +0.0873 ± 0.071 (reported); `pair_deviation_week_9` +0.174 ± 0.07 (reported); `pair_deviation_week_10` +0.145 ± 0.077 (reported); `pair_deviation_week_11` +0.162 ± 0.072 (reported); `pair_deviation_week_12` +0.165 ± 0.054 (reported) | **survived** |
 | `M11.C.27[unstable,remove_one]` | composite | C7:one-sided-deviation | FAIL | 100 | `pair_deviation` +0.0906 ± 0.031; `pair_deviation_week_1` +0.0906 ± 0.031 (reported); `pair_deviation_week_2` +0.103 ± 0.038 (reported); `pair_deviation_week_3` +0.108 ± 0.037 (reported); `pair_deviation_week_4` +0.129 ± 0.047 (reported); `pair_deviation_week_5` +0.16 ± 0.047 (reported); `pair_deviation_week_6` +0.191 ± 0.049 (reported); `pair_deviation_week_7` +0.222 ± 0.049 (reported); `pair_deviation_week_8` +0.249 ± 0.049 (reported); `pair_deviation_week_9` +0.275 ± 0.052 (reported); `pair_deviation_week_10` +0.291 ± 0.052 (reported); `pair_deviation_week_11` +0.286 ± 0.054 (reported); `pair_deviation_week_12` +0.274 ± 0.055 (reported) | **reversed** |
 | `M11.C.27[unstable,remove_one]` | composite | C7:deviation-inverted | FAIL | 100 | `pair_deviation` +0.163 ± 0.051; `pair_deviation_week_1` +0.163 ± 0.051 (reported); `pair_deviation_week_2` +0.132 ± 0.058 (reported); `pair_deviation_week_3` +0.0739 ± 0.054 (reported); `pair_deviation_week_4` +0.0375 ± 0.05 (reported); `pair_deviation_week_5` +0.00706 ± 0.053 (reported); `pair_deviation_week_6` -0.0113 ± 0.05 (reported); `pair_deviation_week_7` -0.052 ± 0.048 (reported); `pair_deviation_week_8` -0.109 ± 0.053 (reported); `pair_deviation_week_9` -0.14 ± 0.05 (reported); `pair_deviation_week_10` -0.143 ± 0.057 (reported); `pair_deviation_week_11` -0.154 ± 0.053 (reported); `pair_deviation_week_12` -0.168 ± 0.05 (reported) | **reversed** |
+| `M11.C.27[unstable,remove_one]` | composite | C7:tie-deviation-severed | PASS | 50 | `pair_deviation` -0.281 ± 0.069; `pair_deviation_week_1` -0.281 ± 0.069 (reported); `pair_deviation_week_2` -0.23 ± 0.07 (reported); `pair_deviation_week_3` -0.179 ± 0.078 (reported); `pair_deviation_week_4` -0.0758 ± 0.08 (reported); `pair_deviation_week_5` -0.0148 ± 0.091 (reported); `pair_deviation_week_6` +0.0388 ± 0.089 (reported); `pair_deviation_week_7` +0.0695 ± 0.076 (reported); `pair_deviation_week_8` +0.102 ± 0.082 (reported); `pair_deviation_week_9` +0.148 ± 0.076 (reported); `pair_deviation_week_10` +0.165 ± 0.071 (reported); `pair_deviation_week_11` +0.152 ± 0.074 (reported); `pair_deviation_week_12` +0.158 ± 0.081 (reported) | **survived** |
 
 ### `M11.C.52`
 
 Carriers: **no carrier among 7 candidates**.
 
-`M11.5` says it rests on: —. Note: needs `M4.C.6` by channel, `M4.C.13` on both sides and the exchange over weeks; T-208's probe (`docs/review/2026-11-09_sc_pass_probes.md`): on 500 seeds the pass holds (−17.0 ± 10.1) and its named mutant survives (−12.5 ± 10.2), removing +4.5 ± 1.5 of the effect; with the nonverbal channels equal it is −9.3 ± 8.6 (p 0.053), and with the cues off −22.2 ± 8.3, no different from the recorded effect. A detected part of the pass is carried by paths other than the by-channel discount, so it is not a finding about self-attribution by channel alone (the owner, 2026-11-09)
+`M11.5` says it rests on: —. Note: needs `M4.C.6` by channel, `M4.C.13` on both sides and the exchange over weeks; T-208's probe (`docs/review/2026-11-09_sc_pass_probes.md`): on 500 seeds the pass holds (−17.0 ± 10.1) and its named mutant survives (−12.5 ± 10.2), removing +4.5 ± 1.5 of the effect; with the nonverbal channels equal it is −9.3 ± 8.6 (p 0.053), and with the cues off −22.2 ± 8.3, no different from the recorded effect. A detected part of the pass is carried by paths other than the by-channel discount, so it is not a finding about self-attribution by channel alone (the owner, 2026-11-09). `M11.C.52[by channel]` (revision 70, T-209) holds the other paths in both arms, so its pass is carried by the by-channel discount alone
 
 | Criterion | Class | Ablation | Outcome | Seeds | Difference under ablation | Verdict |
 |---|---|---|---|---|---|---|
@@ -196,22 +203,20 @@ Carriers: **no carrier among 7 candidates**.
 | `M11.C.52` | composite | C6 | PASS | 50 | `escalation` -97.6 ± 51 | **survived** |
 | `M11.C.52` | composite | C7:cue-attribution-discount-removed | PASS | 50 | `escalation` -88.5 ± 53 | **survived** |
 
-### `M11.C.7[joint over sided]`
+### `M11.C.12`
 
-Carriers: **no carrier among 8 candidates**.
+Carriers: **no carrier among 6 candidates**.
 
-`M11.5` says it rests on: `M8` predicate (the landed-contacts limb). Note: the deviation ordering is composite: no rule writes it; the coach's going along with a `SPLIT` is a declared premise of the sided arm (D29). *Emergence audit (T-187): the `[joint over one spouse]` cell's deviation ordering passes thinly with learning removed and is carried by C2 (`M4.D.1a`'s mixing weight blind to level, in the policy only), C4 (`M4.D.1a`'s perspective steering), C6 (`M4.D.1d`'s competing urges) and `landed-contact-changes-nothing` (`M1.E.7`'s `perspective_gain` 0), each of which turns it red. None names the ordering; the class stays mixed.* *Verdict note (T-254): the `[joint over one spouse]` effect, about +0.016 over T-253's fresh blocks against a 100-seed half-width of about 0.06, is below what the ensemble resolves; its FAIL stands and a later flip of it is read as noise, not as a change of the model (`docs/review/2026-11-15_t253_seed_blocks.md`).*
+`M11.5` says it rests on: —. Note: `M7.D.3` withdrawn
 
 | Criterion | Class | Ablation | Outcome | Seeds | Difference under ablation | Verdict |
 |---|---|---|---|---|---|---|
-| `M11.C.7[joint over sided]` | mixed | C1 | PASS | 150 | `deviation_fall` +0.0301 ± 0.051, p 0.0044; `landed_contacts` +11.9 ± 0.5, p 1e-26 (premise limb) | **survived** |
-| `M11.C.7[joint over sided]` | mixed | C2 | PASS | 150 | `deviation_fall` +0.00558 ± 0.044, p 0.0088; `landed_contacts` +13 ± 0.52, p 1e-26 (premise limb) | **survived** |
-| `M11.C.7[joint over sided]` | mixed | C3 | PASS | 150 | `deviation_fall` +0.0679 ± 0.05, p 6.8e-06; `landed_contacts` +12.1 ± 0.55, p 1e-26 (premise limb) | **survived** |
-| `M11.C.7[joint over sided]` | mixed | C4 | PASS | 150 | `deviation_fall` +0.0853 ± 0.053, p 3e-06; `landed_contacts` +12 ± 0.53, p 1e-26 (premise limb) | **survived** |
-| `M11.C.7[joint over sided]` | mixed | C5 | PASS | 150 | `deviation_fall` +0.0797 ± 0.057, p 3.7e-05; `landed_contacts` +12.3 ± 0.5, p 9.9e-27 (premise limb) | **survived** |
-| `M11.C.7[joint over sided]` | mixed | C6 | PASS | 150 | `deviation_fall` +0.0185 ± 0.061, p 0.0079; `landed_contacts` +11.9 ± 0.53, p 1e-26 (premise limb) | **survived** |
-| `M11.C.7[joint over sided]` | mixed | C7:landed-contact-changes-nothing | PASS | 150 | `deviation_fall` +0.0605 ± 0.047, p 0.0001; `landed_contacts` +12.1 ± 0.53, p 9.8e-27 (premise limb) | **survived** |
-| `M11.C.7[joint over sided]` | mixed | C7:coach-position-blind | FAIL | 50 | `deviation_fall` +0.0746 ± 0.079, p 0.014; `landed_contacts` +0 ± 0.36, p 0.51 (premise limb) | **survived** (premise limb landed_contacts failed; the composite limbs hold) |
+| `M11.C.12` | composite | C1 | PASS | 50 | `marital_conflict` +0.26 ± 0.17, p 0.00098 | **survived** |
+| `M11.C.12` | composite | C2 | PASS | 50 | `marital_conflict` +0.26 ± 0.17, p 0.0016 | **survived** |
+| `M11.C.12` | composite | C3 | PASS | 50 | `marital_conflict` +0.16 ± 0.12, p 0.0078 | **survived** |
+| `M11.C.12` | composite | C4 | PASS | 50 | `marital_conflict` +0.14 ± 0.14, p 0.046 | **survived** |
+| `M11.C.12` | composite | C5 | PASS | 50 | `marital_conflict` +0.2 ± 0.15, p 0.0088 | **survived** |
+| `M11.C.12` | composite | C6 | PASS | 50 | `marital_conflict` +0.2 ± 0.11, p 0.00098 | **survived** |
 
 ### `M11.C.6`
 
@@ -242,11 +247,11 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
 
 ```json
 {
- "engine_hash": "4890083a6f0e8c3c48807c4f8c7302b222951756667a09b3eb51ee209483fdaa",
+ "engine_hash": "48b443065660a63759502f9f7cdbf9e8dfc82904ecb3ec9551c7d32a165eb35e",
  "stage": "carriers",
  "scope": {
-  "audited": 11,
-  "passing": 33,
+  "audited": 13,
+  "passing": 35,
   "excluded": [
    "M11.C.39"
   ],
@@ -359,16 +364,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
    "readouts": [
     {
      "direction": -1,
-     "half_width": 0.002056417964107238,
-     "mean_difference": -0.052835235933874146,
+     "half_width": 0.0019520722229444461,
+     "mean_difference": -0.05306595880078147,
      "nonzero_share": 1.0,
      "readout": "repertoire_entropy",
      "report_only": false
     },
     {
      "direction": 1,
-     "half_width": 0.0019024970526771018,
-     "mean_difference": 0.05536927064854697,
+     "half_width": 0.0018228327807198255,
+     "mean_difference": 0.055232501651713714,
      "nonzero_share": 1.0,
      "readout": "top_move_share",
      "report_only": true
@@ -629,6 +634,34 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
    "premise_limbs": []
   },
   {
+   "criterion": "M11.C.51",
+   "class": "composite",
+   "ablation": "L0",
+   "outcome": "FAIL",
+   "seeds": 50,
+   "verdict": "red",
+   "note": "",
+   "readouts": [
+    {
+     "direction": 1,
+     "half_width": 0.004255714500341883,
+     "mean_difference": 4.838781326182928e-05,
+     "nonzero_share": 0.2,
+     "readout": "distance_conflict_share",
+     "report_only": false
+    },
+    {
+     "direction": 1,
+     "half_width": 0.0,
+     "mean_difference": 0.0,
+     "nonzero_share": 0.0,
+     "readout": "no_moves",
+     "report_only": true
+    }
+   ],
+   "premise_limbs": []
+  },
+  {
    "criterion": "M11.C.52",
    "class": "composite",
    "ablation": "L0",
@@ -643,6 +676,34 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "mean_difference": -94.17940517273362,
      "nonzero_share": 1.0,
      "readout": "escalation",
+     "report_only": false
+    }
+   ],
+   "premise_limbs": []
+  },
+  {
+   "criterion": "M11.C.53",
+   "class": "composite",
+   "ablation": "L0",
+   "outcome": "FAIL",
+   "seeds": 50,
+   "verdict": "red",
+   "note": "",
+   "readouts": [
+    {
+     "direction": 1,
+     "half_width": 0.005149259236506192,
+     "mean_difference": 0.011522473396318685,
+     "nonzero_share": 1.0,
+     "readout": "too_little_on_marital_tie",
+     "report_only": false
+    },
+    {
+     "direction": 1,
+     "half_width": 0.18437526949132846,
+     "mean_difference": -0.08,
+     "nonzero_share": 0.32,
+     "readout": "pursue_conflict_toward_stressed",
      "report_only": false
     }
    ],
@@ -671,6 +732,26 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "mean_difference": 0.0,
      "readout": "family_rise",
      "report_only": true
+    }
+   ],
+   "premise_limbs": []
+  },
+  {
+   "criterion": "M11.C.12",
+   "class": "composite",
+   "ablation": "L0",
+   "outcome": "PASS",
+   "seeds": 50,
+   "verdict": "survived",
+   "note": "",
+   "readouts": [
+    {
+     "direction": 1,
+     "half_width": 0.13728568752787013,
+     "mean_difference": 0.14,
+     "p": 0.0458984375,
+     "readout": "marital_conflict",
+     "report_only": false
     }
    ],
    "premise_limbs": []
@@ -714,36 +795,6 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
     }
    ],
    "premise_limbs": []
-  },
-  {
-   "criterion": "M11.C.7[joint over sided]",
-   "class": "mixed",
-   "ablation": "L0",
-   "outcome": "PASS",
-   "seeds": 150,
-   "verdict": "survived",
-   "note": "",
-   "readouts": [
-    {
-     "direction": 1,
-     "half_width": 0.04937733591941101,
-     "mean_difference": 0.07090033859191319,
-     "p": 1.0915739038760463e-05,
-     "readout": "deviation_fall",
-     "report_only": false
-    },
-    {
-     "direction": 1,
-     "half_width": 0.5182909677184173,
-     "mean_difference": 11.966666666666667,
-     "p": 1.0216782027218195e-26,
-     "readout": "landed_contacts",
-     "report_only": false
-    }
-   ],
-   "premise_limbs": [
-    "landed_contacts"
-   ]
   },
   {
    "criterion": "M11.C.6",
@@ -830,16 +881,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0005473446148325965,
-       "mean_difference": 0.0002847207677007291,
+       "half_width": 0.0005202041290263487,
+       "mean_difference": 0.00027830515199216756,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0016178775246110289,
-       "mean_difference": 2.045409358182676e-05,
+       "half_width": 0.0016013691476402861,
+       "mean_difference": 0.0006308221408564888,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -858,16 +909,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0014890291100902579,
-       "mean_difference": -0.04091223249318816,
+       "half_width": 0.0014875398591133499,
+       "mean_difference": -0.040911335339261924,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.002444336213055433,
-       "mean_difference": 0.04803525865913524,
+       "half_width": 0.002496795335170727,
+       "mean_difference": 0.04825339403482837,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -886,16 +937,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0018298280121708305,
-       "mean_difference": -0.051938311448439974,
+       "half_width": 0.0019147612644248098,
+       "mean_difference": -0.052463542109719576,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0020197987535404516,
-       "mean_difference": 0.05306837565096157,
+       "half_width": 0.002079316434412796,
+       "mean_difference": 0.053410387563617226,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -914,16 +965,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0020642808538424273,
-       "mean_difference": -0.05305909092619566,
+       "half_width": 0.001956442132192906,
+       "mean_difference": -0.053371835411738004,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0019559196253556986,
-       "mean_difference": 0.05512789499261904,
+       "half_width": 0.0018787775279697847,
+       "mean_difference": 0.05525453630773685,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -942,16 +993,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0018326775193883245,
-       "mean_difference": -0.05222359367052789,
+       "half_width": 0.0020675649748287377,
+       "mean_difference": -0.053324153313771445,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0018298451274241857,
-       "mean_difference": 0.05478760869550221,
+       "half_width": 0.0018531679652080313,
+       "mean_difference": 0.055407380004992145,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -970,16 +1021,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0020442717297207216,
-       "mean_difference": -0.052035233370758986,
+       "half_width": 0.0020623833879836666,
+       "mean_difference": -0.05264564397574342,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0018868106428043367,
-       "mean_difference": 0.05473676387395113,
+       "half_width": 0.0019134938516197871,
+       "mean_difference": 0.0551660305728433,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -998,16 +1049,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0017703945460526532,
-       "mean_difference": -0.04676280844461608,
+       "half_width": 0.0017565432319243204,
+       "mean_difference": -0.047062412914869345,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0022652576525747144,
-       "mean_difference": 0.05213987811218125,
+       "half_width": 0.0023209106594035593,
+       "mean_difference": 0.052696344242440414,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1026,16 +1077,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0014820222341086152,
-       "mean_difference": -0.04089889243888479,
+       "half_width": 0.0014816975619489261,
+       "mean_difference": -0.04092944375526697,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0024182658892061377,
-       "mean_difference": 0.04796265247533196,
+       "half_width": 0.0024925837995296166,
+       "mean_difference": 0.048255596404526126,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1054,16 +1105,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.002056417964107238,
-       "mean_difference": -0.052835235933874146,
+       "half_width": 0.0019520722229444461,
+       "mean_difference": -0.05306595880078147,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0019024970526771018,
-       "mean_difference": 0.05536927064854697,
+       "half_width": 0.0018228327807198255,
+       "mean_difference": 0.055232501651713714,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1082,16 +1133,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0024266196840079255,
-       "mean_difference": -0.05500899556361369,
+       "half_width": 0.002368813163143954,
+       "mean_difference": -0.054715737078719705,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.002399929052060653,
-       "mean_difference": 0.056484623524260355,
+       "half_width": 0.0023672422521439007,
+       "mean_difference": 0.056471672656718847,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1110,16 +1161,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.00216557610110964,
-       "mean_difference": -0.05320688310312056,
+       "half_width": 0.0022444528937122367,
+       "mean_difference": -0.054201890578042616,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.002598240217712577,
-       "mean_difference": 0.05575439437150808,
+       "half_width": 0.002523736712986857,
+       "mean_difference": 0.05664485490829189,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1138,16 +1189,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.001992875839003042,
-       "mean_difference": -0.0523457757287288,
+       "half_width": 0.001961367518751101,
+       "mean_difference": -0.0529347109286395,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0018752596594946629,
-       "mean_difference": 0.05488213590116138,
+       "half_width": 0.0017919369678872407,
+       "mean_difference": 0.05516829740010602,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1166,16 +1217,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0021031372999622635,
-       "mean_difference": -0.052966172985555386,
+       "half_width": 0.0019894147253242526,
+       "mean_difference": -0.05284013023346661,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0019273903988562407,
-       "mean_difference": 0.05520580833999271,
+       "half_width": 0.001844456706998198,
+       "mean_difference": 0.05509884101471426,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1222,16 +1273,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0005473446148325965,
-       "mean_difference": 0.0002847207677007291,
+       "half_width": 0.0005202041290263487,
+       "mean_difference": 0.00027830515199216756,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0016178775246110289,
-       "mean_difference": 2.045409358182676e-05,
+       "half_width": 0.0016013691476402861,
+       "mean_difference": 0.0006308221408564888,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1250,16 +1301,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0006005620752544339,
-       "mean_difference": 0.0005416342036226607,
+       "half_width": 0.0005932987864309824,
+       "mean_difference": 0.0005932685311168162,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.001742117535053748,
-       "mean_difference": -0.002219151569353835,
+       "half_width": 0.0016892432258976155,
+       "mean_difference": -0.002357496611344685,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1278,16 +1329,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0005473446148325965,
-       "mean_difference": 0.0002847207677007291,
+       "half_width": 0.0005202041290263487,
+       "mean_difference": 0.00027830515199216756,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0016178775246110289,
-       "mean_difference": 2.045409358182676e-05,
+       "half_width": 0.0016013691476402861,
+       "mean_difference": 0.0006308221408564888,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1306,16 +1357,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0020463359492127204,
-       "mean_difference": -0.05219115109846129,
+       "half_width": 0.0020570169326619018,
+       "mean_difference": -0.052854159706336,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0019275726281484152,
-       "mean_difference": 0.055187133417922876,
+       "half_width": 0.0019196938451221655,
+       "mean_difference": 0.05569665173006219,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1334,16 +1385,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.00185867729380746,
-       "mean_difference": -0.05132334492349174,
+       "half_width": 0.0021170094510019025,
+       "mean_difference": -0.0531711435894702,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.002003471912996985,
-       "mean_difference": 0.054486518290379565,
+       "half_width": 0.002092345923383133,
+       "mean_difference": 0.05588289313423236,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1356,22 +1407,22 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "class": "composite",
      "ablation": "C7:outside-ness-level-independent",
      "outcome": "PASS",
-     "seeds": 100,
+     "seeds": 150,
      "verdict": "survived",
      "note": "",
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.002481611293282512,
-       "mean_difference": -0.053443211597960734,
+       "half_width": 0.001964063319929268,
+       "mean_difference": -0.0529970261482035,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.002500091093515496,
-       "mean_difference": 0.05540633900578676,
+       "half_width": 0.0019018032129419404,
+       "mean_difference": 0.05617399603660606,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1390,16 +1441,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0021011809943348877,
-       "mean_difference": -0.05314188218240214,
+       "half_width": 0.002158413417590941,
+       "mean_difference": -0.05372107631135614,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0019714731862037053,
-       "mean_difference": 0.055661580905497866,
+       "half_width": 0.0019893319433224943,
+       "mean_difference": 0.05599703204734137,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1418,16 +1469,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0018766406086760071,
-       "mean_difference": -0.052746663594153524,
+       "half_width": 0.0019424626816539948,
+       "mean_difference": -0.0530425038280131,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.00197937448720452,
-       "mean_difference": 0.055874384512631416,
+       "half_width": 0.0018588729985702713,
+       "mean_difference": 0.05537978959707201,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1446,16 +1497,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0020784241860638654,
-       "mean_difference": -0.05403407842562172,
+       "half_width": 0.002015553971274125,
+       "mean_difference": -0.053877610309563666,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0019282282859773,
-       "mean_difference": 0.05605618030520521,
+       "half_width": 0.0018949298097349725,
+       "mean_difference": 0.056105626629628536,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1474,16 +1525,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0020560513160464565,
-       "mean_difference": -0.05284305170022692,
+       "half_width": 0.0019513834196501676,
+       "mean_difference": -0.05307711052033564,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0019049144055771497,
-       "mean_difference": 0.05532838922320058,
+       "half_width": 0.0018234148184585362,
+       "mean_difference": 0.05522097404506409,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1502,16 +1553,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0020560513160464565,
-       "mean_difference": -0.05284305170022692,
+       "half_width": 0.0019513587817193573,
+       "mean_difference": -0.05307306298893643,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0019049144055771497,
-       "mean_difference": 0.05532838922320058,
+       "half_width": 0.0018234148184585362,
+       "mean_difference": 0.05522097404506409,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1530,16 +1581,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.001724178665298496,
-       "mean_difference": -0.046153235340873504,
+       "half_width": 0.0018228248722694715,
+       "mean_difference": -0.04636716011491963,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.002378525790328553,
-       "mean_difference": 0.05109012882381141,
+       "half_width": 0.0023138652111314864,
+       "mean_difference": 0.05194546252134154,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1558,16 +1609,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0006693798788126928,
-       "mean_difference": 0.0010569107374070797,
+       "half_width": 0.0006720009567891774,
+       "mean_difference": 0.001109382466748594,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.002243496592387726,
-       "mean_difference": -0.00360319057534176,
+       "half_width": 0.002212578264207923,
+       "mean_difference": -0.0026603833300021433,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1580,22 +1631,22 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "class": "composite",
      "ablation": "C7:steepness-inverted",
      "outcome": "PASS",
-     "seeds": 100,
+     "seeds": 150,
      "verdict": "survived",
      "note": "",
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0020276290044070927,
-       "mean_difference": -0.03187723057852886,
+       "half_width": 0.0016562121235991956,
+       "mean_difference": -0.032225052625183936,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.002794846067984959,
-       "mean_difference": 0.04205693769758184,
+       "half_width": 0.002349140020942348,
+       "mean_difference": 0.042889148451207317,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1614,16 +1665,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.0018353344293563611,
-       "mean_difference": -0.02464691214080208,
+       "half_width": 0.0017839847204150234,
+       "mean_difference": -0.024429690597210535,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0035962585249015404,
-       "mean_difference": 0.034490900653859125,
+       "half_width": 0.0034224005924996617,
+       "mean_difference": 0.03468379885188718,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1642,16 +1693,44 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.002056417964107238,
-       "mean_difference": -0.052835235933874146,
+       "half_width": 0.0019520722229444461,
+       "mean_difference": -0.05306595880078147,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0019024970526771018,
-       "mean_difference": 0.05536927064854697,
+       "half_width": 0.0018228327807198255,
+       "mean_difference": 0.055232501651713714,
+       "nonzero_share": 1.0,
+       "readout": "top_move_share",
+       "report_only": true
+      }
+     ],
+     "premise_limbs": []
+    },
+    {
+     "criterion": "M11.C.16",
+     "class": "composite",
+     "ablation": "C7:acute-excess-severed",
+     "outcome": "PASS",
+     "seeds": 150,
+     "verdict": "survived",
+     "note": "",
+     "readouts": [
+      {
+       "direction": -1,
+       "half_width": 0.0019501373196075015,
+       "mean_difference": -0.05218664085484908,
+       "nonzero_share": 1.0,
+       "readout": "repertoire_entropy",
+       "report_only": false
+      },
+      {
+       "direction": 1,
+       "half_width": 0.0018793366768314176,
+       "mean_difference": 0.05533944419031615,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1670,16 +1749,16 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
      "readouts": [
       {
        "direction": -1,
-       "half_width": 0.002056417964107238,
-       "mean_difference": -0.052835235933874146,
+       "half_width": 0.0019520722229444461,
+       "mean_difference": -0.05306595880078147,
        "nonzero_share": 1.0,
        "readout": "repertoire_entropy",
        "report_only": false
       },
       {
        "direction": 1,
-       "half_width": 0.0019024970526771018,
-       "mean_difference": 0.05536927064854697,
+       "half_width": 0.0018228327807198255,
+       "mean_difference": 0.055232501651713714,
        "nonzero_share": 1.0,
        "readout": "top_move_share",
        "report_only": true
@@ -1699,7 +1778,7 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
    ],
    "red_without_fail": [],
    "m115_rests_on": "\u2014",
-   "m115_note": "*Checked 2026-10-08 from `M11.1d`'s mutants (`docs/phase_c_mutation_record.md`); class kept by owner decision. All nine level-reading rules listed at `M11.C.1` were run as deletion and inversion mutants, with the learner; this row's mutant results are generated by `tools/c16_report.py` from that record. No inversion run in that record reverses it. Inverting `M4.D.3a`'s layer availability leaves it passing (-0.151 \u00b1 0.025), but that inversion equals the deletion at level 20 and below on both layers (83.9% of the lowered arm's member-weeks under it) and at 40 and below on layer 1 (99.8%; over the entropy's window, 98.5% and 100.0%; `docs/phase_c_level_occupancy.md`), so a stronger inversion might reverse it; none was tried. Removing availability alone leaves it passing and takes 14% of the entropy difference away. No other single rule's removal turns it red; the level-blind mutant, which removes all nine at once, leaves it passing (-0.004 \u00b1 0.003). `M5.D.3`'s hold mutants both survive, each within the unmutated difference's half-width. With the learner disabled it still passes, and with availability removed as well. With all four learning paths removed (`M11.1g`'s L0, `docs/emergence_audit_record.md`), inverting availability turns it red (+0.000542 \u00b1 0.0006, 100 seeds), and with availability removed as well it is red, not still passing (+0.000285 \u00b1 0.00055, 100 seeds); the learner-disabled results above are the mutation record's runs, with `M4.D.6` disabled (150 seeds alone, 100 with availability removed). Composite rests on a reading: of the nine rules only availability names a narrower repertoire, so the premise definition's redundancy clause does not apply. The criterion row's own grounds (`M4.C.1a`'s KS03.2 text, `M1.C.3a`'s \"stays fixed\") could be read as stating it, which would make it a premise. Removing those two rules together (`c16-cited-grounds-removed`) leaves it passing; removing them with availability (`c16-grounds-removed`) turns it red, so the redundancy clause's proof holds only with availability in the set. The mutants fit both readings; the reading is the owner's. The row's rationale (learning produces the narrowing) and the mutation clause above are not met (see the criterion row). A same-day reclassification to premise, which read the availability inversion's cancellation as a flip, was withdrawn. Report \u00a711.*"
+   "m115_note": "*Checked 2026-10-08 from `M11.1d`'s mutants (`docs/phase_c_mutation_record.md`); class kept by owner decision. All nine level-reading rules listed at `M11.C.1` were run as deletion and inversion mutants, with the learner; this row's mutant results are generated by `tools/c16_report.py` from that record. No inversion run in that record reverses it. Inverting `M4.D.3a`'s layer availability leaves it passing (-0.153 \u00b1 0.025), but that inversion equals the deletion at level 20 and below on both layers (83.8% of the lowered arm's member-weeks under it) and at 40 and below on layer 1 (99.8%; over the entropy's window, 98.4% and 100.0%; `docs/phase_c_level_occupancy.md`), so a stronger inversion might reverse it; none was tried. Removing availability alone leaves it passing and takes 8% of the entropy difference away. No other single rule's removal turns it red; the level-blind mutant, which removes all nine at once, leaves no difference at all. `M5.D.3`'s hold mutants both survive, each within the unmutated difference's half-width. With the learner disabled it still passes, and with availability removed as well. With all four learning paths removed (`M11.1g`'s L0, `docs/emergence_audit_record.md`), inverting availability turns it red (+0.000593 \u00b1 0.00059, 100 seeds), and with availability removed as well it is red, not still passing (+0.000278 \u00b1 0.00052, 100 seeds); the learner-disabled results above are the mutation record's runs, with `M4.D.6` disabled (150 seeds alone, 200 with availability removed). Composite rests on a reading: of the nine rules only availability names a narrower repertoire, so the premise definition's redundancy clause does not apply. The criterion row's own grounds (`M4.C.1a`'s KS03.2 text, `M1.C.3a`'s \"stays fixed\") could be read as stating it, which would make it a premise. Removing those two rules together (`c16-cited-grounds-removed`) leaves it passing; removing them with availability (`c16-grounds-removed`) turns it red, so the redundancy clause's proof holds only with availability in the set. The mutants fit both readings; the reading is the owner's. The row's rationale (learning produces the narrowing) and the mutation clause above are not met (see the criterion row). A same-day reclassification to premise, which read the availability inversion's cancellation as a flip, was withdrawn. Report \u00a711.*"
   },
   {
    "criterion": "M11.C.27[unstable,add_third]",
@@ -2626,6 +2705,122 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
        "half_width": 0.04017805305167966,
        "mean_difference": 0.00014061982615928503,
        "nonzero_share": 0.96,
+       "readout": "pair_deviation_week_12",
+       "report_only": true
+      }
+     ],
+     "premise_limbs": []
+    },
+    {
+     "criterion": "M11.C.27[unstable,add_third]",
+     "class": "composite",
+     "ablation": "C7:tie-deviation-severed",
+     "outcome": "PASS",
+     "seeds": 50,
+     "verdict": "survived",
+     "note": "",
+     "readouts": [
+      {
+       "direction": -1,
+       "half_width": 0.02930844764731247,
+       "mean_difference": -0.06194352997481433,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation",
+       "report_only": false
+      },
+      {
+       "direction": -1,
+       "half_width": 0.02930844764731247,
+       "mean_difference": -0.06194352997481433,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_1",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.05087713969000865,
+       "mean_difference": 0.00014518790328626018,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_2",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.028820496660210516,
+       "mean_difference": 0.025441923629697678,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_3",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.027337950849530536,
+       "mean_difference": 0.04349564145051087,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_4",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.0621379269530257,
+       "mean_difference": 0.09339316221112204,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_5",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.05678900449142608,
+       "mean_difference": 0.09457689287192447,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_6",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.059494597118515825,
+       "mean_difference": 0.09822215160861812,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_7",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.058735982355474635,
+       "mean_difference": 0.08783942862188074,
+       "nonzero_share": 0.98,
+       "readout": "pair_deviation_week_8",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.05207059595205121,
+       "mean_difference": 0.08609455072524477,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_9",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.0525203359701513,
+       "mean_difference": 0.07218198048264197,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_10",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.04580991441648062,
+       "mean_difference": 0.06837052222875938,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_11",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.05444334866845757,
+       "mean_difference": 0.06893646722515782,
+       "nonzero_share": 1.0,
        "readout": "pair_deviation_week_12",
        "report_only": true
       }
@@ -3572,6 +3767,122 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
       }
      ],
      "premise_limbs": []
+    },
+    {
+     "criterion": "M11.C.27[unstable,remove_one]",
+     "class": "composite",
+     "ablation": "C7:tie-deviation-severed",
+     "outcome": "PASS",
+     "seeds": 50,
+     "verdict": "survived",
+     "note": "",
+     "readouts": [
+      {
+       "direction": -1,
+       "half_width": 0.06891445876172853,
+       "mean_difference": -0.28084693029433877,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation",
+       "report_only": false
+      },
+      {
+       "direction": -1,
+       "half_width": 0.06891445876172853,
+       "mean_difference": -0.28084693029433877,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_1",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.07025444937001675,
+       "mean_difference": -0.2302884044203179,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_2",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.0777955270151483,
+       "mean_difference": -0.1791297120371748,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_3",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.08016276164537088,
+       "mean_difference": -0.07582422916303493,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_4",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.09073744645355222,
+       "mean_difference": -0.014801626366990967,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_5",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.08920993069985914,
+       "mean_difference": 0.03876208985558367,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_6",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.07643702615518269,
+       "mean_difference": 0.06948811010718717,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_7",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.08205327245358193,
+       "mean_difference": 0.10158259585904877,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_8",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.07594300411212328,
+       "mean_difference": 0.1477389676181578,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_9",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.07051807120341738,
+       "mean_difference": 0.16494859745444806,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_10",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.07426192615307012,
+       "mean_difference": 0.15237383282857958,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_11",
+       "report_only": true
+      },
+      {
+       "direction": -1,
+       "half_width": 0.08131971069243829,
+       "mean_difference": 0.15780613937204913,
+       "nonzero_share": 1.0,
+       "readout": "pair_deviation_week_12",
+       "report_only": true
+      }
+     ],
+     "premise_limbs": []
     }
    ],
    "not_run": [],
@@ -3731,257 +4042,137 @@ Not tested: the legal set's structural preconditions (a tie to a living person; 
    "carriers": [],
    "red_without_fail": [],
    "m115_rests_on": "\u2014",
-   "m115_note": "needs `M4.C.6` by channel, `M4.C.13` on both sides and the exchange over weeks; T-208's probe (`docs/review/2026-11-09_sc_pass_probes.md`): on 500 seeds the pass holds (\u221217.0 \u00b1 10.1) and its named mutant survives (\u221212.5 \u00b1 10.2), removing +4.5 \u00b1 1.5 of the effect; with the nonverbal channels equal it is \u22129.3 \u00b1 8.6 (p 0.053), and with the cues off \u221222.2 \u00b1 8.3, no different from the recorded effect. A detected part of the pass is carried by paths other than the by-channel discount, so it is not a finding about self-attribution by channel alone (the owner, 2026-11-09)"
+   "m115_note": "needs `M4.C.6` by channel, `M4.C.13` on both sides and the exchange over weeks; T-208's probe (`docs/review/2026-11-09_sc_pass_probes.md`): on 500 seeds the pass holds (\u221217.0 \u00b1 10.1) and its named mutant survives (\u221212.5 \u00b1 10.2), removing +4.5 \u00b1 1.5 of the effect; with the nonverbal channels equal it is \u22129.3 \u00b1 8.6 (p 0.053), and with the cues off \u221222.2 \u00b1 8.3, no different from the recorded effect. A detected part of the pass is carried by paths other than the by-channel discount, so it is not a finding about self-attribution by channel alone (the owner, 2026-11-09). `M11.C.52[by channel]` (revision 70, T-209) holds the other paths in both arms, so its pass is carried by the by-channel discount alone"
   },
   {
-   "criterion": "M11.C.7[joint over sided]",
+   "criterion": "M11.C.12",
    "candidates": [
     {
-     "criterion": "M11.C.7[joint over sided]",
-     "class": "mixed",
+     "criterion": "M11.C.12",
+     "class": "composite",
      "ablation": "C1",
      "outcome": "PASS",
-     "seeds": 150,
-     "verdict": "survived",
-     "note": "",
-     "readouts": [
-      {
-       "direction": 1,
-       "half_width": 0.05092135270027833,
-       "mean_difference": 0.03014401383545574,
-       "p": 0.004413580655227603,
-       "readout": "deviation_fall",
-       "report_only": false
-      },
-      {
-       "direction": 1,
-       "half_width": 0.49872665229180335,
-       "mean_difference": 11.886666666666667,
-       "p": 1.0058864662812629e-26,
-       "readout": "landed_contacts",
-       "report_only": false
-      }
-     ],
-     "premise_limbs": [
-      "landed_contacts"
-     ]
-    },
-    {
-     "criterion": "M11.C.7[joint over sided]",
-     "class": "mixed",
-     "ablation": "C2",
-     "outcome": "PASS",
-     "seeds": 150,
-     "verdict": "survived",
-     "note": "",
-     "readouts": [
-      {
-       "direction": 1,
-       "half_width": 0.0436213058076421,
-       "mean_difference": 0.005577823613375781,
-       "p": 0.008816144329430588,
-       "readout": "deviation_fall",
-       "report_only": false
-      },
-      {
-       "direction": 1,
-       "half_width": 0.5225844454344126,
-       "mean_difference": 12.966666666666667,
-       "p": 1.0035595920158093e-26,
-       "readout": "landed_contacts",
-       "report_only": false
-      }
-     ],
-     "premise_limbs": [
-      "landed_contacts"
-     ]
-    },
-    {
-     "criterion": "M11.C.7[joint over sided]",
-     "class": "mixed",
-     "ablation": "C3",
-     "outcome": "PASS",
-     "seeds": 150,
-     "verdict": "survived",
-     "note": "",
-     "readouts": [
-      {
-       "direction": 1,
-       "half_width": 0.050002732910029345,
-       "mean_difference": 0.06793279232844325,
-       "p": 6.764676734912164e-06,
-       "readout": "deviation_fall",
-       "report_only": false
-      },
-      {
-       "direction": 1,
-       "half_width": 0.5472663133412478,
-       "mean_difference": 12.06,
-       "p": 1.0312574320284545e-26,
-       "readout": "landed_contacts",
-       "report_only": false
-      }
-     ],
-     "premise_limbs": [
-      "landed_contacts"
-     ]
-    },
-    {
-     "criterion": "M11.C.7[joint over sided]",
-     "class": "mixed",
-     "ablation": "C4",
-     "outcome": "PASS",
-     "seeds": 150,
-     "verdict": "survived",
-     "note": "",
-     "readouts": [
-      {
-       "direction": 1,
-       "half_width": 0.052682237825194704,
-       "mean_difference": 0.08527936593717671,
-       "p": 3.030890529674967e-06,
-       "readout": "deviation_fall",
-       "report_only": false
-      },
-      {
-       "direction": 1,
-       "half_width": 0.5302802077789797,
-       "mean_difference": 12.013333333333334,
-       "p": 1.0078633288179844e-26,
-       "readout": "landed_contacts",
-       "report_only": false
-      }
-     ],
-     "premise_limbs": [
-      "landed_contacts"
-     ]
-    },
-    {
-     "criterion": "M11.C.7[joint over sided]",
-     "class": "mixed",
-     "ablation": "C5",
-     "outcome": "PASS",
-     "seeds": 150,
-     "verdict": "survived",
-     "note": "",
-     "readouts": [
-      {
-       "direction": 1,
-       "half_width": 0.05677815634772425,
-       "mean_difference": 0.07972014355481685,
-       "p": 3.705234136793046e-05,
-       "readout": "deviation_fall",
-       "report_only": false
-      },
-      {
-       "direction": 1,
-       "half_width": 0.49848304363084617,
-       "mean_difference": 12.34,
-       "p": 9.943039355539382e-27,
-       "readout": "landed_contacts",
-       "report_only": false
-      }
-     ],
-     "premise_limbs": [
-      "landed_contacts"
-     ]
-    },
-    {
-     "criterion": "M11.C.7[joint over sided]",
-     "class": "mixed",
-     "ablation": "C6",
-     "outcome": "PASS",
-     "seeds": 150,
-     "verdict": "survived",
-     "note": "",
-     "readouts": [
-      {
-       "direction": 1,
-       "half_width": 0.061315023992802614,
-       "mean_difference": 0.018496462837788174,
-       "p": 0.007878975749592754,
-       "readout": "deviation_fall",
-       "report_only": false
-      },
-      {
-       "direction": 1,
-       "half_width": 0.5292029773164515,
-       "mean_difference": 11.866666666666667,
-       "p": 1.0283564927465176e-26,
-       "readout": "landed_contacts",
-       "report_only": false
-      }
-     ],
-     "premise_limbs": [
-      "landed_contacts"
-     ]
-    },
-    {
-     "criterion": "M11.C.7[joint over sided]",
-     "class": "mixed",
-     "ablation": "C7:landed-contact-changes-nothing",
-     "outcome": "PASS",
-     "seeds": 150,
-     "verdict": "survived",
-     "note": "",
-     "readouts": [
-      {
-       "direction": 1,
-       "half_width": 0.04719632493381374,
-       "mean_difference": 0.060491919949634355,
-       "p": 0.00010041373419567088,
-       "readout": "deviation_fall",
-       "report_only": false
-      },
-      {
-       "direction": 1,
-       "half_width": 0.5324410432889942,
-       "mean_difference": 12.066666666666666,
-       "p": 9.815881686499864e-27,
-       "readout": "landed_contacts",
-       "report_only": false
-      }
-     ],
-     "premise_limbs": [
-      "landed_contacts"
-     ]
-    },
-    {
-     "criterion": "M11.C.7[joint over sided]",
-     "class": "mixed",
-     "ablation": "C7:coach-position-blind",
-     "outcome": "FAIL",
      "seeds": 50,
      "verdict": "survived",
-     "note": "premise limb landed_contacts failed; the composite limbs hold",
+     "note": "",
      "readouts": [
       {
        "direction": 1,
-       "half_width": 0.07925274091373471,
-       "mean_difference": 0.07461053636354568,
-       "p": 0.014473380377878067,
-       "readout": "deviation_fall",
-       "report_only": false
-      },
-      {
-       "direction": 1,
-       "half_width": 0.3629214791108401,
-       "mean_difference": 0.0,
-       "p": 0.5126399121581211,
-       "readout": "landed_contacts",
+       "half_width": 0.16621720729214529,
+       "mean_difference": 0.26,
+       "p": 0.0009765625,
+       "readout": "marital_conflict",
        "report_only": false
       }
      ],
-     "premise_limbs": [
-      "landed_contacts"
-     ]
+     "premise_limbs": []
+    },
+    {
+     "criterion": "M11.C.12",
+     "class": "composite",
+     "ablation": "C2",
+     "outcome": "PASS",
+     "seeds": 50,
+     "verdict": "survived",
+     "note": "",
+     "readouts": [
+      {
+       "direction": 1,
+       "half_width": 0.16621720729214529,
+       "mean_difference": 0.26,
+       "p": 0.0015869140625,
+       "readout": "marital_conflict",
+       "report_only": false
+      }
+     ],
+     "premise_limbs": []
+    },
+    {
+     "criterion": "M11.C.12",
+     "class": "composite",
+     "ablation": "C3",
+     "outcome": "PASS",
+     "seeds": 50,
+     "verdict": "survived",
+     "note": "",
+     "readouts": [
+      {
+       "direction": 1,
+       "half_width": 0.11693143289979817,
+       "mean_difference": 0.16,
+       "p": 0.0078125,
+       "readout": "marital_conflict",
+       "report_only": false
+      }
+     ],
+     "premise_limbs": []
+    },
+    {
+     "criterion": "M11.C.12",
+     "class": "composite",
+     "ablation": "C4",
+     "outcome": "PASS",
+     "seeds": 50,
+     "verdict": "survived",
+     "note": "",
+     "readouts": [
+      {
+       "direction": 1,
+       "half_width": 0.13728568752787013,
+       "mean_difference": 0.14,
+       "p": 0.0458984375,
+       "readout": "marital_conflict",
+       "report_only": false
+      }
+     ],
+     "premise_limbs": []
+    },
+    {
+     "criterion": "M11.C.12",
+     "class": "composite",
+     "ablation": "C5",
+     "outcome": "PASS",
+     "seeds": 50,
+     "verdict": "survived",
+     "note": "",
+     "readouts": [
+      {
+       "direction": 1,
+       "half_width": 0.14816207341961707,
+       "mean_difference": 0.2,
+       "p": 0.0087890625,
+       "readout": "marital_conflict",
+       "report_only": false
+      }
+     ],
+     "premise_limbs": []
+    },
+    {
+     "criterion": "M11.C.12",
+     "class": "composite",
+     "ablation": "C6",
+     "outcome": "PASS",
+     "seeds": 50,
+     "verdict": "survived",
+     "note": "",
+     "readouts": [
+      {
+       "direction": 1,
+       "half_width": 0.112,
+       "mean_difference": 0.2,
+       "p": 0.0009765625,
+       "readout": "marital_conflict",
+       "report_only": false
+      }
+     ],
+     "premise_limbs": []
     }
    ],
    "not_run": [],
    "carriers": [],
    "red_without_fail": [],
-   "m115_rests_on": "`M8` predicate (the landed-contacts limb)",
-   "m115_note": "the deviation ordering is composite: no rule writes it; the coach's going along with a `SPLIT` is a declared premise of the sided arm (D29). *Emergence audit (T-187): the `[joint over one spouse]` cell's deviation ordering passes thinly with learning removed and is carried by C2 (`M4.D.1a`'s mixing weight blind to level, in the policy only), C4 (`M4.D.1a`'s perspective steering), C6 (`M4.D.1d`'s competing urges) and `landed-contact-changes-nothing` (`M1.E.7`'s `perspective_gain` 0), each of which turns it red. None names the ordering; the class stays mixed.* *Verdict note (T-254): the `[joint over one spouse]` effect, about +0.016 over T-253's fresh blocks against a 100-seed half-width of about 0.06, is below what the ensemble resolves; its FAIL stands and a later flip of it is read as noise, not as a change of the model (`docs/review/2026-11-15_t253_seed_blocks.md`).*"
+   "m115_rests_on": "\u2014",
+   "m115_note": "`M7.D.3` withdrawn"
   },
   {
    "criterion": "M11.C.6",

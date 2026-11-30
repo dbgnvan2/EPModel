@@ -309,3 +309,30 @@ without `M11.F`'s framing) was entered in the spec text directly, marked ⟦prop
   `docs/todo/2026-11-23_paper_candidates.md` — twenty-three items from twenty-five candidates (AL5 and PW4 merged into
   T-275, US4 and PW3 into T-279), no candidate rejected on merit, three carrying an owner decision. Nothing built;
   nothing enters the spec until the owner assigns it to a revision.
+- [x] T-303 ⟨later⟩ **Method proposals from the 2026-11-30 batch.** Added 2026-11-30; held for a later revision on the
+  same terms as the earlier batches. Four papers read in full from the 2026-11-30 method-literature digest: Alisch et
+  al. 2026, *Reproducible Social Structure Emerges From Free-Form Interaction Among LLM Agents* (2611.31543; SS,
+  0 candidates), Yan et al. 2026, *Who Attributes a Mind to Whom? Mutual Theory of Mind in Simulated User-Assistant
+  Conversation* (2611.33327; MT, 0 candidates), Zheng et al. 2026, *Social Interaction Breaks Replicate Independence in
+  Controlled-Clone LLM Agents* (2611.29581; CI1–CI3), and Dai & Liu 2026, *Decision and Support Mechanisms under
+  Platform Information Overload: A Generative-Agent Experiment on College Application* (2611.34709; CA1–CA5). All four
+  were the digest's deep-review candidates; SS and MT yielded no new candidates because their transferable lessons are
+  already in the v2 spec. In `papers/SWEEP_READING_REPORTS_2026-11-30.md`; plain-language version in
+  `papers/SPEC_CANDIDATES_plain_language_2026-11-30.md`.
+  - **Scope note.** Eight candidates, all reporting/mechanism additions to the method layer (not a theory change in the
+    Bowen-corpus sense): CI1 (seed, not agent, is the unit of replication for ensemble stats), CI2 (intra-run
+    clustering/ICC diagnostic in the run log), CI3 (matched-processing-load control to separate "contact helps" from
+    "attention helps" in coach-effect tests), CA1 (relevance-weighted attention-budget cap on Event incorporation),
+    CA2 (exposure-driven anxiety floor independent of relevance), CA3 (targeted-advice vs. broadcast Event subtypes
+    with different default relevance priors), CA4 (informational vs. emotional support acting on different state
+    variables, including a delayed re-attention effect), CA5 (affirmation-of-flagged-risk logging rule). CI4 and CI5
+    were read but are already covered (M11.D.16, M3.D.4–D.5; M17.A.1/M17.D.4) and not written up as candidates.
+  - **Narrator-line items (do not enter the v2 spec).** None this week.
+  - **Owner questions.** None about Bowen theory — all eight are method/inference-validity or Event-taxonomy
+    mechanisms. CA3/CA4 need a decision on how deep the Event-taxonomy change goes (a new tag vs. a new mechanism with
+    retrieval machinery); CI3 needs a decision on what "matched processing volume without the tie" means in a
+    non-LLM rule engine before it can be written as a testable requirement.
+  *Done 2026-11-30:* reviewed for inclusion against revision 72; decomposed into T-304–T-311 in
+  `docs/todo/2026-11-30_paper_candidates.md` — eight items from eight candidates, none merged (each is a distinct
+  mechanism or reporting rule), none rejected on merit, two (CI3, CA4) carrying a scoping dependency before full
+  adoption. Nothing built; nothing enters the spec until the owner assigns it to a revision.

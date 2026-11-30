@@ -10,7 +10,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 ## Now (0)
 
 
-## Later (31)
+## Later (39)
 
 ### paper-method proposals (2026-11-23) (23)
 
@@ -37,6 +37,17 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-291 · 2026-11-23 · Ensemble records are append-only, and a superseded verdict … · [record](docs/todo/2026-11-23_paper_candidates.md)
 - T-292 · 2026-11-23 · A composite criterion's composition dimension may not read … · [record](docs/todo/2026-11-23_paper_candidates.md)
 - T-293 · 2026-11-23 · One guardrail readout per criterion, with a bound … · [record](docs/todo/2026-11-23_paper_candidates.md)
+
+### paper-method proposals (2026-11-30) (8)
+
+- T-304 · 2026-11-30 · Seed, not agent, is the unit of replication · [record](docs/todo/2026-11-30_paper_candidates.md)
+- T-305 · 2026-11-30 · Intra-run clustering diagnostic in the run log · [record](docs/todo/2026-11-30_paper_candidates.md)
+- T-306 · 2026-11-30 · Matched-processing-load control for external-agent contact tests · [record](docs/todo/2026-11-30_paper_candidates.md)
+- T-307 · 2026-11-30 · Relevance-weighted attention-budget cap on Event incorporation · [record](docs/todo/2026-11-30_paper_candidates.md)
+- T-308 · 2026-11-30 · Exposure-driven anxiety floor independent of relevance ("anxiety-as-tax") · [record](docs/todo/2026-11-30_paper_candidates.md)
+- T-309 · 2026-11-30 · Targeted-advice vs. broadcast Event subtypes with distinct relevance … · [record](docs/todo/2026-11-30_paper_candidates.md)
+- T-310 · 2026-11-30 · Informational vs. emotional support acting on different state … · [record](docs/todo/2026-11-30_paper_candidates.md)
+- T-311 · 2026-11-30 · Affirmation-of-flagged-risk logging rule · [record](docs/todo/2026-11-30_paper_candidates.md)
 
 ### research runs (Mac Mini1 probes and experiments) (5)
 

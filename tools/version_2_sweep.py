@@ -42,6 +42,7 @@ lists the criteria the ratio entered and those it did not, with each run length,
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import hashlib
 import inspect
 import json
@@ -54,6 +55,7 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
+CRITERIA_FILE = "config/bowen/criteria.md"  # a criterion's own seed count, capped in a sample's copy
 sys.path.insert(0, str(REPO))
 from tools.atomic_write import write_text_atomic  # noqa: E402
 
@@ -64,6 +66,7 @@ from tools.phase_d_mutation_record import engine_hash as phase_d_engine_hash  # 
 from tools.phase_d_record import VERDICT_NOTES, noted  # noqa: E402  (a known defect beside a verdict, review MR-3)
 from tools.record_cache import CHILD, ERRORED, Cache, engine_hash, exit_status, result_key, run_cached, timeout_for  # noqa: E402
 from tools.record_json import record_json  # noqa: E402
+from tools.seed_fraction import line_edit  # noqa: E402  (the one row edit, as the rerun's)
 from tools.detection_limit import near_limit, rerun_mutant  # noqa: E402  (revision 70, T-018; T-301 (3): one rerun's edits)
 from tools.sweep_config import SHARE_BOUND, Range, Ratio, central_values, load_config, not_run_keys  # noqa: E402
 
@@ -185,6 +188,17 @@ def _readouts(row: dict) -> list[dict]:
              "direction": r["direction"]} for r in row.get("readouts", ()) if not r.get("report_only")]
 
 
+def capped_seeds(mutant: Mutant, key: str, cap: int) -> Mutant:
+    """A sample runs at most ``cap`` (`detection_limit_seeds`) seeds (owner 2026-12-01, revision 73): a criterion that
+    fixes more (`M11.C.10`'s 600) has its row set to ``cap`` in the sample's copy, so its central verdict keeps its own
+    count and the engine hash does not move. A count at or below ``cap``, or none, adds no edit and keeps the key."""
+    own = own_seeds(key)
+    if own is None or own <= cap:
+        return mutant
+    edit = line_edit(REPO, CRITERIA_FILE, f"| {key.split('[', 1)[0]} | seeds | ", lambda _value: str(cap))
+    return dataclasses.replace(mutant, id=f"{mutant.id} at {cap} seeds", also=(*mutant.also, edit))
+
+
 def own_seeds(key: str) -> int | None:
     """The seed count a criterion fixes for itself in ``config/bowen/criteria.md`` (a variant key reads its base ID's
     section), or None when it fixes none. The runner reads it before the block and cap (`M17.A.1`)."""
@@ -212,7 +226,7 @@ def sweep_criterion(cache: Cache, key: str, ranges: list[Range], rules: dict, ce
     rows = []
     for index, sample in enumerate(draw(drawn, int(rules["sweep_samples"]), int(rules["sweep_seed"]), key)):
         sample, realised = with_ratio(sample, ratio, ticks) if ratio else (sample, None)
-        mutant = sample_mutant(key, index, sample, central)
+        mutant = capped_seeds(sample_mutant(key, index, sample, central), key, fixed)
         first = _result(cache, mutant, key, workers, engine, child)
         row = {"index": index, "values": {k: format_value(v) for k, v in sample.items()}, "outcome": first["outcome"],
                "seeds": first["seeds"], "readouts": _readouts(first), "rerun": False, "error": first.get("error", "")}

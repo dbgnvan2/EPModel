@@ -299,6 +299,33 @@ def test_m17a1_a_criterion_fixing_its_own_seeds_is_swept_while_no_sample_needs_a
         assert result["reruns"] == 0 and result["held"] == result["counted"] == result["samples"] == 8
 
 
+def test_m17e1_a_sample_runs_at_most_the_rerun_count_of_seeds():
+    """Owner 2026-12-01 (revision 73): a sweep sample of a criterion that fixes more seeds than `detection_limit_seeds`
+    (`M11.C.10`'s 600) runs at that count, by an edit of its row in the sample's copy of `criteria.md`; a count at or
+    below it (`M11.C.48`'s 200) and no count (`M11.C.16`) add no edit, so their cache keys stay. Mutation: no cap (the
+    600 row unedited), or a cap that also edits `M11.C.48`'s row."""
+    rules, ranges = tool.load_config()
+    cap = int(rules["detection_limit_seeds"])
+    seen = {}
+
+    def result(_cache, mutant, key, *_args):
+        seen.setdefault(key, []).append(mutant)
+        return _row(key, "PASS", 3.0, 0.3, cap)
+
+    with mock.patch.object(tool, "_result", side_effect=result):
+        for key in ("M11.C.10", "M11.C.10[family of origin]", "M11.C.48", "M11.C.16"):
+            central = {r.constant: "1" for r in ranges[key]}
+            tool.sweep_criterion(None, key, ranges[key], rules, central, workers=1, engine="e")
+
+    def seed_edits(key):
+        return {e for m in seen[key] for e in m.also if e[0] == "config/bowen/criteria.md"}
+
+    capped = ("config/bowen/criteria.md", "| M11.C.10 | seeds | 600 | [I] |", f"| M11.C.10 | seeds | {cap} | [I] |")
+    assert seed_edits("M11.C.10") == seed_edits("M11.C.10[family of origin]") == {capped}
+    assert all(len(seen[k]) == int(rules["sweep_samples"]) for k in seen)
+    assert seed_edits("M11.C.48") == seed_edits("M11.C.16") == set()
+
+
 def test_m17a1_own_seeds_reads_the_criterions_section():
     """`M11.C.48` fixes 200 seeds (100 until revision 43, T-163), and its Phase D variant reads the same section; a
     criterion with no count has none."""

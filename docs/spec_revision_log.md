@@ -6,6 +6,15 @@ The spec holds the current rules; this file holds how they got there. Until revi
 
 The sections `### Revision 34` to `### Revision 5` and the undated section are the spec's text as it stood, moved whole; a statement inside one of them (revision 34's, that revisions 13 to 33 are "not here") was true when written, before the bodies' narratives were moved under their own revisions. Those narratives are the bullets `- \`ID\`: sentence`, each the sentence as it stood in the body, under the revision it names, in sections titled "inline narratives moved from the bodies at revision 35" where no section existed.
 
+### Revision 73 — the sweep's seed cap, 2026-12-01 ⟦rev73 · owner 2026-12-01⟧
+
+The engine hash does not move: the change is in `tools/version_2_sweep.py`, which is not hashed.
+
+- **`M17.E.1`.** A sweep sample runs at most `detection_limit_seeds` (200) seeds. `M11.C.10` fixes 600, so each of
+  its 16 samples ran 600 seeds, three times the count the sweep gives any other sample; its samples now run at 200
+  by an edit of its `seeds` row in the sample's copy. Its gating verdict keeps 600 (the owner's decision of
+  2026-11-29). `M11.C.48`'s 200 is not changed, so its cached samples stay.
+
 ### Revision 72 — T-301, revision 71's minor items, 2026-11-28 ⟦rev72 · T-301⟧
 
 The engine hash moves from `ef5d457c3acc` (see `docs/STATUS.md` for the new one). Item (1) changes what a run computes

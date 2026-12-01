@@ -2183,6 +2183,8 @@ Version 2's stage 2 builds the constant sweep (`M17.E.1`) and the detection-limi
   seed cell prints both counts and the first verdict. Since revision 71 (T-297) the two mutation records do the same
   for each mutant's row, the rerun under the same mutant with the block and cap at 200 at any seed fraction. Since
   revision 72 (T-301) a seed fraction leaves a criterion's own seed count (`M11.C.10`'s 600, `M11.C.48`'s 200) as it is.
+  Since revision 73 (owner 2026-12-01) a sweep sample runs at most `detection_limit_seeds` seeds: `M11.C.10`'s samples
+  run at 200 in the sample's copy, while its gating verdict keeps 600.
 - **Per-seed readouts** (`M17.B` · C28, C29, C39, C40, C41; DL §7.10(f)). Each seed is classified — the arms
   agreed, one converted, one reversed; the trajectory settled, oscillated, or had not resolved — instead of
   averaging across seeds. A time-to-event report must not collapse a two-peaked distribution into one

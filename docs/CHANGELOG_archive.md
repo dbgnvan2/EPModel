@@ -7,6 +7,28 @@ were under; nothing in this file is reworded. Later entries are in `CHANGELOG.md
 
 ## [Unreleased] — 2026-10-11
 
+### T-202: the plan to build the social cues proposal (2026-11-07)
+
+- **Approved.** The owner approved the plan the same day through `AskUserQuestion`, D1–D6 each as recommended: the
+  deviation form for the cue reading; four criteria changed from the proposal; `SC-9` on a stressor-load proxy while
+  `life_energy` is not built; the emergence audit and sweep record tests strict xfail until the stage end; `SC-12`
+  not built, its parent-side mechanism opened as T-204; Mac Mini1 if it answers, else this Mac. Next: spec revision
+  55's draft.
+- **Spec revision 55's draft.** `docs/spec_revision_55_draft.md`: the requirement text for `SC-1` to `SC-11`, each
+  with grade, source and `M11.5` class; six new composite criteria, both arms with the cues on;
+  the starting `[I]` values; two questions (R55-Q1, R55-Q2). Every quotation checked against the extraction files.
+  Nothing applied. The owner approved it 2026-11-08, R55-Q1 and R55-Q2 as recommended.
+- **What.** `docs/plan_t202_social_cues.md`: T-202's step 1, the ledger search for
+  `SC-12` (the corpus supports the direction that a young child's dependency falls as it matures, `KS09.6` and `K14.5`,
+  with the cause on the parents' side; no magnitude; `KS09.8` runs against a small capacity to supply), each `SC`
+  criterion with its test and the mutant that must turn it red, the order of work, which steps move the engine hash,
+  and the regeneration's cost (about 4 h across both Macs, or 7–8 h on this Mac alone). Six decisions for the owner,
+  D1–D6. Found in the code: `life_energy` is not built (`SC-9`), and the emergence audit and sweep records are
+  keyed by the engine hash. Mac Mini1 timed out at the check.
+- **Documents.** The plan and the draft (new), `docs/SPEC_REVIEW_CHECKLIST.md`, `docs/REVIEWER_READING_LIST.md`, T-202's and
+  T-204's record, `TODO.md` and this file's index (regenerated). No rule, code, config or record changed; the engine hash
+  (`0b363cb3186c`) did not move.
+
 ### T-183 closed: the LLM-agent experiment's closing review (2026-11-07)
 
 - **The review.** `docs/version_3_llm_experiment_closing_review.md`: what was asked, what each live phase found (numbers

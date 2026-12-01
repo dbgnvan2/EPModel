@@ -77,6 +77,35 @@ Screened 2026-11-23 against the level criterion (design/build/testing of an ABM 
 
 ---
 
+## 2026-11-16 — 11 new papers
+
+Method note: sourced from the weekly "Agent Papers Digest" email (2026-11-16, three messages; the first lists all 11 papers). This entry was written 2026-11-30 from `SWEEP_READING_REPORTS_2026-11-16.md` and `_rerun_2026-11-16/RERUN_READING_REPORT_2026-11-16.md` §1, because the entry made on 2026-11-16 was never committed. Five PDFs were downloaded; the six papers not read have no PDF here, and their full titles and authors are not recorded in the repo.
+
+1. **Same Contacts, Different Rooms: Meeting Format Shapes LLM Group Influence Beyond Pairwise Contact Counts** — 2611.10641 — Zhexi Gu, Shusheng Cao, Runping Zhu — DYNAMICS.
+2. **Deterministic Narrative Gravity: Bridging Theory of Mind and Historical Simulation through ABM-LLM Architectures** — 2611.11212 — Alicia Colmenero-Fernández, Lidia Ortega Alvarado — METHOD.
+3. **GARP: Real-Time Generative Agents on Local Hardware in a Game Engine** — 2611.11064 — Piero Molino, Patrick John Chia, Federico Bianchi, Jonathan P. Chen, Paul Szerlip — ARCH.
+4. **More Than Just Style: Benchmarking Personality Influence in Large Language Models** (SPACE) — 2611.12392 — Yuhao Liu, Mengyu Wang, Xiao Chen, Lu Liu — TRAIT.
+5. **Imperfectly Imperfect: Evaluating Graded Cognitive Diversity in LLM Persona Simulations** — 2611.10508v2 — Sion Weatherhead, Ben Newell, Aaron Belbasis, Flora Salim — FIDELITY.
+6. Event-Affect Decoupling — 2611.15655 — not read.
+7. Can You Predict the Next Mind? — 2611.02988 — not read.
+8. Silicon Sampling Protocol — 2611.18436 — not read.
+9. Synthetic Population Fragility — 2611.12344 — not read.
+10. Differentiable ABM supply chains — 2611.10999 — not read.
+11. Regional traffic simulation — 2611.13947 — not read.
+
+### Deep-review candidates (individual/small-group ABM, for the EPModel spec)
+
+Screened 2026-11-16 against the level criterion. **Three candidates** and two surfaced adjacent papers, all five read in full (`SWEEP_READING_REPORTS_2026-11-16.md`, candidates MF1–MF5, NG1–NG5, GP1–GP5, SP1–SP5, GC1–GC4; plain-language companion `SPEC_CANDIDATES_plain_language_2026-11-16.md`). A one-session rerun and its comparison with the five-reader report are in `_rerun_2026-11-16/`.
+
+- **Same Contacts, Different Rooms** (2611.10641, MF) — candidate.
+- **Deterministic Narrative Gravity** (2611.11212, NG) — candidate.
+- **GARP** (2611.11064, GP) — candidate.
+- *Surfaced adjacent, read:* **SPACE** (2611.12392, SP), **Imperfectly Imperfect** (2611.10508, GC).
+- *Adjacent, not read:* Event-Affect Decoupling (2611.15655, single-agent memory retrieval), Can You Predict the Next Mind? (2611.02988, single-model forecasting benchmark).
+- Out on level grounds: Silicon Sampling Protocol (2611.18436, survey scale), Synthetic Population Fragility (2611.12344, population/mobility scale), Differentiable ABM supply chains (2611.10999, operations scale), Regional traffic simulation (2611.13947, population scale).
+
+---
+
 ## 2026-11-09 — 14 new papers
 
 Method note: sourced from the weekly "Agent Papers Digest" email (2026-11-09, the `agent-social-simulation-emotional-agents-papers` cron job — Theme A social simulation, Theme B emotional agents; arXiv submitted ≈ 2026-10-29 … 2026-11-06, ~1-week window since the 2026-11-02 digest). All fourteen PDFs arrived as attachments (ten in email 1/2, four in email 2/2); no download gaps. All versions are v1 (verified against the arXiv API `id_list`; the four 2026-11-06 submissions were confirmed v1 individually). Facet keys assigned during curation.

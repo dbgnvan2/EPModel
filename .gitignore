@@ -38,3 +38,13 @@ node_modules/
 *.bak-*
 .env.save*
 .env.old
+
+# Local scratch output from Claude sessions; never committed
+Claude outputs/
+
+# The 2026-11-23 digest's working files: their content is in SWEEP_READING_REPORTS_2026-11-23.md and
+# SPEC_CANDIDATES_plain_language_2026-11-23.md (T-270). Later digests commit their partials.
+papers/_partials_2026-11-23/
+
+# Full-text conversions of the papers: kept local for the same reason as the PDFs above
+papers/_rerun_*/txt/

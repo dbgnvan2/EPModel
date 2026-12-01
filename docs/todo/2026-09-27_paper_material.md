@@ -336,3 +336,22 @@ without `M11.F`'s framing) was entered in the spec text directly, marked ⟦prop
   `docs/todo/2026-11-30_paper_candidates.md` — eight items from eight candidates, none merged (each is a distinct
   mechanism or reporting rule), none rejected on merit, two (CI3, CA4) carrying a scoping dependency before full
   adoption. Nothing built; nothing enters the spec until the owner assigns it to a revision.
+
+- [ ] T-312 ⟨later⟩ **Method proposals from the 2026-11-16 batch.** Added 2026-11-16 by owner request; held for the next
+  revision. Written 2026-11-16 as T-247 but never committed; restored 2026-11-30 from a local stash under a new ID
+  (T-247 was reused for another item). Five papers read in full from the 2026-11-16 digest (11 catalogued): Gu et al. 2026, *Same Contacts, Different
+  Rooms* (2611.10641; MF1–MF5), Colmenero-Fernández & Ortega Alvarado 2026, *Deterministic Narrative Gravity* (2611.11212;
+  NG1–NG3, plus narrator-only NG4, NG5), Molino et al. 2026, *GARP* (2611.11064; GP1–GP4, plus narrator-only GP5), Liu et
+  al. 2026, *SPACE — More Than Just Style* (2611.12392; SP1–SP5) and Weatherhead et al. 2026, *Imperfectly Imperfect*
+  (2611.10508; GC1–GC4). Reports in `papers/SWEEP_READING_REPORTS_2026-11-16.md`; plain language in
+  `papers/SPEC_CANDIDATES_plain_language_2026-11-16.md`.
+  - **Scope note.** Four candidates are *mechanism* proposals that need an owner theory decision before adoption: MF1 (an
+    assembly is a state object, not derivable from tie contact counts), MF2 (co-present influence is sublinear in count and
+    directed at the room's prevailing position), NG2 (`novelty` as a third appraisal channel behind a gate) and MF4/MF5's
+    reference-position rule. The rest are inference-validity, reporting, estimator and reproducibility items (MF3, NG1,
+    NG3, GP1–GP4, SP1–SP5, GC1–GC4). MF4 also conflicts with `M0.4`'s two-arm rule / `M11.4`'s exception list and needs a
+    reconciliation, not just an addition.
+  - **Narrator-line items (do not enter the v2 spec).** NG4, NG5, GP5.
+  - **Owner questions.** (1) Accept MF1/MF2 as engine state — i.e. does a gathering become a first-class object? (2) Does
+    NG2's novelty channel belong in v2 or only in the exploratory LLM line? (3) How to reconcile MF4's three-arm ordering
+    with the existing two-arm rule.

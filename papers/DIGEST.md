@@ -79,19 +79,19 @@ Screened 2026-11-23 against the level criterion (design/build/testing of an ABM 
 
 ## 2026-11-16 — 11 new papers
 
-Method note: sourced from the weekly "Agent Papers Digest" email (2026-11-16, three messages; the first lists all 11 papers). This entry was written 2026-11-30 from `SWEEP_READING_REPORTS_2026-11-16.md` and `_rerun_2026-11-16/RERUN_READING_REPORT_2026-11-16.md` §1, because the entry made on 2026-11-16 was never committed. Five PDFs were downloaded; the six papers not read have no PDF here, and their full titles and authors are not recorded in the repo.
+Method note: sourced from the weekly "Agent Papers Digest" email (2026-11-16, three messages; the first lists all 11 papers). This entry was written 2026-11-30 from `SWEEP_READING_REPORTS_2026-11-16.md` and `_rerun_2026-11-16/RERUN_READING_REPORT_2026-11-16.md` §1, because the entry made on 2026-11-16 was never committed. Five PDFs were downloaded; the six papers not read have no PDF here. Their full titles, authors and one-line summaries (items 6–11) were restored on 2026-11-30 from the uncommitted 2026-11-16 entry, kept in a local stash. That entry also recorded: arXiv submission window 2026-11-02 to 2026-11-13; all v1 except 2611.10508 (v2); 2611.10999, 2611.13947 and 2611.12344 screened out on level grounds and not downloaded.
 
 1. **Same Contacts, Different Rooms: Meeting Format Shapes LLM Group Influence Beyond Pairwise Contact Counts** — 2611.10641 — Zhexi Gu, Shusheng Cao, Runping Zhu — DYNAMICS.
 2. **Deterministic Narrative Gravity: Bridging Theory of Mind and Historical Simulation through ABM-LLM Architectures** — 2611.11212 — Alicia Colmenero-Fernández, Lidia Ortega Alvarado — METHOD.
 3. **GARP: Real-Time Generative Agents on Local Hardware in a Game Engine** — 2611.11064 — Piero Molino, Patrick John Chia, Federico Bianchi, Jonathan P. Chen, Paul Szerlip — ARCH.
 4. **More Than Just Style: Benchmarking Personality Influence in Large Language Models** (SPACE) — 2611.12392 — Yuhao Liu, Mengyu Wang, Xiao Chen, Lu Liu — TRAIT.
 5. **Imperfectly Imperfect: Evaluating Graded Cognitive Diversity in LLM Persona Simulations** — 2611.10508v2 — Sion Weatherhead, Ben Newell, Aaron Belbasis, Flora Salim — FIDELITY.
-6. Event-Affect Decoupling — 2611.15655 — not read.
-7. Can You Predict the Next Mind? — 2611.02988 — not read.
-8. Silicon Sampling Protocol — 2611.18436 — not read.
-9. Synthetic Population Fragility — 2611.12344 — not read.
-10. Differentiable ABM supply chains — 2611.10999 — not read.
-11. Regional traffic simulation — 2611.13947 — not read.
+6. **Can Agents Relive Past Experiences? Diagnosing Event-Affect Decoupling in Affective-Episodic Retrospection** — 2611.15655 — Tingna Xie, Ming Wang, Shi Feng, Yongkang Liu — TRAIT. Names Event-Affect Decoupling — right emotion bound to the wrong episode — for memory-augmented agents; proposes EM-TRACE (retrieve, recover affect, realise). Not read.
+7. **Can You Predict the Next Mind? Toward Multi-Turn Multi-Party Mental World Modeling** — 2611.02988 — Jiahao Huang, Zheng Lian — TRAIT. M3WME-Bench: forecast a target's future mental states over multi-turn multi-party interaction; all four model paradigms fail to anticipate forward mental states. Not read.
+8. **Efficiency Gains in Social Science Research: A Prospective Silicon Sampling Protocol for Pre-Treatment and Code Optimization** — 2611.18436 — Noaïm Astitou, Etienne Aucouturier — FIDELITY. Silicon-sampling protocol applied *before* real fieldwork — 85-90% of downstream code reusable, but synthetic populations flatten specialised professional practice. Not read.
+9. **The Fragility Of Synthetic Populations Over Time: An Evaluation Of Forecasting Strategies For Agent-Based Models** — 2611.12344 — Vianey Darsel, Etienne Côme, Jeppe Rich, Francisco Camara Pereira, Latifa Oukhellou — METHOD. How long synthetic populations stay valid: multi-year mobility data, 3 generation methods x 4 forecasting strategies; relevance decays and no practical remedy fully compensates. Not read.
+10. **Differentiable Agent-Based Modeling for Multi-Echelon Supply Chains: Gradient-Based Optimization of Heterogeneous Policies at Scale** — 2611.10999 — Bulent Soykan, Murtadha Alsayegh, Sean Mondesire, Ghaith Rabadi — METHOD. Differentiable ABM for multi-echelon supply chains: gradient optimisation of 10,000 heterogeneous agent policies at once. Not read.
+11. **Data-driven regional traffic simulation from heterogeneous mobility sources** — 2611.13947 — Federico Bellisardi, Chiara Mizzi, Alessandro Fabbri, Davide Micheli, Aldo Vannelli, Armando Bazzani — ARCH. Regional daily-traffic ABM from phones + road sensors + GPS; reports what each input source contributes to accuracy. Not read.
 
 ### Deep-review candidates (individual/small-group ABM, for the EPModel spec)
 

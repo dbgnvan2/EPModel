@@ -164,9 +164,8 @@ defect, not a lag.
   State the cost (wall time, tokens) before proposing another loop.
 - **The run mix after an engine batch** (owner rule, accepted 2026-11-26; `docs/review/2026-11-26_short_rerun_test.md`): D2 and the Phase D
   mutation record rerun at `--seed-fraction 0.2`, every other record in full, without the emergence audit. Mac Mini1
-  first, the MacBook Pro second (6 workers), this Mac only as overflow (at most 4 workers 00:00–07:30, 2 otherwise). From 22:00 to 07:00 (this Mac's clock) Mini1
-  and the MacBook may each run up to 10 workers at nice 19 (owner rule,
-  2026-11-26); outside it Mini1 takes at most 8 and the MacBook 6. A 10-worker step still running at 07:00 is stopped
+  first, the MacBook Pro second (6 workers), this Mac only as overflow (at most 4 workers 00:00–07:30, 2 otherwise). From 18:00 (Mini1) or 20:00 (the MacBook) to 07:00, this Mac's clock,
+  each may run up to 10 workers at nice 19 (owner rule 2026-11-26, hours moved 2026-12-01); outside it Mini1 takes at most 8 and the MacBook 6. A 10-worker step still running at 07:00 is stopped
   and resumed from its cache at the day limit (D1 ran to 07:40 at 10 workers on 2026-11-27).
   Full seeds and the audit at a milestone or before a report quotes a number.
 - **The full constant sweep runs only at a stage's end** (owner, 2026-10-23; plan §2.10, D17), before its milestone

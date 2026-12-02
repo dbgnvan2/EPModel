@@ -215,8 +215,10 @@ def refusal_text(sample: int, seeds: int, own: int) -> str:
 
 
 def sweep_criterion(cache: Cache, key: str, ranges: list[Range], rules: dict, central: dict[str, str],
-                    workers: int | None, engine: str, child: str = CHILD, ratio: Ratio | None = None) -> dict:
-    """One criterion's samples and fraction. With ``ratio`` (an entered criterion, D26), each sample also draws the
+                    workers: int | None, engine: str, child: str = CHILD, ratio: Ratio | None = None,
+                    samples: frozenset[int] | None = None) -> dict:
+    """One criterion's samples and fraction. With ``samples``, only those sample numbers run (one machine's share of
+    a criterion, owner 2026-12-01); every sample is still drawn, so each keeps its values and cache key. With ``ratio`` (an entered criterion, D26), each sample also draws the
     ratio and its denominator and derives the numerator (``with_ratio``), and the result is split at its central
     value. A criterion refused at a rerun its own seed count cannot give (`M17.A.1`) has no fraction: its result is
     the refusal (``refused``) and the samples that ran, the refusing one last."""
@@ -225,6 +227,8 @@ def sweep_criterion(cache: Cache, key: str, ranges: list[Range], rules: dict, ce
     ticks = int(central[ratio.period]) if ratio else 0
     rows = []
     for index, sample in enumerate(draw(drawn, int(rules["sweep_samples"]), int(rules["sweep_seed"]), key)):
+        if samples is not None and index not in samples:
+            continue
         sample, realised = with_ratio(sample, ratio, ticks) if ratio else (sample, None)
         mutant = capped_seeds(sample_mutant(key, index, sample, central), key, fixed)
         first = _result(cache, mutant, key, workers, engine, child)
@@ -516,12 +520,15 @@ def _not_run(cache: Cache, ranges: dict[str, list[Range]]) -> dict[str, str]:
     return listed
 
 
-def sweep(cache: Cache, workers: int | None = None, only: list[str] | None = None) -> list[dict]:
+def sweep(cache: Cache, workers: int | None = None, only: list[str] | None = None,
+          samples: frozenset[int] | None = None) -> list[dict]:
     """Each criterion's result, in the config's order; with ``only``, those criteria alone (a share of a run split
     across machines, docs/two_mac_sweep.md). With ``workers``, missing results are run first; without, a missing
     result raises ``KeyError``. Without ``only``, a key listed as declared, not run is shown as that and nothing of it
     runs; ``only`` runs such a key like any other (that is how it comes to be run)."""
     rules, ranges, ratios = _checked(only)
+    if samples is not None and not samples <= set(range(int(rules["sweep_samples"]))):
+        raise SystemExit(f"--samples {sorted(samples)}: a sample number is 0 to {int(rules['sweep_samples']) - 1}")
     central, centrals, engine, phase_d_engine = central_values(), central_verdicts(), engine_hash(), phase_d_engine_hash()
     not_run = {} if only else _not_run(cache, ranges)
     code = code_hash() if ratios else ""
@@ -537,9 +544,9 @@ def sweep(cache: Cache, workers: int | None = None, only: list[str] | None = Non
             result = {"criterion": key, "not_run": not_run[key], "constants": _constants(declared), "rows": []}
         elif phase_d:
             result = sweep_criterion(cache, key, declared, rules, central, workers, phase_d_engine, PHASE_D_CHILD.name,
-                                     ratio)
+                                     ratio, samples)
         else:
-            result = sweep_criterion(cache, key, declared, rules, central, workers, engine, ratio=ratio)
+            result = sweep_criterion(cache, key, declared, rules, central, workers, engine, ratio=ratio, samples=samples)
         if scope:
             result["ratio_scope"] = scope
         results.append(result)
@@ -597,6 +604,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--recompute", action="store_true",
                         help="with --criteria: drop those criteria's cached results first and run them again, so a "
                              "merge compares two machines' results for the same runs (docs/two_mac_sweep.md)")
+    parser.add_argument("--samples", nargs="+", type=int, metavar="N",
+                        help="with --criteria: run only these sample numbers of each, so two machines can share one "
+                             "criterion (docs/two_mac_sweep.md)")
     parser.add_argument("--render-only", action="store_true",
                         help="run nothing: render the record from the cache, or stop if a result is missing")
     args = parser.parse_args(argv)
@@ -604,6 +614,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--criteria runs a share and writes no record; --render-only runs nothing")
     if args.recompute and not args.criteria:
         parser.error("--recompute reruns the criteria named by --criteria, and needs them")
+    if args.samples and not args.criteria:
+        parser.error("--samples picks samples of the criteria named by --criteria, and needs them")
     cache = Cache(CACHE_NAME)
     if not args.render_only:
         check_numpy(cache, np.__version__, sweep_numpy_pin())
@@ -616,7 +628,7 @@ def main(argv: list[str] | None = None) -> int:
                 del cache.entries[k]
             print(f"dropped {len(dropped)} cached result(s) of {', '.join(args.criteria)} to run them again")
         try:
-            results = sweep(cache, args.workers, args.criteria)
+            results = sweep(cache, args.workers, args.criteria, frozenset(args.samples) if args.samples else None)
         finally:
             # A result whose rerun failed, or that an interrupt or error stopped before it ran again, is not lost: the
             # earlier one is put back and counted, and the file is written whatever stopped the run (review MR-25).

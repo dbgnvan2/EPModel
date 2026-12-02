@@ -10,7 +10,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 ## Now (0)
 
 
-## Later (40)
+## Later (41)
 
 ### paper-method proposals (2026-11-23) (23)
 
@@ -61,8 +61,9 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 
 - T-245 · 2026-11-14 · `M1.A.4c`: the estimator's sensitivity sweep (2026-11-14) · [record](docs/todo/2026-08-22_blocking_the_next_phase.md)
 
-### No batch yet (3)
+### No batch yet (4)
 
 - T-298 · 2026-11-25 · `M11.C.52`'s carriers and perceived-cue report (2026-11-25) · [record](docs/todo/2026-11-25_revision_70_t295_e2.md)
 - T-302 · 2026-11-28 · Revision 72's minor review items (2026-11-28) · [record](docs/todo/2026-11-25_revision_70_t295_e2.md)
 - T-312 · 2026-11-16 · Method proposals from the 2026-11-16 batch · [record](docs/todo/2026-09-27_paper_material.md)
+- T-313 · 2026-12-02 · Copy without the old file dates · [record](docs/todo/2026-12-02_sweep_temp_copies.md)

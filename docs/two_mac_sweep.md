@@ -98,6 +98,12 @@ Mac by its workers (this Mac at 6 under `nice -n 19`, Mac Mini1 at 8 under `nice
 II's seven were split by count, four and three, the longest in the smaller share. A key with spaces or brackets, such as
 `M11.C.7[joint over sided]`, is quoted on the command line.
 
+One criterion can be split too (owner, 2026-12-01): `--samples N ...` with `--criteria` runs only those sample numbers
+(0 to `sweep_samples` − 1). Each sample keeps its values and cache key, so the two shares merge as usual. Use it when
+one criterion is most of the work, as `M11.C.10[family of origin]` was at revision 73 (about 6.5 h a sample at 10
+workers). Start long runs with `TMPDIR=$HOME/sweep_tmp`: macOS deletes old-dated files in the default temp folder
+about 03:35 each night, and the sample copies keep the repository's old file dates (two samples failed so, 2026-12-02).
+
 ## Run both shares
 
 Start Mac Mini1's share first:

@@ -326,6 +326,27 @@ def test_m17e1_a_sample_runs_at_most_the_rerun_count_of_seeds():
     assert seed_edits("M11.C.48") == seed_edits("M11.C.16") == set()
 
 
+def test_m17e1_a_share_of_samples_runs_those_samples_unchanged():
+    """Owner 2026-12-01: `--samples` runs only the named sample numbers of a criterion, each with the same mutant (so
+    the same cache key) as in a whole run, so two machines' shares merge into one criterion. Mutation: the filter
+    ignored, or the kept samples renumbered."""
+    rules, ranges = tool.load_config()
+    key = "M11.C.10[family of origin]"
+    central = {r.constant: "1" for r in ranges[key]}
+    runs = []
+
+    def result(_cache, mutant, *_args):
+        runs[-1].append(mutant)
+        return _row(key, "PASS", 3.0, 0.3, 200)
+
+    with mock.patch.object(tool, "_result", side_effect=result):
+        for share in (None, frozenset({5, 7})):
+            runs.append([])
+            tool.sweep_criterion(None, key, ranges[key], rules, central, workers=1, engine="e", samples=share)
+    whole, share = runs
+    assert share == [whole[5], whole[7]]
+
+
 def test_m17a1_own_seeds_reads_the_criterions_section():
     """`M11.C.48` fixes 200 seeds (100 until revision 43, T-163), and its Phase D variant reads the same section; a
     criterion with no count has none."""

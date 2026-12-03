@@ -22,8 +22,8 @@ counted here and left out of the denominator, never dropped.
 full sweeps: one sample is an eighth of a fraction, so no band is drawn round it and no *narrow* mark is read,
 which needs at least 32 samples (D14).
 
-engine_hash: 95368d6ddf18d2f0e1e406ff9b18fd5176050167f44e7e7fca948111c9a4a2bd
-phase_d_engine_hash: 75fd45e9778a89e925ccdb59541185e4f5f824d2045c64014c77ba72188f9b74
+engine_hash: 265af31de9ec8e77e3598c72c33af4f3eb42cc014e44a9f3828fabefbf40aef3
+phase_d_engine_hash: 96f3316da0507ec5d6c975168d032cd3f8684b7e3ad7978f05917301a5b45507
 
 A Phase C criterion is run by `tools/mutant_runner.py` and its results cached under `engine_hash`; a Phase D
 criterion by `tools/phase_d_mutant_child.py` under `phase_d_engine_hash`, which adds that child and the source of
@@ -32,48 +32,49 @@ cache.
 
 | Criterion | Class | Central verdict | Constants swept (low–high) | Held | Held below `tie_wear_to_transfer_ratio` 0.0192 (per week ÷ per contact) | Held at or above it | Undetermined | Reruns at fixed count | Errored |
 |---|---|---|---|---|---|---|---|---|---|
-| `M11.C.16` | composite | PASS | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 8 of 8 | 6 of 6 | 2 of 2 | 0 | 0 | 0 |
+| `M11.C.16` | composite | PASS | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 8 of 8 | 6 of 6 | 2 of 2 | 0 | 1 | 0 |
 | `M11.C.42` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `triangle_transfer_rate` 0.15–0.6; `outsider_positional_gain` 0.25–1; `triangle_activity_window` 2–8 | 0 of 8 | — | — | 0 | 8 | 0 |
 | `M11.C.5` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `debit_gain` 0.15–0.6; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 5 | 0 of 3 | 0 | 8 | 0 |
-| `M11.C.27[stable,add_third]` | composite | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2 | 2 of 8 | — | — | 0 | 3 | 0 |
-| `M11.C.27[stable,remove_one]` | composite | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2 | 3 of 8 | — | — | 0 | 3 | 0 |
-| `M11.C.27[unstable,add_third]` | composite | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2 | 6 of 8 | — | — | 0 | 5 | 0 |
-| `M11.C.27[unstable,remove_one]` | composite | PASS | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2 | 6 of 8 | — | — | 0 | 3 | 0 |
+| `M11.C.27[stable,add_third]` | composite | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2 | 2 of 8 | — | — | 0 | 2 | 0 |
+| `M11.C.27[stable,remove_one]` | composite | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2 | 2 of 8 | — | — | 0 | 3 | 0 |
+| `M11.C.27[unstable,add_third]` | composite | PASS | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2 | 6 of 8 | — | — | 0 | 1 | 0 |
+| `M11.C.27[unstable,remove_one]` | composite | PASS | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2 | 8 of 8 | — | — | 0 | 1 | 0 |
 | `M11.C.29` | mixed | FAIL | `exchange_budget_reduction` 1–4; `symptom_threshold_gain` 0.75–3; `symptom_rearm_fraction` 0.25–1; `symptom_leak_rate` 0.05–0.2; `defence_threshold` 7.5–30; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 7 | 0 of 1 | 0 | 8 | 0 |
 | `M11.C.41[light: lower level]` | mixed | PASS | `appraisal_gain` 1.5–6; `contact_band_max` 0.1–0.4; `self_channel_exponent` 1–4; `capacity_level_per_layer` 10–40; `anxiety_band_low` 2.5–10; `anxiety_band_high` 10–30; `acute_decay_rate` 0.1–0.4; `response_up_gain` 0.25–1; `response_down_gain` 0.25–1; `stress_floor_below_basic` 7.5–30; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 8 of 8 | 3 of 3 | 5 of 5 | 0 | 0 | 0 |
 | `M11.C.41[heavy: lower level]` | mixed | PASS | `appraisal_gain` 1.5–6; `contact_band_max` 0.1–0.4; `self_channel_exponent` 1–4; `capacity_level_per_layer` 10–40; `anxiety_band_low` 2.5–10; `anxiety_band_high` 10–30; `acute_decay_rate` 0.1–0.4; `response_up_gain` 0.25–1; `response_down_gain` 0.25–1; `stress_floor_below_basic` 7.5–30; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 8 of 8 | 4 of 4 | 4 of 4 | 0 | 0 | 0 |
-| `M11.C.41[higher level: heavier stress]` | mixed | FAIL | `appraisal_gain` 1.5–6; `contact_band_max` 0.1–0.4; `self_channel_exponent` 1–4; `capacity_level_per_layer` 10–40; `anxiety_band_low` 2.5–10; `anxiety_band_high` 10–30; `acute_decay_rate` 0.1–0.4; `response_up_gain` 0.25–1; `response_down_gain` 0.25–1; `stress_floor_below_basic` 7.5–30; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 6 | 0 of 2 | 0 | 8 | 0 |
+| `M11.C.41[higher level: heavier stress]` | mixed | FAIL | `appraisal_gain` 1.5–6; `contact_band_max` 0.1–0.4; `self_channel_exponent` 1–4; `capacity_level_per_layer` 10–40; `anxiety_band_low` 2.5–10; `anxiety_band_high` 10–30; `acute_decay_rate` 0.1–0.4; `response_up_gain` 0.25–1; `response_down_gain` 0.25–1; `stress_floor_below_basic` 7.5–30; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 1 of 8 | 1 of 6 | 0 of 2 | 0 | 8 | 0 |
 | `M11.C.41[lower level: heavier stress]` | mixed | FAIL | `appraisal_gain` 1.5–6; `contact_band_max` 0.1–0.4; `self_channel_exponent` 1–4; `capacity_level_per_layer` 10–40; `anxiety_band_low` 2.5–10; `anxiety_band_high` 10–30; `acute_decay_rate` 0.1–0.4; `response_up_gain` 0.25–1; `response_down_gain` 0.25–1; `stress_floor_below_basic` 7.5–30; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 3 | 0 of 5 | 0 | 8 | 0 |
-| `M11.C.44` | composite | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 1 of 8 | 1 of 4 | 0 of 4 | 0 | 8 | 0 |
+| `M11.C.44` | composite | PASS | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 4 of 8 | 3 of 4 | 1 of 4 | 0 | 7 | 0 |
 | `M11.C.45` | composite | FAIL | `triangle_transfer_rate` 0.15–0.6; `outsider_positional_gain` 0.25–1; `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 5 | 0 of 3 | 0 | 8 | 0 |
-| `M11.C.2` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `perceived_weakness_gain` 0.005–0.02; `focus_steer_gain` 0.5–2; `focus_reinforce_gain` 0.5–2; `focus_compound_gain` 5–20; `investment_leak_rate` 0.05–0.2; `witness_weight` 0.25–1; `symptom_leak_rate` 0.05–0.2; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 3 of 8 | 2 of 4 | 1 of 4 | 0 | 8 | 0 |
-| `M11.C.7[joint over one spouse]` | mixed | PASS | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `nodal_spike_intensity` 0.5–2; `landing_rate` 0.075–0.3; `perspective_gain` 0.05–0.2; `binder_failure_fraction` 0.4–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 3 of 8 | 1 of 4 | 2 of 4 | 0 | 8 | 0 |
-| `M11.C.7[joint over sided]` | mixed | PASS | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `nodal_spike_intensity` 0.5–2; `landing_rate` 0.075–0.3; `perspective_gain` 0.05–0.2; `binder_failure_fraction` 0.4–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 8 of 8 | 6 of 6 | 2 of 2 | 0 | 5 | 0 |
-| `M11.C.7[one spouse over sided]` | mixed | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `nodal_spike_intensity` 0.5–2; `landing_rate` 0.075–0.3; `perspective_gain` 0.05–0.2; `binder_failure_fraction` 0.4–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 6 of 8 | 3 of 3 | 3 of 5 | 0 | 6 | 0 |
-| `M11.C.11` | mixed | PASS | `lock_in_gain` 0.1–0.4; `lock_in_turn` 1.5–6; `symptom_threshold_gain` 0.75–3; `symptom_rearm_fraction` 0.25–1; `symptom_leak_rate` 0.05–0.2; `standing_load_gain` 0.1–0.4; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `acute_decay_rate` 0.1–0.4; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 7 of 8 | 4 of 5 | 3 of 3 | 0 | 1 | 0 |
-| `M11.C.12` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `lock_in_gain` 0.1–0.4; `acute_decay_rate` 0.1–0.4; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 6 | 0 of 2 | 0 | 8 | 0 |
-| `M11.C.17` | composite | FAIL | `landing_rate` 0.075–0.3; `perspective_gain` 0.05–0.2; `binder_failure_fraction` 0.4–1; `self_practice_gain` 0.0005–0.002; `practice_window` 2–8; `system_adjust_gain` 0.5–2; `estimator_sd_weight` 0.5–2; `estimator_rate` 0.25–1; `perspective_channel_gain` 0.25–1; `perspective_steer_gain` 0.25–1; `nodal_spike_intensity` 0.5–2; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 3 of 8 | 0 of 2 | 3 of 6 | 0 | 8 | 0 |
+| `M11.C.2` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `perceived_weakness_gain` 0.005–0.02; `focus_steer_gain` 0.5–2; `focus_reinforce_gain` 0.5–2; `focus_compound_gain` 5–20; `investment_leak_rate` 0.05–0.2; `witness_weight` 0.25–1; `symptom_leak_rate` 0.05–0.2; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 4 | 0 of 4 | 0 | 8 | 0 |
+| `M11.C.7[joint over one spouse]` | mixed | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `nodal_spike_intensity` 0.5–2; `landing_rate` 0.075–0.3; `perspective_gain` 0.05–0.2; `binder_failure_fraction` 0.4–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 1 of 8 | 1 of 4 | 0 of 4 | 0 | 8 | 0 |
+| `M11.C.7[joint over sided]` | mixed | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `nodal_spike_intensity` 0.5–2; `landing_rate` 0.075–0.3; `perspective_gain` 0.05–0.2; `binder_failure_fraction` 0.4–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 4 of 8 | 4 of 6 | 0 of 2 | 0 | 8 | 0 |
+| `M11.C.7[one spouse over sided]` | mixed | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `contact_band_max` 0.1–0.4; `anxiety_togetherness_gain` 0.25–1; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `nodal_spike_intensity` 0.5–2; `landing_rate` 0.075–0.3; `perspective_gain` 0.05–0.2; `binder_failure_fraction` 0.4–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 5 of 8 | 2 of 3 | 3 of 5 | 0 | 7 | 0 |
+| `M11.C.11` | mixed | PASS | `lock_in_gain` 0.1–0.4; `lock_in_turn` 1.5–6; `symptom_threshold_gain` 0.75–3; `symptom_rearm_fraction` 0.25–1; `symptom_leak_rate` 0.05–0.2; `standing_load_gain` 0.1–0.4; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `acute_decay_rate` 0.1–0.4; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 7 of 8 | 4 of 5 | 3 of 3 | 0 | 3 | 0 |
+| `M11.C.12` | composite | PASS | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `lock_in_gain` 0.1–0.4; `acute_decay_rate` 0.1–0.4; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 6 of 8 | 5 of 6 | 1 of 2 | 0 | 8 | 0 |
+| `M11.C.17` | composite | PASS | `landing_rate` 0.075–0.3; `perspective_gain` 0.05–0.2; `binder_failure_fraction` 0.4–1; `self_practice_gain` 0.0005–0.002; `practice_window` 2–8; `system_adjust_gain` 0.5–2; `estimator_sd_weight` 0.5–2; `estimator_rate` 0.25–1; `perspective_channel_gain` 0.25–1; `perspective_steer_gain` 0.25–1; `nodal_spike_intensity` 0.5–2; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 7 of 8 | 1 of 2 | 6 of 6 | 0 | 8 | 0 |
 | `M11.C.21` | composite | FAIL | `pseudo_self_transfer_gain` 1–4; `pseudo_self_relaxation_rate` 0.025–0.1; `exchange_window` 4–16; `response_up_gain` 0.25–1; `response_down_gain` 0.25–1; `response_relaxation_rate` 0.01–0.04; `stress_floor_below_basic` 7.5–30; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 4 | 0 of 4 | 0 | 8 | 0 |
-| `M11.C.22` | mixed | PASS | `lock_in_gain` 0.1–0.4; `standing_load_gain` 0.1–0.4; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `acute_decay_rate` 0.1–0.4; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 8 of 8 | 5 of 5 | 3 of 3 | 0 | 5 | 0 |
-| `M11.C.23` | composite | FAIL | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `investment_leak_rate` 0.05–0.2; `symptom_threshold_gain` 0.75–3; `symptom_rearm_fraction` 0.25–1; `symptom_leak_rate` 0.05–0.2; `acute_decay_rate` 0.1–0.4 | 0 of 8 | — | — | 0 | 2 | 0 |
-| `M11.C.34` | mixed | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `self_channel_exponent` 1–4; `capacity_level_per_layer` 10–40; `symptom_event_intensity` 50–200 | 0 of 8 | — | — | 0 | 8 | 0 |
-| `M11.C.39` | composite | PASS | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `witnessed_cutoff_gain` 0.025–0.1; `witness_window` 7–26; `distance_binding_rate` 0.15–0.6; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 8 of 8 | 1 of 1 | 7 of 7 | 0 | 1 | 0 |
-| `M11.C.43` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `calm_transfer_rate` 0.025–0.1; `acute_decay_rate` 0.1–0.4 | 0 of 8 | — | — | 0 | 8 | 0 |
-| `M11.C.2[twelve-person family]` | composite | PASS | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `perceived_weakness_gain` 0.005–0.02; `focus_steer_gain` 0.5–2; `focus_reinforce_gain` 0.5–2; `focus_compound_gain` 5–20; `investment_leak_rate` 0.05–0.2; `witness_weight` 0.25–1; `symptom_leak_rate` 0.05–0.2; `birth_focus_gain` 0.05–0.2; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 3 of 8 | 2 of 4 | 1 of 4 | 0 | 7 | 0 |
-| `M11.C.6` | composite | FAIL | `development_rate` 0.05–0.2; `development_band` 0.01–0.04; `development_band_projection` 0.05–0.2; `development_band_support` 0.04–0.1; `estimator_sd_weight` 0.5–2; `estimator_rate` 0.25–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 2 of 8 | 2 of 5 | 0 of 3 | 0 | 8 | 0 |
-| `M11.C.10` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `witnessed_cutoff_gain` 0.025–0.1; `witness_window` 7–26; `reactive_cutoff_gain` 0.05–0.2; `origin_cutoff_anxiety_gain` 5–20; `origin_fusion_gain` 0.25–1; `rejection_cutoff_gain` 0.25–1; `rejection_refusal_gain` 0.05–0.2; `rejection_relief` 0.125–0.5; `rejection_refusal_threshold` 0.15–0.6; `rejection_fade` 0.025–0.1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 3 of 8 | 1 of 6 | 2 of 2 | 0 | 0 | 0 |
-| `M11.C.10[family of origin]` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `witnessed_cutoff_gain` 0.025–0.1; `witness_window` 7–26; `reactive_cutoff_gain` 0.05–0.2; `origin_cutoff_anxiety_gain` 5–20; `origin_fusion_gain` 0.25–1; `rejection_cutoff_gain` 0.25–1; `rejection_refusal_gain` 0.05–0.2; `rejection_relief` 0.125–0.5; `rejection_refusal_threshold` 0.15–0.6; `rejection_fade` 0.025–0.1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 7 of 8 | 5 of 6 | 2 of 2 | 0 | 0 | 0 |
-| `M11.C.15` | composite | PASS | `lock_in_gain` 0.1–0.4; `acute_decay_rate` 0.1–0.4; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 5 of 8 | 3 of 3 | 2 of 5 | 0 | 3 | 0 |
-| `M11.C.48` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `cutoff_stock_cap` 791.5–3166; `cutoff_threat_weight` 0.00156–0.00624; `cutoff_decay_weeks` 130–520; `cutoff_floor_share` 0.05–0.2; `positive_bridge_dissipation` 0.4–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 4 of 8 | 1 of 3 | 3 of 5 | 0 | 0 | 0 |
-| `M11.C.48[phase_d]` | composite | PASS | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `cutoff_stock_cap` 791.5–3166; `cutoff_threat_weight` 0.00156–0.00624; `cutoff_decay_weeks` 130–520; `cutoff_floor_share` 0.05–0.2; `positive_bridge_dissipation` 0.4–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 6 of 8 | 4 of 4 | 2 of 4 | 0 | 0 | 0 |
-| `M11.C.52` | composite | PASS | `reappraisal_window` 2–8; `cue_leak_gain` 0.3–1.2; `cue_leak_expectations_share` 0.25–1; `cue_leak_distress_share` 0.25–1; `cue_tone_share` 0.5–1; `cue_face_share` 0.5–1; `cue_posture_share` 0.25–1 | 6 of 8 | — | — | 0 | 8 | 0 |
-| `M11.C.55` | composite | PASS | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 8 of 8 | 5 of 5 | 3 of 3 | 0 | 5 | 0 |
+| `M11.C.22` | mixed | FAIL | `lock_in_gain` 0.1–0.4; `standing_load_gain` 0.1–0.4; `interactive_resting_contact` 0.25–1; `contact_relaxation_rate` 0.05–0.2; `acute_decay_rate` 0.1–0.4; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 5 | 0 of 3 | 0 | 2 | 0 |
+| `M11.C.23` | composite | PASS | `appraisal_gain` 1.5–6; `intensity_scale` 50–200; `impingement_relaxation_rate` 0.15–0.6; `investment_leak_rate` 0.05–0.2; `symptom_threshold_gain` 0.75–3; `symptom_rearm_fraction` 0.25–1; `symptom_leak_rate` 0.05–0.2; `acute_decay_rate` 0.1–0.4 | 2 of 8 | — | — | 0 | 4 | 0 |
+| `M11.C.34` | mixed | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `self_channel_exponent` 1–4; `capacity_level_per_layer` 10–40; `symptom_event_intensity` 50–200 | 2 of 8 | — | — | 0 | 8 | 0 |
+| `M11.C.39` | composite | PASS | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `witnessed_cutoff_gain` 0.025–0.1; `witness_window` 7–26; `distance_binding_rate` 0.15–0.6; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 3 of 8 | 1 of 1 | 2 of 7 | 0 | 3 | 0 |
+| `M11.C.43` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `calm_transfer_rate` 0.025–0.1; `acute_decay_rate` 0.1–0.4 | 0 of 8 | — | — | 0 | 7 | 0 |
+| `M11.C.2[twelve-person family]` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `perceived_weakness_gain` 0.005–0.02; `focus_steer_gain` 0.5–2; `focus_reinforce_gain` 0.5–2; `focus_compound_gain` 5–20; `investment_leak_rate` 0.05–0.2; `witness_weight` 0.25–1; `symptom_leak_rate` 0.05–0.2; `birth_focus_gain` 0.05–0.2; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 7 of 8 | 3 of 4 | 4 of 4 | 0 | 8 | 0 |
+| `M11.C.6` | composite | PASS | `development_rate` 0.05–0.2; `development_band` 0.01–0.04; `development_band_projection` 0.05–0.2; `development_band_support` 0.04–0.1; `estimator_sd_weight` 0.5–2; `estimator_rate` 0.25–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 8 of 8 | 5 of 5 | 3 of 3 | 0 | 0 | 0 |
+| `M11.C.10` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `witnessed_cutoff_gain` 0.025–0.1; `witness_window` 7–26; `reactive_cutoff_gain` 0.05–0.2; `origin_cutoff_anxiety_gain` 5–20; `origin_fusion_gain` 0.25–1; `rejection_cutoff_gain` 0.25–1; `rejection_refusal_gain` 0.05–0.2; `rejection_relief` 0.125–0.5; `rejection_refusal_threshold` 0.15–0.6; `rejection_fade` 0.025–0.1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 2 of 8 | 1 of 6 | 1 of 2 | 0 | 0 | 0 |
+| `M11.C.10[family of origin]` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `witnessed_cutoff_gain` 0.025–0.1; `witness_window` 7–26; `reactive_cutoff_gain` 0.05–0.2; `origin_cutoff_anxiety_gain` 5–20; `origin_fusion_gain` 0.25–1; `rejection_cutoff_gain` 0.25–1; `rejection_refusal_gain` 0.05–0.2; `rejection_relief` 0.125–0.5; `rejection_refusal_threshold` 0.15–0.6; `rejection_fade` 0.025–0.1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 3 of 8 | 2 of 6 | 1 of 2 | 0 | 0 | 0 |
+| `M11.C.15` | composite | FAIL | `lock_in_gain` 0.1–0.4; `acute_decay_rate` 0.1–0.4; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 3 | 0 of 5 | 0 | 0 | 0 |
+| `M11.C.48` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `cutoff_stock_cap` 791.5–3166; `cutoff_threat_weight` 0.00156–0.00624; `cutoff_decay_weeks` 130–520; `cutoff_floor_share` 0.05–0.2; `positive_bridge_dissipation` 0.4–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 3 | 0 of 5 | 0 | 0 | 0 |
+| `M11.C.49` | mixed | FAIL | `self_channel_exponent` 1–4; `perspective_channel_gain` 0.25–1; `assertion_gain` 0.25–1 | 1 of 8 | — | — | 0 | 8 | 0 |
+| `M11.C.48[phase_d]` | composite | FAIL | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `cutoff_stock_cap` 791.5–3166; `cutoff_threat_weight` 0.00156–0.00624; `cutoff_decay_weeks` 130–520; `cutoff_floor_share` 0.05–0.2; `positive_bridge_dissipation` 0.4–1; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 0 of 8 | 0 of 4 | 0 of 4 | 0 | 0 | 0 |
+| `M11.C.52` | composite | PASS | `reappraisal_window` 2–8; `cue_leak_gain` 0.3–1.2; `cue_leak_expectations_share` 0.25–1; `cue_leak_distress_share` 0.25–1; `cue_tone_share` 0.5–1; `cue_face_share` 0.5–1; `cue_posture_share` 0.25–1 | 8 of 8 | — | — | 0 | 1 | 0 |
+| `M11.C.55` | composite | PASS | `learning_rate` 0.1–0.4; `credit_horizon` 2–6; `credit_discount` 0.35–1; `cross_person_weight` 0.25–1; `policy_temperature` 0.5–2; `habituation_rate` 0.35–1; `habituation_window` 4–16; `calm_transfer_rate` 0.025–0.1; `tie_wear_to_transfer_ratio` 0.00480769–0.0769231; `tie_wear_rate` derived | 8 of 8 | 5 of 5 | 3 of 3 | 0 | 1 | 0 |
 
-Directional criteria of the ensemble records with no ranges declared in `config/sweep/sweep.md`, so not swept: `M11.C.49` (mixed, FAIL), `M11.C.50` (composite, FAIL), `M11.C.51` (composite, FAIL), `M11.C.53` (composite, FAIL), `M11.C.54` (composite, FAIL).
+Directional criteria of the ensemble records with no ranges declared in `config/sweep/sweep.md`, so not swept: `M11.C.50` (composite, FAIL), `M11.C.51` (composite, PASS), `M11.C.52[by channel]` (composite, FAIL), `M11.C.53` (composite, PASS), `M11.C.54` (composite, FAIL).
 
 ## The named ratio `tie_wear_to_transfer_ratio` (`M17.E.1`): where it entered
 
-`tie_wear_to_transfer_ratio` = `tie_wear_rate` ÷ (`slow_tick_fast_ticks` × `calm_transfer_rate`), [I]: central value 0.01923, range 0.004808–0.07692 (log). The units differ: the numerator is a share per week (per slow tick), the denominator a share per contact, so the ratio is per week ÷ per contact. It entered the set of every swept criterion whose run is longer than `slow_tick_fast_ticks` (52) fast ticks, so that a slow tick fires before the run's last tick, and of no other (Q14); in each entered criterion every sample drew the ratio and `calm_transfer_rate` and derived `tie_wear_rate` from them. A run length is measured: seed 0 of each arm at the central constants, the longest arm's fast ticks. 27 of 36 criteria entered.
+`tie_wear_to_transfer_ratio` = `tie_wear_rate` ÷ (`slow_tick_fast_ticks` × `calm_transfer_rate`), [I]: central value 0.01923, range 0.004808–0.07692 (log). The units differ: the numerator is a share per week (per slow tick), the denominator a share per contact, so the ratio is per week ÷ per contact. It entered the set of every swept criterion whose run is longer than `slow_tick_fast_ticks` (52) fast ticks, so that a slow tick fires before the run's last tick, and of no other (Q14); in each entered criterion every sample drew the ratio and `calm_transfer_rate` and derived `tie_wear_rate` from them. A run length is measured: seed 0 of each arm at the central constants, the longest arm's fast ticks. 27 of 37 criteria entered.
 
 | Criterion | Run (fast ticks) | The ratio |
 |---|---|---|
@@ -110,6 +111,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 | `M11.C.10[family of origin]` | 2080 | entered: longer than `slow_tick_fast_ticks` (52), so a slow tick fires before its last tick |
 | `M11.C.15` | 104 | entered: longer than `slow_tick_fast_ticks` (52), so a slow tick fires before its last tick |
 | `M11.C.48` | 520 | entered: longer than `slow_tick_fast_ticks` (52), so a slow tick fires before its last tick |
+| `M11.C.49` | 25 | not entered: not longer than `slow_tick_fast_ticks` (52), so tie wear acts at no slow tick before its last tick |
 | `M11.C.48[phase_d]` | 2080 | entered: longer than `slow_tick_fast_ticks` (52), so a slow tick fires before its last tick |
 | `M11.C.52` | 26 | not entered: not longer than `slow_tick_fast_ticks` (52), so tie wear acts at no slow tick before its last tick |
 | `M11.C.55` | 1560 | entered: longer than `slow_tick_fast_ticks` (52), so a slow tick fires before its last tick |
@@ -120,27 +122,27 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `learning_rate` 0.236159, `credit_horizon` 6, `credit_discount` 0.714716, `cross_person_weight` 0.444579, `policy_temperature` 0.507179, `habituation_rate` 0.407344, `habituation_window` 16, `calm_transfer_rate` 0.0751748, `tie_wear_rate` 0.158645; ratio 0.04058 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.032 ± 0.0081 |
-| 1 | `learning_rate` 0.246006, `credit_horizon` 6, `credit_discount` 0.531327, `cross_person_weight` 0.492263, `policy_temperature` 1.22257, `habituation_rate` 0.590682, `habituation_window` 10, `calm_transfer_rate` 0.0277017, `tie_wear_rate` 0.00951686; ratio 0.006607 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.0305 ± 0.005 |
-| 2 | `learning_rate` 0.179661, `credit_horizon` 4, `credit_discount` 0.495482, `cross_person_weight` 0.626169, `policy_temperature` 0.894911, `habituation_rate` 0.923415, `habituation_window` 4, `calm_transfer_rate` 0.048147, `tie_wear_rate` 0.0177168; ratio 0.007076 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.044 ± 0.0079 |
-| 3 | `learning_rate` 0.217817, `credit_horizon` 6, `credit_discount` 0.679962, `cross_person_weight` 0.289695, `policy_temperature` 1.6521, `habituation_rate` 0.470939, `habituation_window` 12, `calm_transfer_rate` 0.0679417, `tie_wear_rate` 0.0306442; ratio 0.008674 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.0275 ± 0.0038 |
-| 4 | `learning_rate` 0.143476, `credit_horizon` 6, `credit_discount` 0.68072, `cross_person_weight` 0.84911, `policy_temperature` 0.672349, `habituation_rate` 0.742791, `habituation_window` 4, `calm_transfer_rate` 0.082016, `tie_wear_rate` 0.0355717; ratio 0.008341 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.035 ± 0.0076 |
-| 5 | `learning_rate` 0.393119, `credit_horizon` 6, `credit_discount` 0.469346, `cross_person_weight` 0.873642, `policy_temperature` 0.681513, `habituation_rate` 0.364257, `habituation_window` 5, `calm_transfer_rate` 0.0321407, `tie_wear_rate` 0.00946668; ratio 0.005664 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.0297 ± 0.0084 |
-| 6 | `learning_rate` 0.236048, `credit_horizon` 6, `credit_discount` 0.703237, `cross_person_weight` 0.685955, `policy_temperature` 1.23469, `habituation_rate` 0.574061, `habituation_window` 12, `calm_transfer_rate` 0.0581056, `tie_wear_rate` 0.0445821; ratio 0.01475 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.0334 ± 0.0048 |
-| 7 | `learning_rate` 0.168208, `credit_horizon` 5, `credit_discount` 0.81258, `cross_person_weight` 0.70289, `policy_temperature` 0.886862, `habituation_rate` 0.518562, `habituation_window` 15, `calm_transfer_rate` 0.0676659, `tie_wear_rate` 0.102975; ratio 0.02927 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.0311 ± 0.0056 |
+| 0 | `learning_rate` 0.236159, `credit_horizon` 6, `credit_discount` 0.714716, `cross_person_weight` 0.444579, `policy_temperature` 0.507179, `habituation_rate` 0.407344, `habituation_window` 16, `calm_transfer_rate` 0.0751748, `tie_wear_rate` 0.158645; ratio 0.04058 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.0727 ± 0.025 |
+| 1 | `learning_rate` 0.246006, `credit_horizon` 6, `credit_discount` 0.531327, `cross_person_weight` 0.492263, `policy_temperature` 1.22257, `habituation_rate` 0.590682, `habituation_window` 10, `calm_transfer_rate` 0.0277017, `tie_wear_rate` 0.00951686; ratio 0.006607 (per week ÷ per contact) | 100 | no | PASS | `repertoire_entropy` -0.213 ± 0.025 |
+| 2 | `learning_rate` 0.179661, `credit_horizon` 4, `credit_discount` 0.495482, `cross_person_weight` 0.626169, `policy_temperature` 0.894911, `habituation_rate` 0.923415, `habituation_window` 4, `calm_transfer_rate` 0.048147, `tie_wear_rate` 0.0177168; ratio 0.007076 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.18 ± 0.024 |
+| 3 | `learning_rate` 0.217817, `credit_horizon` 6, `credit_discount` 0.679962, `cross_person_weight` 0.289695, `policy_temperature` 1.6521, `habituation_rate` 0.470939, `habituation_window` 12, `calm_transfer_rate` 0.0679417, `tie_wear_rate` 0.0306442; ratio 0.008674 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.119 ± 0.02 |
+| 4 | `learning_rate` 0.143476, `credit_horizon` 6, `credit_discount` 0.68072, `cross_person_weight` 0.84911, `policy_temperature` 0.672349, `habituation_rate` 0.742791, `habituation_window` 4, `calm_transfer_rate` 0.082016, `tie_wear_rate` 0.0355717; ratio 0.008341 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.0662 ± 0.021 |
+| 5 | `learning_rate` 0.393119, `credit_horizon` 6, `credit_discount` 0.469346, `cross_person_weight` 0.873642, `policy_temperature` 0.681513, `habituation_rate` 0.364257, `habituation_window` 5, `calm_transfer_rate` 0.0321407, `tie_wear_rate` 0.00946668; ratio 0.005664 (per week ÷ per contact) | 100 | no | PASS | `repertoire_entropy` -0.154 ± 0.025 |
+| 6 | `learning_rate` 0.236048, `credit_horizon` 6, `credit_discount` 0.703237, `cross_person_weight` 0.685955, `policy_temperature` 1.23469, `habituation_rate` 0.574061, `habituation_window` 12, `calm_transfer_rate` 0.0581056, `tie_wear_rate` 0.0445821; ratio 0.01475 (per week ÷ per contact) | 150 | no | PASS | `repertoire_entropy` -0.101 ± 0.024 |
+| 7 | `learning_rate` 0.168208, `credit_horizon` 5, `credit_discount` 0.81258, `cross_person_weight` 0.70289, `policy_temperature` 0.886862, `habituation_rate` 0.518562, `habituation_window` 15, `calm_transfer_rate` 0.0676659, `tie_wear_rate` 0.102975; ratio 0.02927 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `repertoire_entropy` -0.0449 ± 0.021 |
 
 ## `M11.C.42` — 0 of 8 samples held
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `learning_rate` 0.243415, `credit_horizon` 6, `credit_discount` 0.72759, `cross_person_weight` 0.424282, `policy_temperature` 0.713354, `habituation_rate` 0.834825, `habituation_window` 6, `triangle_transfer_rate` 0.319295, `outsider_positional_gain` 0.609108, `triangle_activity_window` 7 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.09 ± 0.27 |
-| 1 | `learning_rate` 0.103292, `credit_horizon` 4, `credit_discount` 0.452363, `cross_person_weight` 0.941262, `policy_temperature` 0.884364, `habituation_rate` 0.763423, `habituation_window` 9, `triangle_transfer_rate` 0.199436, `outsider_positional_gain` 0.544356, `triangle_activity_window` 6 | 50 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.025 ± 0.21 |
-| 2 | `learning_rate` 0.138011, `credit_horizon` 5, `credit_discount` 0.907107, `cross_person_weight` 0.259916, `policy_temperature` 0.59995, `habituation_rate` 0.484604, `habituation_window` 5, `triangle_transfer_rate` 0.167455, `outsider_positional_gain` 0.851, `triangle_activity_window` 7 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.065 ± 0.23 |
-| 3 | `learning_rate` 0.376638, `credit_horizon` 5, `credit_discount` 0.454074, `cross_person_weight` 0.351028, `policy_temperature` 1.0344, `habituation_rate` 0.362446, `habituation_window` 6, `triangle_transfer_rate` 0.248745, `outsider_positional_gain` 0.503446, `triangle_activity_window` 4 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.045 ± 0.25 |
-| 4 | `learning_rate` 0.303076, `credit_horizon` 2, `credit_discount` 0.650651, `cross_person_weight` 0.288515, `policy_temperature` 0.632274, `habituation_rate` 0.434102, `habituation_window` 6, `triangle_transfer_rate` 0.263411, `outsider_positional_gain` 0.481012, `triangle_activity_window` 4 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` +0.1 ± 0.26 |
-| 5 | `learning_rate` 0.14743, `credit_horizon` 2, `credit_discount` 0.570639, `cross_person_weight` 0.303226, `policy_temperature` 1.9058, `habituation_rate` 0.556317, `habituation_window` 6, `triangle_transfer_rate` 0.327408, `outsider_positional_gain` 0.735237, `triangle_activity_window` 7 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.115 ± 0.18 |
-| 6 | `learning_rate` 0.247177, `credit_horizon` 4, `credit_discount` 0.65235, `cross_person_weight` 0.278314, `policy_temperature` 1.93356, `habituation_rate` 0.383194, `habituation_window` 6, `triangle_transfer_rate` 0.417609, `outsider_positional_gain` 0.67345, `triangle_activity_window` 3 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` +0.015 ± 0.2 |
-| 7 | `learning_rate` 0.153936, `credit_horizon` 6, `credit_discount` 0.932006, `cross_person_weight` 0.377292, `policy_temperature` 1.83363, `habituation_rate` 0.494547, `habituation_window` 12, `triangle_transfer_rate` 0.391734, `outsider_positional_gain` 0.257091, `triangle_activity_window` 7 | 50 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.06 ± 0.19 |
+| 0 | `learning_rate` 0.243415, `credit_horizon` 6, `credit_discount` 0.72759, `cross_person_weight` 0.424282, `policy_temperature` 0.713354, `habituation_rate` 0.834825, `habituation_window` 6, `triangle_transfer_rate` 0.319295, `outsider_positional_gain` 0.609108, `triangle_activity_window` 7 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` +0.08 ± 0.39 |
+| 1 | `learning_rate` 0.103292, `credit_horizon` 4, `credit_discount` 0.452363, `cross_person_weight` 0.941262, `policy_temperature` 0.884364, `habituation_rate` 0.763423, `habituation_window` 9, `triangle_transfer_rate` 0.199436, `outsider_positional_gain` 0.544356, `triangle_activity_window` 6 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` +0.03 ± 0.36 |
+| 2 | `learning_rate` 0.138011, `credit_horizon` 5, `credit_discount` 0.907107, `cross_person_weight` 0.259916, `policy_temperature` 0.59995, `habituation_rate` 0.484604, `habituation_window` 5, `triangle_transfer_rate` 0.167455, `outsider_positional_gain` 0.851, `triangle_activity_window` 7 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.235 ± 0.42 |
+| 3 | `learning_rate` 0.376638, `credit_horizon` 5, `credit_discount` 0.454074, `cross_person_weight` 0.351028, `policy_temperature` 1.0344, `habituation_rate` 0.362446, `habituation_window` 6, `triangle_transfer_rate` 0.248745, `outsider_positional_gain` 0.503446, `triangle_activity_window` 4 | 50 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.11 ± 0.37 |
+| 4 | `learning_rate` 0.303076, `credit_horizon` 2, `credit_discount` 0.650651, `cross_person_weight` 0.288515, `policy_temperature` 0.632274, `habituation_rate` 0.434102, `habituation_window` 6, `triangle_transfer_rate` 0.263411, `outsider_positional_gain` 0.481012, `triangle_activity_window` 4 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.09 ± 0.39 |
+| 5 | `learning_rate` 0.14743, `credit_horizon` 2, `credit_discount` 0.570639, `cross_person_weight` 0.303226, `policy_temperature` 1.9058, `habituation_rate` 0.556317, `habituation_window` 6, `triangle_transfer_rate` 0.327408, `outsider_positional_gain` 0.735237, `triangle_activity_window` 7 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.105 ± 0.34 |
+| 6 | `learning_rate` 0.247177, `credit_horizon` 4, `credit_discount` 0.65235, `cross_person_weight` 0.278314, `policy_temperature` 1.93356, `habituation_rate` 0.383194, `habituation_window` 6, `triangle_transfer_rate` 0.417609, `outsider_positional_gain` 0.67345, `triangle_activity_window` 3 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` +0.14 ± 0.34 |
+| 7 | `learning_rate` 0.153936, `credit_horizon` 6, `credit_discount` 0.932006, `cross_person_weight` 0.377292, `policy_temperature` 1.83363, `habituation_rate` 0.494547, `habituation_window` 12, `triangle_transfer_rate` 0.391734, `outsider_positional_gain` 0.257091, `triangle_activity_window` 7 | 100 then 200 | yes (first FAIL) | FAIL | `triangle_reuse` -0.015 ± 0.33 |
 
 ## `M11.C.5` — 0 of 8 samples held
 
@@ -148,66 +150,66 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `learning_rate` 0.167951, `credit_horizon` 4, `credit_discount` 0.583244, `cross_person_weight` 0.49522, `policy_temperature` 1.08727, `habituation_rate` 0.402631, `habituation_window` 13, `debit_gain` 0.455795, `calm_transfer_rate` 0.0975651, `tie_wear_rate` 0.0425619; ratio 0.008389 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_reaction` -10.8 ± 14; `third_person_symptom_load` -2.35 ± 7.8 |
-| 1 | `learning_rate` 0.116804, `credit_horizon` 2, `credit_discount` 0.354291, `cross_person_weight` 0.661715, `policy_temperature` 1.36569, `habituation_rate` 0.581785, `habituation_window` 4, `debit_gain` 0.240328, `calm_transfer_rate` 0.0393902, `tie_wear_rate` 0.0120988; ratio 0.005907 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_reaction` -21.1 ± 15; `third_person_symptom_load` -5.06 ± 8.4 |
-| 2 | `learning_rate` 0.172367, `credit_horizon` 2, `credit_discount` 0.541302, `cross_person_weight` 0.991135, `policy_temperature` 0.846322, `habituation_rate` 0.720015, `habituation_window` 16, `debit_gain` 0.212657, `calm_transfer_rate` 0.0802038, `tie_wear_rate` 0.107879; ratio 0.02587 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_reaction` -7.12 ± 15; `third_person_symptom_load` -2.75 ± 8.8 |
-| 3 | `learning_rate` 0.264149, `credit_horizon` 6, `credit_discount` 0.399307, `cross_person_weight` 0.379454, `policy_temperature` 1.97401, `habituation_rate` 0.415494, `habituation_window` 9, `debit_gain` 0.281266, `calm_transfer_rate` 0.0598333, `tie_wear_rate` 0.154223; ratio 0.04957 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_reaction` -14 ± 13; `third_person_symptom_load` -1.11 ± 8.2 |
-| 4 | `learning_rate` 0.228626, `credit_horizon` 5, `credit_discount` 0.713561, `cross_person_weight` 0.52963, `policy_temperature` 0.536375, `habituation_rate` 0.547469, `habituation_window` 9, `debit_gain` 0.423481, `calm_transfer_rate` 0.0379478, `tie_wear_rate` 0.0194368; ratio 0.00985 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_reaction` -6.06 ± 15; `third_person_symptom_load` -5.08 ± 8.8 |
-| 5 | `learning_rate` 0.222963, `credit_horizon` 5, `credit_discount` 0.360926, `cross_person_weight` 0.478852, `policy_temperature` 1.7296, `habituation_rate` 0.788242, `habituation_window` 11, `debit_gain` 0.156456, `calm_transfer_rate` 0.0533545, `tie_wear_rate` 0.0242995; ratio 0.008758 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_reaction` -16.9 ± 12; `third_person_symptom_load` -0.901 ± 7.6 |
-| 6 | `learning_rate` 0.128437, `credit_horizon` 6, `credit_discount` 0.41203, `cross_person_weight` 0.602833, `policy_temperature` 1.25917, `habituation_rate` 0.383227, `habituation_window` 9, `debit_gain` 0.362398, `calm_transfer_rate` 0.0281366, `tie_wear_rate` 0.0139033; ratio 0.009503 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_reaction` -12.4 ± 13; `third_person_symptom_load` +1.65 ± 7.5 |
-| 7 | `learning_rate` 0.299045, `credit_horizon` 3, `credit_discount` 0.683178, `cross_person_weight` 0.738792, `policy_temperature` 0.639125, `habituation_rate` 0.594913, `habituation_window` 4, `debit_gain` 0.225207, `calm_transfer_rate` 0.06294, `tie_wear_rate` 0.159856; ratio 0.04884 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_reaction` +6.44 ± 17; `third_person_symptom_load` +1.3 ± 8.9 |
+| 0 | `learning_rate` 0.167951, `credit_horizon` 4, `credit_discount` 0.583244, `cross_person_weight` 0.49522, `policy_temperature` 1.08727, `habituation_rate` 0.402631, `habituation_window` 13, `debit_gain` 0.455795, `calm_transfer_rate` 0.0975651, `tie_wear_rate` 0.0425619; ratio 0.008389 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_reaction` -321 ± 3.5e+02; `third_person_symptom_load` -21.5 ± 36 |
+| 1 | `learning_rate` 0.116804, `credit_horizon` 2, `credit_discount` 0.354291, `cross_person_weight` 0.661715, `policy_temperature` 1.36569, `habituation_rate` 0.581785, `habituation_window` 4, `debit_gain` 0.240328, `calm_transfer_rate` 0.0393902, `tie_wear_rate` 0.0120988; ratio 0.005907 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_reaction` +73.2 ± 3.4e+02; `third_person_symptom_load` -10.3 ± 33 |
+| 2 | `learning_rate` 0.172367, `credit_horizon` 2, `credit_discount` 0.541302, `cross_person_weight` 0.991135, `policy_temperature` 0.846322, `habituation_rate` 0.720015, `habituation_window` 16, `debit_gain` 0.212657, `calm_transfer_rate` 0.0802038, `tie_wear_rate` 0.107879; ratio 0.02587 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_reaction` -97.2 ± 4.5e+02; `third_person_symptom_load` +1.35 ± 43 |
+| 3 | `learning_rate` 0.264149, `credit_horizon` 6, `credit_discount` 0.399307, `cross_person_weight` 0.379454, `policy_temperature` 1.97401, `habituation_rate` 0.415494, `habituation_window` 9, `debit_gain` 0.281266, `calm_transfer_rate` 0.0598333, `tie_wear_rate` 0.154223; ratio 0.04957 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_reaction` -114 ± 2.6e+02; `third_person_symptom_load` -6.43 ± 27 |
+| 4 | `learning_rate` 0.228626, `credit_horizon` 5, `credit_discount` 0.713561, `cross_person_weight` 0.52963, `policy_temperature` 0.536375, `habituation_rate` 0.547469, `habituation_window` 9, `debit_gain` 0.423481, `calm_transfer_rate` 0.0379478, `tie_wear_rate` 0.0194368; ratio 0.00985 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_reaction` +254 ± 3.5e+02; `third_person_symptom_load` +24.6 ± 36 |
+| 5 | `learning_rate` 0.222963, `credit_horizon` 5, `credit_discount` 0.360926, `cross_person_weight` 0.478852, `policy_temperature` 1.7296, `habituation_rate` 0.788242, `habituation_window` 11, `debit_gain` 0.156456, `calm_transfer_rate` 0.0533545, `tie_wear_rate` 0.0242995; ratio 0.008758 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_reaction` -75.2 ± 3.1e+02; `third_person_symptom_load` -11.9 ± 31 |
+| 6 | `learning_rate` 0.128437, `credit_horizon` 6, `credit_discount` 0.41203, `cross_person_weight` 0.602833, `policy_temperature` 1.25917, `habituation_rate` 0.383227, `habituation_window` 9, `debit_gain` 0.362398, `calm_transfer_rate` 0.0281366, `tie_wear_rate` 0.0139033; ratio 0.009503 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_reaction` -207 ± 2.8e+02; `third_person_symptom_load` -28.9 ± 31 |
+| 7 | `learning_rate` 0.299045, `credit_horizon` 3, `credit_discount` 0.683178, `cross_person_weight` 0.738792, `policy_temperature` 0.639125, `habituation_rate` 0.594913, `habituation_window` 4, `debit_gain` 0.225207, `calm_transfer_rate` 0.06294, `tie_wear_rate` 0.159856; ratio 0.04884 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_reaction` -244 ± 4.3e+02; `third_person_symptom_load` -10.4 ± 39 |
 
 ## `M11.C.27[stable,add_third]` — 2 of 8 samples held
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 3.21939, `intensity_scale` 163.745, `impingement_relaxation_rate` 0.315612, `contact_band_max` 0.186038, `anxiety_togetherness_gain` 0.985088, `interactive_resting_contact` 0.462487, `contact_relaxation_rate` 0.0634288 | 50 then 200 | yes (first PASS) | PASS | `pair_deviation` +0.108 ± 0.022 |
-| 1 | `appraisal_gain` 3.26451, `intensity_scale` 81.2751, `impingement_relaxation_rate` 0.410421, `contact_band_max` 0.138111, `anxiety_togetherness_gain` 0.595387, `interactive_resting_contact` 0.450644, `contact_relaxation_rate` 0.0712574 | 50 then 200 | yes (first FAIL) | FAIL | `pair_deviation` -0.0266 ± 0.022 |
-| 2 | `appraisal_gain` 2.12148, `intensity_scale` 50.2241, `impingement_relaxation_rate` 0.441374, `contact_band_max` 0.281172, `anxiety_togetherness_gain` 0.773898, `interactive_resting_contact` 0.619952, `contact_relaxation_rate` 0.0932015 | 50 | no | FAIL | `pair_deviation` -0.16 ± 0.024 |
-| 3 | `appraisal_gain` 2.09872, `intensity_scale` 60.5286, `impingement_relaxation_rate` 0.173556, `contact_band_max` 0.20773, `anxiety_togetherness_gain` 0.348101, `interactive_resting_contact` 0.894493, `contact_relaxation_rate` 0.0552465 | 50 | no | FAIL | `pair_deviation` -0.17 ± 0.036 |
-| 4 | `appraisal_gain` 1.51076, `intensity_scale` 163.485, `impingement_relaxation_rate` 0.339246, `contact_band_max` 0.20039, `anxiety_togetherness_gain` 0.253547, `interactive_resting_contact` 0.727954, `contact_relaxation_rate` 0.0738123 | 50 then 200 | yes (first FAIL) | FAIL | `pair_deviation` +0.00199 ± 0.012 |
-| 5 | `appraisal_gain` 3.04656, `intensity_scale` 171.288, `impingement_relaxation_rate` 0.418897, `contact_band_max` 0.17827, `anxiety_togetherness_gain` 0.254101, `interactive_resting_contact` 0.282656, `contact_relaxation_rate` 0.0866907 | 50 | no | PASS | `pair_deviation` +0.186 ± 0.038 |
-| 6 | `appraisal_gain` 3.25351, `intensity_scale` 57.4221, `impingement_relaxation_rate` 0.202495, `contact_band_max` 0.385533, `anxiety_togetherness_gain` 0.348053, `interactive_resting_contact` 0.388472, `contact_relaxation_rate` 0.0614947 | 50 | no | FAIL | `pair_deviation` -0.119 ± 0.053 |
-| 7 | `appraisal_gain` 5.36649, `intensity_scale` 68.1421, `impingement_relaxation_rate` 0.272825, `contact_band_max` 0.127063, `anxiety_togetherness_gain` 0.581395, `interactive_resting_contact` 0.663369, `contact_relaxation_rate` 0.0697087 | 50 | no | FAIL | `pair_deviation` -0.145 ± 0.029 |
+| 0 | `appraisal_gain` 3.21939, `intensity_scale` 163.745, `impingement_relaxation_rate` 0.315612, `contact_band_max` 0.186038, `anxiety_togetherness_gain` 0.985088, `interactive_resting_contact` 0.462487, `contact_relaxation_rate` 0.0634288 | 50 then 200 | yes (first FAIL) | PASS | `pair_deviation` +0.07 ± 0.019 |
+| 1 | `appraisal_gain` 3.26451, `intensity_scale` 81.2751, `impingement_relaxation_rate` 0.410421, `contact_band_max` 0.138111, `anxiety_togetherness_gain` 0.595387, `interactive_resting_contact` 0.450644, `contact_relaxation_rate` 0.0712574 | 50 | no | FAIL | `pair_deviation` -0.0855 ± 0.031 |
+| 2 | `appraisal_gain` 2.12148, `intensity_scale` 50.2241, `impingement_relaxation_rate` 0.441374, `contact_band_max` 0.281172, `anxiety_togetherness_gain` 0.773898, `interactive_resting_contact` 0.619952, `contact_relaxation_rate` 0.0932015 | 50 | no | FAIL | `pair_deviation` -0.152 ± 0.053 |
+| 3 | `appraisal_gain` 2.09872, `intensity_scale` 60.5286, `impingement_relaxation_rate` 0.173556, `contact_band_max` 0.20773, `anxiety_togetherness_gain` 0.348101, `interactive_resting_contact` 0.894493, `contact_relaxation_rate` 0.0552465 | 50 | no | FAIL | `pair_deviation` -0.162 ± 0.04 |
+| 4 | `appraisal_gain` 1.51076, `intensity_scale` 163.485, `impingement_relaxation_rate` 0.339246, `contact_band_max` 0.20039, `anxiety_togetherness_gain` 0.253547, `interactive_resting_contact` 0.727954, `contact_relaxation_rate` 0.0738123 | 50 then 200 | yes (first FAIL) | FAIL | `pair_deviation` -0.00966 ± 0.012 |
+| 5 | `appraisal_gain` 3.04656, `intensity_scale` 171.288, `impingement_relaxation_rate` 0.418897, `contact_band_max` 0.17827, `anxiety_togetherness_gain` 0.254101, `interactive_resting_contact` 0.282656, `contact_relaxation_rate` 0.0866907 | 50 | no | PASS | `pair_deviation` +0.121 ± 0.039 |
+| 6 | `appraisal_gain` 3.25351, `intensity_scale` 57.4221, `impingement_relaxation_rate` 0.202495, `contact_band_max` 0.385533, `anxiety_togetherness_gain` 0.348053, `interactive_resting_contact` 0.388472, `contact_relaxation_rate` 0.0614947 | 50 | no | FAIL | `pair_deviation` -0.141 ± 0.046 |
+| 7 | `appraisal_gain` 5.36649, `intensity_scale` 68.1421, `impingement_relaxation_rate` 0.272825, `contact_band_max` 0.127063, `anxiety_togetherness_gain` 0.581395, `interactive_resting_contact` 0.663369, `contact_relaxation_rate` 0.0697087 | 50 | no | FAIL | `pair_deviation` -0.165 ± 0.042 |
 
-## `M11.C.27[stable,remove_one]` — 3 of 8 samples held
+## `M11.C.27[stable,remove_one]` — 2 of 8 samples held
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 1.94637, `intensity_scale` 65.5402, `impingement_relaxation_rate` 0.408717, `contact_band_max` 0.305158, `anxiety_togetherness_gain` 0.328419, `interactive_resting_contact` 0.630951, `contact_relaxation_rate` 0.0613844 | 50 then 200 | yes (first FAIL) | FAIL | `pair_deviation` -0.0713 ± 0.028 |
-| 1 | `appraisal_gain` 2.13166, `intensity_scale` 65.5624, `impingement_relaxation_rate` 0.558113, `contact_band_max` 0.124115, `anxiety_togetherness_gain` 0.63501, `interactive_resting_contact` 0.782744, `contact_relaxation_rate` 0.073705 | 50 then 200 | yes (first FAIL) | FAIL | `pair_deviation` -0.0307 ± 0.022 |
-| 2 | `appraisal_gain` 3.37815, `intensity_scale` 137.275, `impingement_relaxation_rate` 0.509683, `contact_band_max` 0.273051, `anxiety_togetherness_gain` 0.557841, `interactive_resting_contact` 0.268158, `contact_relaxation_rate` 0.108788 | 100 | no | PASS | `pair_deviation` +0.193 ± 0.036 |
-| 3 | `appraisal_gain` 5.6257, `intensity_scale` 124.533, `impingement_relaxation_rate` 0.197083, `contact_band_max` 0.229355, `anxiety_togetherness_gain` 0.569121, `interactive_resting_contact` 0.930243, `contact_relaxation_rate` 0.058367 | 50 | no | FAIL | `pair_deviation` -0.285 ± 0.066 |
-| 4 | `appraisal_gain` 2.23335, `intensity_scale` 134.064, `impingement_relaxation_rate` 0.363435, `contact_band_max` 0.118817, `anxiety_togetherness_gain` 0.744403, `interactive_resting_contact` 0.874065, `contact_relaxation_rate` 0.176784 | 100 then 200 | yes (first FAIL) | FAIL | `pair_deviation` -0.00577 ± 0.026 |
-| 5 | `appraisal_gain` 5.75138, `intensity_scale` 152.03, `impingement_relaxation_rate` 0.45087, `contact_band_max` 0.105905, `anxiety_togetherness_gain` 0.257298, `interactive_resting_contact` 0.319156, `contact_relaxation_rate` 0.101521 | 50 | no | PASS | `pair_deviation` +0.172 ± 0.051 |
-| 6 | `appraisal_gain` 5.50968, `intensity_scale` 173.679, `impingement_relaxation_rate` 0.358226, `contact_band_max` 0.195925, `anxiety_togetherness_gain` 0.521919, `interactive_resting_contact` 0.36494, `contact_relaxation_rate` 0.16257 | 100 | no | PASS | `pair_deviation` +0.223 ± 0.036 |
-| 7 | `appraisal_gain` 2.72133, `intensity_scale` 62.1757, `impingement_relaxation_rate` 0.266319, `contact_band_max` 0.122085, `anxiety_togetherness_gain` 0.294768, `interactive_resting_contact` 0.273697, `contact_relaxation_rate` 0.0761002 | 50 | no | FAIL | `pair_deviation` -0.252 ± 0.065 |
+| 0 | `appraisal_gain` 1.94637, `intensity_scale` 65.5402, `impingement_relaxation_rate` 0.408717, `contact_band_max` 0.305158, `anxiety_togetherness_gain` 0.328419, `interactive_resting_contact` 0.630951, `contact_relaxation_rate` 0.0613844 | 50 | no | FAIL | `pair_deviation` -0.296 ± 0.052 |
+| 1 | `appraisal_gain` 2.13166, `intensity_scale` 65.5624, `impingement_relaxation_rate` 0.558113, `contact_band_max` 0.124115, `anxiety_togetherness_gain` 0.63501, `interactive_resting_contact` 0.782744, `contact_relaxation_rate` 0.073705 | 50 | no | FAIL | `pair_deviation` -0.232 ± 0.046 |
+| 2 | `appraisal_gain` 3.37815, `intensity_scale` 137.275, `impingement_relaxation_rate` 0.509683, `contact_band_max` 0.273051, `anxiety_togetherness_gain` 0.557841, `interactive_resting_contact` 0.268158, `contact_relaxation_rate` 0.108788 | 100 then 200 | yes (first PASS) | PASS | `pair_deviation` +0.08 ± 0.027 |
+| 3 | `appraisal_gain` 5.6257, `intensity_scale` 124.533, `impingement_relaxation_rate` 0.197083, `contact_band_max` 0.229355, `anxiety_togetherness_gain` 0.569121, `interactive_resting_contact` 0.930243, `contact_relaxation_rate` 0.058367 | 50 | no | FAIL | `pair_deviation` -0.508 ± 0.06 |
+| 4 | `appraisal_gain` 2.23335, `intensity_scale` 134.064, `impingement_relaxation_rate` 0.363435, `contact_band_max` 0.118817, `anxiety_togetherness_gain` 0.744403, `interactive_resting_contact` 0.874065, `contact_relaxation_rate` 0.176784 | 100 | no | FAIL | `pair_deviation` -0.126 ± 0.042 |
+| 5 | `appraisal_gain` 5.75138, `intensity_scale` 152.03, `impingement_relaxation_rate` 0.45087, `contact_band_max` 0.105905, `anxiety_togetherness_gain` 0.257298, `interactive_resting_contact` 0.319156, `contact_relaxation_rate` 0.101521 | 100 then 200 | yes (first FAIL) | FAIL | `pair_deviation` -0.0186 ± 0.029 |
+| 6 | `appraisal_gain` 5.50968, `intensity_scale` 173.679, `impingement_relaxation_rate` 0.358226, `contact_band_max` 0.195925, `anxiety_togetherness_gain` 0.521919, `interactive_resting_contact` 0.36494, `contact_relaxation_rate` 0.16257 | 100 then 200 | yes (first PASS) | PASS | `pair_deviation` +0.0783 ± 0.03 |
+| 7 | `appraisal_gain` 2.72133, `intensity_scale` 62.1757, `impingement_relaxation_rate` 0.266319, `contact_band_max` 0.122085, `anxiety_togetherness_gain` 0.294768, `interactive_resting_contact` 0.273697, `contact_relaxation_rate` 0.0761002 | 50 | no | FAIL | `pair_deviation` -0.496 ± 0.063 |
 
 ## `M11.C.27[unstable,add_third]` — 6 of 8 samples held
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 4.9967, `intensity_scale` 116.116, `impingement_relaxation_rate` 0.229653, `contact_band_max` 0.182273, `anxiety_togetherness_gain` 0.825488, `interactive_resting_contact` 0.648147, `contact_relaxation_rate` 0.0633145 | 50 then 200 | yes (first PASS) | PASS | `pair_deviation` -0.0175 ± 0.018 |
-| 1 | `appraisal_gain` 2.13418, `intensity_scale` 77.0131, `impingement_relaxation_rate` 0.535943, `contact_band_max` 0.119347, `anxiety_togetherness_gain` 0.281775, `interactive_resting_contact` 0.663818, `contact_relaxation_rate` 0.0556888 | 50 then 200 | yes (first PASS) | PASS | `pair_deviation` -0.0265 ± 0.02 |
-| 2 | `appraisal_gain` 1.5612, `intensity_scale` 121.034, `impingement_relaxation_rate` 0.205381, `contact_band_max` 0.131511, `anxiety_togetherness_gain` 0.390468, `interactive_resting_contact` 0.532604, `contact_relaxation_rate` 0.0985462 | 50 then 200 | yes (first FAIL) | FAIL | `pair_deviation` +0.0309 ± 0.021 |
-| 3 | `appraisal_gain` 4.70542, `intensity_scale` 69.7662, `impingement_relaxation_rate` 0.26616, `contact_band_max` 0.232305, `anxiety_togetherness_gain` 0.791657, `interactive_resting_contact` 0.616252, `contact_relaxation_rate` 0.0972467 | 50 | no | PASS | `pair_deviation` -0.142 ± 0.03 |
-| 4 | `appraisal_gain` 3.68045, `intensity_scale` 55.4926, `impingement_relaxation_rate` 0.201886, `contact_band_max` 0.153074, `anxiety_togetherness_gain` 0.950284, `interactive_resting_contact` 0.851684, `contact_relaxation_rate` 0.167232 | 50 | no | PASS | `pair_deviation` -0.172 ± 0.037 |
-| 5 | `appraisal_gain` 4.21697, `intensity_scale` 116.764, `impingement_relaxation_rate` 0.194577, `contact_band_max` 0.250149, `anxiety_togetherness_gain` 0.789524, `interactive_resting_contact` 0.67269, `contact_relaxation_rate` 0.127649 | 50 then 200 | yes (first PASS) | PASS | `pair_deviation` -0.03 ± 0.016 |
-| 6 | `appraisal_gain` 1.8878, `intensity_scale` 140.774, `impingement_relaxation_rate` 0.418651, `contact_band_max` 0.283231, `anxiety_togetherness_gain` 0.757527, `interactive_resting_contact` 0.317383, `contact_relaxation_rate` 0.0722103 | 50 | no | FAIL | `pair_deviation` +0.156 ± 0.041 |
-| 7 | `appraisal_gain` 2.15495, `intensity_scale` 83.0917, `impingement_relaxation_rate` 0.208393, `contact_band_max` 0.327936, `anxiety_togetherness_gain` 0.716498, `interactive_resting_contact` 0.570882, `contact_relaxation_rate` 0.119218 | 50 then 200 | yes (first PASS) | PASS | `pair_deviation` -0.0675 ± 0.021 |
+| 0 | `appraisal_gain` 4.9967, `intensity_scale` 116.116, `impingement_relaxation_rate` 0.229653, `contact_band_max` 0.182273, `anxiety_togetherness_gain` 0.825488, `interactive_resting_contact` 0.648147, `contact_relaxation_rate` 0.0633145 | 50 | no | PASS | `pair_deviation` -0.0851 ± 0.022 |
+| 1 | `appraisal_gain` 2.13418, `intensity_scale` 77.0131, `impingement_relaxation_rate` 0.535943, `contact_band_max` 0.119347, `anxiety_togetherness_gain` 0.281775, `interactive_resting_contact` 0.663818, `contact_relaxation_rate` 0.0556888 | 50 | no | PASS | `pair_deviation` -0.0764 ± 0.023 |
+| 2 | `appraisal_gain` 1.5612, `intensity_scale` 121.034, `impingement_relaxation_rate` 0.205381, `contact_band_max` 0.131511, `anxiety_togetherness_gain` 0.390468, `interactive_resting_contact` 0.532604, `contact_relaxation_rate` 0.0985462 | 50 then 200 | yes (first PASS) | FAIL | `pair_deviation` -0.00548 ± 0.019 |
+| 3 | `appraisal_gain` 4.70542, `intensity_scale` 69.7662, `impingement_relaxation_rate` 0.26616, `contact_band_max` 0.232305, `anxiety_togetherness_gain` 0.791657, `interactive_resting_contact` 0.616252, `contact_relaxation_rate` 0.0972467 | 50 | no | PASS | `pair_deviation` -0.141 ± 0.045 |
+| 4 | `appraisal_gain` 3.68045, `intensity_scale` 55.4926, `impingement_relaxation_rate` 0.201886, `contact_band_max` 0.153074, `anxiety_togetherness_gain` 0.950284, `interactive_resting_contact` 0.851684, `contact_relaxation_rate` 0.167232 | 50 | no | PASS | `pair_deviation` -0.212 ± 0.041 |
+| 5 | `appraisal_gain` 4.21697, `intensity_scale` 116.764, `impingement_relaxation_rate` 0.194577, `contact_band_max` 0.250149, `anxiety_togetherness_gain` 0.789524, `interactive_resting_contact` 0.67269, `contact_relaxation_rate` 0.127649 | 50 | no | PASS | `pair_deviation` -0.0928 ± 0.021 |
+| 6 | `appraisal_gain` 1.8878, `intensity_scale` 140.774, `impingement_relaxation_rate` 0.418651, `contact_band_max` 0.283231, `anxiety_togetherness_gain` 0.757527, `interactive_resting_contact` 0.317383, `contact_relaxation_rate` 0.0722103 | 50 | no | FAIL | `pair_deviation` +0.136 ± 0.045 |
+| 7 | `appraisal_gain` 2.15495, `intensity_scale` 83.0917, `impingement_relaxation_rate` 0.208393, `contact_band_max` 0.327936, `anxiety_togetherness_gain` 0.716498, `interactive_resting_contact` 0.570882, `contact_relaxation_rate` 0.119218 | 50 | no | PASS | `pair_deviation` -0.111 ± 0.034 |
 
-## `M11.C.27[unstable,remove_one]` — 6 of 8 samples held
+## `M11.C.27[unstable,remove_one]` — 8 of 8 samples held
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 4.27368, `intensity_scale` 169.039, `impingement_relaxation_rate` 0.508709, `contact_band_max` 0.329073, `anxiety_togetherness_gain` 0.562677, `interactive_resting_contact` 0.975383, `contact_relaxation_rate` 0.0925568 | 100 then 200 | yes (first FAIL) | FAIL | `pair_deviation` -0.000163 ± 0.0095 |
-| 1 | `appraisal_gain` 4.28432, `intensity_scale` 83.8127, `impingement_relaxation_rate` 0.17603, `contact_band_max` 0.22004, `anxiety_togetherness_gain` 0.388266, `interactive_resting_contact` 0.554063, `contact_relaxation_rate` 0.15373 | 50 | no | PASS | `pair_deviation` -0.288 ± 0.07 |
-| 2 | `appraisal_gain` 2.95741, `intensity_scale` 63.726, `impingement_relaxation_rate` 0.194424, `contact_band_max` 0.218054, `anxiety_togetherness_gain` 0.414473, `interactive_resting_contact` 0.730379, `contact_relaxation_rate` 0.101606 | 100 | no | PASS | `pair_deviation` -0.349 ± 0.052 |
-| 3 | `appraisal_gain` 3.70094, `intensity_scale` 64.6425, `impingement_relaxation_rate` 0.582141, `contact_band_max` 0.126487, `anxiety_togetherness_gain` 0.336762, `interactive_resting_contact` 0.482914, `contact_relaxation_rate` 0.159016 | 50 then 200 | yes (first FAIL) | FAIL | `pair_deviation` +0.0389 ± 0.022 |
-| 4 | `appraisal_gain` 3.6771, `intensity_scale` 51.9407, `impingement_relaxation_rate` 0.187517, `contact_band_max` 0.115011, `anxiety_togetherness_gain` 0.298663, `interactive_resting_contact` 0.565772, `contact_relaxation_rate` 0.131724 | 50 | no | PASS | `pair_deviation` -0.382 ± 0.069 |
-| 5 | `appraisal_gain` 3.42713, `intensity_scale` 197.099, `impingement_relaxation_rate` 0.174214, `contact_band_max` 0.316223, `anxiety_togetherness_gain` 0.73766, `interactive_resting_contact` 0.575493, `contact_relaxation_rate` 0.0576598 | 100 | no | PASS | `pair_deviation` -0.113 ± 0.044 |
-| 6 | `appraisal_gain` 1.82668, `intensity_scale` 76.9574, `impingement_relaxation_rate` 0.204421, `contact_band_max` 0.107316, `anxiety_togetherness_gain` 0.281948, `interactive_resting_contact` 0.280391, `contact_relaxation_rate` 0.0771954 | 100 | no | PASS | `pair_deviation` -0.249 ± 0.056 |
-| 7 | `appraisal_gain` 2.09941, `intensity_scale` 87.134, `impingement_relaxation_rate` 0.303915, `contact_band_max` 0.15086, `anxiety_togetherness_gain` 0.813779, `interactive_resting_contact` 0.665229, `contact_relaxation_rate` 0.169127 | 100 then 200 | yes (first PASS) | PASS | `pair_deviation` -0.0493 ± 0.038 |
+| 0 | `appraisal_gain` 4.27368, `intensity_scale` 169.039, `impingement_relaxation_rate` 0.508709, `contact_band_max` 0.329073, `anxiety_togetherness_gain` 0.562677, `interactive_resting_contact` 0.975383, `contact_relaxation_rate` 0.0925568 | 100 then 200 | yes (first PASS) | PASS | `pair_deviation` -0.0217 ± 0.014 |
+| 1 | `appraisal_gain` 4.28432, `intensity_scale` 83.8127, `impingement_relaxation_rate` 0.17603, `contact_band_max` 0.22004, `anxiety_togetherness_gain` 0.388266, `interactive_resting_contact` 0.554063, `contact_relaxation_rate` 0.15373 | 50 | no | PASS | `pair_deviation` -0.574 ± 0.055 |
+| 2 | `appraisal_gain` 2.95741, `intensity_scale` 63.726, `impingement_relaxation_rate` 0.194424, `contact_band_max` 0.218054, `anxiety_togetherness_gain` 0.414473, `interactive_resting_contact` 0.730379, `contact_relaxation_rate` 0.101606 | 50 | no | PASS | `pair_deviation` -0.553 ± 0.061 |
+| 3 | `appraisal_gain` 3.70094, `intensity_scale` 64.6425, `impingement_relaxation_rate` 0.582141, `contact_band_max` 0.126487, `anxiety_togetherness_gain` 0.336762, `interactive_resting_contact` 0.482914, `contact_relaxation_rate` 0.159016 | 50 | no | PASS | `pair_deviation` -0.146 ± 0.048 |
+| 4 | `appraisal_gain` 3.6771, `intensity_scale` 51.9407, `impingement_relaxation_rate` 0.187517, `contact_band_max` 0.115011, `anxiety_togetherness_gain` 0.298663, `interactive_resting_contact` 0.565772, `contact_relaxation_rate` 0.131724 | 50 | no | PASS | `pair_deviation` -0.618 ± 0.054 |
+| 5 | `appraisal_gain` 3.42713, `intensity_scale` 197.099, `impingement_relaxation_rate` 0.174214, `contact_band_max` 0.316223, `anxiety_togetherness_gain` 0.73766, `interactive_resting_contact` 0.575493, `contact_relaxation_rate` 0.0576598 | 100 | no | PASS | `pair_deviation` -0.247 ± 0.046 |
+| 6 | `appraisal_gain` 1.82668, `intensity_scale` 76.9574, `impingement_relaxation_rate` 0.204421, `contact_band_max` 0.107316, `anxiety_togetherness_gain` 0.281948, `interactive_resting_contact` 0.280391, `contact_relaxation_rate` 0.0771954 | 50 | no | PASS | `pair_deviation` -0.48 ± 0.074 |
+| 7 | `appraisal_gain` 2.09941, `intensity_scale` 87.134, `impingement_relaxation_rate` 0.303915, `contact_band_max` 0.15086, `anxiety_togetherness_gain` 0.813779, `interactive_resting_contact` 0.665229, `contact_relaxation_rate` 0.169127 | 100 | no | PASS | `pair_deviation` -0.331 ± 0.046 |
 
 ## `M11.C.29` — 0 of 8 samples held
 
@@ -215,14 +217,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `exchange_budget_reduction` 1.35993, `symptom_threshold_gain` 0.904683, `symptom_rearm_fraction` 0.955072, `symptom_leak_rate` 0.0571507, `defence_threshold` 29.6982, `calm_transfer_rate` 0.029203, `tie_wear_rate` 0.019149; ratio 0.01261 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +0.7 ± 1.1 |
-| 1 | `exchange_budget_reduction` 1.81748, `symptom_threshold_gain` 1.84353, `symptom_rearm_fraction` 0.493675, `symptom_leak_rate` 0.0529706, `defence_threshold` 8.25335, `calm_transfer_rate` 0.0359367, `tie_wear_rate` 0.0687346; ratio 0.03678 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +2.17 ± 1.7 |
-| 2 | `exchange_budget_reduction` 3.86377, `symptom_threshold_gain` 0.992607, `symptom_rearm_fraction` 0.621682, `symptom_leak_rate` 0.0709319, `defence_threshold` 8.03431, `calm_transfer_rate` 0.0917358, `tie_wear_rate` 0.0606697; ratio 0.01272 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +0.935 ± 1.3 |
-| 3 | `exchange_budget_reduction` 2.51488, `symptom_threshold_gain` 0.849018, `symptom_rearm_fraction` 0.732814, `symptom_leak_rate` 0.117512, `defence_threshold` 11.9879, `calm_transfer_rate` 0.0585996, `tie_wear_rate` 0.0266025; ratio 0.00873 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +0.49 ± 2.1 |
-| 4 | `exchange_budget_reduction` 3.86863, `symptom_threshold_gain` 1.4784, `symptom_rearm_fraction` 0.421108, `symptom_leak_rate` 0.0832714, `defence_threshold` 24.3902, `calm_transfer_rate` 0.0491, `tie_wear_rate` 0.0126083; ratio 0.004938 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` -0.395 ± 2.2 |
-| 5 | `exchange_budget_reduction` 1.62934, `symptom_threshold_gain` 0.81197, `symptom_rearm_fraction` 0.915737, `symptom_leak_rate` 0.10264, `defence_threshold` 7.9168, `calm_transfer_rate` 0.0476779, `tie_wear_rate` 0.0259137; ratio 0.01045 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +1.58 ± 1.9 |
-| 6 | `exchange_budget_reduction` 1.23134, `symptom_threshold_gain` 1.30776, `symptom_rearm_fraction` 0.881084, `symptom_leak_rate` 0.0562113, `defence_threshold` 15.6559, `calm_transfer_rate` 0.052619, `tie_wear_rate` 0.0196019; ratio 0.007164 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +1.39 ± 1.5 |
-| 7 | `exchange_budget_reduction` 2.77884, `symptom_threshold_gain` 1.36779, `symptom_rearm_fraction` 0.929181, `symptom_leak_rate` 0.187978, `defence_threshold` 8.12845, `calm_transfer_rate` 0.0326161, `tie_wear_rate` 0.00969029; ratio 0.005713 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +0.56 ± 2.2 |
+| 0 | `exchange_budget_reduction` 1.35993, `symptom_threshold_gain` 0.904683, `symptom_rearm_fraction` 0.955072, `symptom_leak_rate` 0.0571507, `defence_threshold` 29.6982, `calm_transfer_rate` 0.029203, `tie_wear_rate` 0.019149; ratio 0.01261 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` -0.085 ± 0.062 |
+| 1 | `exchange_budget_reduction` 1.81748, `symptom_threshold_gain` 1.84353, `symptom_rearm_fraction` 0.493675, `symptom_leak_rate` 0.0529706, `defence_threshold` 8.25335, `calm_transfer_rate` 0.0359367, `tie_wear_rate` 0.0687346; ratio 0.03678 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +0.255 ± 0.3 |
+| 2 | `exchange_budget_reduction` 3.86377, `symptom_threshold_gain` 0.992607, `symptom_rearm_fraction` 0.621682, `symptom_leak_rate` 0.0709319, `defence_threshold` 8.03431, `calm_transfer_rate` 0.0917358, `tie_wear_rate` 0.0606697; ratio 0.01272 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +0.075 ± 0.073 |
+| 3 | `exchange_budget_reduction` 2.51488, `symptom_threshold_gain` 0.849018, `symptom_rearm_fraction` 0.732814, `symptom_leak_rate` 0.117512, `defence_threshold` 11.9879, `calm_transfer_rate` 0.0585996, `tie_wear_rate` 0.0266025; ratio 0.00873 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` -0.04 ± 0.081 |
+| 4 | `exchange_budget_reduction` 3.86863, `symptom_threshold_gain` 1.4784, `symptom_rearm_fraction` 0.421108, `symptom_leak_rate` 0.0832714, `defence_threshold` 24.3902, `calm_transfer_rate` 0.0491, `tie_wear_rate` 0.0126083; ratio 0.004938 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +0.265 ± 0.23 |
+| 5 | `exchange_budget_reduction` 1.62934, `symptom_threshold_gain` 0.81197, `symptom_rearm_fraction` 0.915737, `symptom_leak_rate` 0.10264, `defence_threshold` 7.9168, `calm_transfer_rate` 0.0476779, `tie_wear_rate` 0.0259137; ratio 0.01045 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` -0.04 ± 0.095 |
+| 6 | `exchange_budget_reduction` 1.23134, `symptom_threshold_gain` 1.30776, `symptom_rearm_fraction` 0.881084, `symptom_leak_rate` 0.0562113, `defence_threshold` 15.6559, `calm_transfer_rate` 0.052619, `tie_wear_rate` 0.0196019; ratio 0.007164 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +0.03 ± 0.12 |
+| 7 | `exchange_budget_reduction` 2.77884, `symptom_threshold_gain` 1.36779, `symptom_rearm_fraction` 0.929181, `symptom_leak_rate` 0.187978, `defence_threshold` 8.12845, `calm_transfer_rate` 0.0326161, `tie_wear_rate` 0.00969029; ratio 0.005713 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `third_symptom_weeks` +1.1 ± 0.69 |
 
 ## `M11.C.41[light: lower level]` — 8 of 8 samples held
 
@@ -230,14 +232,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 2.72363, `contact_band_max` 0.113093, `self_channel_exponent` 3.77225, `capacity_level_per_layer` 28.2722, `anxiety_band_low` 5.4111, `anxiety_band_high` 15.6566, `acute_decay_rate` 0.326085, `response_up_gain` 0.687626, `response_down_gain` 0.827698, `stress_floor_below_basic` 22.7992, `calm_transfer_rate` 0.0380332, `tie_wear_rate` 0.134866; ratio 0.06819 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +57.7 ± 6.5; `reactive_over_chance` +0.0199 ± 0.0022 |
-| 1 | `appraisal_gain` 1.56318, `contact_band_max` 0.361389, `self_channel_exponent` 3.73655, `capacity_level_per_layer` 23.4887, `anxiety_band_low` 5.11503, `anxiety_band_high` 11.1355, `acute_decay_rate` 0.122566, `response_up_gain` 0.692783, `response_down_gain` 0.440032, `stress_floor_below_basic` 29.8404, `calm_transfer_rate` 0.0352363, `tie_wear_rate` 0.0918033; ratio 0.0501 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +1.03e+03 ± 3.1e+02; `reactive_over_chance` +0.0232 ± 0.0024 |
-| 2 | `appraisal_gain` 1.71106, `contact_band_max` 0.335556, `self_channel_exponent` 3.5435, `capacity_level_per_layer` 11.8942, `anxiety_band_low` 8.10966, `anxiety_band_high` 24.1689, `acute_decay_rate` 0.170121, `response_up_gain` 0.913582, `response_down_gain` 0.634539, `stress_floor_below_basic` 12.2506, `calm_transfer_rate` 0.0321118, `tie_wear_rate` 0.0202509; ratio 0.01213 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +116 ± 16; `reactive_over_chance` +0.0227 ± 0.0023 |
-| 3 | `appraisal_gain` 2.06485, `contact_band_max` 0.102573, `self_channel_exponent` 1.46157, `capacity_level_per_layer` 12.4579, `anxiety_band_low` 7.91653, `anxiety_band_high` 26.6297, `acute_decay_rate` 0.262991, `response_up_gain` 0.691266, `response_down_gain` 0.911477, `stress_floor_below_basic` 16.1559, `calm_transfer_rate` 0.0830677, `tie_wear_rate` 0.0484287; ratio 0.01121 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +74.8 ± 6.8; `reactive_over_chance` +0.0868 ± 0.0033 |
-| 4 | `appraisal_gain` 4.72033, `contact_band_max` 0.121305, `self_channel_exponent` 1.43704, `capacity_level_per_layer` 13.3828, `anxiety_band_low` 2.50367, `anxiety_band_high` 11.2328, `acute_decay_rate` 0.129386, `response_up_gain` 0.332283, `response_down_gain` 0.513557, `stress_floor_below_basic` 20.3256, `calm_transfer_rate` 0.0558931, `tie_wear_rate` 0.0457406; ratio 0.01574 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +126 ± 22; `reactive_over_chance` +0.0932 ± 0.0032 |
-| 5 | `appraisal_gain` 5.07969, `contact_band_max` 0.360759, `self_channel_exponent` 1.16769, `capacity_level_per_layer` 32.1697, `anxiety_band_low` 2.85152, `anxiety_band_high` 11.2112, `acute_decay_rate` 0.121477, `response_up_gain` 0.958375, `response_down_gain` 0.254166, `stress_floor_below_basic` 13.5646, `calm_transfer_rate` 0.0361172, `tie_wear_rate` 0.07083; ratio 0.03771 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +104 ± 17; `reactive_over_chance` +0.101 ± 0.0036 |
-| 6 | `appraisal_gain` 4.0942, `contact_band_max` 0.308706, `self_channel_exponent` 2.80528, `capacity_level_per_layer` 16.6875, `anxiety_band_low` 4.42776, `anxiety_band_high` 16.4286, `acute_decay_rate` 0.28877, `response_up_gain` 0.712725, `response_down_gain` 0.729246, `stress_floor_below_basic` 18.2392, `calm_transfer_rate` 0.0305463, `tie_wear_rate` 0.0791736; ratio 0.04984 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +73.9 ± 7.8; `reactive_over_chance` +0.0392 ± 0.0025 |
-| 7 | `appraisal_gain` 2.34141, `contact_band_max` 0.389176, `self_channel_exponent` 1.92097, `capacity_level_per_layer` 29.8481, `anxiety_band_low` 7.45411, `anxiety_band_high` 17.5241, `acute_decay_rate` 0.354482, `response_up_gain` 0.806017, `response_down_gain` 0.319301, `stress_floor_below_basic` 13.1452, `calm_transfer_rate` 0.0984, `tie_wear_rate` 0.101201; ratio 0.01978 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +33.9 ± 3.1; `reactive_over_chance` +0.0678 ± 0.0031 |
+| 0 | `appraisal_gain` 2.72363, `contact_band_max` 0.113093, `self_channel_exponent` 3.77225, `capacity_level_per_layer` 28.2722, `anxiety_band_low` 5.4111, `anxiety_band_high` 15.6566, `acute_decay_rate` 0.326085, `response_up_gain` 0.687626, `response_down_gain` 0.827698, `stress_floor_below_basic` 22.7992, `calm_transfer_rate` 0.0380332, `tie_wear_rate` 0.134866; ratio 0.06819 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +2.07e+03 ± 1.9e+02; `reactive_over_chance` +0.0179 ± 0.0019 |
+| 1 | `appraisal_gain` 1.56318, `contact_band_max` 0.361389, `self_channel_exponent` 3.73655, `capacity_level_per_layer` 23.4887, `anxiety_band_low` 5.11503, `anxiety_band_high` 11.1355, `acute_decay_rate` 0.122566, `response_up_gain` 0.692783, `response_down_gain` 0.440032, `stress_floor_below_basic` 29.8404, `calm_transfer_rate` 0.0352363, `tie_wear_rate` 0.0918033; ratio 0.0501 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +4.09e+04 ± 9.5e+02; `reactive_over_chance` +0.012 ± 0.002 |
+| 2 | `appraisal_gain` 1.71106, `contact_band_max` 0.335556, `self_channel_exponent` 3.5435, `capacity_level_per_layer` 11.8942, `anxiety_band_low` 8.10966, `anxiety_band_high` 24.1689, `acute_decay_rate` 0.170121, `response_up_gain` 0.913582, `response_down_gain` 0.634539, `stress_floor_below_basic` 12.2506, `calm_transfer_rate` 0.0321118, `tie_wear_rate` 0.0202509; ratio 0.01213 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +1.08e+03 ± 1.6e+02; `reactive_over_chance` +0.0159 ± 0.0022 |
+| 3 | `appraisal_gain` 2.06485, `contact_band_max` 0.102573, `self_channel_exponent` 1.46157, `capacity_level_per_layer` 12.4579, `anxiety_band_low` 7.91653, `anxiety_band_high` 26.6297, `acute_decay_rate` 0.262991, `response_up_gain` 0.691266, `response_down_gain` 0.911477, `stress_floor_below_basic` 16.1559, `calm_transfer_rate` 0.0830677, `tie_wear_rate` 0.0484287; ratio 0.01121 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +968 ± 93; `reactive_over_chance` +0.0922 ± 0.0035 |
+| 4 | `appraisal_gain` 4.72033, `contact_band_max` 0.121305, `self_channel_exponent` 1.43704, `capacity_level_per_layer` 13.3828, `anxiety_band_low` 2.50367, `anxiety_band_high` 11.2328, `acute_decay_rate` 0.129386, `response_up_gain` 0.332283, `response_down_gain` 0.513557, `stress_floor_below_basic` 20.3256, `calm_transfer_rate` 0.0558931, `tie_wear_rate` 0.0457406; ratio 0.01574 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +4.65e+03 ± 6.5e+02; `reactive_over_chance` +0.0883 ± 0.0034 |
+| 5 | `appraisal_gain` 5.07969, `contact_band_max` 0.360759, `self_channel_exponent` 1.16769, `capacity_level_per_layer` 32.1697, `anxiety_band_low` 2.85152, `anxiety_band_high` 11.2112, `acute_decay_rate` 0.121477, `response_up_gain` 0.958375, `response_down_gain` 0.254166, `stress_floor_below_basic` 13.5646, `calm_transfer_rate` 0.0361172, `tie_wear_rate` 0.07083; ratio 0.03771 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +1.68e+03 ± 1.5e+02; `reactive_over_chance` +0.107 ± 0.0034 |
+| 6 | `appraisal_gain` 4.0942, `contact_band_max` 0.308706, `self_channel_exponent` 2.80528, `capacity_level_per_layer` 16.6875, `anxiety_band_low` 4.42776, `anxiety_band_high` 16.4286, `acute_decay_rate` 0.28877, `response_up_gain` 0.712725, `response_down_gain` 0.729246, `stress_floor_below_basic` 18.2392, `calm_transfer_rate` 0.0305463, `tie_wear_rate` 0.0791736; ratio 0.04984 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +1.05e+03 ± 69; `reactive_over_chance` +0.033 ± 0.0022 |
+| 7 | `appraisal_gain` 2.34141, `contact_band_max` 0.389176, `self_channel_exponent` 1.92097, `capacity_level_per_layer` 29.8481, `anxiety_band_low` 7.45411, `anxiety_band_high` 17.5241, `acute_decay_rate` 0.354482, `response_up_gain` 0.806017, `response_down_gain` 0.319301, `stress_floor_below_basic` 13.1452, `calm_transfer_rate` 0.0984, `tie_wear_rate` 0.101201; ratio 0.01978 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +371 ± 21; `reactive_over_chance` +0.069 ± 0.003 |
 
 ## `M11.C.41[heavy: lower level]` — 8 of 8 samples held
 
@@ -245,29 +247,29 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 4.01613, `contact_band_max` 0.144333, `self_channel_exponent` 1.36066, `capacity_level_per_layer` 16.259, `anxiety_band_low` 3.57521, `anxiety_band_high` 19.3809, `acute_decay_rate` 0.355849, `response_up_gain` 0.727111, `response_down_gain` 0.74252, `stress_floor_below_basic` 18.7095, `calm_transfer_rate` 0.0266516, `tie_wear_rate` 0.0306652; ratio 0.02213 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +39.9 ± 3.9; `reactive_over_chance` +0.0893 ± 0.0033 |
-| 1 | `appraisal_gain` 1.58847, `contact_band_max` 0.121965, `self_channel_exponent` 1.07666, `capacity_level_per_layer` 29.2061, `anxiety_band_low` 2.99726, `anxiety_band_high` 24.7054, `acute_decay_rate` 0.144591, `response_up_gain` 0.280956, `response_down_gain` 0.973088, `stress_floor_below_basic` 10.0433, `calm_transfer_rate` 0.0267955, `tie_wear_rate` 0.0179797; ratio 0.0129 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +98.6 ± 13; `reactive_over_chance` +0.103 ± 0.0035 |
-| 2 | `appraisal_gain` 3.12802, `contact_band_max` 0.150513, `self_channel_exponent` 3.03004, `capacity_level_per_layer` 37.5119, `anxiety_band_low` 5.92981, `anxiety_band_high` 27.6391, `acute_decay_rate` 0.111282, `response_up_gain` 0.445194, `response_down_gain` 0.253762, `stress_floor_below_basic` 14.345, `calm_transfer_rate` 0.0724735, `tie_wear_rate` 0.241428; ratio 0.06406 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +95.7 ± 29; `reactive_over_chance` +0.0377 ± 0.0026 |
-| 3 | `appraisal_gain` 1.63168, `contact_band_max` 0.154857, `self_channel_exponent` 2.2405, `capacity_level_per_layer` 38.281, `anxiety_band_low` 8.06321, `anxiety_band_high` 20.4048, `acute_decay_rate` 0.269768, `response_up_gain` 0.587543, `response_down_gain` 0.512929, `stress_floor_below_basic` 22.2638, `calm_transfer_rate` 0.0444499, `tie_wear_rate` 0.0770934; ratio 0.03335 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +74.9 ± 9.3; `reactive_over_chance` +0.0579 ± 0.0029 |
-| 4 | `appraisal_gain` 4.56631, `contact_band_max` 0.126419, `self_channel_exponent` 1.66297, `capacity_level_per_layer` 32.2878, `anxiety_band_low` 3.23619, `anxiety_band_high` 12.4508, `acute_decay_rate` 0.232871, `response_up_gain` 0.701544, `response_down_gain` 0.477579, `stress_floor_below_basic` 12.5699, `calm_transfer_rate` 0.0786341, `tie_wear_rate` 0.0238651; ratio 0.005836 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +88.5 ± 9.7; `reactive_over_chance` +0.0805 ± 0.0031 |
-| 5 | `appraisal_gain` 1.85667, `contact_band_max` 0.109641, `self_channel_exponent` 1.14778, `capacity_level_per_layer` 14.628, `anxiety_band_low` 4.67259, `anxiety_band_high` 10.0543, `acute_decay_rate` 0.283577, `response_up_gain` 0.838352, `response_down_gain` 0.653498, `stress_floor_below_basic` 16.2741, `calm_transfer_rate` 0.0321089, `tie_wear_rate` 0.0148305; ratio 0.008882 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +53.7 ± 4.9; `reactive_over_chance` +0.0953 ± 0.0036 |
-| 6 | `appraisal_gain` 3.85953, `contact_band_max` 0.319031, `self_channel_exponent` 1.6313, `capacity_level_per_layer` 10.906, `anxiety_band_low` 2.98594, `anxiety_band_high` 14.3089, `acute_decay_rate` 0.291439, `response_up_gain` 0.259446, `response_down_gain` 0.458535, `stress_floor_below_basic` 7.84099, `calm_transfer_rate` 0.0380135, `tie_wear_rate` 0.0367045; ratio 0.01857 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +53.3 ± 6.1; `reactive_over_chance` +0.0786 ± 0.0031 |
-| 7 | `appraisal_gain` 1.59129, `contact_band_max` 0.322709, `self_channel_exponent` 1.85828, `capacity_level_per_layer` 23.781, `anxiety_band_low` 6.20482, `anxiety_band_high` 11.2016, `acute_decay_rate` 0.131944, `response_up_gain` 0.848343, `response_down_gain` 0.863749, `stress_floor_below_basic` 10.839, `calm_transfer_rate` 0.0295802, `tie_wear_rate` 0.045842; ratio 0.0298 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +120 ± 23; `reactive_over_chance` +0.073 ± 0.0037 |
+| 0 | `appraisal_gain` 4.01613, `contact_band_max` 0.144333, `self_channel_exponent` 1.36066, `capacity_level_per_layer` 16.259, `anxiety_band_low` 3.57521, `anxiety_band_high` 19.3809, `acute_decay_rate` 0.355849, `response_up_gain` 0.727111, `response_down_gain` 0.74252, `stress_floor_below_basic` 18.7095, `calm_transfer_rate` 0.0266516, `tie_wear_rate` 0.0306652; ratio 0.02213 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +905 ± 69; `reactive_over_chance` +0.105 ± 0.0034 |
+| 1 | `appraisal_gain` 1.58847, `contact_band_max` 0.121965, `self_channel_exponent` 1.07666, `capacity_level_per_layer` 29.2061, `anxiety_band_low` 2.99726, `anxiety_band_high` 24.7054, `acute_decay_rate` 0.144591, `response_up_gain` 0.280956, `response_down_gain` 0.973088, `stress_floor_below_basic` 10.0433, `calm_transfer_rate` 0.0267955, `tie_wear_rate` 0.0179797; ratio 0.0129 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +878 ± 38; `reactive_over_chance` +0.111 ± 0.0031 |
+| 2 | `appraisal_gain` 3.12802, `contact_band_max` 0.150513, `self_channel_exponent` 3.03004, `capacity_level_per_layer` 37.5119, `anxiety_band_low` 5.92981, `anxiety_band_high` 27.6391, `acute_decay_rate` 0.111282, `response_up_gain` 0.445194, `response_down_gain` 0.253762, `stress_floor_below_basic` 14.345, `calm_transfer_rate` 0.0724735, `tie_wear_rate` 0.241428; ratio 0.06406 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +1.86e+03 ± 2.2e+02; `reactive_over_chance` +0.0258 ± 0.0022 |
+| 3 | `appraisal_gain` 1.63168, `contact_band_max` 0.154857, `self_channel_exponent` 2.2405, `capacity_level_per_layer` 38.281, `anxiety_band_low` 8.06321, `anxiety_band_high` 20.4048, `acute_decay_rate` 0.269768, `response_up_gain` 0.587543, `response_down_gain` 0.512929, `stress_floor_below_basic` 22.2638, `calm_transfer_rate` 0.0444499, `tie_wear_rate` 0.0770934; ratio 0.03335 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +2.04e+03 ± 1e+02; `reactive_over_chance` +0.0489 ± 0.0023 |
+| 4 | `appraisal_gain` 4.56631, `contact_band_max` 0.126419, `self_channel_exponent` 1.66297, `capacity_level_per_layer` 32.2878, `anxiety_band_low` 3.23619, `anxiety_band_high` 12.4508, `acute_decay_rate` 0.232871, `response_up_gain` 0.701544, `response_down_gain` 0.477579, `stress_floor_below_basic` 12.5699, `calm_transfer_rate` 0.0786341, `tie_wear_rate` 0.0238651; ratio 0.005836 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +639 ± 44; `reactive_over_chance` +0.0787 ± 0.0029 |
+| 5 | `appraisal_gain` 1.85667, `contact_band_max` 0.109641, `self_channel_exponent` 1.14778, `capacity_level_per_layer` 14.628, `anxiety_band_low` 4.67259, `anxiety_band_high` 10.0543, `acute_decay_rate` 0.283577, `response_up_gain` 0.838352, `response_down_gain` 0.653498, `stress_floor_below_basic` 16.2741, `calm_transfer_rate` 0.0321089, `tie_wear_rate` 0.0148305; ratio 0.008882 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +776 ± 32; `reactive_over_chance` +0.118 ± 0.0041 |
+| 6 | `appraisal_gain` 3.85953, `contact_band_max` 0.319031, `self_channel_exponent` 1.6313, `capacity_level_per_layer` 10.906, `anxiety_band_low` 2.98594, `anxiety_band_high` 14.3089, `acute_decay_rate` 0.291439, `response_up_gain` 0.259446, `response_down_gain` 0.458535, `stress_floor_below_basic` 7.84099, `calm_transfer_rate` 0.0380135, `tie_wear_rate` 0.0367045; ratio 0.01857 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +303 ± 17; `reactive_over_chance` +0.0791 ± 0.0033 |
+| 7 | `appraisal_gain` 1.59129, `contact_band_max` 0.322709, `self_channel_exponent` 1.85828, `capacity_level_per_layer` 23.781, `anxiety_band_low` 6.20482, `anxiety_band_high` 11.2016, `acute_decay_rate` 0.131944, `response_up_gain` 0.848343, `response_down_gain` 0.863749, `stress_floor_below_basic` 10.839, `calm_transfer_rate` 0.0295802, `tie_wear_rate` 0.045842; ratio 0.0298 (per week ÷ per contact) | 150 | no | PASS | `mean_acute` +1.08e+03 ± 62; `reactive_over_chance` +0.066 ± 0.0026 |
 
-## `M11.C.41[higher level: heavier stress]` — 0 of 8 samples held
+## `M11.C.41[higher level: heavier stress]` — 1 of 8 samples held
 
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 0 of 6 below its central value 0.01923 and 0 of 2 at or above it.
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 1 of 6 below its central value 0.01923 and 0 of 2 at or above it.
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 3.916, `contact_band_max` 0.105596, `self_channel_exponent` 2.59508, `capacity_level_per_layer` 19.3821, `anxiety_band_low` 3.38287, `anxiety_band_high` 10.5258, `acute_decay_rate` 0.145846, `response_up_gain` 0.478362, `response_down_gain` 0.395942, `stress_floor_below_basic` 10.9757, `calm_transfer_rate` 0.0954031, `tie_wear_rate` 0.270371; ratio 0.0545 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +43.6 ± 15; `reactive_over_chance` -0.000355 ± 0.0016 |
-| 1 | `appraisal_gain` 1.62622, `contact_band_max` 0.104138, `self_channel_exponent` 1.49057, `capacity_level_per_layer` 17.736, `anxiety_band_low` 6.76819, `anxiety_band_high` 27.5369, `acute_decay_rate` 0.270239, `response_up_gain` 0.385806, `response_down_gain` 0.386826, `stress_floor_below_basic` 12.6533, `calm_transfer_rate` 0.0862017, `tie_wear_rate` 0.0581461; ratio 0.01297 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +10.4 ± 3.5; `reactive_over_chance` -1.23e-05 ± 0.0025 |
-| 2 | `appraisal_gain` 2.22966, `contact_band_max` 0.145666, `self_channel_exponent` 3.71931, `capacity_level_per_layer` 22.5077, `anxiety_band_low` 9.98717, `anxiety_band_high` 20.462, `acute_decay_rate` 0.102994, `response_up_gain` 0.273436, `response_down_gain` 0.817008, `stress_floor_below_basic` 9.34468, `calm_transfer_rate` 0.0272947, `tie_wear_rate` 0.0135223; ratio 0.009527 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +1.58 ± 29; `reactive_over_chance` +0.000366 ± 0.0018 |
-| 3 | `appraisal_gain` 4.14211, `contact_band_max` 0.364218, `self_channel_exponent` 2.59433, `capacity_level_per_layer` 21.8999, `anxiety_band_low` 2.96916, `anxiety_band_high` 22.7834, `acute_decay_rate` 0.110556, `response_up_gain` 0.652376, `response_down_gain` 0.366115, `stress_floor_below_basic` 15.4282, `calm_transfer_rate` 0.098206, `tie_wear_rate` 0.0330079; ratio 0.006464 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +27.9 ± 26; `reactive_over_chance` -0.00205 ± 0.0021 |
-| 4 | `appraisal_gain` 1.7414, `contact_band_max` 0.247001, `self_channel_exponent` 2.72837, `capacity_level_per_layer` 14.8248, `anxiety_band_low` 7.05016, `anxiety_band_high` 11.3676, `acute_decay_rate` 0.189547, `response_up_gain` 0.794525, `response_down_gain` 0.448441, `stress_floor_below_basic` 11.452, `calm_transfer_rate` 0.0311123, `tie_wear_rate` 0.0608829; ratio 0.03763 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +21.7 ± 7.8; `reactive_over_chance` -0.000418 ± 0.0017 |
-| 5 | `appraisal_gain` 5.12955, `contact_band_max` 0.170912, `self_channel_exponent` 2.16427, `capacity_level_per_layer` 12.2236, `anxiety_band_low` 3.03395, `anxiety_band_high` 20.0989, `acute_decay_rate` 0.218762, `response_up_gain` 0.525135, `response_down_gain` 0.25339, `stress_floor_below_basic` 8.86525, `calm_transfer_rate` 0.0657798, `tie_wear_rate` 0.0529232; ratio 0.01547 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +10.8 ± 6.5; `reactive_over_chance` -0.000565 ± 0.0019 |
-| 6 | `appraisal_gain` 2.22084, `contact_band_max` 0.148825, `self_channel_exponent` 2.52975, `capacity_level_per_layer` 18.4754, `anxiety_band_low` 2.53771, `anxiety_band_high` 11.1675, `acute_decay_rate` 0.116846, `response_up_gain` 0.25321, `response_down_gain` 0.767968, `stress_floor_below_basic` 13.7587, `calm_transfer_rate` 0.0664162, `tie_wear_rate` 0.052656; ratio 0.01525 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +15.2 ± 26; `reactive_over_chance` +0.000179 ± 0.0017 |
-| 7 | `appraisal_gain` 1.55221, `contact_band_max` 0.137537, `self_channel_exponent` 1.51283, `capacity_level_per_layer` 12.0763, `anxiety_band_low` 5.27206, `anxiety_band_high` 19.3654, `acute_decay_rate` 0.128922, `response_up_gain` 0.486202, `response_down_gain` 0.367943, `stress_floor_below_basic` 21.6088, `calm_transfer_rate` 0.0842925, `tie_wear_rate` 0.0216461; ratio 0.004938 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +33.9 ± 17; `reactive_over_chance` -2.76e-05 ± 0.0019 |
+| 0 | `appraisal_gain` 3.916, `contact_band_max` 0.105596, `self_channel_exponent` 2.59508, `capacity_level_per_layer` 19.3821, `anxiety_band_low` 3.38287, `anxiety_band_high` 10.5258, `acute_decay_rate` 0.145846, `response_up_gain` 0.478362, `response_down_gain` 0.395942, `stress_floor_below_basic` 10.9757, `calm_transfer_rate` 0.0954031, `tie_wear_rate` 0.270371; ratio 0.0545 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +22 ± 48; `reactive_over_chance` +0.00102 ± 0.0017 |
+| 1 | `appraisal_gain` 1.62622, `contact_band_max` 0.104138, `self_channel_exponent` 1.49057, `capacity_level_per_layer` 17.736, `anxiety_band_low` 6.76819, `anxiety_band_high` 27.5369, `acute_decay_rate` 0.270239, `response_up_gain` 0.385806, `response_down_gain` 0.386826, `stress_floor_below_basic` 12.6533, `calm_transfer_rate` 0.0862017, `tie_wear_rate` 0.0581461; ratio 0.01297 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +12 ± 15; `reactive_over_chance` +0.00184 ± 0.0018 |
+| 2 | `appraisal_gain` 2.22966, `contact_band_max` 0.145666, `self_channel_exponent` 3.71931, `capacity_level_per_layer` 22.5077, `anxiety_band_low` 9.98717, `anxiety_band_high` 20.462, `acute_decay_rate` 0.102994, `response_up_gain` 0.273436, `response_down_gain` 0.817008, `stress_floor_below_basic` 9.34468, `calm_transfer_rate` 0.0272947, `tie_wear_rate` 0.0135223; ratio 0.009527 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `mean_acute` +65.2 ± 39; `reactive_over_chance` +0.00177 ± 0.0014 |
+| 3 | `appraisal_gain` 4.14211, `contact_band_max` 0.364218, `self_channel_exponent` 2.59433, `capacity_level_per_layer` 21.8999, `anxiety_band_low` 2.96916, `anxiety_band_high` 22.7834, `acute_decay_rate` 0.110556, `response_up_gain` 0.652376, `response_down_gain` 0.366115, `stress_floor_below_basic` 15.4282, `calm_transfer_rate` 0.098206, `tie_wear_rate` 0.0330079; ratio 0.006464 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `mean_acute` -85.7 ± 1.4e+02; `reactive_over_chance` -0.00142 ± 0.0017 |
+| 4 | `appraisal_gain` 1.7414, `contact_band_max` 0.247001, `self_channel_exponent` 2.72837, `capacity_level_per_layer` 14.8248, `anxiety_band_low` 7.05016, `anxiety_band_high` 11.3676, `acute_decay_rate` 0.189547, `response_up_gain` 0.794525, `response_down_gain` 0.448441, `stress_floor_below_basic` 11.452, `calm_transfer_rate` 0.0311123, `tie_wear_rate` 0.0608829; ratio 0.03763 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +28.5 ± 20; `reactive_over_chance` -0.000368 ± 0.0016 |
+| 5 | `appraisal_gain` 5.12955, `contact_band_max` 0.170912, `self_channel_exponent` 2.16427, `capacity_level_per_layer` 12.2236, `anxiety_band_low` 3.03395, `anxiety_band_high` 20.0989, `acute_decay_rate` 0.218762, `response_up_gain` 0.525135, `response_down_gain` 0.25339, `stress_floor_below_basic` 8.86525, `calm_transfer_rate` 0.0657798, `tie_wear_rate` 0.0529232; ratio 0.01547 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +23.2 ± 15; `reactive_over_chance` -8.59e-05 ± 0.0017 |
+| 6 | `appraisal_gain` 2.22084, `contact_band_max` 0.148825, `self_channel_exponent` 2.52975, `capacity_level_per_layer` 18.4754, `anxiety_band_low` 2.53771, `anxiety_band_high` 11.1675, `acute_decay_rate` 0.116846, `response_up_gain` 0.25321, `response_down_gain` 0.767968, `stress_floor_below_basic` 13.7587, `calm_transfer_rate` 0.0664162, `tie_wear_rate` 0.052656; ratio 0.01525 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +68.4 ± 82; `reactive_over_chance` -0.00054 ± 0.0017 |
+| 7 | `appraisal_gain` 1.55221, `contact_band_max` 0.137537, `self_channel_exponent` 1.51283, `capacity_level_per_layer` 12.0763, `anxiety_band_low` 5.27206, `anxiety_band_high` 19.3654, `acute_decay_rate` 0.128922, `response_up_gain` 0.486202, `response_down_gain` 0.367943, `stress_floor_below_basic` 21.6088, `calm_transfer_rate` 0.0842925, `tie_wear_rate` 0.0216461; ratio 0.004938 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `mean_acute` +56.7 ± 66; `reactive_over_chance` +0.0014 ± 0.0023 |
 
 ## `M11.C.41[lower level: heavier stress]` — 0 of 8 samples held
 
@@ -275,29 +277,29 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 2.66467, `contact_band_max` 0.375253, `self_channel_exponent` 2.36387, `capacity_level_per_layer` 14.2742, `anxiety_band_low` 9.04436, `anxiety_band_high` 10.209, `acute_decay_rate` 0.207457, `response_up_gain` 0.970466, `response_down_gain` 0.799206, `stress_floor_below_basic` 15.3317, `calm_transfer_rate` 0.0638079, `tie_wear_rate` 0.182902; ratio 0.05512 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +17 ± 10; `reactive_over_chance` +0.000772 ± 0.0017 |
-| 1 | `appraisal_gain` 2.00019, `contact_band_max` 0.113452, `self_channel_exponent` 1.57997, `capacity_level_per_layer` 17.0113, `anxiety_band_low` 5.46091, `anxiety_band_high` 27.1584, `acute_decay_rate` 0.396949, `response_up_gain` 0.290049, `response_down_gain` 0.284705, `stress_floor_below_basic` 16.9482, `calm_transfer_rate` 0.0421115, `tie_wear_rate` 0.0114783; ratio 0.005242 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +6.64 ± 3.5; `reactive_over_chance` -5.27e-05 ± 0.0019 |
-| 2 | `appraisal_gain` 1.58347, `contact_band_max` 0.32936, `self_channel_exponent` 1.06329, `capacity_level_per_layer` 26.5456, `anxiety_band_low` 4.03715, `anxiety_band_high` 19.5121, `acute_decay_rate` 0.221854, `response_up_gain` 0.36266, `response_down_gain` 0.57397, `stress_floor_below_basic` 21.7006, `calm_transfer_rate` 0.0841986, `tie_wear_rate` 0.134437; ratio 0.03071 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +14 ± 8.9; `reactive_over_chance` +0.00168 ± 0.0023 |
-| 3 | `appraisal_gain` 4.62995, `contact_band_max` 0.144863, `self_channel_exponent` 2.96738, `capacity_level_per_layer` 14.9136, `anxiety_band_low` 3.19469, `anxiety_band_high` 15.884, `acute_decay_rate` 0.121784, `response_up_gain` 0.738898, `response_down_gain` 0.726413, `stress_floor_below_basic` 24.394, `calm_transfer_rate` 0.0393222, `tie_wear_rate` 0.0157189; ratio 0.007687 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +93.4 ± 71; `reactive_over_chance` -0.000535 ± 0.0022 |
-| 4 | `appraisal_gain` 3.32486, `contact_band_max` 0.156352, `self_channel_exponent` 1.19384, `capacity_level_per_layer` 21.5938, `anxiety_band_low` 9.39298, `anxiety_band_high` 26.3051, `acute_decay_rate` 0.349198, `response_up_gain` 0.496068, `response_down_gain` 0.304331, `stress_floor_below_basic` 10.3092, `calm_transfer_rate` 0.0313023, `tie_wear_rate` 0.0147716; ratio 0.009075 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `mean_acute` +7.68 ± 3.1; `reactive_over_chance` +0.000665 ± 0.0022 |
-| 5 | `appraisal_gain` 4.01073, `contact_band_max` 0.291791, `self_channel_exponent` 1.52381, `capacity_level_per_layer` 19.4256, `anxiety_band_low` 5.94415, `anxiety_band_high` 10.2349, `acute_decay_rate` 0.115985, `response_up_gain` 0.447825, `response_down_gain` 0.729339, `stress_floor_below_basic` 10.2375, `calm_transfer_rate` 0.0912125, `tie_wear_rate` 0.238434; ratio 0.05027 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +32.1 ± 19; `reactive_over_chance` +0.00141 ± 0.0021 |
-| 6 | `appraisal_gain` 3.20211, `contact_band_max` 0.295927, `self_channel_exponent` 2.23298, `capacity_level_per_layer` 11.8844, `anxiety_band_low` 4.41155, `anxiety_band_high` 13.3866, `acute_decay_rate` 0.115498, `response_up_gain` 0.766626, `response_down_gain` 0.45487, `stress_floor_below_basic` 18.1344, `calm_transfer_rate` 0.0396499, `tie_wear_rate` 0.0927863; ratio 0.045 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `mean_acute` +34.1 ± 26; `reactive_over_chance` -0.000143 ± 0.002 |
-| 7 | `appraisal_gain` 1.51572, `contact_band_max` 0.10687, `self_channel_exponent` 1.89678, `capacity_level_per_layer` 16.0502, `anxiety_band_low` 2.60085, `anxiety_band_high` 19.4902, `acute_decay_rate` 0.140759, `response_up_gain` 0.377606, `response_down_gain` 0.662727, `stress_floor_below_basic` 17.9135, `calm_transfer_rate` 0.0625561, `tie_wear_rate` 0.11287; ratio 0.0347 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +43.8 ± 20; `reactive_over_chance` -0.000111 ± 0.0019 |
+| 0 | `appraisal_gain` 2.66467, `contact_band_max` 0.375253, `self_channel_exponent` 2.36387, `capacity_level_per_layer` 14.2742, `anxiety_band_low` 9.04436, `anxiety_band_high` 10.209, `acute_decay_rate` 0.207457, `response_up_gain` 0.970466, `response_down_gain` 0.799206, `stress_floor_below_basic` 15.3317, `calm_transfer_rate` 0.0638079, `tie_wear_rate` 0.182902; ratio 0.05512 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `mean_acute` -20.9 ± 1.5e+02; `reactive_over_chance` +0.00108 ± 0.0018 |
+| 1 | `appraisal_gain` 2.00019, `contact_band_max` 0.113452, `self_channel_exponent` 1.57997, `capacity_level_per_layer` 17.0113, `anxiety_band_low` 5.46091, `anxiety_band_high` 27.1584, `acute_decay_rate` 0.396949, `response_up_gain` 0.290049, `response_down_gain` 0.284705, `stress_floor_below_basic` 16.9482, `calm_transfer_rate` 0.0421115, `tie_wear_rate` 0.0114783; ratio 0.005242 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +4.68 ± 38; `reactive_over_chance` +0.00198 ± 0.0018 |
+| 2 | `appraisal_gain` 1.58347, `contact_band_max` 0.32936, `self_channel_exponent` 1.06329, `capacity_level_per_layer` 26.5456, `anxiety_band_low` 4.03715, `anxiety_band_high` 19.5121, `acute_decay_rate` 0.221854, `response_up_gain` 0.36266, `response_down_gain` 0.57397, `stress_floor_below_basic` 21.7006, `calm_transfer_rate` 0.0841986, `tie_wear_rate` 0.134437; ratio 0.03071 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mean_acute` +116 ± 2.5e+02; `reactive_over_chance` +0.000323 ± 0.0023 |
+| 3 | `appraisal_gain` 4.62995, `contact_band_max` 0.144863, `self_channel_exponent` 2.96738, `capacity_level_per_layer` 14.9136, `anxiety_band_low` 3.19469, `anxiety_band_high` 15.884, `acute_decay_rate` 0.121784, `response_up_gain` 0.738898, `response_down_gain` 0.726413, `stress_floor_below_basic` 24.394, `calm_transfer_rate` 0.0393222, `tie_wear_rate` 0.0157189; ratio 0.007687 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `mean_acute` +116 ± 1.1e+03; `reactive_over_chance` -4.87e-05 ± 0.0015 |
+| 4 | `appraisal_gain` 3.32486, `contact_band_max` 0.156352, `self_channel_exponent` 1.19384, `capacity_level_per_layer` 21.5938, `anxiety_band_low` 9.39298, `anxiety_band_high` 26.3051, `acute_decay_rate` 0.349198, `response_up_gain` 0.496068, `response_down_gain` 0.304331, `stress_floor_below_basic` 10.3092, `calm_transfer_rate` 0.0313023, `tie_wear_rate` 0.0147716; ratio 0.009075 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `mean_acute` +18.7 ± 18; `reactive_over_chance` +0.00144 ± 0.0018 |
+| 5 | `appraisal_gain` 4.01073, `contact_band_max` 0.291791, `self_channel_exponent` 1.52381, `capacity_level_per_layer` 19.4256, `anxiety_band_low` 5.94415, `anxiety_band_high` 10.2349, `acute_decay_rate` 0.115985, `response_up_gain` 0.447825, `response_down_gain` 0.729339, `stress_floor_below_basic` 10.2375, `calm_transfer_rate` 0.0912125, `tie_wear_rate` 0.238434; ratio 0.05027 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `mean_acute` +71.3 ± 1.8e+02; `reactive_over_chance` +0.000231 ± 0.0019 |
+| 6 | `appraisal_gain` 3.20211, `contact_band_max` 0.295927, `self_channel_exponent` 2.23298, `capacity_level_per_layer` 11.8844, `anxiety_band_low` 4.41155, `anxiety_band_high` 13.3866, `acute_decay_rate` 0.115498, `response_up_gain` 0.766626, `response_down_gain` 0.45487, `stress_floor_below_basic` 18.1344, `calm_transfer_rate` 0.0396499, `tie_wear_rate` 0.0927863; ratio 0.045 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `mean_acute` +218 ± 4.8e+02; `reactive_over_chance` +0.00177 ± 0.0017 |
+| 7 | `appraisal_gain` 1.51572, `contact_band_max` 0.10687, `self_channel_exponent` 1.89678, `capacity_level_per_layer` 16.0502, `anxiety_band_low` 2.60085, `anxiety_band_high` 19.4902, `acute_decay_rate` 0.140759, `response_up_gain` 0.377606, `response_down_gain` 0.662727, `stress_floor_below_basic` 17.9135, `calm_transfer_rate` 0.0625561, `tie_wear_rate` 0.11287; ratio 0.0347 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `mean_acute` -93.5 ± 4.4e+02; `reactive_over_chance` +0.000858 ± 0.0018 |
 
-## `M11.C.44` — 1 of 8 samples held
+## `M11.C.44` — 4 of 8 samples held
 
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 1 of 4 below its central value 0.01923 and 0 of 4 at or above it.
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 3 of 4 below its central value 0.01923 and 1 of 4 at or above it.
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 5.5203, `intensity_scale` 81.1361, `impingement_relaxation_rate` 0.151938, `contact_band_max` 0.307381, `anxiety_togetherness_gain` 0.32193, `interactive_resting_contact` 0.308467, `contact_relaxation_rate` 0.164261, `learning_rate` 0.178889, `credit_horizon` 2, `credit_discount` 0.530347, `cross_person_weight` 0.591073, `policy_temperature` 1.01689, `habituation_rate` 0.664684, `habituation_window` 10, `calm_transfer_rate` 0.0463126, `tie_wear_rate` 0.0204833; ratio 0.008505 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | PASS | `outside_inside_ratio` +0.0485 ± 0.058 |
-| 1 | `appraisal_gain` 5.09006, `intensity_scale` 117.458, `impingement_relaxation_rate` 0.483652, `contact_band_max` 0.133917, `anxiety_togetherness_gain` 0.742605, `interactive_resting_contact` 0.281991, `contact_relaxation_rate` 0.0741504, `learning_rate` 0.326797, `credit_horizon` 5, `credit_discount` 0.598624, `cross_person_weight` 0.732007, `policy_temperature` 1.55935, `habituation_rate` 0.770473, `habituation_window` 12, `calm_transfer_rate` 0.0898341, `tie_wear_rate` 0.0227518; ratio 0.00487 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` -0.0418 ± 0.054 |
-| 2 | `appraisal_gain` 1.65139, `intensity_scale` 63.0322, `impingement_relaxation_rate` 0.565249, `contact_band_max` 0.243845, `anxiety_togetherness_gain` 0.428275, `interactive_resting_contact` 0.260209, `contact_relaxation_rate` 0.0881843, `learning_rate` 0.183947, `credit_horizon` 5, `credit_discount` 0.557613, `cross_person_weight` 0.739684, `policy_temperature` 0.799309, `habituation_rate` 0.654515, `habituation_window` 8, `calm_transfer_rate` 0.0999241, `tie_wear_rate` 0.0856162; ratio 0.01648 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` -0.00961 ± 0.087 |
-| 3 | `appraisal_gain` 2.76648, `intensity_scale` 172.939, `impingement_relaxation_rate` 0.31242, `contact_band_max` 0.226251, `anxiety_togetherness_gain` 0.506852, `interactive_resting_contact` 0.362853, `contact_relaxation_rate` 0.196845, `learning_rate` 0.259392, `credit_horizon` 5, `credit_discount` 0.363965, `cross_person_weight` 0.600794, `policy_temperature` 1.05692, `habituation_rate` 0.404077, `habituation_window` 5, `calm_transfer_rate` 0.0334052, `tie_wear_rate` 0.0200972; ratio 0.01157 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` +0.0275 ± 0.043 |
-| 4 | `appraisal_gain` 4.47832, `intensity_scale` 105.763, `impingement_relaxation_rate` 0.163159, `contact_band_max` 0.156216, `anxiety_togetherness_gain` 0.349314, `interactive_resting_contact` 0.417866, `contact_relaxation_rate` 0.145617, `learning_rate` 0.124223, `credit_horizon` 4, `credit_discount` 0.496092, `cross_person_weight` 0.400185, `policy_temperature` 1.56126, `habituation_rate` 0.661535, `habituation_window` 5, `calm_transfer_rate` 0.0709641, `tie_wear_rate` 0.156615; ratio 0.04244 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` +0.0267 ± 0.042 |
-| 5 | `appraisal_gain` 3.7104, `intensity_scale` 178.952, `impingement_relaxation_rate` 0.183154, `contact_band_max` 0.288594, `anxiety_togetherness_gain` 0.937248, `interactive_resting_contact` 0.956587, `contact_relaxation_rate` 0.0853424, `learning_rate` 0.382904, `credit_horizon` 5, `credit_discount` 0.533515, `cross_person_weight` 0.341189, `policy_temperature` 1.64132, `habituation_rate` 0.797178, `habituation_window` 12, `calm_transfer_rate` 0.0842724, `tie_wear_rate` 0.225258; ratio 0.0514 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` +0.0336 ± 0.041 |
-| 6 | `appraisal_gain` 2.18813, `intensity_scale` 63.4615, `impingement_relaxation_rate` 0.589588, `contact_band_max` 0.192642, `anxiety_togetherness_gain` 0.402106, `interactive_resting_contact` 0.44597, `contact_relaxation_rate` 0.181818, `learning_rate` 0.331856, `credit_horizon` 3, `credit_discount` 0.520283, `cross_person_weight` 0.331982, `policy_temperature` 1.02198, `habituation_rate` 0.741216, `habituation_window` 8, `calm_transfer_rate` 0.0272287, `tie_wear_rate` 0.0647678; ratio 0.04574 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` -0.00309 ± 0.084 |
-| 7 | `appraisal_gain` 3.83508, `intensity_scale` 104.284, `impingement_relaxation_rate` 0.161067, `contact_band_max` 0.31181, `anxiety_togetherness_gain` 0.505579, `interactive_resting_contact` 0.286345, `contact_relaxation_rate` 0.0929004, `learning_rate` 0.226844, `credit_horizon` 6, `credit_discount` 0.376124, `cross_person_weight` 0.432833, `policy_temperature` 1.1462, `habituation_rate` 0.383326, `habituation_window` 5, `calm_transfer_rate` 0.0275105, `tie_wear_rate` 0.0952338; ratio 0.06657 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` +0.0051 ± 0.053 |
+| 0 | `appraisal_gain` 5.5203, `intensity_scale` 81.1361, `impingement_relaxation_rate` 0.151938, `contact_band_max` 0.307381, `anxiety_togetherness_gain` 0.32193, `interactive_resting_contact` 0.308467, `contact_relaxation_rate` 0.164261, `learning_rate` 0.178889, `credit_horizon` 2, `credit_discount` 0.530347, `cross_person_weight` 0.591073, `policy_temperature` 1.01689, `habituation_rate` 0.664684, `habituation_window` 10, `calm_transfer_rate` 0.0463126, `tie_wear_rate` 0.0204833; ratio 0.008505 (per week ÷ per contact) | 150 | no | PASS | `outside_inside_ratio` +0.22 ± 0.096 |
+| 1 | `appraisal_gain` 5.09006, `intensity_scale` 117.458, `impingement_relaxation_rate` 0.483652, `contact_band_max` 0.133917, `anxiety_togetherness_gain` 0.742605, `interactive_resting_contact` 0.281991, `contact_relaxation_rate` 0.0741504, `learning_rate` 0.326797, `credit_horizon` 5, `credit_discount` 0.598624, `cross_person_weight` 0.732007, `policy_temperature` 1.55935, `habituation_rate` 0.770473, `habituation_window` 12, `calm_transfer_rate` 0.0898341, `tie_wear_rate` 0.0227518; ratio 0.00487 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | PASS | `outside_inside_ratio` +0.077 ± 0.061 |
+| 2 | `appraisal_gain` 1.65139, `intensity_scale` 63.0322, `impingement_relaxation_rate` 0.565249, `contact_band_max` 0.243845, `anxiety_togetherness_gain` 0.428275, `interactive_resting_contact` 0.260209, `contact_relaxation_rate` 0.0881843, `learning_rate` 0.183947, `credit_horizon` 5, `credit_discount` 0.557613, `cross_person_weight` 0.739684, `policy_temperature` 0.799309, `habituation_rate` 0.654515, `habituation_window` 8, `calm_transfer_rate` 0.0999241, `tie_wear_rate` 0.0856162; ratio 0.01648 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` +0.035 ± 0.11 |
+| 3 | `appraisal_gain` 2.76648, `intensity_scale` 172.939, `impingement_relaxation_rate` 0.31242, `contact_band_max` 0.226251, `anxiety_togetherness_gain` 0.506852, `interactive_resting_contact` 0.362853, `contact_relaxation_rate` 0.196845, `learning_rate` 0.259392, `credit_horizon` 5, `credit_discount` 0.363965, `cross_person_weight` 0.600794, `policy_temperature` 1.05692, `habituation_rate` 0.404077, `habituation_window` 5, `calm_transfer_rate` 0.0334052, `tie_wear_rate` 0.0200972; ratio 0.01157 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `outside_inside_ratio` +0.0993 ± 0.051 |
+| 4 | `appraisal_gain` 4.47832, `intensity_scale` 105.763, `impingement_relaxation_rate` 0.163159, `contact_band_max` 0.156216, `anxiety_togetherness_gain` 0.349314, `interactive_resting_contact` 0.417866, `contact_relaxation_rate` 0.145617, `learning_rate` 0.124223, `credit_horizon` 4, `credit_discount` 0.496092, `cross_person_weight` 0.400185, `policy_temperature` 1.56126, `habituation_rate` 0.661535, `habituation_window` 5, `calm_transfer_rate` 0.0709641, `tie_wear_rate` 0.156615; ratio 0.04244 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` +0.027 ± 0.033 |
+| 5 | `appraisal_gain` 3.7104, `intensity_scale` 178.952, `impingement_relaxation_rate` 0.183154, `contact_band_max` 0.288594, `anxiety_togetherness_gain` 0.937248, `interactive_resting_contact` 0.956587, `contact_relaxation_rate` 0.0853424, `learning_rate` 0.382904, `credit_horizon` 5, `credit_discount` 0.533515, `cross_person_weight` 0.341189, `policy_temperature` 1.64132, `habituation_rate` 0.797178, `habituation_window` 12, `calm_transfer_rate` 0.0842724, `tie_wear_rate` 0.225258; ratio 0.0514 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` +0.0152 ± 0.053 |
+| 6 | `appraisal_gain` 2.18813, `intensity_scale` 63.4615, `impingement_relaxation_rate` 0.589588, `contact_band_max` 0.192642, `anxiety_togetherness_gain` 0.402106, `interactive_resting_contact` 0.44597, `contact_relaxation_rate` 0.181818, `learning_rate` 0.331856, `credit_horizon` 3, `credit_discount` 0.520283, `cross_person_weight` 0.331982, `policy_temperature` 1.02198, `habituation_rate` 0.741216, `habituation_window` 8, `calm_transfer_rate` 0.0272287, `tie_wear_rate` 0.0647678; ratio 0.04574 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `outside_inside_ratio` +0.0922 ± 0.12 |
+| 7 | `appraisal_gain` 3.83508, `intensity_scale` 104.284, `impingement_relaxation_rate` 0.161067, `contact_band_max` 0.31181, `anxiety_togetherness_gain` 0.505579, `interactive_resting_contact` 0.286345, `contact_relaxation_rate` 0.0929004, `learning_rate` 0.226844, `credit_horizon` 6, `credit_discount` 0.376124, `cross_person_weight` 0.432833, `policy_temperature` 1.1462, `habituation_rate` 0.383326, `habituation_window` 5, `calm_transfer_rate` 0.0275105, `tie_wear_rate` 0.0952338; ratio 0.06657 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | PASS | `outside_inside_ratio` +0.0711 ± 0.055 |
 
 ## `M11.C.45` — 0 of 8 samples held
 
@@ -305,74 +307,74 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `triangle_transfer_rate` 0.487292, `outsider_positional_gain` 0.620514, `learning_rate` 0.138262, `credit_horizon` 2, `credit_discount` 0.479076, `cross_person_weight` 0.413674, `policy_temperature` 0.74167, `habituation_rate` 0.978019, `habituation_window` 5, `calm_transfer_rate` 0.0547255, `tie_wear_rate` 0.132872; ratio 0.04669 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `triangle_rate` -0.00692 ± 0.0049 |
-| 1 | `triangle_transfer_rate` 0.239221, `outsider_positional_gain` 0.69706, `learning_rate` 0.395542, `credit_horizon` 5, `credit_discount` 0.412539, `cross_person_weight` 0.618203, `policy_temperature` 0.878408, `habituation_rate` 0.368234, `habituation_window` 7, `calm_transfer_rate` 0.0325043, `tie_wear_rate` 0.0151688; ratio 0.008974 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `triangle_rate` -0.00385 ± 0.0045 |
-| 2 | `triangle_transfer_rate` 0.19495, `outsider_positional_gain` 0.411013, `learning_rate` 0.38676, `credit_horizon` 2, `credit_discount` 0.379192, `cross_person_weight` 0.535625, `policy_temperature` 0.564783, `habituation_rate` 0.503806, `habituation_window` 10, `calm_transfer_rate` 0.0362369, `tie_wear_rate` 0.0155835; ratio 0.00827 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` -0.00335 ± 0.0046 |
-| 3 | `triangle_transfer_rate` 0.229979, `outsider_positional_gain` 0.470087, `learning_rate` 0.160086, `credit_horizon` 5, `credit_discount` 0.381165, `cross_person_weight` 0.675325, `policy_temperature` 0.930769, `habituation_rate` 0.606648, `habituation_window` 7, `calm_transfer_rate` 0.0261306, `tie_wear_rate` 0.0213513; ratio 0.01571 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` +0.00175 ± 0.0047 |
-| 4 | `triangle_transfer_rate` 0.256628, `outsider_positional_gain` 0.878354, `learning_rate` 0.163017, `credit_horizon` 5, `credit_discount` 0.689272, `cross_person_weight` 0.745417, `policy_temperature` 0.705216, `habituation_rate` 0.642278, `habituation_window` 13, `calm_transfer_rate` 0.0520264, `tie_wear_rate` 0.0314597; ratio 0.01163 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` -0.00279 ± 0.0049 |
-| 5 | `triangle_transfer_rate` 0.161769, `outsider_positional_gain` 0.671211, `learning_rate` 0.25462, `credit_horizon` 5, `credit_discount` 0.941083, `cross_person_weight` 0.41249, `policy_temperature` 1.12329, `habituation_rate` 0.498684, `habituation_window` 15, `calm_transfer_rate` 0.0260864, `tie_wear_rate` 0.0573838; ratio 0.0423 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` -0.00233 ± 0.0044 |
-| 6 | `triangle_transfer_rate` 0.444831, `outsider_positional_gain` 0.87346, `learning_rate` 0.230369, `credit_horizon` 6, `credit_discount` 0.393009, `cross_person_weight` 0.395231, `policy_temperature` 1.9604, `habituation_rate` 0.535981, `habituation_window` 9, `calm_transfer_rate` 0.0663616, `tie_wear_rate` 0.0312519; ratio 0.009056 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `triangle_rate` -0.00306 ± 0.0037 |
-| 7 | `triangle_transfer_rate` 0.429318, `outsider_positional_gain` 0.829971, `learning_rate` 0.392135, `credit_horizon` 3, `credit_discount` 0.622102, `cross_person_weight` 0.375, `policy_temperature` 1.09606, `habituation_rate` 0.985919, `habituation_window` 8, `calm_transfer_rate` 0.0830431, `tie_wear_rate` 0.126956; ratio 0.0294 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` +0.000729 ± 0.0053 |
+| 0 | `triangle_transfer_rate` 0.487292, `outsider_positional_gain` 0.620514, `learning_rate` 0.138262, `credit_horizon` 2, `credit_discount` 0.479076, `cross_person_weight` 0.413674, `policy_temperature` 0.74167, `habituation_rate` 0.978019, `habituation_window` 5, `calm_transfer_rate` 0.0547255, `tie_wear_rate` 0.132872; ratio 0.04669 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` +0.00275 ± 0.012 |
+| 1 | `triangle_transfer_rate` 0.239221, `outsider_positional_gain` 0.69706, `learning_rate` 0.395542, `credit_horizon` 5, `credit_discount` 0.412539, `cross_person_weight` 0.618203, `policy_temperature` 0.878408, `habituation_rate` 0.368234, `habituation_window` 7, `calm_transfer_rate` 0.0325043, `tie_wear_rate` 0.0151688; ratio 0.008974 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` +0.00252 ± 0.012 |
+| 2 | `triangle_transfer_rate` 0.19495, `outsider_positional_gain` 0.411013, `learning_rate` 0.38676, `credit_horizon` 2, `credit_discount` 0.379192, `cross_person_weight` 0.535625, `policy_temperature` 0.564783, `habituation_rate` 0.503806, `habituation_window` 10, `calm_transfer_rate` 0.0362369, `tie_wear_rate` 0.0155835; ratio 0.00827 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` +0.00233 ± 0.012 |
+| 3 | `triangle_transfer_rate` 0.229979, `outsider_positional_gain` 0.470087, `learning_rate` 0.160086, `credit_horizon` 5, `credit_discount` 0.381165, `cross_person_weight` 0.675325, `policy_temperature` 0.930769, `habituation_rate` 0.606648, `habituation_window` 7, `calm_transfer_rate` 0.0261306, `tie_wear_rate` 0.0213513; ratio 0.01571 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` -0.00427 ± 0.0089 |
+| 4 | `triangle_transfer_rate` 0.256628, `outsider_positional_gain` 0.878354, `learning_rate` 0.163017, `credit_horizon` 5, `credit_discount` 0.689272, `cross_person_weight` 0.745417, `policy_temperature` 0.705216, `habituation_rate` 0.642278, `habituation_window` 13, `calm_transfer_rate` 0.0520264, `tie_wear_rate` 0.0314597; ratio 0.01163 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | FAIL | `triangle_rate` +0.005 ± 0.01 |
+| 5 | `triangle_transfer_rate` 0.161769, `outsider_positional_gain` 0.671211, `learning_rate` 0.25462, `credit_horizon` 5, `credit_discount` 0.941083, `cross_person_weight` 0.41249, `policy_temperature` 1.12329, `habituation_rate` 0.498684, `habituation_window` 15, `calm_transfer_rate` 0.0260864, `tie_wear_rate` 0.0573838; ratio 0.0423 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` +0.00775 ± 0.012 |
+| 6 | `triangle_transfer_rate` 0.444831, `outsider_positional_gain` 0.87346, `learning_rate` 0.230369, `credit_horizon` 6, `credit_discount` 0.393009, `cross_person_weight` 0.395231, `policy_temperature` 1.9604, `habituation_rate` 0.535981, `habituation_window` 9, `calm_transfer_rate` 0.0663616, `tie_wear_rate` 0.0312519; ratio 0.009056 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` +0.00413 ± 0.0078 |
+| 7 | `triangle_transfer_rate` 0.429318, `outsider_positional_gain` 0.829971, `learning_rate` 0.392135, `credit_horizon` 3, `credit_discount` 0.622102, `cross_person_weight` 0.375, `policy_temperature` 1.09606, `habituation_rate` 0.985919, `habituation_window` 8, `calm_transfer_rate` 0.0830431, `tie_wear_rate` 0.126956; ratio 0.0294 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `triangle_rate` +0.00254 ± 0.013 |
 
-## `M11.C.2` — 3 of 8 samples held
+## `M11.C.2` — 0 of 8 samples held
 
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 2 of 4 below its central value 0.01923 and 1 of 4 at or above it.
-
-| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
-|---|---|---|---|---|---|
-| 0 | `learning_rate` 0.319636, `credit_horizon` 3, `credit_discount` 0.550629, `cross_person_weight` 0.311257, `policy_temperature` 0.69982, `habituation_rate` 0.686293, `habituation_window` 9, `perceived_weakness_gain` 0.00617721, `focus_steer_gain` 1.77274, `focus_reinforce_gain` 0.622083, `focus_compound_gain` 12.1923, `investment_leak_rate` 0.195108, `witness_weight` 0.771363, `symptom_leak_rate` 0.195266, `calm_transfer_rate` 0.0520675, `tie_wear_rate` 0.100365; ratio 0.03707 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `symptom_load` -1.03 ± 1.2 |
-| 1 | `learning_rate` 0.23438, `credit_horizon` 2, `credit_discount` 0.633393, `cross_person_weight` 0.641563, `policy_temperature` 1.79742, `habituation_rate` 0.421405, `habituation_window` 13, `perceived_weakness_gain` 0.0150041, `focus_steer_gain` 1.6481, `focus_reinforce_gain` 0.733466, `focus_compound_gain` 10.197, `investment_leak_rate` 0.102844, `witness_weight` 0.344779, `symptom_leak_rate` 0.10855, `calm_transfer_rate` 0.0273885, `tie_wear_rate` 0.0553794; ratio 0.03888 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `symptom_load` -0.554 ± 2.3 |
-| 2 | `learning_rate` 0.174544, `credit_horizon` 2, `credit_discount` 0.440558, `cross_person_weight` 0.759732, `policy_temperature` 1.34497, `habituation_rate` 0.659347, `habituation_window` 14, `perceived_weakness_gain` 0.0121109, `focus_steer_gain` 1.33298, `focus_reinforce_gain` 0.60585, `focus_compound_gain` 5.65234, `investment_leak_rate` 0.0560708, `witness_weight` 0.52366, `symptom_leak_rate` 0.0899658, `calm_transfer_rate` 0.0300917, `tie_wear_rate` 0.0223341; ratio 0.01427 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | PASS | `symptom_load` +5.73 ± 3.2 |
-| 3 | `learning_rate` 0.163111, `credit_horizon` 4, `credit_discount` 0.83167, `cross_person_weight` 0.36749, `policy_temperature` 0.638322, `habituation_rate` 0.878969, `habituation_window` 5, `perceived_weakness_gain` 0.00580876, `focus_steer_gain` 0.941683, `focus_reinforce_gain` 1.90405, `focus_compound_gain` 6.74004, `investment_leak_rate` 0.121033, `witness_weight` 0.478497, `symptom_leak_rate` 0.194332, `calm_transfer_rate` 0.0664187, `tie_wear_rate` 0.0477898; ratio 0.01384 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `symptom_load` +0.328 ± 1.3 |
-| 4 | `learning_rate` 0.232723, `credit_horizon` 3, `credit_discount` 0.962268, `cross_person_weight` 0.603086, `policy_temperature` 0.751651, `habituation_rate` 0.514916, `habituation_window` 7, `perceived_weakness_gain` 0.0119644, `focus_steer_gain` 0.696735, `focus_reinforce_gain` 1.69032, `focus_compound_gain` 13.9372, `investment_leak_rate` 0.13298, `witness_weight` 0.747547, `symptom_leak_rate` 0.0566175, `calm_transfer_rate` 0.0325788, `tie_wear_rate` 0.0500176; ratio 0.02952 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `symptom_load` +2.29 ± 4.2 |
-| 5 | `learning_rate` 0.129033, `credit_horizon` 6, `credit_discount` 0.609336, `cross_person_weight` 0.253621, `policy_temperature` 1.88953, `habituation_rate` 0.73687, `habituation_window` 8, `perceived_weakness_gain` 0.0154843, `focus_steer_gain` 0.698486, `focus_reinforce_gain` 0.547481, `focus_compound_gain` 8.9144, `investment_leak_rate` 0.139106, `witness_weight` 0.861802, `symptom_leak_rate` 0.07406, `calm_transfer_rate` 0.0421111, `tie_wear_rate` 0.0319748; ratio 0.0146 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | PASS | `symptom_load` +5.47 ± 4.8 |
-| 6 | `learning_rate` 0.389171, `credit_horizon` 6, `credit_discount` 0.440554, `cross_person_weight` 0.778207, `policy_temperature` 0.53416, `habituation_rate` 0.861647, `habituation_window` 16, `perceived_weakness_gain` 0.0119238, `focus_steer_gain` 0.893412, `focus_reinforce_gain` 1.6742, `focus_compound_gain` 10.8319, `investment_leak_rate` 0.0534442, `witness_weight` 0.316634, `symptom_leak_rate` 0.0845323, `calm_transfer_rate` 0.0697821, `tie_wear_rate` 0.0355767; ratio 0.009804 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `symptom_load` +1.25 ± 2.4 |
-| 7 | `learning_rate` 0.195739, `credit_horizon` 4, `credit_discount` 0.400169, `cross_person_weight` 0.325098, `policy_temperature` 1.01443, `habituation_rate` 0.506049, `habituation_window` 10, `perceived_weakness_gain` 0.0095824, `focus_steer_gain` 1.93559, `focus_reinforce_gain` 0.853587, `focus_compound_gain` 15.6155, `investment_leak_rate` 0.199371, `witness_weight` 0.559465, `symptom_leak_rate` 0.0536454, `calm_transfer_rate` 0.0738145, `tie_wear_rate` 0.206255; ratio 0.05374 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | PASS | `symptom_load` +3.37 ± 2.8 |
-
-## `M11.C.7[joint over one spouse]` — 3 of 8 samples held
-
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 1 of 4 below its central value 0.01923 and 2 of 4 at or above it.
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 0 of 4 below its central value 0.01923 and 0 of 4 at or above it.
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 4.73991, `intensity_scale` 198.87, `impingement_relaxation_rate` 0.399614, `contact_band_max` 0.202389, `anxiety_togetherness_gain` 0.837177, `interactive_resting_contact` 0.29175, `contact_relaxation_rate` 0.0807754, `nodal_spike_intensity` 0.718999, `landing_rate` 0.178675, `perspective_gain` 0.135758, `binder_failure_fraction` 0.972297, `calm_transfer_rate` 0.0935762, `tie_wear_rate` 0.136836; ratio 0.02812 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.00707 ± 0.05 |
-| 1 | `appraisal_gain` 5.17529, `intensity_scale` 61.6313, `impingement_relaxation_rate` 0.363794, `contact_band_max` 0.108704, `anxiety_togetherness_gain` 0.684078, `interactive_resting_contact` 0.683095, `contact_relaxation_rate` 0.06026, `nodal_spike_intensity` 1.53918, `landing_rate` 0.170749, `perspective_gain` 0.117958, `binder_failure_fraction` 0.405277, `calm_transfer_rate` 0.0290945, `tie_wear_rate` 0.0227825; ratio 0.01506 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | FAIL | `deviation_fall` +0.0444 ± 0.061 |
-| 2 | `appraisal_gain` 5.21186, `intensity_scale` 51.9998, `impingement_relaxation_rate` 0.286173, `contact_band_max` 0.323554, `anxiety_togetherness_gain` 0.339231, `interactive_resting_contact` 0.863993, `contact_relaxation_rate` 0.0808544, `nodal_spike_intensity` 1.00456, `landing_rate` 0.181196, `perspective_gain` 0.185026, `binder_failure_fraction` 0.474899, `calm_transfer_rate` 0.0381936, `tie_wear_rate` 0.106547; ratio 0.05365 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0697 ± 0.052 |
-| 3 | `appraisal_gain` 5.1227, `intensity_scale` 130.02, `impingement_relaxation_rate` 0.461276, `contact_band_max` 0.167357, `anxiety_togetherness_gain` 0.326857, `interactive_resting_contact` 0.302813, `contact_relaxation_rate` 0.116781, `nodal_spike_intensity` 0.900345, `landing_rate` 0.140932, `perspective_gain` 0.0816944, `binder_failure_fraction` 0.455151, `calm_transfer_rate` 0.0267508, `tie_wear_rate` 0.0919042; ratio 0.06607 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0658 ± 0.039 |
-| 4 | `appraisal_gain` 2.04001, `intensity_scale` 133.818, `impingement_relaxation_rate` 0.533983, `contact_band_max` 0.332569, `anxiety_togetherness_gain` 0.326144, `interactive_resting_contact` 0.274072, `contact_relaxation_rate` 0.152476, `nodal_spike_intensity` 1.59055, `landing_rate` 0.0933715, `perspective_gain` 0.0964308, `binder_failure_fraction` 0.607165, `calm_transfer_rate` 0.0546844, `tie_wear_rate` 0.0214474; ratio 0.007542 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.00969 ± 0.039 |
-| 5 | `appraisal_gain` 4.88284, `intensity_scale` 167.311, `impingement_relaxation_rate` 0.382538, `contact_band_max` 0.105037, `anxiety_togetherness_gain` 0.471042, `interactive_resting_contact` 0.283632, `contact_relaxation_rate` 0.0910388, `nodal_spike_intensity` 0.961563, `landing_rate` 0.0969713, `perspective_gain` 0.126321, `binder_failure_fraction` 0.662307, `calm_transfer_rate` 0.0425433, `tie_wear_rate` 0.0518078; ratio 0.02342 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.0302 ± 0.051 |
-| 6 | `appraisal_gain` 1.87672, `intensity_scale` 64.4287, `impingement_relaxation_rate` 0.36328, `contact_band_max` 0.297055, `anxiety_togetherness_gain` 0.687177, `interactive_resting_contact` 0.344717, `contact_relaxation_rate` 0.0647034, `nodal_spike_intensity` 1.86441, `landing_rate` 0.126718, `perspective_gain` 0.0722306, `binder_failure_fraction` 0.659963, `calm_transfer_rate` 0.0278195, `tie_wear_rate` 0.0123301; ratio 0.008523 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.0167 ± 0.053 |
-| 7 | `appraisal_gain` 4.98611, `intensity_scale` 164.955, `impingement_relaxation_rate` 0.219022, `contact_band_max` 0.32223, `anxiety_togetherness_gain` 0.732269, `interactive_resting_contact` 0.283864, `contact_relaxation_rate` 0.0505148, `nodal_spike_intensity` 0.699834, `landing_rate` 0.169228, `perspective_gain` 0.151155, `binder_failure_fraction` 0.632273, `calm_transfer_rate` 0.0331717, `tie_wear_rate` 0.0120079; ratio 0.006961 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0991 ± 0.066 |
+| 0 | `learning_rate` 0.319636, `credit_horizon` 3, `credit_discount` 0.550629, `cross_person_weight` 0.311257, `policy_temperature` 0.69982, `habituation_rate` 0.686293, `habituation_window` 9, `perceived_weakness_gain` 0.00617721, `focus_steer_gain` 1.77274, `focus_reinforce_gain` 0.622083, `focus_compound_gain` 12.1923, `investment_leak_rate` 0.195108, `witness_weight` 0.771363, `symptom_leak_rate` 0.195266, `calm_transfer_rate` 0.0520675, `tie_wear_rate` 0.100365; ratio 0.03707 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `symptom_load` -0.346 ± 0.47 |
+| 1 | `learning_rate` 0.23438, `credit_horizon` 2, `credit_discount` 0.633393, `cross_person_weight` 0.641563, `policy_temperature` 1.79742, `habituation_rate` 0.421405, `habituation_window` 13, `perceived_weakness_gain` 0.0150041, `focus_steer_gain` 1.6481, `focus_reinforce_gain` 0.733466, `focus_compound_gain` 10.197, `investment_leak_rate` 0.102844, `witness_weight` 0.344779, `symptom_leak_rate` 0.10855, `calm_transfer_rate` 0.0273885, `tie_wear_rate` 0.0553794; ratio 0.03888 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `symptom_load` +0.367 ± 2.1 |
+| 2 | `learning_rate` 0.174544, `credit_horizon` 2, `credit_discount` 0.440558, `cross_person_weight` 0.759732, `policy_temperature` 1.34497, `habituation_rate` 0.659347, `habituation_window` 14, `perceived_weakness_gain` 0.0121109, `focus_steer_gain` 1.33298, `focus_reinforce_gain` 0.60585, `focus_compound_gain` 5.65234, `investment_leak_rate` 0.0560708, `witness_weight` 0.52366, `symptom_leak_rate` 0.0899658, `calm_transfer_rate` 0.0300917, `tie_wear_rate` 0.0223341; ratio 0.01427 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `symptom_load` -0.226 ± 2.6 |
+| 3 | `learning_rate` 0.163111, `credit_horizon` 4, `credit_discount` 0.83167, `cross_person_weight` 0.36749, `policy_temperature` 0.638322, `habituation_rate` 0.878969, `habituation_window` 5, `perceived_weakness_gain` 0.00580876, `focus_steer_gain` 0.941683, `focus_reinforce_gain` 1.90405, `focus_compound_gain` 6.74004, `investment_leak_rate` 0.121033, `witness_weight` 0.478497, `symptom_leak_rate` 0.194332, `calm_transfer_rate` 0.0664187, `tie_wear_rate` 0.0477898; ratio 0.01384 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `symptom_load` +0.725 ± 0.89 |
+| 4 | `learning_rate` 0.232723, `credit_horizon` 3, `credit_discount` 0.962268, `cross_person_weight` 0.603086, `policy_temperature` 0.751651, `habituation_rate` 0.514916, `habituation_window` 7, `perceived_weakness_gain` 0.0119644, `focus_steer_gain` 0.696735, `focus_reinforce_gain` 1.69032, `focus_compound_gain` 13.9372, `investment_leak_rate` 0.13298, `witness_weight` 0.747547, `symptom_leak_rate` 0.0566175, `calm_transfer_rate` 0.0325788, `tie_wear_rate` 0.0500176; ratio 0.02952 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `symptom_load` -0.0358 ± 0.96 |
+| 5 | `learning_rate` 0.129033, `credit_horizon` 6, `credit_discount` 0.609336, `cross_person_weight` 0.253621, `policy_temperature` 1.88953, `habituation_rate` 0.73687, `habituation_window` 8, `perceived_weakness_gain` 0.0154843, `focus_steer_gain` 0.698486, `focus_reinforce_gain` 0.547481, `focus_compound_gain` 8.9144, `investment_leak_rate` 0.139106, `witness_weight` 0.861802, `symptom_leak_rate` 0.07406, `calm_transfer_rate` 0.0421111, `tie_wear_rate` 0.0319748; ratio 0.0146 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `symptom_load` +0.936 ± 4.4 |
+| 6 | `learning_rate` 0.389171, `credit_horizon` 6, `credit_discount` 0.440554, `cross_person_weight` 0.778207, `policy_temperature` 0.53416, `habituation_rate` 0.861647, `habituation_window` 16, `perceived_weakness_gain` 0.0119238, `focus_steer_gain` 0.893412, `focus_reinforce_gain` 1.6742, `focus_compound_gain` 10.8319, `investment_leak_rate` 0.0534442, `witness_weight` 0.316634, `symptom_leak_rate` 0.0845323, `calm_transfer_rate` 0.0697821, `tie_wear_rate` 0.0355767; ratio 0.009804 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `symptom_load` +0.19 ± 1.4 |
+| 7 | `learning_rate` 0.195739, `credit_horizon` 4, `credit_discount` 0.400169, `cross_person_weight` 0.325098, `policy_temperature` 1.01443, `habituation_rate` 0.506049, `habituation_window` 10, `perceived_weakness_gain` 0.0095824, `focus_steer_gain` 1.93559, `focus_reinforce_gain` 0.853587, `focus_compound_gain` 15.6155, `investment_leak_rate` 0.199371, `witness_weight` 0.559465, `symptom_leak_rate` 0.0536454, `calm_transfer_rate` 0.0738145, `tie_wear_rate` 0.206255; ratio 0.05374 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `symptom_load` +0.223 ± 1.7 |
 
-## `M11.C.7[joint over sided]` — 8 of 8 samples held
+## `M11.C.7[joint over one spouse]` — 1 of 8 samples held
 
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 6 of 6 below its central value 0.01923 and 2 of 2 at or above it.
-
-| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
-|---|---|---|---|---|---|
-| 0 | `appraisal_gain` 4.86833, `intensity_scale` 140.595, `impingement_relaxation_rate` 0.32492, `contact_band_max` 0.327293, `anxiety_togetherness_gain` 0.771776, `interactive_resting_contact` 0.379419, `contact_relaxation_rate` 0.0609153, `nodal_spike_intensity` 1.13204, `landing_rate` 0.150691, `perspective_gain` 0.105415, `binder_failure_fraction` 0.707075, `calm_transfer_rate` 0.0254284, `tie_wear_rate` 0.0310886; ratio 0.02351 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0654 ± 0.059; `landed_contacts` +7.07 ± 0.5 |
-| 1 | `appraisal_gain` 1.7436, `intensity_scale` 183.369, `impingement_relaxation_rate` 0.296683, `contact_band_max` 0.149397, `anxiety_togetherness_gain` 0.448886, `interactive_resting_contact` 0.598342, `contact_relaxation_rate` 0.121014, `nodal_spike_intensity` 0.523774, `landing_rate` 0.0999119, `perspective_gain` 0.192112, `binder_failure_fraction` 0.981289, `calm_transfer_rate` 0.0273892, `tie_wear_rate` 0.0107019; ratio 0.007514 (per week ÷ per contact) | 150 | no | PASS | `deviation_fall` +0.146 ± 0.057; `landed_contacts` +1.55 ± 0.3 |
-| 2 | `appraisal_gain` 1.67523, `intensity_scale` 151.156, `impingement_relaxation_rate` 0.355044, `contact_band_max` 0.379162, `anxiety_togetherness_gain` 0.317294, `interactive_resting_contact` 0.969223, `contact_relaxation_rate` 0.171422, `nodal_spike_intensity` 0.971179, `landing_rate` 0.118023, `perspective_gain` 0.0807872, `binder_failure_fraction` 0.798753, `calm_transfer_rate` 0.0655493, `tie_wear_rate` 0.0459027; ratio 0.01347 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | PASS | `deviation_fall` +0.0697 ± 0.057; `landed_contacts` +3.38 ± 0.37 |
-| 3 | `appraisal_gain` 3.24901, `intensity_scale` 134.342, `impingement_relaxation_rate` 0.534062, `contact_band_max` 0.37515, `anxiety_togetherness_gain` 0.486862, `interactive_resting_contact` 0.948966, `contact_relaxation_rate` 0.0697739, `nodal_spike_intensity` 0.85174, `landing_rate` 0.10653, `perspective_gain` 0.149848, `binder_failure_fraction` 0.87817, `calm_transfer_rate` 0.0289763, `tie_wear_rate` 0.0139634; ratio 0.009267 (per week ÷ per contact) | 150 | no | PASS | `deviation_fall` +0.163 ± 0.077; `landed_contacts` +4.25 ± 0.43 |
-| 4 | `appraisal_gain` 5.62844, `intensity_scale` 80.8776, `impingement_relaxation_rate` 0.21727, `contact_band_max` 0.220821, `anxiety_togetherness_gain` 0.59637, `interactive_resting_contact` 0.789427, `contact_relaxation_rate` 0.142406, `nodal_spike_intensity` 1.72986, `landing_rate` 0.118201, `perspective_gain` 0.170976, `binder_failure_fraction` 0.823898, `calm_transfer_rate` 0.0448419, `tie_wear_rate` 0.0740911; ratio 0.03177 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0532 ± 0.041; `landed_contacts` +7.94 ± 0.42 |
-| 5 | `appraisal_gain` 2.94321, `intensity_scale` 83.5407, `impingement_relaxation_rate` 0.506709, `contact_band_max` 0.108372, `anxiety_togetherness_gain` 0.667466, `interactive_resting_contact` 0.720212, `contact_relaxation_rate` 0.0591821, `nodal_spike_intensity` 0.63783, `landing_rate` 0.200878, `perspective_gain` 0.0701579, `binder_failure_fraction` 0.489182, `calm_transfer_rate` 0.0755999, `tie_wear_rate` 0.0727062; ratio 0.01849 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0916 ± 0.044; `landed_contacts` +13.9 ± 0.57 |
-| 6 | `appraisal_gain` 5.32303, `intensity_scale` 115.953, `impingement_relaxation_rate` 0.389862, `contact_band_max` 0.247904, `anxiety_togetherness_gain` 0.530518, `interactive_resting_contact` 0.914327, `contact_relaxation_rate` 0.18602, `nodal_spike_intensity` 1.0374, `landing_rate` 0.151882, `perspective_gain` 0.0905562, `binder_failure_fraction` 0.469739, `calm_transfer_rate` 0.0872172, `tie_wear_rate` 0.0599853; ratio 0.01323 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0716 ± 0.048; `landed_contacts` +8.6 ± 0.52 |
-| 7 | `appraisal_gain` 2.3685, `intensity_scale` 56.5773, `impingement_relaxation_rate` 0.262462, `contact_band_max` 0.156898, `anxiety_togetherness_gain` 0.790842, `interactive_resting_contact` 0.73059, `contact_relaxation_rate` 0.0697951, `nodal_spike_intensity` 0.90674, `landing_rate` 0.096904, `perspective_gain` 0.177572, `binder_failure_fraction` 0.602382, `calm_transfer_rate` 0.0420366, `tie_wear_rate` 0.0126996; ratio 0.00581 (per week ÷ per contact) | 150 | no | PASS | `deviation_fall` +0.155 ± 0.075; `landed_contacts` +9.29 ± 0.46 |
-
-## `M11.C.7[one spouse over sided]` — 6 of 8 samples held
-
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 3 of 3 below its central value 0.01923 and 3 of 5 at or above it.
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 1 of 4 below its central value 0.01923 and 0 of 4 at or above it.
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 2.04662, `intensity_scale` 60.4394, `impingement_relaxation_rate` 0.159763, `contact_band_max` 0.123922, `anxiety_togetherness_gain` 0.41401, `interactive_resting_contact` 0.538129, `contact_relaxation_rate` 0.0628118, `nodal_spike_intensity` 1.45832, `landing_rate` 0.0956636, `perspective_gain` 0.0518629, `binder_failure_fraction` 0.704541, `calm_transfer_rate` 0.0546223, `tie_wear_rate` 0.0801703; ratio 0.02823 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.0365 ± 0.049; `landed_contacts` +8.42 ± 0.46 |
-| 1 | `appraisal_gain` 1.65522, `intensity_scale` 69.7627, `impingement_relaxation_rate` 0.390855, `contact_band_max` 0.354772, `anxiety_togetherness_gain` 0.726162, `interactive_resting_contact` 0.531785, `contact_relaxation_rate` 0.161771, `nodal_spike_intensity` 0.878326, `landing_rate` 0.230859, `perspective_gain` 0.128788, `binder_failure_fraction` 0.927754, `calm_transfer_rate` 0.0645684, `tie_wear_rate` 0.0247977; ratio 0.007386 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0487 ± 0.053; `landed_contacts` +19.5 ± 0.78 |
-| 2 | `appraisal_gain` 2.32275, `intensity_scale` 199.039, `impingement_relaxation_rate` 0.246384, `contact_band_max` 0.124341, `anxiety_togetherness_gain` 0.505571, `interactive_resting_contact` 0.869841, `contact_relaxation_rate` 0.150308, `nodal_spike_intensity` 0.6911, `landing_rate` 0.19721, `perspective_gain` 0.198932, `binder_failure_fraction` 0.601904, `calm_transfer_rate` 0.0414454, `tie_wear_rate` 0.0312734; ratio 0.01451 (per week ÷ per contact) | 150 | no | PASS | `deviation_fall` +0.264 ± 0.087; `landed_contacts` +4.05 ± 0.75 |
-| 3 | `appraisal_gain` 2.81749, `intensity_scale` 176.216, `impingement_relaxation_rate` 0.433853, `contact_band_max` 0.100414, `anxiety_togetherness_gain` 0.38921, `interactive_resting_contact` 0.67095, `contact_relaxation_rate` 0.143733, `nodal_spike_intensity` 1.166, `landing_rate` 0.254857, `perspective_gain` 0.102679, `binder_failure_fraction` 0.894461, `calm_transfer_rate` 0.0581822, `tie_wear_rate` 0.0200371; ratio 0.006623 (per week ÷ per contact) | 150 | no | PASS | `deviation_fall` +0.204 ± 0.073; `landed_contacts` +6.37 ± 1 |
-| 4 | `appraisal_gain` 1.9921, `intensity_scale` 68.8123, `impingement_relaxation_rate` 0.15615, `contact_band_max` 0.176038, `anxiety_togetherness_gain` 0.373717, `interactive_resting_contact` 0.673367, `contact_relaxation_rate` 0.0892381, `nodal_spike_intensity` 1.20316, `landing_rate` 0.148612, `perspective_gain` 0.0621015, `binder_failure_fraction` 0.965223, `calm_transfer_rate` 0.0663908, `tie_wear_rate` 0.105947; ratio 0.03069 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0613 ± 0.045; `landed_contacts` +10.6 ± 0.56 |
-| 5 | `appraisal_gain` 1.94987, `intensity_scale` 114.925, `impingement_relaxation_rate` 0.31031, `contact_band_max` 0.237769, `anxiety_togetherness_gain` 0.549339, `interactive_resting_contact` 0.31733, `contact_relaxation_rate` 0.152152, `nodal_spike_intensity` 0.860404, `landing_rate` 0.132338, `perspective_gain` 0.12817, `binder_failure_fraction` 0.6973, `calm_transfer_rate` 0.0992603, `tie_wear_rate` 0.221643; ratio 0.04294 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0709 ± 0.038; `landed_contacts` +4.93 ± 0.45 |
-| 6 | `appraisal_gain` 2.17274, `intensity_scale` 101.984, `impingement_relaxation_rate` 0.173096, `contact_band_max` 0.11635, `anxiety_togetherness_gain` 0.456774, `interactive_resting_contact` 0.341947, `contact_relaxation_rate` 0.164374, `nodal_spike_intensity` 1.61753, `landing_rate` 0.142875, `perspective_gain` 0.0518401, `binder_failure_fraction` 0.576428, `calm_transfer_rate` 0.0771942, `tie_wear_rate` 0.0983439; ratio 0.0245 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.00502 ± 0.034; `landed_contacts` +9.27 ± 0.58 |
-| 7 | `appraisal_gain` 5.56478, `intensity_scale` 186.287, `impingement_relaxation_rate` 0.316167, `contact_band_max` 0.194005, `anxiety_togetherness_gain` 0.268886, `interactive_resting_contact` 0.364146, `contact_relaxation_rate` 0.13056, `nodal_spike_intensity` 0.828598, `landing_rate` 0.0771208, `perspective_gain` 0.0630461, `binder_failure_fraction` 0.639891, `calm_transfer_rate` 0.0444587, `tie_wear_rate` 0.0514708; ratio 0.02226 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0484 ± 0.051; `landed_contacts` +2.5 ± 0.34 |
+| 0 | `appraisal_gain` 4.73991, `intensity_scale` 198.87, `impingement_relaxation_rate` 0.399614, `contact_band_max` 0.202389, `anxiety_togetherness_gain` 0.837177, `interactive_resting_contact` 0.29175, `contact_relaxation_rate` 0.0807754, `nodal_spike_intensity` 0.718999, `landing_rate` 0.178675, `perspective_gain` 0.135758, `binder_failure_fraction` 0.972297, `calm_transfer_rate` 0.0935762, `tie_wear_rate` 0.136836; ratio 0.02812 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.00746 ± 0.038 |
+| 1 | `appraisal_gain` 5.17529, `intensity_scale` 61.6313, `impingement_relaxation_rate` 0.363794, `contact_band_max` 0.108704, `anxiety_togetherness_gain` 0.684078, `interactive_resting_contact` 0.683095, `contact_relaxation_rate` 0.06026, `nodal_spike_intensity` 1.53918, `landing_rate` 0.170749, `perspective_gain` 0.117958, `binder_failure_fraction` 0.405277, `calm_transfer_rate` 0.0290945, `tie_wear_rate` 0.0227825; ratio 0.01506 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0898 ± 0.083 |
+| 2 | `appraisal_gain` 5.21186, `intensity_scale` 51.9998, `impingement_relaxation_rate` 0.286173, `contact_band_max` 0.323554, `anxiety_togetherness_gain` 0.339231, `interactive_resting_contact` 0.863993, `contact_relaxation_rate` 0.0808544, `nodal_spike_intensity` 1.00456, `landing_rate` 0.181196, `perspective_gain` 0.185026, `binder_failure_fraction` 0.474899, `calm_transfer_rate` 0.0381936, `tie_wear_rate` 0.106547; ratio 0.05365 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` -0.0164 ± 0.096 |
+| 3 | `appraisal_gain` 5.1227, `intensity_scale` 130.02, `impingement_relaxation_rate` 0.461276, `contact_band_max` 0.167357, `anxiety_togetherness_gain` 0.326857, `interactive_resting_contact` 0.302813, `contact_relaxation_rate` 0.116781, `nodal_spike_intensity` 0.900345, `landing_rate` 0.140932, `perspective_gain` 0.0816944, `binder_failure_fraction` 0.455151, `calm_transfer_rate` 0.0267508, `tie_wear_rate` 0.0919042; ratio 0.06607 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` -0.0215 ± 0.041 |
+| 4 | `appraisal_gain` 2.04001, `intensity_scale` 133.818, `impingement_relaxation_rate` 0.533983, `contact_band_max` 0.332569, `anxiety_togetherness_gain` 0.326144, `interactive_resting_contact` 0.274072, `contact_relaxation_rate` 0.152476, `nodal_spike_intensity` 1.59055, `landing_rate` 0.0933715, `perspective_gain` 0.0964308, `binder_failure_fraction` 0.607165, `calm_transfer_rate` 0.0546844, `tie_wear_rate` 0.0214474; ratio 0.007542 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `deviation_fall` -0.0287 ± 0.051 |
+| 5 | `appraisal_gain` 4.88284, `intensity_scale` 167.311, `impingement_relaxation_rate` 0.382538, `contact_band_max` 0.105037, `anxiety_togetherness_gain` 0.471042, `interactive_resting_contact` 0.283632, `contact_relaxation_rate` 0.0910388, `nodal_spike_intensity` 0.961563, `landing_rate` 0.0969713, `perspective_gain` 0.126321, `binder_failure_fraction` 0.662307, `calm_transfer_rate` 0.0425433, `tie_wear_rate` 0.0518078; ratio 0.02342 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.0328 ± 0.042 |
+| 6 | `appraisal_gain` 1.87672, `intensity_scale` 64.4287, `impingement_relaxation_rate` 0.36328, `contact_band_max` 0.297055, `anxiety_togetherness_gain` 0.687177, `interactive_resting_contact` 0.344717, `contact_relaxation_rate` 0.0647034, `nodal_spike_intensity` 1.86441, `landing_rate` 0.126718, `perspective_gain` 0.0722306, `binder_failure_fraction` 0.659963, `calm_transfer_rate` 0.0278195, `tie_wear_rate` 0.0123301; ratio 0.008523 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.0431 ± 0.083 |
+| 7 | `appraisal_gain` 4.98611, `intensity_scale` 164.955, `impingement_relaxation_rate` 0.219022, `contact_band_max` 0.32223, `anxiety_togetherness_gain` 0.732269, `interactive_resting_contact` 0.283864, `contact_relaxation_rate` 0.0505148, `nodal_spike_intensity` 0.699834, `landing_rate` 0.169228, `perspective_gain` 0.151155, `binder_failure_fraction` 0.632273, `calm_transfer_rate` 0.0331717, `tie_wear_rate` 0.0120079; ratio 0.006961 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.000235 ± 0.064 |
+
+## `M11.C.7[joint over sided]` — 4 of 8 samples held
+
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 4 of 6 below its central value 0.01923 and 0 of 2 at or above it.
+
+| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
+|---|---|---|---|---|---|
+| 0 | `appraisal_gain` 4.86833, `intensity_scale` 140.595, `impingement_relaxation_rate` 0.32492, `contact_band_max` 0.327293, `anxiety_togetherness_gain` 0.771776, `interactive_resting_contact` 0.379419, `contact_relaxation_rate` 0.0609153, `nodal_spike_intensity` 1.13204, `landing_rate` 0.150691, `perspective_gain` 0.105415, `binder_failure_fraction` 0.707075, `calm_transfer_rate` 0.0254284, `tie_wear_rate` 0.0310886; ratio 0.02351 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.0433 ± 0.061; `landed_contacts` +10 ± 0.44 |
+| 1 | `appraisal_gain` 1.7436, `intensity_scale` 183.369, `impingement_relaxation_rate` 0.296683, `contact_band_max` 0.149397, `anxiety_togetherness_gain` 0.448886, `interactive_resting_contact` 0.598342, `contact_relaxation_rate` 0.121014, `nodal_spike_intensity` 0.523774, `landing_rate` 0.0999119, `perspective_gain` 0.192112, `binder_failure_fraction` 0.981289, `calm_transfer_rate` 0.0273892, `tie_wear_rate` 0.0107019; ratio 0.007514 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0674 ± 0.036; `landed_contacts` +7.12 ± 0.34 |
+| 2 | `appraisal_gain` 1.67523, `intensity_scale` 151.156, `impingement_relaxation_rate` 0.355044, `contact_band_max` 0.379162, `anxiety_togetherness_gain` 0.317294, `interactive_resting_contact` 0.969223, `contact_relaxation_rate` 0.171422, `nodal_spike_intensity` 0.971179, `landing_rate` 0.118023, `perspective_gain` 0.0807872, `binder_failure_fraction` 0.798753, `calm_transfer_rate` 0.0655493, `tie_wear_rate` 0.0459027; ratio 0.01347 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0526 ± 0.044; `landed_contacts` +7.83 ± 0.36 |
+| 3 | `appraisal_gain` 3.24901, `intensity_scale` 134.342, `impingement_relaxation_rate` 0.534062, `contact_band_max` 0.37515, `anxiety_togetherness_gain` 0.486862, `interactive_resting_contact` 0.948966, `contact_relaxation_rate` 0.0697739, `nodal_spike_intensity` 0.85174, `landing_rate` 0.10653, `perspective_gain` 0.149848, `binder_failure_fraction` 0.87817, `calm_transfer_rate` 0.0289763, `tie_wear_rate` 0.0139634; ratio 0.009267 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.107 ± 0.053; `landed_contacts` +6.87 ± 0.37 |
+| 4 | `appraisal_gain` 5.62844, `intensity_scale` 80.8776, `impingement_relaxation_rate` 0.21727, `contact_band_max` 0.220821, `anxiety_togetherness_gain` 0.59637, `interactive_resting_contact` 0.789427, `contact_relaxation_rate` 0.142406, `nodal_spike_intensity` 1.72986, `landing_rate` 0.118201, `perspective_gain` 0.170976, `binder_failure_fraction` 0.823898, `calm_transfer_rate` 0.0448419, `tie_wear_rate` 0.0740911; ratio 0.03177 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` +0.064 ± 0.091; `landed_contacts` +5.67 ± 0.33 |
+| 5 | `appraisal_gain` 2.94321, `intensity_scale` 83.5407, `impingement_relaxation_rate` 0.506709, `contact_band_max` 0.108372, `anxiety_togetherness_gain` 0.667466, `interactive_resting_contact` 0.720212, `contact_relaxation_rate` 0.0591821, `nodal_spike_intensity` 0.63783, `landing_rate` 0.200878, `perspective_gain` 0.0701579, `binder_failure_fraction` 0.489182, `calm_transfer_rate` 0.0755999, `tie_wear_rate` 0.0727062; ratio 0.01849 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` -0.0101 ± 0.092; `landed_contacts` +9.68 ± 0.49 |
+| 6 | `appraisal_gain` 5.32303, `intensity_scale` 115.953, `impingement_relaxation_rate` 0.389862, `contact_band_max` 0.247904, `anxiety_togetherness_gain` 0.530518, `interactive_resting_contact` 0.914327, `contact_relaxation_rate` 0.18602, `nodal_spike_intensity` 1.0374, `landing_rate` 0.151882, `perspective_gain` 0.0905562, `binder_failure_fraction` 0.469739, `calm_transfer_rate` 0.0872172, `tie_wear_rate` 0.0599853; ratio 0.01323 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.119 ± 0.064; `landed_contacts` +7.8 ± 0.43 |
+| 7 | `appraisal_gain` 2.3685, `intensity_scale` 56.5773, `impingement_relaxation_rate` 0.262462, `contact_band_max` 0.156898, `anxiety_togetherness_gain` 0.790842, `interactive_resting_contact` 0.73059, `contact_relaxation_rate` 0.0697951, `nodal_spike_intensity` 0.90674, `landing_rate` 0.096904, `perspective_gain` 0.177572, `binder_failure_fraction` 0.602382, `calm_transfer_rate` 0.0420366, `tie_wear_rate` 0.0126996; ratio 0.00581 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` -0.111 ± 0.073; `landed_contacts` +6.46 ± 0.37 |
+
+## `M11.C.7[one spouse over sided]` — 5 of 8 samples held
+
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 2 of 3 below its central value 0.01923 and 3 of 5 at or above it.
+
+| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
+|---|---|---|---|---|---|
+| 0 | `appraisal_gain` 2.04662, `intensity_scale` 60.4394, `impingement_relaxation_rate` 0.159763, `contact_band_max` 0.123922, `anxiety_togetherness_gain` 0.41401, `interactive_resting_contact` 0.538129, `contact_relaxation_rate` 0.0628118, `nodal_spike_intensity` 1.45832, `landing_rate` 0.0956636, `perspective_gain` 0.0518629, `binder_failure_fraction` 0.704541, `calm_transfer_rate` 0.0546223, `tie_wear_rate` 0.0801703; ratio 0.02823 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` -0.0372 ± 0.07; `landed_contacts` +7.17 ± 0.38 |
+| 1 | `appraisal_gain` 1.65522, `intensity_scale` 69.7627, `impingement_relaxation_rate` 0.390855, `contact_band_max` 0.354772, `anxiety_togetherness_gain` 0.726162, `interactive_resting_contact` 0.531785, `contact_relaxation_rate` 0.161771, `nodal_spike_intensity` 0.878326, `landing_rate` 0.230859, `perspective_gain` 0.128788, `binder_failure_fraction` 0.927754, `calm_transfer_rate` 0.0645684, `tie_wear_rate` 0.0247977; ratio 0.007386 (per week ÷ per contact) | 150 | no | FAIL | `deviation_fall` -0.237 ± 0.091; `landed_contacts` +18.1 ± 0.83 |
+| 2 | `appraisal_gain` 2.32275, `intensity_scale` 199.039, `impingement_relaxation_rate` 0.246384, `contact_band_max` 0.124341, `anxiety_togetherness_gain` 0.505571, `interactive_resting_contact` 0.869841, `contact_relaxation_rate` 0.150308, `nodal_spike_intensity` 0.6911, `landing_rate` 0.19721, `perspective_gain` 0.198932, `binder_failure_fraction` 0.601904, `calm_transfer_rate` 0.0414454, `tie_wear_rate` 0.0312734; ratio 0.01451 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0527 ± 0.043; `landed_contacts` +15.6 ± 0.52 |
+| 3 | `appraisal_gain` 2.81749, `intensity_scale` 176.216, `impingement_relaxation_rate` 0.433853, `contact_band_max` 0.100414, `anxiety_togetherness_gain` 0.38921, `interactive_resting_contact` 0.67095, `contact_relaxation_rate` 0.143733, `nodal_spike_intensity` 1.166, `landing_rate` 0.254857, `perspective_gain` 0.102679, `binder_failure_fraction` 0.894461, `calm_transfer_rate` 0.0581822, `tie_wear_rate` 0.0200371; ratio 0.006623 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0811 ± 0.036; `landed_contacts` +20 ± 0.61 |
+| 4 | `appraisal_gain` 1.9921, `intensity_scale` 68.8123, `impingement_relaxation_rate` 0.15615, `contact_band_max` 0.176038, `anxiety_togetherness_gain` 0.373717, `interactive_resting_contact` 0.673367, `contact_relaxation_rate` 0.0892381, `nodal_spike_intensity` 1.20316, `landing_rate` 0.148612, `perspective_gain` 0.0621015, `binder_failure_fraction` 0.965223, `calm_transfer_rate` 0.0663908, `tie_wear_rate` 0.105947; ratio 0.03069 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `deviation_fall` -0.0167 ± 0.075; `landed_contacts` +9.04 ± 0.45 |
+| 5 | `appraisal_gain` 1.94987, `intensity_scale` 114.925, `impingement_relaxation_rate` 0.31031, `contact_band_max` 0.237769, `anxiety_togetherness_gain` 0.549339, `interactive_resting_contact` 0.31733, `contact_relaxation_rate` 0.152152, `nodal_spike_intensity` 0.860404, `landing_rate` 0.132338, `perspective_gain` 0.12817, `binder_failure_fraction` 0.6973, `calm_transfer_rate` 0.0992603, `tie_wear_rate` 0.221643; ratio 0.04294 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0498 ± 0.042; `landed_contacts` +6.74 ± 0.36 |
+| 6 | `appraisal_gain` 2.17274, `intensity_scale` 101.984, `impingement_relaxation_rate` 0.173096, `contact_band_max` 0.11635, `anxiety_togetherness_gain` 0.456774, `interactive_resting_contact` 0.341947, `contact_relaxation_rate` 0.164374, `nodal_spike_intensity` 1.61753, `landing_rate` 0.142875, `perspective_gain` 0.0518401, `binder_failure_fraction` 0.576428, `calm_transfer_rate` 0.0771942, `tie_wear_rate` 0.0983439; ratio 0.0245 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.135 ± 0.083; `landed_contacts` +10.1 ± 0.45 |
+| 7 | `appraisal_gain` 5.56478, `intensity_scale` 186.287, `impingement_relaxation_rate` 0.316167, `contact_band_max` 0.194005, `anxiety_togetherness_gain` 0.268886, `interactive_resting_contact` 0.364146, `contact_relaxation_rate` 0.13056, `nodal_spike_intensity` 0.828598, `landing_rate` 0.0771208, `perspective_gain` 0.0630461, `binder_failure_fraction` 0.639891, `calm_transfer_rate` 0.0444587, `tie_wear_rate` 0.0514708; ratio 0.02226 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `deviation_fall` +0.0621 ± 0.028; `landed_contacts` +5.87 ± 0.34 |
 
 ## `M11.C.11` — 7 of 8 samples held
 
@@ -380,44 +382,44 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `lock_in_gain` 0.107069, `lock_in_turn` 3.30325, `symptom_threshold_gain` 2.34664, `symptom_rearm_fraction` 0.628213, `symptom_leak_rate` 0.0585984, `standing_load_gain` 0.146609, `interactive_resting_contact` 0.366123, `contact_relaxation_rate` 0.0597678, `acute_decay_rate` 0.206436, `calm_transfer_rate` 0.0323693, `tie_wear_rate` 0.0750938; ratio 0.04461 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +6.08 ± 1 |
-| 1 | `lock_in_gain` 0.268138, `lock_in_turn` 3.67942, `symptom_threshold_gain` 0.792529, `symptom_rearm_fraction` 0.268857, `symptom_leak_rate` 0.0956034, `standing_load_gain` 0.279867, `interactive_resting_contact` 0.38728, `contact_relaxation_rate` 0.0745692, `acute_decay_rate` 0.22743, `calm_transfer_rate` 0.035412, `tie_wear_rate` 0.0291938; ratio 0.01585 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +3.96 ± 1.6 |
-| 2 | `lock_in_gain` 0.157685, `lock_in_turn` 3.89106, `symptom_threshold_gain` 2.49849, `symptom_rearm_fraction` 0.556649, `symptom_leak_rate` 0.0628399, `standing_load_gain` 0.114712, `interactive_resting_contact` 0.834533, `contact_relaxation_rate` 0.0620534, `acute_decay_rate` 0.287705, `calm_transfer_rate` 0.0593064, `tie_wear_rate` 0.0329999; ratio 0.0107 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +3.91 ± 0.56 |
-| 3 | `lock_in_gain` 0.139775, `lock_in_turn` 2.98555, `symptom_threshold_gain` 0.85571, `symptom_rearm_fraction` 0.333947, `symptom_leak_rate` 0.0611327, `standing_load_gain` 0.100033, `interactive_resting_contact` 0.549222, `contact_relaxation_rate` 0.0612345, `acute_decay_rate` 0.262342, `calm_transfer_rate` 0.0524785, `tie_wear_rate` 0.0582203; ratio 0.02133 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +4.52 ± 0.58 |
-| 4 | `lock_in_gain` 0.20787, `lock_in_turn` 4.63103, `symptom_threshold_gain` 1.67266, `symptom_rearm_fraction` 0.776296, `symptom_leak_rate` 0.0543031, `standing_load_gain` 0.257474, `interactive_resting_contact` 0.444113, `contact_relaxation_rate` 0.154809, `acute_decay_rate` 0.103054, `calm_transfer_rate` 0.0811504, `tie_wear_rate` 0.0665655; ratio 0.01577 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `disturbance` +2.47 ± 4.2 |
-| 5 | `lock_in_gain` 0.236547, `lock_in_turn` 4.52927, `symptom_threshold_gain` 2.89374, `symptom_rearm_fraction` 0.568706, `symptom_leak_rate` 0.146316, `standing_load_gain` 0.280527, `interactive_resting_contact` 0.512196, `contact_relaxation_rate` 0.0891365, `acute_decay_rate` 0.179805, `calm_transfer_rate` 0.0968292, `tie_wear_rate` 0.0802802; ratio 0.01594 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +3.89 ± 1.3 |
-| 6 | `lock_in_gain` 0.250351, `lock_in_turn` 4.27322, `symptom_threshold_gain` 0.798436, `symptom_rearm_fraction` 0.557245, `symptom_leak_rate` 0.0602205, `standing_load_gain` 0.247603, `interactive_resting_contact` 0.605967, `contact_relaxation_rate` 0.114078, `acute_decay_rate` 0.241623, `calm_transfer_rate` 0.0755262, `tie_wear_rate` 0.04123; ratio 0.0105 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +2.88 ± 0.94 |
-| 7 | `lock_in_gain` 0.37625, `lock_in_turn` 1.68556, `symptom_threshold_gain` 1.21052, `symptom_rearm_fraction` 0.474639, `symptom_leak_rate` 0.0883783, `standing_load_gain` 0.164096, `interactive_resting_contact` 0.30338, `contact_relaxation_rate` 0.19144, `acute_decay_rate` 0.11899, `calm_transfer_rate` 0.0344941, `tie_wear_rate` 0.0688796; ratio 0.0384 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +6.8 ± 1.8 |
+| 0 | `lock_in_gain` 0.107069, `lock_in_turn` 3.30325, `symptom_threshold_gain` 2.34664, `symptom_rearm_fraction` 0.628213, `symptom_leak_rate` 0.0585984, `standing_load_gain` 0.146609, `interactive_resting_contact` 0.366123, `contact_relaxation_rate` 0.0597678, `acute_decay_rate` 0.206436, `calm_transfer_rate` 0.0323693, `tie_wear_rate` 0.0750938; ratio 0.04461 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `disturbance` +3.58 ± 3 |
+| 1 | `lock_in_gain` 0.268138, `lock_in_turn` 3.67942, `symptom_threshold_gain` 0.792529, `symptom_rearm_fraction` 0.268857, `symptom_leak_rate` 0.0956034, `standing_load_gain` 0.279867, `interactive_resting_contact` 0.38728, `contact_relaxation_rate` 0.0745692, `acute_decay_rate` 0.22743, `calm_transfer_rate` 0.035412, `tie_wear_rate` 0.0291938; ratio 0.01585 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +7.52 ± 3.5 |
+| 2 | `lock_in_gain` 0.157685, `lock_in_turn` 3.89106, `symptom_threshold_gain` 2.49849, `symptom_rearm_fraction` 0.556649, `symptom_leak_rate` 0.0628399, `standing_load_gain` 0.114712, `interactive_resting_contact` 0.834533, `contact_relaxation_rate` 0.0620534, `acute_decay_rate` 0.287705, `calm_transfer_rate` 0.0593064, `tie_wear_rate` 0.0329999; ratio 0.0107 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +6.67 ± 1.8 |
+| 3 | `lock_in_gain` 0.139775, `lock_in_turn` 2.98555, `symptom_threshold_gain` 0.85571, `symptom_rearm_fraction` 0.333947, `symptom_leak_rate` 0.0611327, `standing_load_gain` 0.100033, `interactive_resting_contact` 0.549222, `contact_relaxation_rate` 0.0612345, `acute_decay_rate` 0.262342, `calm_transfer_rate` 0.0524785, `tie_wear_rate` 0.0582203; ratio 0.02133 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +8.12 ± 2.7 |
+| 4 | `lock_in_gain` 0.20787, `lock_in_turn` 4.63103, `symptom_threshold_gain` 1.67266, `symptom_rearm_fraction` 0.776296, `symptom_leak_rate` 0.0543031, `standing_load_gain` 0.257474, `interactive_resting_contact` 0.444113, `contact_relaxation_rate` 0.154809, `acute_decay_rate` 0.103054, `calm_transfer_rate` 0.0811504, `tie_wear_rate` 0.0665655; ratio 0.01577 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `disturbance` -8.15 ± 8.7 |
+| 5 | `lock_in_gain` 0.236547, `lock_in_turn` 4.52927, `symptom_threshold_gain` 2.89374, `symptom_rearm_fraction` 0.568706, `symptom_leak_rate` 0.146316, `standing_load_gain` 0.280527, `interactive_resting_contact` 0.512196, `contact_relaxation_rate` 0.0891365, `acute_decay_rate` 0.179805, `calm_transfer_rate` 0.0968292, `tie_wear_rate` 0.0802802; ratio 0.01594 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `disturbance` -1.87 ± 8.7 |
+| 6 | `lock_in_gain` 0.250351, `lock_in_turn` 4.27322, `symptom_threshold_gain` 0.798436, `symptom_rearm_fraction` 0.557245, `symptom_leak_rate` 0.0602205, `standing_load_gain` 0.247603, `interactive_resting_contact` 0.605967, `contact_relaxation_rate` 0.114078, `acute_decay_rate` 0.241623, `calm_transfer_rate` 0.0755262, `tie_wear_rate` 0.04123; ratio 0.0105 (per week ÷ per contact) | 150 | no | PASS | `disturbance` +10.2 ± 3 |
+| 7 | `lock_in_gain` 0.37625, `lock_in_turn` 1.68556, `symptom_threshold_gain` 1.21052, `symptom_rearm_fraction` 0.474639, `symptom_leak_rate` 0.0883783, `standing_load_gain` 0.164096, `interactive_resting_contact` 0.30338, `contact_relaxation_rate` 0.19144, `acute_decay_rate` 0.11899, `calm_transfer_rate` 0.0344941, `tie_wear_rate` 0.0688796; ratio 0.0384 (per week ÷ per contact) | 100 | no | PASS | `disturbance` +17.7 ± 8.3 |
 
-## `M11.C.12` — 0 of 8 samples held
+## `M11.C.12` — 6 of 8 samples held
 
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 0 of 6 below its central value 0.01923 and 0 of 2 at or above it.
-
-| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
-|---|---|---|---|---|---|
-| 0 | `learning_rate` 0.253113, `credit_horizon` 3, `credit_discount` 0.920543, `cross_person_weight` 0.728782, `policy_temperature` 0.943265, `habituation_rate` 0.627552, `habituation_window` 11, `lock_in_gain` 0.359723, `acute_decay_rate` 0.115598, `calm_transfer_rate` 0.0867955, `tie_wear_rate` 0.0504397; ratio 0.01118 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `marital_conflict` +0.43 ± 0.43 |
-| 1 | `learning_rate` 0.33454, `credit_horizon` 4, `credit_discount` 0.680292, `cross_person_weight` 0.783454, `policy_temperature` 0.707219, `habituation_rate` 0.914206, `habituation_window` 16, `lock_in_gain` 0.164955, `acute_decay_rate` 0.210986, `calm_transfer_rate` 0.0670508, `tie_wear_rate` 0.0513584; ratio 0.01473 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `marital_conflict` -0.14 ± 0.3 |
-| 2 | `learning_rate` 0.183791, `credit_horizon` 4, `credit_discount` 0.797501, `cross_person_weight` 0.349613, `policy_temperature` 0.518339, `habituation_rate` 0.513632, `habituation_window` 14, `lock_in_gain` 0.170145, `acute_decay_rate` 0.276184, `calm_transfer_rate` 0.0272578, `tie_wear_rate` 0.00745201; ratio 0.005258 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `marital_conflict` +0 ± 0.19 |
-| 3 | `learning_rate` 0.227155, `credit_horizon` 4, `credit_discount` 0.354056, `cross_person_weight` 0.308695, `policy_temperature` 1.25921, `habituation_rate` 0.824224, `habituation_window` 7, `lock_in_gain` 0.295584, `acute_decay_rate` 0.375781, `calm_transfer_rate` 0.0389251, `tie_wear_rate` 0.0350345; ratio 0.01731 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `marital_conflict` +0.055 ± 0.1 |
-| 4 | `learning_rate` 0.347397, `credit_horizon` 6, `credit_discount` 0.498751, `cross_person_weight` 0.450366, `policy_temperature` 0.671712, `habituation_rate` 0.742618, `habituation_window` 12, `lock_in_gain` 0.121552, `acute_decay_rate` 0.145992, `calm_transfer_rate` 0.0282459, `tie_wear_rate` 0.0284491; ratio 0.01937 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `marital_conflict` +0.075 ± 0.25 |
-| 5 | `learning_rate` 0.35064, `credit_horizon` 3, `credit_discount` 0.465114, `cross_person_weight` 0.760262, `policy_temperature` 1.05705, `habituation_rate` 0.379322, `habituation_window` 13, `lock_in_gain` 0.258614, `acute_decay_rate` 0.209575, `calm_transfer_rate` 0.0285839, `tie_wear_rate` 0.0795404; ratio 0.05351 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `marital_conflict` +0.08 ± 0.21 |
-| 6 | `learning_rate` 0.149095, `credit_horizon` 3, `credit_discount` 0.480821, `cross_person_weight` 0.361665, `policy_temperature` 0.919921, `habituation_rate` 0.651875, `habituation_window` 4, `lock_in_gain` 0.37383, `acute_decay_rate` 0.13808, `calm_transfer_rate` 0.0483921, `tie_wear_rate` 0.0480212; ratio 0.01908 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `marital_conflict` +0.005 ± 0.32 |
-| 7 | `learning_rate` 0.176044, `credit_horizon` 6, `credit_discount` 0.825273, `cross_person_weight` 0.407624, `policy_temperature` 1.27509, `habituation_rate` 0.522844, `habituation_window` 14, `lock_in_gain` 0.317354, `acute_decay_rate` 0.321958, `calm_transfer_rate` 0.0411978, `tie_wear_rate` 0.0207808; ratio 0.0097 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `marital_conflict` -0.005 ± 0.16 |
-
-## `M11.C.17` — 3 of 8 samples held
-
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 0 of 2 below its central value 0.01923 and 3 of 6 at or above it.
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 5 of 6 below its central value 0.01923 and 1 of 2 at or above it.
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `landing_rate` 0.0891842, `perspective_gain` 0.12941, `binder_failure_fraction` 0.936039, `self_practice_gain` 0.000504799, `practice_window` 4, `system_adjust_gain` 1.08052, `estimator_sd_weight` 1.50863, `estimator_rate` 0.879074, `perspective_channel_gain` 0.838844, `perspective_steer_gain` 0.408773, `nodal_spike_intensity` 1.99704, `calm_transfer_rate` 0.0724229, `tie_wear_rate` 0.0224841; ratio 0.00597 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `coached_rise` -0.000152 ± 0.00052 |
-| 1 | `landing_rate` 0.165716, `perspective_gain` 0.16121, `binder_failure_fraction` 0.456436, `self_practice_gain` 0.000611576, `practice_window` 3, `system_adjust_gain` 1.47586, `estimator_sd_weight` 0.926265, `estimator_rate` 0.48062, `perspective_channel_gain` 0.391663, `perspective_steer_gain` 0.356646, `nodal_spike_intensity` 0.908408, `calm_transfer_rate` 0.0885533, `tie_wear_rate` 0.181914; ratio 0.03951 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `coached_rise` +9.59e-06 ± 0.00038 |
-| 2 | `landing_rate` 0.130631, `perspective_gain` 0.0983465, `binder_failure_fraction` 0.482788, `self_practice_gain` 0.00084533, `practice_window` 2, `system_adjust_gain` 0.584048, `estimator_sd_weight` 1.6116, `estimator_rate` 0.903514, `perspective_channel_gain` 0.428051, `perspective_steer_gain` 0.393212, `nodal_spike_intensity` 0.707336, `calm_transfer_rate` 0.0403024, `tie_wear_rate` 0.0972841; ratio 0.04642 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `coached_rise` +0.00479 ± 0.0068 |
-| 3 | `landing_rate` 0.22643, `perspective_gain` 0.160221, `binder_failure_fraction` 0.632983, `self_practice_gain` 0.000514206, `practice_window` 3, `system_adjust_gain` 0.548166, `estimator_sd_weight` 1.6281, `estimator_rate` 0.26448, `perspective_channel_gain` 0.452441, `perspective_steer_gain` 0.508031, `nodal_spike_intensity` 1.76803, `calm_transfer_rate` 0.066248, `tie_wear_rate` 0.122816; ratio 0.03565 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `coached_rise` +9.77e-05 ± 9.1e-05 |
-| 4 | `landing_rate` 0.0759728, `perspective_gain` 0.172198, `binder_failure_fraction` 0.770939, `self_practice_gain` 0.000936915, `practice_window` 8, `system_adjust_gain` 0.751932, `estimator_sd_weight` 1.03677, `estimator_rate` 0.717309, `perspective_channel_gain` 0.471102, `perspective_steer_gain` 0.885582, `nodal_spike_intensity` 0.683559, `calm_transfer_rate` 0.0504064, `tie_wear_rate` 0.0423193; ratio 0.01615 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `coached_rise` +6.11e-06 ± 0.00012 |
-| 5 | `landing_rate` 0.299197, `perspective_gain` 0.0942031, `binder_failure_fraction` 0.700634, `self_practice_gain` 0.00143051, `practice_window` 8, `system_adjust_gain` 1.24803, `estimator_sd_weight` 1.91452, `estimator_rate` 0.302202, `perspective_channel_gain` 0.745792, `perspective_steer_gain` 0.831961, `nodal_spike_intensity` 1.02556, `calm_transfer_rate` 0.0370742, `tie_wear_rate` 0.0860118; ratio 0.04462 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `coached_rise` +0.000795 ± 0.00082 |
-| 6 | `landing_rate` 0.168712, `perspective_gain` 0.0956895, `binder_failure_fraction` 0.550552, `self_practice_gain` 0.00186488, `practice_window` 5, `system_adjust_gain` 1.13618, `estimator_sd_weight` 1.62898, `estimator_rate` 0.904003, `perspective_channel_gain` 0.991404, `perspective_steer_gain` 0.616236, `nodal_spike_intensity` 0.967802, `calm_transfer_rate` 0.0256083, `tie_wear_rate` 0.0573706; ratio 0.04308 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `coached_rise` +0.00318 ± 0.0014 |
-| 7 | `landing_rate` 0.11446, `perspective_gain` 0.0550028, `binder_failure_fraction` 0.41146, `self_practice_gain` 0.000955136, `practice_window` 5, `system_adjust_gain` 1.53523, `estimator_sd_weight` 0.7599, `estimator_rate` 0.744171, `perspective_channel_gain` 0.541252, `perspective_steer_gain` 0.64145, `nodal_spike_intensity` 0.583584, `calm_transfer_rate` 0.0291691, `tie_wear_rate` 0.0311693; ratio 0.02055 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `coached_rise` +0.0003 ± 0.00062 |
+| 0 | `learning_rate` 0.253113, `credit_horizon` 3, `credit_discount` 0.920543, `cross_person_weight` 0.728782, `policy_temperature` 0.943265, `habituation_rate` 0.627552, `habituation_window` 11, `lock_in_gain` 0.359723, `acute_decay_rate` 0.115598, `calm_transfer_rate` 0.0867955, `tie_wear_rate` 0.0504397; ratio 0.01118 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | PASS | `marital_conflict` +1.67 ± 1.4 |
+| 1 | `learning_rate` 0.33454, `credit_horizon` 4, `credit_discount` 0.680292, `cross_person_weight` 0.783454, `policy_temperature` 0.707219, `habituation_rate` 0.914206, `habituation_window` 16, `lock_in_gain` 0.164955, `acute_decay_rate` 0.210986, `calm_transfer_rate` 0.0670508, `tie_wear_rate` 0.0513584; ratio 0.01473 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | PASS | `marital_conflict` +1.92 ± 0.99 |
+| 2 | `learning_rate` 0.183791, `credit_horizon` 4, `credit_discount` 0.797501, `cross_person_weight` 0.349613, `policy_temperature` 0.518339, `habituation_rate` 0.513632, `habituation_window` 14, `lock_in_gain` 0.170145, `acute_decay_rate` 0.276184, `calm_transfer_rate` 0.0272578, `tie_wear_rate` 0.00745201; ratio 0.005258 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | PASS | `marital_conflict` +1.49 ± 0.85 |
+| 3 | `learning_rate` 0.227155, `credit_horizon` 4, `credit_discount` 0.354056, `cross_person_weight` 0.308695, `policy_temperature` 1.25921, `habituation_rate` 0.824224, `habituation_window` 7, `lock_in_gain` 0.295584, `acute_decay_rate` 0.375781, `calm_transfer_rate` 0.0389251, `tie_wear_rate` 0.0350345; ratio 0.01731 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | PASS | `marital_conflict` +0.55 ± 0.33 |
+| 4 | `learning_rate` 0.347397, `credit_horizon` 6, `credit_discount` 0.498751, `cross_person_weight` 0.450366, `policy_temperature` 0.671712, `habituation_rate` 0.742618, `habituation_window` 12, `lock_in_gain` 0.121552, `acute_decay_rate` 0.145992, `calm_transfer_rate` 0.0282459, `tie_wear_rate` 0.0284491; ratio 0.01937 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `marital_conflict` +0.175 ± 0.84 |
+| 5 | `learning_rate` 0.35064, `credit_horizon` 3, `credit_discount` 0.465114, `cross_person_weight` 0.760262, `policy_temperature` 1.05705, `habituation_rate` 0.379322, `habituation_window` 13, `lock_in_gain` 0.258614, `acute_decay_rate` 0.209575, `calm_transfer_rate` 0.0285839, `tie_wear_rate` 0.0795404; ratio 0.05351 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `marital_conflict` +1.62 ± 1.1 |
+| 6 | `learning_rate` 0.149095, `credit_horizon` 3, `credit_discount` 0.480821, `cross_person_weight` 0.361665, `policy_temperature` 0.919921, `habituation_rate` 0.651875, `habituation_window` 4, `lock_in_gain` 0.37383, `acute_decay_rate` 0.13808, `calm_transfer_rate` 0.0483921, `tie_wear_rate` 0.0480212; ratio 0.01908 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `marital_conflict` +0 ± 1.2 |
+| 7 | `learning_rate` 0.176044, `credit_horizon` 6, `credit_discount` 0.825273, `cross_person_weight` 0.407624, `policy_temperature` 1.27509, `habituation_rate` 0.522844, `habituation_window` 14, `lock_in_gain` 0.317354, `acute_decay_rate` 0.321958, `calm_transfer_rate` 0.0411978, `tie_wear_rate` 0.0207808; ratio 0.0097 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | PASS | `marital_conflict` +0.93 ± 0.49 |
+
+## `M11.C.17` — 7 of 8 samples held
+
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 1 of 2 below its central value 0.01923 and 6 of 6 at or above it.
+
+| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
+|---|---|---|---|---|---|
+| 0 | `landing_rate` 0.0891842, `perspective_gain` 0.12941, `binder_failure_fraction` 0.936039, `self_practice_gain` 0.000504799, `practice_window` 4, `system_adjust_gain` 1.08052, `estimator_sd_weight` 1.50863, `estimator_rate` 0.879074, `perspective_channel_gain` 0.838844, `perspective_steer_gain` 0.408773, `nodal_spike_intensity` 1.99704, `calm_transfer_rate` 0.0724229, `tie_wear_rate` 0.0224841; ratio 0.00597 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | FAIL | `coached_rise` +0.00337 ± 0.0042 |
+| 1 | `landing_rate` 0.165716, `perspective_gain` 0.16121, `binder_failure_fraction` 0.456436, `self_practice_gain` 0.000611576, `practice_window` 3, `system_adjust_gain` 1.47586, `estimator_sd_weight` 0.926265, `estimator_rate` 0.48062, `perspective_channel_gain` 0.391663, `perspective_steer_gain` 0.356646, `nodal_spike_intensity` 0.908408, `calm_transfer_rate` 0.0885533, `tie_wear_rate` 0.181914; ratio 0.03951 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `coached_rise` +0.00318 ± 0.0021 |
+| 2 | `landing_rate` 0.130631, `perspective_gain` 0.0983465, `binder_failure_fraction` 0.482788, `self_practice_gain` 0.00084533, `practice_window` 2, `system_adjust_gain` 0.584048, `estimator_sd_weight` 1.6116, `estimator_rate` 0.903514, `perspective_channel_gain` 0.428051, `perspective_steer_gain` 0.393212, `nodal_spike_intensity` 0.707336, `calm_transfer_rate` 0.0403024, `tie_wear_rate` 0.0972841; ratio 0.04642 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `coached_rise` +0.00192 ± 0.0022 |
+| 3 | `landing_rate` 0.22643, `perspective_gain` 0.160221, `binder_failure_fraction` 0.632983, `self_practice_gain` 0.000514206, `practice_window` 3, `system_adjust_gain` 0.548166, `estimator_sd_weight` 1.6281, `estimator_rate` 0.26448, `perspective_channel_gain` 0.452441, `perspective_steer_gain` 0.508031, `nodal_spike_intensity` 1.76803, `calm_transfer_rate` 0.066248, `tie_wear_rate` 0.122816; ratio 0.03565 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `coached_rise` +0.00136 ± 0.00088 |
+| 4 | `landing_rate` 0.0759728, `perspective_gain` 0.172198, `binder_failure_fraction` 0.770939, `self_practice_gain` 0.000936915, `practice_window` 8, `system_adjust_gain` 0.751932, `estimator_sd_weight` 1.03677, `estimator_rate` 0.717309, `perspective_channel_gain` 0.471102, `perspective_steer_gain` 0.885582, `nodal_spike_intensity` 0.683559, `calm_transfer_rate` 0.0504064, `tie_wear_rate` 0.0423193; ratio 0.01615 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `coached_rise` +0.00499 ± 0.0042 |
+| 5 | `landing_rate` 0.299197, `perspective_gain` 0.0942031, `binder_failure_fraction` 0.700634, `self_practice_gain` 0.00143051, `practice_window` 8, `system_adjust_gain` 1.24803, `estimator_sd_weight` 1.91452, `estimator_rate` 0.302202, `perspective_channel_gain` 0.745792, `perspective_steer_gain` 0.831961, `nodal_spike_intensity` 1.02556, `calm_transfer_rate` 0.0370742, `tie_wear_rate` 0.0860118; ratio 0.04462 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `coached_rise` +0.000971 ± 0.00091 |
+| 6 | `landing_rate` 0.168712, `perspective_gain` 0.0956895, `binder_failure_fraction` 0.550552, `self_practice_gain` 0.00186488, `practice_window` 5, `system_adjust_gain` 1.13618, `estimator_sd_weight` 1.62898, `estimator_rate` 0.904003, `perspective_channel_gain` 0.991404, `perspective_steer_gain` 0.616236, `nodal_spike_intensity` 0.967802, `calm_transfer_rate` 0.0256083, `tie_wear_rate` 0.0573706; ratio 0.04308 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `coached_rise` +0.00351 ± 0.0032 |
+| 7 | `landing_rate` 0.11446, `perspective_gain` 0.0550028, `binder_failure_fraction` 0.41146, `self_practice_gain` 0.000955136, `practice_window` 5, `system_adjust_gain` 1.53523, `estimator_sd_weight` 0.7599, `estimator_rate` 0.744171, `perspective_channel_gain` 0.541252, `perspective_steer_gain` 0.64145, `nodal_spike_intensity` 0.583584, `calm_transfer_rate` 0.0291691, `tie_wear_rate` 0.0311693; ratio 0.02055 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `coached_rise` +0.00149 ± 0.0018 |
 
 ## `M11.C.21` — 0 of 8 samples held
 
@@ -425,201 +427,214 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `pseudo_self_transfer_gain` 3.16145, `pseudo_self_relaxation_rate` 0.0578491, `exchange_window` 14, `response_up_gain` 0.864258, `response_down_gain` 0.674234, `response_relaxation_rate` 0.0371156, `stress_floor_below_basic` 9.39285, `calm_transfer_rate` 0.033797, `tie_wear_rate` 0.0309702; ratio 0.01762 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.204 ± 0.79 |
-| 1 | `pseudo_self_transfer_gain` 2.79724, `pseudo_self_relaxation_rate` 0.0598766, `exchange_window` 9, `response_up_gain` 0.911502, `response_down_gain` 0.546551, `response_relaxation_rate` 0.0135986, `stress_floor_below_basic` 17.9871, `calm_transfer_rate` 0.0404364, `tie_wear_rate` 0.0427332; ratio 0.02032 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_rise` -1.04 ± 1 |
-| 2 | `pseudo_self_transfer_gain` 2.66999, `pseudo_self_relaxation_rate` 0.0532216, `exchange_window` 10, `response_up_gain` 0.294187, `response_down_gain` 0.309349, `response_relaxation_rate` 0.0255333, `stress_floor_below_basic` 10.9823, `calm_transfer_rate` 0.0389357, `tie_wear_rate` 0.124427; ratio 0.06146 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.696 ± 0.63 |
-| 3 | `pseudo_self_transfer_gain` 3.35415, `pseudo_self_relaxation_rate` 0.087287, `exchange_window` 8, `response_up_gain` 0.251014, `response_down_gain` 0.544129, `response_relaxation_rate` 0.034846, `stress_floor_below_basic` 16.3832, `calm_transfer_rate` 0.0322578, `tie_wear_rate` 0.0102495; ratio 0.00611 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.821 ± 1.2 |
-| 4 | `pseudo_self_transfer_gain` 2.13172, `pseudo_self_relaxation_rate` 0.0865612, `exchange_window` 9, `response_up_gain` 0.475247, `response_down_gain` 0.534628, `response_relaxation_rate` 0.0108441, `stress_floor_below_basic` 25.5273, `calm_transfer_rate` 0.040444, `tie_wear_rate` 0.0833149; ratio 0.03962 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_rise` -1.1 ± 1.5 |
-| 5 | `pseudo_self_transfer_gain` 1.59438, `pseudo_self_relaxation_rate` 0.037568, `exchange_window` 5, `response_up_gain` 0.510277, `response_down_gain` 0.293183, `response_relaxation_rate` 0.0293281, `stress_floor_below_basic` 22.0441, `calm_transfer_rate` 0.0292164, `tie_wear_rate` 0.0182714; ratio 0.01203 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `target_rise` +0.452 ± 0.91 |
-| 6 | `pseudo_self_transfer_gain` 3.70053, `pseudo_self_relaxation_rate` 0.0593478, `exchange_window` 9, `response_up_gain` 0.832575, `response_down_gain` 0.378656, `response_relaxation_rate` 0.0201371, `stress_floor_below_basic` 10.2331, `calm_transfer_rate` 0.0355789, `tie_wear_rate` 0.0435593; ratio 0.02354 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.824 ± 0.84 |
-| 7 | `pseudo_self_transfer_gain` 2.54228, `pseudo_self_relaxation_rate` 0.0427912, `exchange_window` 14, `response_up_gain` 0.530007, `response_down_gain` 0.510155, `response_relaxation_rate` 0.0211838, `stress_floor_below_basic` 20.0125, `calm_transfer_rate` 0.0465275, `tie_wear_rate` 0.0408101; ratio 0.01687 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.273 ± 0.87 |
+| 0 | `pseudo_self_transfer_gain` 3.16145, `pseudo_self_relaxation_rate` 0.0578491, `exchange_window` 14, `response_up_gain` 0.864258, `response_down_gain` 0.674234, `response_relaxation_rate` 0.0371156, `stress_floor_below_basic` 9.39285, `calm_transfer_rate` 0.033797, `tie_wear_rate` 0.0309702; ratio 0.01762 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.0686 ± 0.17 |
+| 1 | `pseudo_self_transfer_gain` 2.79724, `pseudo_self_relaxation_rate` 0.0598766, `exchange_window` 9, `response_up_gain` 0.911502, `response_down_gain` 0.546551, `response_relaxation_rate` 0.0135986, `stress_floor_below_basic` 17.9871, `calm_transfer_rate` 0.0404364, `tie_wear_rate` 0.0427332; ratio 0.02032 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.291 ± 0.49 |
+| 2 | `pseudo_self_transfer_gain` 2.66999, `pseudo_self_relaxation_rate` 0.0532216, `exchange_window` 10, `response_up_gain` 0.294187, `response_down_gain` 0.309349, `response_relaxation_rate` 0.0255333, `stress_floor_below_basic` 10.9823, `calm_transfer_rate` 0.0389357, `tie_wear_rate` 0.124427; ratio 0.06146 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.122 ± 0.27 |
+| 3 | `pseudo_self_transfer_gain` 3.35415, `pseudo_self_relaxation_rate` 0.087287, `exchange_window` 8, `response_up_gain` 0.251014, `response_down_gain` 0.544129, `response_relaxation_rate` 0.034846, `stress_floor_below_basic` 16.3832, `calm_transfer_rate` 0.0322578, `tie_wear_rate` 0.0102495; ratio 0.00611 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.493 ± 0.35 |
+| 4 | `pseudo_self_transfer_gain` 2.13172, `pseudo_self_relaxation_rate` 0.0865612, `exchange_window` 9, `response_up_gain` 0.475247, `response_down_gain` 0.534628, `response_relaxation_rate` 0.0108441, `stress_floor_below_basic` 25.5273, `calm_transfer_rate` 0.040444, `tie_wear_rate` 0.0833149; ratio 0.03962 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `target_rise` +0.131 ± 0.45 |
+| 5 | `pseudo_self_transfer_gain` 1.59438, `pseudo_self_relaxation_rate` 0.037568, `exchange_window` 5, `response_up_gain` 0.510277, `response_down_gain` 0.293183, `response_relaxation_rate` 0.0293281, `stress_floor_below_basic` 22.0441, `calm_transfer_rate` 0.0292164, `tie_wear_rate` 0.0182714; ratio 0.01203 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.646 ± 0.44 |
+| 6 | `pseudo_self_transfer_gain` 3.70053, `pseudo_self_relaxation_rate` 0.0593478, `exchange_window` 9, `response_up_gain` 0.832575, `response_down_gain` 0.378656, `response_relaxation_rate` 0.0201371, `stress_floor_below_basic` 10.2331, `calm_transfer_rate` 0.0355789, `tie_wear_rate` 0.0435593; ratio 0.02354 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.332 ± 0.31 |
+| 7 | `pseudo_self_transfer_gain` 2.54228, `pseudo_self_relaxation_rate` 0.0427912, `exchange_window` 14, `response_up_gain` 0.530007, `response_down_gain` 0.510155, `response_relaxation_rate` 0.0211838, `stress_floor_below_basic` 20.0125, `calm_transfer_rate` 0.0465275, `tie_wear_rate` 0.0408101; ratio 0.01687 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `target_rise` -0.331 ± 0.37 |
 
-## `M11.C.22` — 8 of 8 samples held
+## `M11.C.22` — 0 of 8 samples held
 
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 5 of 5 below its central value 0.01923 and 3 of 3 at or above it.
-
-| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
-|---|---|---|---|---|---|
-| 0 | `lock_in_gain` 0.193131, `standing_load_gain` 0.148074, `interactive_resting_contact` 0.66999, `contact_relaxation_rate` 0.159758, `acute_decay_rate` 0.241605, `calm_transfer_rate` 0.0322859, `tie_wear_rate` 0.029788; ratio 0.01774 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `mild_removal_effect` +0.877 ± 0.4; `severe_removal_effect` -1.02 ± 0.42 |
-| 1 | `lock_in_gain` 0.215954, `standing_load_gain` 0.186773, `interactive_resting_contact` 0.744572, `contact_relaxation_rate` 0.0898761, `acute_decay_rate` 0.16053, `calm_transfer_rate` 0.030944, `tie_wear_rate` 0.0353946; ratio 0.022 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `mild_removal_effect` +2.43 ± 0.95; `severe_removal_effect` -1.71 ± 1 |
-| 2 | `lock_in_gain` 0.311552, `standing_load_gain` 0.386133, `interactive_resting_contact` 0.5077, `contact_relaxation_rate` 0.0914797, `acute_decay_rate` 0.303296, `calm_transfer_rate` 0.0467022, `tie_wear_rate` 0.0372834; ratio 0.01535 (per week ÷ per contact) | 150 | no | PASS | `mild_removal_effect` +0.639 ± 0.31; `severe_removal_effect` -1.38 ± 0.36 |
-| 3 | `lock_in_gain` 0.309817, `standing_load_gain` 0.189289, `interactive_resting_contact` 0.659443, `contact_relaxation_rate` 0.0563325, `acute_decay_rate` 0.192868, `calm_transfer_rate` 0.0258792, `tie_wear_rate` 0.0441287; ratio 0.03279 (per week ÷ per contact) | 150 | no | PASS | `mild_removal_effect` +2.35 ± 0.78; `severe_removal_effect` -2.12 ± 0.93 |
-| 4 | `lock_in_gain` 0.108471, `standing_load_gain` 0.274828, `interactive_resting_contact` 0.29068, `contact_relaxation_rate` 0.0624741, `acute_decay_rate` 0.24923, `calm_transfer_rate` 0.0764981, `tie_wear_rate` 0.0213038; ratio 0.005356 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | PASS | `mild_removal_effect` +0.367 ± 0.37; `severe_removal_effect` -0.915 ± 0.44 |
-| 5 | `lock_in_gain` 0.288247, `standing_load_gain` 0.169081, `interactive_resting_contact` 0.795613, `contact_relaxation_rate` 0.056088, `acute_decay_rate` 0.266305, `calm_transfer_rate` 0.0299518, `tie_wear_rate` 0.105959; ratio 0.06803 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `mild_removal_effect` +0.913 ± 0.33; `severe_removal_effect` -0.766 ± 0.34 |
-| 6 | `lock_in_gain` 0.307184, `standing_load_gain` 0.218293, `interactive_resting_contact` 0.37414, `contact_relaxation_rate` 0.12834, `acute_decay_rate` 0.369377, `calm_transfer_rate` 0.0351063, `tie_wear_rate` 0.0126233; ratio 0.006915 (per week ÷ per contact) | 150 | no | PASS | `mild_removal_effect` +0.563 ± 0.18; `severe_removal_effect` -0.811 ± 0.2 |
-| 7 | `lock_in_gain` 0.101875, `standing_load_gain` 0.232923, `interactive_resting_contact` 0.304729, `contact_relaxation_rate` 0.177272, `acute_decay_rate` 0.384219, `calm_transfer_rate` 0.0834044, `tie_wear_rate` 0.0302857; ratio 0.006983 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | PASS | `mild_removal_effect` +0.129 ± 0.13; `severe_removal_effect` -0.289 ± 0.14 |
-
-## `M11.C.23` — 0 of 8 samples held
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 0 of 5 below its central value 0.01923 and 0 of 3 at or above it.
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `appraisal_gain` 3.58516, `intensity_scale` 168.659, `impingement_relaxation_rate` 0.580319, `investment_leak_rate` 0.0886116, `symptom_threshold_gain` 1.15792, `symptom_rearm_fraction` 0.290702, `symptom_leak_rate` 0.0532058, `acute_decay_rate` 0.268107 | 150 | no | FAIL | `relapses` -0.273 ± 0.078 |
-| 1 | `appraisal_gain` 4.98608, `intensity_scale` 196.07, `impingement_relaxation_rate` 0.333803, `investment_leak_rate` 0.0864568, `symptom_threshold_gain` 1.6239, `symptom_rearm_fraction` 0.939441, `symptom_leak_rate` 0.167007, `acute_decay_rate` 0.130278 | 150 then 200 | yes (first FAIL) | FAIL | `relapses` -0.06 ± 0.036 |
-| 2 | `appraisal_gain` 4.21861, `intensity_scale` 109.624, `impingement_relaxation_rate` 0.394601, `investment_leak_rate` 0.174156, `symptom_threshold_gain` 0.917262, `symptom_rearm_fraction` 0.966819, `symptom_leak_rate` 0.100477, `acute_decay_rate` 0.168432 | 150 | no | FAIL | `relapses` -0.36 ± 0.17 |
-| 3 | `appraisal_gain` 2.02278, `intensity_scale` 51.1941, `impingement_relaxation_rate` 0.458806, `investment_leak_rate` 0.167673, `symptom_threshold_gain` 0.874744, `symptom_rearm_fraction` 0.27718, `symptom_leak_rate` 0.0537232, `acute_decay_rate` 0.238419 | 50 | no | FAIL | `relapses` +0 ± 0 |
-| 4 | `appraisal_gain` 3.55723, `intensity_scale` 119.655, `impingement_relaxation_rate` 0.46414, `investment_leak_rate` 0.0563013, `symptom_threshold_gain` 1.11852, `symptom_rearm_fraction` 0.439044, `symptom_leak_rate` 0.0793745, `acute_decay_rate` 0.166008 | 150 | no | FAIL | `relapses` -0.547 ± 0.084 |
-| 5 | `appraisal_gain` 1.95339, `intensity_scale` 124.119, `impingement_relaxation_rate` 0.392701, `investment_leak_rate` 0.051247, `symptom_threshold_gain` 0.770276, `symptom_rearm_fraction` 0.426337, `symptom_leak_rate` 0.0586875, `acute_decay_rate` 0.306218 | 150 | no | FAIL | `relapses` -0.793 ± 0.07 |
-| 6 | `appraisal_gain` 4.75668, `intensity_scale` 177.89, `impingement_relaxation_rate` 0.313944, `investment_leak_rate` 0.15277, `symptom_threshold_gain` 1.80353, `symptom_rearm_fraction` 0.287959, `symptom_leak_rate` 0.0649764, `acute_decay_rate` 0.261158 | 50 | no | FAIL | `relapses` +0 ± 0 |
-| 7 | `appraisal_gain` 1.72352, `intensity_scale` 112.268, `impingement_relaxation_rate` 0.203825, `investment_leak_rate` 0.102973, `symptom_threshold_gain` 1.57252, `symptom_rearm_fraction` 0.817668, `symptom_leak_rate` 0.0644802, `acute_decay_rate` 0.364774 | 150 then 200 | yes (first FAIL) | FAIL | `relapses` -0.075 ± 0.037 |
+| 0 | `lock_in_gain` 0.193131, `standing_load_gain` 0.148074, `interactive_resting_contact` 0.66999, `contact_relaxation_rate` 0.159758, `acute_decay_rate` 0.241605, `calm_transfer_rate` 0.0322859, `tie_wear_rate` 0.029788; ratio 0.01774 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mild_removal_effect` +20 ± 2.3; `severe_removal_effect` +5.66 ± 2.2 |
+| 1 | `lock_in_gain` 0.215954, `standing_load_gain` 0.186773, `interactive_resting_contact` 0.744572, `contact_relaxation_rate` 0.0898761, `acute_decay_rate` 0.16053, `calm_transfer_rate` 0.030944, `tie_wear_rate` 0.0353946; ratio 0.022 (per week ÷ per contact) | 150 | no | FAIL | `mild_removal_effect` +40.8 ± 3.6; `severe_removal_effect` +32.5 ± 3.7 |
+| 2 | `lock_in_gain` 0.311552, `standing_load_gain` 0.386133, `interactive_resting_contact` 0.5077, `contact_relaxation_rate` 0.0914797, `acute_decay_rate` 0.303296, `calm_transfer_rate` 0.0467022, `tie_wear_rate` 0.0372834; ratio 0.01535 (per week ÷ per contact) | 150 | no | FAIL | `mild_removal_effect` +21.4 ± 2.4; `severe_removal_effect` +7.73 ± 2.7 |
+| 3 | `lock_in_gain` 0.309817, `standing_load_gain` 0.189289, `interactive_resting_contact` 0.659443, `contact_relaxation_rate` 0.0563325, `acute_decay_rate` 0.192868, `calm_transfer_rate` 0.0258792, `tie_wear_rate` 0.0441287; ratio 0.03279 (per week ÷ per contact) | 150 | no | FAIL | `mild_removal_effect` +31.2 ± 3.9; `severe_removal_effect` +22.6 ± 3.7 |
+| 4 | `lock_in_gain` 0.108471, `standing_load_gain` 0.274828, `interactive_resting_contact` 0.29068, `contact_relaxation_rate` 0.0624741, `acute_decay_rate` 0.24923, `calm_transfer_rate` 0.0764981, `tie_wear_rate` 0.0213038; ratio 0.005356 (per week ÷ per contact) | 150 | no | FAIL | `mild_removal_effect` +22.8 ± 2.4; `severe_removal_effect` +6.1 ± 2.4 |
+| 5 | `lock_in_gain` 0.288247, `standing_load_gain` 0.169081, `interactive_resting_contact` 0.795613, `contact_relaxation_rate` 0.056088, `acute_decay_rate` 0.266305, `calm_transfer_rate` 0.0299518, `tie_wear_rate` 0.105959; ratio 0.06803 (per week ÷ per contact) | 150 | no | FAIL | `mild_removal_effect` +17.7 ± 2.9; `severe_removal_effect` +5.14 ± 2.6 |
+| 6 | `lock_in_gain` 0.307184, `standing_load_gain` 0.218293, `interactive_resting_contact` 0.37414, `contact_relaxation_rate` 0.12834, `acute_decay_rate` 0.369377, `calm_transfer_rate` 0.0351063, `tie_wear_rate` 0.0126233; ratio 0.006915 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `mild_removal_effect` +8.78 ± 1.1; `severe_removal_effect` +1.85 ± 1.2 |
+| 7 | `lock_in_gain` 0.101875, `standing_load_gain` 0.232923, `interactive_resting_contact` 0.304729, `contact_relaxation_rate` 0.177272, `acute_decay_rate` 0.384219, `calm_transfer_rate` 0.0834044, `tie_wear_rate` 0.0302857; ratio 0.006983 (per week ÷ per contact) | 150 | no | FAIL | `mild_removal_effect` +6.45 ± 0.83; `severe_removal_effect` +2.44 ± 0.9 |
 
-## `M11.C.34` — 0 of 8 samples held
-
-| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
-|---|---|---|---|---|---|
-| 0 | `learning_rate` 0.316174, `credit_horizon` 4, `credit_discount` 0.381659, `cross_person_weight` 0.840284, `policy_temperature` 0.737231, `habituation_rate` 0.464758, `habituation_window` 12, `self_channel_exponent` 2.22723, `capacity_level_per_layer` 25.8352, `symptom_event_intensity` 173.925 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` -0.055 ± 0.13 |
-| 1 | `learning_rate` 0.360369, `credit_horizon` 6, `credit_discount` 0.557458, `cross_person_weight` 0.702786, `policy_temperature` 1.81854, `habituation_rate` 0.660478, `habituation_window` 15, `self_channel_exponent` 2.72989, `capacity_level_per_layer` 18.0334, `symptom_event_intensity` 55.8762 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` +0.03 ± 0.06 |
-| 2 | `learning_rate` 0.163267, `credit_horizon` 4, `credit_discount` 0.388204, `cross_person_weight` 0.270316, `policy_temperature` 1.27259, `habituation_rate` 0.816169, `habituation_window` 5, `self_channel_exponent` 2.75204, `capacity_level_per_layer` 29.7031, `symptom_event_intensity` 50.3828 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` +0.02 ± 0.064 |
-| 3 | `learning_rate` 0.383122, `credit_horizon` 6, `credit_discount` 0.634161, `cross_person_weight` 0.282095, `policy_temperature` 1.47862, `habituation_rate` 0.763181, `habituation_window` 12, `self_channel_exponent` 2.06462, `capacity_level_per_layer` 16.3733, `symptom_event_intensity` 167.321 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` -0.025 ± 0.092 |
-| 4 | `learning_rate` 0.231276, `credit_horizon` 5, `credit_discount` 0.589838, `cross_person_weight` 0.952421, `policy_temperature` 0.638356, `habituation_rate` 0.48567, `habituation_window` 9, `self_channel_exponent` 1.05565, `capacity_level_per_layer` 35.1878, `symptom_event_intensity` 146.501 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` +0.05 ± 0.12 |
-| 5 | `learning_rate` 0.228158, `credit_horizon` 5, `credit_discount` 0.419287, `cross_person_weight` 0.355496, `policy_temperature` 1.03716, `habituation_rate` 0.517138, `habituation_window` 16, `self_channel_exponent` 1.3545, `capacity_level_per_layer` 24.9092, `symptom_event_intensity` 70.7909 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` -0.01 ± 0.071 |
-| 6 | `learning_rate` 0.218431, `credit_horizon` 3, `credit_discount` 0.896232, `cross_person_weight` 0.410327, `policy_temperature` 1.77511, `habituation_rate` 0.541809, `habituation_window` 6, `self_channel_exponent` 1.57248, `capacity_level_per_layer` 16.4546, `symptom_event_intensity` 135.082 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` -0.075 ± 0.09 |
-| 7 | `learning_rate` 0.259685, `credit_horizon` 3, `credit_discount` 0.650362, `cross_person_weight` 0.278051, `policy_temperature` 1.39925, `habituation_rate` 0.733824, `habituation_window` 8, `self_channel_exponent` 1.23945, `capacity_level_per_layer` 10.0144, `symptom_event_intensity` 70.1459 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` +0.005 ± 0.11 |
-
-## `M11.C.39` — 8 of 8 samples held
-
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 1 of 1 below its central value 0.01923 and 7 of 7 at or above it.
+## `M11.C.23` — 2 of 8 samples held
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `learning_rate` 0.363611, `credit_horizon` 6, `credit_discount` 0.643434, `cross_person_weight` 0.289309, `policy_temperature` 0.606511, `habituation_rate` 0.364965, `habituation_window` 7, `witnessed_cutoff_gain` 0.0502022, `witness_window` 19, `distance_binding_rate` 0.508125, `calm_transfer_rate` 0.041189, `tie_wear_rate` 0.135631; ratio 0.06332 (per week ÷ per contact) | 150 | no | PASS | `pattern_after_spell` +4.51 ± 1.6 |
-| 1 | `learning_rate` 0.200118, `credit_horizon` 2, `credit_discount` 0.743532, `cross_person_weight` 0.799295, `policy_temperature` 0.724302, `habituation_rate` 0.653506, `habituation_window` 7, `witnessed_cutoff_gain` 0.0958419, `witness_window` 23, `distance_binding_rate` 0.355212, `calm_transfer_rate` 0.0513688, `tie_wear_rate` 0.143941; ratio 0.05389 (per week ÷ per contact) | 150 | no | PASS | `pattern_after_spell` +9.44 ± 1.5 |
-| 2 | `learning_rate` 0.202225, `credit_horizon` 4, `credit_discount` 0.557024, `cross_person_weight` 0.382767, `policy_temperature` 1.28554, `habituation_rate` 0.594502, `habituation_window` 15, `witnessed_cutoff_gain` 0.0824517, `witness_window` 21, `distance_binding_rate` 0.511222, `calm_transfer_rate` 0.0896252, `tie_wear_rate` 0.159453; ratio 0.03421 (per week ÷ per contact) | 150 | no | PASS | `pattern_after_spell` +4.79 ± 1.1 |
-| 3 | `learning_rate` 0.30235, `credit_horizon` 3, `credit_discount` 0.737198, `cross_person_weight` 0.450418, `policy_temperature` 1.81154, `habituation_rate` 0.965468, `habituation_window` 8, `witnessed_cutoff_gain` 0.0471993, `witness_window` 9, `distance_binding_rate` 0.15904, `calm_transfer_rate` 0.0733355, `tie_wear_rate` 0.104501; ratio 0.0274 (per week ÷ per contact) | 150 | no | PASS | `pattern_after_spell` +4.26 ± 1.4 |
-| 4 | `learning_rate` 0.307239, `credit_horizon` 6, `credit_discount` 0.503951, `cross_person_weight` 0.353995, `policy_temperature` 0.621333, `habituation_rate` 0.584093, `habituation_window` 9, `witnessed_cutoff_gain` 0.055846, `witness_window` 20, `distance_binding_rate` 0.565713, `calm_transfer_rate` 0.0986233, `tie_wear_rate` 0.18037; ratio 0.03517 (per week ÷ per contact) | 150 | no | PASS | `pattern_after_spell` +6.05 ± 1.4 |
-| 5 | `learning_rate` 0.228633, `credit_horizon` 2, `credit_discount` 0.37736, `cross_person_weight` 0.708581, `policy_temperature` 0.636018, `habituation_rate` 0.382314, `habituation_window` 16, `witnessed_cutoff_gain` 0.0409247, `witness_window` 12, `distance_binding_rate` 0.303753, `calm_transfer_rate` 0.0550173, `tie_wear_rate` 0.0702118; ratio 0.02454 (per week ÷ per contact) | 150 | no | PASS | `pattern_after_spell` +4.15 ± 1.4 |
-| 6 | `learning_rate` 0.153077, `credit_horizon` 4, `credit_discount` 0.414112, `cross_person_weight` 0.333766, `policy_temperature` 0.577551, `habituation_rate` 0.354431, `habituation_window` 10, `witnessed_cutoff_gain` 0.0265753, `witness_window` 9, `distance_binding_rate` 0.204882, `calm_transfer_rate` 0.0266895, `tie_wear_rate` 0.00881975; ratio 0.006355 (per week ÷ per contact) | 100 | no | PASS | `pattern_after_spell` +3.37 ± 1.4 |
-| 7 | `learning_rate` 0.162239, `credit_horizon` 3, `credit_discount` 0.397431, `cross_person_weight` 0.35609, `policy_temperature` 1.73666, `habituation_rate` 0.809574, `habituation_window` 7, `witnessed_cutoff_gain` 0.0485532, `witness_window` 12, `distance_binding_rate` 0.180459, `calm_transfer_rate` 0.047129, `tie_wear_rate` 0.0725735; ratio 0.02961 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | PASS | `pattern_after_spell` +1.67 ± 0.79 |
+| 0 | `appraisal_gain` 3.58516, `intensity_scale` 168.659, `impingement_relaxation_rate` 0.580319, `investment_leak_rate` 0.0886116, `symptom_threshold_gain` 1.15792, `symptom_rearm_fraction` 0.290702, `symptom_leak_rate` 0.0532058, `acute_decay_rate` 0.268107 | 150 then 200 | yes (first FAIL) | FAIL | `relapses` -0.005 ± 0.0098 |
+| 1 | `appraisal_gain` 4.98608, `intensity_scale` 196.07, `impingement_relaxation_rate` 0.333803, `investment_leak_rate` 0.0864568, `symptom_threshold_gain` 1.6239, `symptom_rearm_fraction` 0.939441, `symptom_leak_rate` 0.167007, `acute_decay_rate` 0.130278 | 150 | no | FAIL | `relapses` -0.327 ± 0.13 |
+| 2 | `appraisal_gain` 4.21861, `intensity_scale` 109.624, `impingement_relaxation_rate` 0.394601, `investment_leak_rate` 0.174156, `symptom_threshold_gain` 0.917262, `symptom_rearm_fraction` 0.966819, `symptom_leak_rate` 0.100477, `acute_decay_rate` 0.168432 | 150 | no | PASS | `relapses` +0.133 ± 0.061 |
+| 3 | `appraisal_gain` 2.02278, `intensity_scale` 51.1941, `impingement_relaxation_rate` 0.458806, `investment_leak_rate` 0.167673, `symptom_threshold_gain` 0.874744, `symptom_rearm_fraction` 0.27718, `symptom_leak_rate` 0.0537232, `acute_decay_rate` 0.238419 | 150 then 200 | yes (first PASS) | PASS | `relapses` +0.055 ± 0.032 |
+| 4 | `appraisal_gain` 3.55723, `intensity_scale` 119.655, `impingement_relaxation_rate` 0.46414, `investment_leak_rate` 0.0563013, `symptom_threshold_gain` 1.11852, `symptom_rearm_fraction` 0.439044, `symptom_leak_rate` 0.0793745, `acute_decay_rate` 0.166008 | 50 | no | FAIL | `relapses` +0 ± 0 |
+| 5 | `appraisal_gain` 1.95339, `intensity_scale` 124.119, `impingement_relaxation_rate` 0.392701, `investment_leak_rate` 0.051247, `symptom_threshold_gain` 0.770276, `symptom_rearm_fraction` 0.426337, `symptom_leak_rate` 0.0586875, `acute_decay_rate` 0.306218 | 50 | no | FAIL | `relapses` +0 ± 0 |
+| 6 | `appraisal_gain` 4.75668, `intensity_scale` 177.89, `impingement_relaxation_rate` 0.313944, `investment_leak_rate` 0.15277, `symptom_threshold_gain` 1.80353, `symptom_rearm_fraction` 0.287959, `symptom_leak_rate` 0.0649764, `acute_decay_rate` 0.261158 | 150 then 200 | yes (first FAIL) | FAIL | `relapses` +0.02 ± 0.079 |
+| 7 | `appraisal_gain` 1.72352, `intensity_scale` 112.268, `impingement_relaxation_rate` 0.203825, `investment_leak_rate` 0.102973, `symptom_threshold_gain` 1.57252, `symptom_rearm_fraction` 0.817668, `symptom_leak_rate` 0.0644802, `acute_decay_rate` 0.364774 | 150 then 200 | yes (first FAIL) | FAIL | `relapses` -0.035 ± 0.051 |
+
+## `M11.C.34` — 2 of 8 samples held
+
+| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
+|---|---|---|---|---|---|
+| 0 | `learning_rate` 0.316174, `credit_horizon` 4, `credit_discount` 0.381659, `cross_person_weight` 0.840284, `policy_temperature` 0.737231, `habituation_rate` 0.464758, `habituation_window` 12, `self_channel_exponent` 2.22723, `capacity_level_per_layer` 25.8352, `symptom_event_intensity` 173.925 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` -0.09 ± 0.16 |
+| 1 | `learning_rate` 0.360369, `credit_horizon` 6, `credit_discount` 0.557458, `cross_person_weight` 0.702786, `policy_temperature` 1.81854, `habituation_rate` 0.660478, `habituation_window` 15, `self_channel_exponent` 2.72989, `capacity_level_per_layer` 18.0334, `symptom_event_intensity` 55.8762 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` -0.075 ± 0.11 |
+| 2 | `learning_rate` 0.163267, `credit_horizon` 4, `credit_discount` 0.388204, `cross_person_weight` 0.270316, `policy_temperature` 1.27259, `habituation_rate` 0.816169, `habituation_window` 5, `self_channel_exponent` 2.75204, `capacity_level_per_layer` 29.7031, `symptom_event_intensity` 50.3828 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` -0.05 ± 0.11 |
+| 3 | `learning_rate` 0.383122, `credit_horizon` 6, `credit_discount` 0.634161, `cross_person_weight` 0.282095, `policy_temperature` 1.47862, `habituation_rate` 0.763181, `habituation_window` 12, `self_channel_exponent` 2.06462, `capacity_level_per_layer` 16.3733, `symptom_event_intensity` 167.321 | 150 then 200 | yes (first PASS) | PASS | `automatic_reaction` -0.13 ± 0.091 |
+| 4 | `learning_rate` 0.231276, `credit_horizon` 5, `credit_discount` 0.589838, `cross_person_weight` 0.952421, `policy_temperature` 0.638356, `habituation_rate` 0.48567, `habituation_window` 9, `self_channel_exponent` 1.05565, `capacity_level_per_layer` 35.1878, `symptom_event_intensity` 146.501 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` +0.04 ± 0.12 |
+| 5 | `learning_rate` 0.228158, `credit_horizon` 5, `credit_discount` 0.419287, `cross_person_weight` 0.355496, `policy_temperature` 1.03716, `habituation_rate` 0.517138, `habituation_window` 16, `self_channel_exponent` 1.3545, `capacity_level_per_layer` 24.9092, `symptom_event_intensity` 70.7909 | 150 then 200 | yes (first FAIL) | PASS | `automatic_reaction` -0.11 ± 0.1 |
+| 6 | `learning_rate` 0.218431, `credit_horizon` 3, `credit_discount` 0.896232, `cross_person_weight` 0.410327, `policy_temperature` 1.77511, `habituation_rate` 0.541809, `habituation_window` 6, `self_channel_exponent` 1.57248, `capacity_level_per_layer` 16.4546, `symptom_event_intensity` 135.082 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` +0.045 ± 0.13 |
+| 7 | `learning_rate` 0.259685, `credit_horizon` 3, `credit_discount` 0.650362, `cross_person_weight` 0.278051, `policy_temperature` 1.39925, `habituation_rate` 0.733824, `habituation_window` 8, `self_channel_exponent` 1.23945, `capacity_level_per_layer` 10.0144, `symptom_event_intensity` 70.1459 | 150 then 200 | yes (first FAIL) | FAIL | `automatic_reaction` +0.04 ± 0.13 |
+
+## `M11.C.39` — 3 of 8 samples held
+
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 1 of 1 below its central value 0.01923 and 2 of 7 at or above it.
+
+| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
+|---|---|---|---|---|---|
+| 0 | `learning_rate` 0.363611, `credit_horizon` 6, `credit_discount` 0.643434, `cross_person_weight` 0.289309, `policy_temperature` 0.606511, `habituation_rate` 0.364965, `habituation_window` 7, `witnessed_cutoff_gain` 0.0502022, `witness_window` 19, `distance_binding_rate` 0.508125, `calm_transfer_rate` 0.041189, `tie_wear_rate` 0.135631; ratio 0.06332 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `pattern_after_spell` +0.1 ± 3.7 |
+| 1 | `learning_rate` 0.200118, `credit_horizon` 2, `credit_discount` 0.743532, `cross_person_weight` 0.799295, `policy_temperature` 0.724302, `habituation_rate` 0.653506, `habituation_window` 7, `witnessed_cutoff_gain` 0.0958419, `witness_window` 23, `distance_binding_rate` 0.355212, `calm_transfer_rate` 0.0513688, `tie_wear_rate` 0.143941; ratio 0.05389 (per week ÷ per contact) | 150 | no | FAIL | `pattern_after_spell` -12 ± 4.2 |
+| 2 | `learning_rate` 0.202225, `credit_horizon` 4, `credit_discount` 0.557024, `cross_person_weight` 0.382767, `policy_temperature` 1.28554, `habituation_rate` 0.594502, `habituation_window` 15, `witnessed_cutoff_gain` 0.0824517, `witness_window` 21, `distance_binding_rate` 0.511222, `calm_transfer_rate` 0.0896252, `tie_wear_rate` 0.159453; ratio 0.03421 (per week ÷ per contact) | 150 | no | FAIL | `pattern_after_spell` -9.04 ± 2.9 |
+| 3 | `learning_rate` 0.30235, `credit_horizon` 3, `credit_discount` 0.737198, `cross_person_weight` 0.450418, `policy_temperature` 1.81154, `habituation_rate` 0.965468, `habituation_window` 8, `witnessed_cutoff_gain` 0.0471993, `witness_window` 9, `distance_binding_rate` 0.15904, `calm_transfer_rate` 0.0733355, `tie_wear_rate` 0.104501; ratio 0.0274 (per week ÷ per contact) | 150 | no | PASS | `pattern_after_spell` +25.6 ± 3.8 |
+| 4 | `learning_rate` 0.307239, `credit_horizon` 6, `credit_discount` 0.503951, `cross_person_weight` 0.353995, `policy_temperature` 0.621333, `habituation_rate` 0.584093, `habituation_window` 9, `witnessed_cutoff_gain` 0.055846, `witness_window` 20, `distance_binding_rate` 0.565713, `calm_transfer_rate` 0.0986233, `tie_wear_rate` 0.18037; ratio 0.03517 (per week ÷ per contact) | 150 | no | FAIL | `pattern_after_spell` -8.75 ± 3.8 |
+| 5 | `learning_rate` 0.228633, `credit_horizon` 2, `credit_discount` 0.37736, `cross_person_weight` 0.708581, `policy_temperature` 0.636018, `habituation_rate` 0.382314, `habituation_window` 16, `witnessed_cutoff_gain` 0.0409247, `witness_window` 12, `distance_binding_rate` 0.303753, `calm_transfer_rate` 0.0550173, `tie_wear_rate` 0.0702118; ratio 0.02454 (per week ÷ per contact) | 150 | no | PASS | `pattern_after_spell` +14.2 ± 4.3 |
+| 6 | `learning_rate` 0.153077, `credit_horizon` 4, `credit_discount` 0.414112, `cross_person_weight` 0.333766, `policy_temperature` 0.577551, `habituation_rate` 0.354431, `habituation_window` 10, `witnessed_cutoff_gain` 0.0265753, `witness_window` 9, `distance_binding_rate` 0.204882, `calm_transfer_rate` 0.0266895, `tie_wear_rate` 0.00881975; ratio 0.006355 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `pattern_after_spell` +4 ± 2.9 |
+| 7 | `learning_rate` 0.162239, `credit_horizon` 3, `credit_discount` 0.397431, `cross_person_weight` 0.35609, `policy_temperature` 1.73666, `habituation_rate` 0.809574, `habituation_window` 7, `witnessed_cutoff_gain` 0.0485532, `witness_window` 12, `distance_binding_rate` 0.180459, `calm_transfer_rate` 0.047129, `tie_wear_rate` 0.0725735; ratio 0.02961 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `pattern_after_spell` -1.4 ± 1.8 |
 
 ## `M11.C.43` — 0 of 8 samples held
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `learning_rate` 0.136107, `credit_horizon` 3, `credit_discount` 0.569511, `cross_person_weight` 0.311083, `policy_temperature` 1.3813, `habituation_rate` 0.768562, `habituation_window` 9, `calm_transfer_rate` 0.0294767, `acute_decay_rate` 0.151027 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` -0.675 ± 1.5 |
-| 1 | `learning_rate` 0.12909, `credit_horizon` 3, `credit_discount` 0.733199, `cross_person_weight` 0.335665, `policy_temperature` 1.7256, `habituation_rate` 0.746224, `habituation_window` 16, `calm_transfer_rate` 0.0402122, `acute_decay_rate` 0.127385 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` +1.13 ± 1.9 |
-| 2 | `learning_rate` 0.336209, `credit_horizon` 4, `credit_discount` 0.534151, `cross_person_weight` 0.814915, `policy_temperature` 1.7881, `habituation_rate` 0.818246, `habituation_window` 14, `calm_transfer_rate` 0.0830064, `acute_decay_rate` 0.195503 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` +0.0234 ± 1 |
-| 3 | `learning_rate` 0.139483, `credit_horizon` 3, `credit_discount` 0.481041, `cross_person_weight` 0.314678, `policy_temperature` 0.759672, `habituation_rate` 0.598398, `habituation_window` 9, `calm_transfer_rate` 0.0287204, `acute_decay_rate` 0.15932 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` -1.81 ± 1.5 |
-| 4 | `learning_rate` 0.130064, `credit_horizon` 6, `credit_discount` 0.618976, `cross_person_weight` 0.956622, `policy_temperature` 0.731758, `habituation_rate` 0.610138, `habituation_window` 5, `calm_transfer_rate` 0.0430309, `acute_decay_rate` 0.362621 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` -0.118 ± 0.39 |
-| 5 | `learning_rate` 0.106262, `credit_horizon` 4, `credit_discount` 0.412195, `cross_person_weight` 0.411072, `policy_temperature` 1.92813, `habituation_rate` 0.66315, `habituation_window` 12, `calm_transfer_rate` 0.0844014, `acute_decay_rate` 0.245904 | 100 then 200 | yes (first FAIL) | FAIL | `loss_rise` -0.0776 ± 0.68 |
-| 6 | `learning_rate` 0.208365, `credit_horizon` 4, `credit_discount` 0.750669, `cross_person_weight` 0.963837, `policy_temperature` 1.80638, `habituation_rate` 0.820865, `habituation_window` 16, `calm_transfer_rate` 0.089523, `acute_decay_rate` 0.200319 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` -0.315 ± 1 |
-| 7 | `learning_rate` 0.191696, `credit_horizon` 2, `credit_discount` 0.406651, `cross_person_weight` 0.847865, `policy_temperature` 0.521067, `habituation_rate` 0.354931, `habituation_window` 6, `calm_transfer_rate` 0.052391, `acute_decay_rate` 0.320814 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` -0.443 ± 0.5 |
+| 0 | `learning_rate` 0.136107, `credit_horizon` 3, `credit_discount` 0.569511, `cross_person_weight` 0.311083, `policy_temperature` 1.3813, `habituation_rate` 0.768562, `habituation_window` 9, `calm_transfer_rate` 0.0294767, `acute_decay_rate` 0.151027 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` -3.95 ± 4.1 |
+| 1 | `learning_rate` 0.12909, `credit_horizon` 3, `credit_discount` 0.733199, `cross_person_weight` 0.335665, `policy_temperature` 1.7256, `habituation_rate` 0.746224, `habituation_window` 16, `calm_transfer_rate` 0.0402122, `acute_decay_rate` 0.127385 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` -3.43 ± 5.4 |
+| 2 | `learning_rate` 0.336209, `credit_horizon` 4, `credit_discount` 0.534151, `cross_person_weight` 0.814915, `policy_temperature` 1.7881, `habituation_rate` 0.818246, `habituation_window` 14, `calm_transfer_rate` 0.0830064, `acute_decay_rate` 0.195503 | 150 | no | FAIL | `loss_rise` -6.47 ± 3.2 |
+| 3 | `learning_rate` 0.139483, `credit_horizon` 3, `credit_discount` 0.481041, `cross_person_weight` 0.314678, `policy_temperature` 0.759672, `habituation_rate` 0.598398, `habituation_window` 9, `calm_transfer_rate` 0.0287204, `acute_decay_rate` 0.15932 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` +2.12 ± 3.8 |
+| 4 | `learning_rate` 0.130064, `credit_horizon` 6, `credit_discount` 0.618976, `cross_person_weight` 0.956622, `policy_temperature` 0.731758, `habituation_rate` 0.610138, `habituation_window` 5, `calm_transfer_rate` 0.0430309, `acute_decay_rate` 0.362621 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` -0.751 ± 1.2 |
+| 5 | `learning_rate` 0.106262, `credit_horizon` 4, `credit_discount` 0.412195, `cross_person_weight` 0.411072, `policy_temperature` 1.92813, `habituation_rate` 0.66315, `habituation_window` 12, `calm_transfer_rate` 0.0844014, `acute_decay_rate` 0.245904 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` -3.42 ± 1.7 |
+| 6 | `learning_rate` 0.208365, `credit_horizon` 4, `credit_discount` 0.750669, `cross_person_weight` 0.963837, `policy_temperature` 1.80638, `habituation_rate` 0.820865, `habituation_window` 16, `calm_transfer_rate` 0.089523, `acute_decay_rate` 0.200319 | 100 then 200 | yes (first FAIL) | FAIL | `loss_rise` -6.5 ± 2.8 |
+| 7 | `learning_rate` 0.191696, `credit_horizon` 2, `credit_discount` 0.406651, `cross_person_weight` 0.847865, `policy_temperature` 0.521067, `habituation_rate` 0.354931, `habituation_window` 6, `calm_transfer_rate` 0.052391, `acute_decay_rate` 0.320814 | 150 then 200 | yes (first FAIL) | FAIL | `loss_rise` -1.31 ± 1.5 |
 
-## `M11.C.2[twelve-person family]` — 3 of 8 samples held
+## `M11.C.2[twelve-person family]` — 7 of 8 samples held
 
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 2 of 4 below its central value 0.01923 and 1 of 4 at or above it.
-
-| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
-|---|---|---|---|---|---|
-| 0 | `learning_rate` 0.238526, `credit_horizon` 5, `credit_discount` 0.355068, `cross_person_weight` 0.588724, `policy_temperature` 1.0131, `habituation_rate` 0.455652, `habituation_window` 13, `perceived_weakness_gain` 0.0057173, `focus_steer_gain` 0.929502, `focus_reinforce_gain` 1.66595, `focus_compound_gain` 7.19919, `investment_leak_rate` 0.129473, `witness_weight` 0.309023, `symptom_leak_rate` 0.0714383, `birth_focus_gain` 0.195137, `calm_transfer_rate` 0.0540095, `tie_wear_rate` 0.0228859; ratio 0.008149 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `symptom_load` +1.11 ± 2.2 |
-| 1 | `learning_rate` 0.195987, `credit_horizon` 5, `credit_discount` 0.467033, `cross_person_weight` 0.341653, `policy_temperature` 0.759955, `habituation_rate` 0.622184, `habituation_window` 12, `perceived_weakness_gain` 0.014041, `focus_steer_gain` 1.25112, `focus_reinforce_gain` 0.584036, `focus_compound_gain` 11.488, `investment_leak_rate` 0.0730311, `witness_weight` 0.938235, `symptom_leak_rate` 0.0609428, `birth_focus_gain` 0.0756949, `calm_transfer_rate` 0.033984, `tie_wear_rate` 0.0396439; ratio 0.02243 (per week ÷ per contact) | 150 | no | PASS | `symptom_load` +6.74 ± 2.9 |
-| 2 | `learning_rate` 0.203094, `credit_horizon` 4, `credit_discount` 0.821719, `cross_person_weight` 0.386515, `policy_temperature` 0.734499, `habituation_rate` 0.364287, `habituation_window` 14, `perceived_weakness_gain` 0.0120595, `focus_steer_gain` 0.503891, `focus_reinforce_gain` 1.83714, `focus_compound_gain` 8.10401, `investment_leak_rate` 0.0528356, `witness_weight` 0.620874, `symptom_leak_rate` 0.121625, `birth_focus_gain` 0.061994, `calm_transfer_rate` 0.0280685, `tie_wear_rate` 0.0983546; ratio 0.06739 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `symptom_load` -0.57 ± 0.94 |
-| 3 | `learning_rate` 0.342088, `credit_horizon` 3, `credit_discount` 0.601081, `cross_person_weight` 0.941375, `policy_temperature` 0.757708, `habituation_rate` 0.831929, `habituation_window` 7, `perceived_weakness_gain` 0.0177866, `focus_steer_gain` 0.717376, `focus_reinforce_gain` 1.54368, `focus_compound_gain` 15.6349, `investment_leak_rate` 0.186454, `witness_weight` 0.260729, `symptom_leak_rate` 0.10019, `birth_focus_gain` 0.0824805, `calm_transfer_rate` 0.0485519, `tie_wear_rate` 0.0570243; ratio 0.02259 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `symptom_load` +0.461 ± 1.4 |
-| 4 | `learning_rate` 0.132015, `credit_horizon` 4, `credit_discount` 0.861142, `cross_person_weight` 0.957385, `policy_temperature` 1.06158, `habituation_rate` 0.906067, `habituation_window` 12, `perceived_weakness_gain` 0.0188645, `focus_steer_gain` 1.542, `focus_reinforce_gain` 0.926615, `focus_compound_gain` 15.9603, `investment_leak_rate` 0.152261, `witness_weight` 0.295927, `symptom_leak_rate` 0.115641, `birth_focus_gain` 0.194109, `calm_transfer_rate` 0.0292344, `tie_wear_rate` 0.0370355; ratio 0.02436 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `symptom_load` +0.44 ± 1.3 |
-| 5 | `learning_rate` 0.124141, `credit_horizon` 4, `credit_discount` 0.401326, `cross_person_weight` 0.449542, `policy_temperature` 1.11169, `habituation_rate` 0.624422, `habituation_window` 5, `perceived_weakness_gain` 0.0177565, `focus_steer_gain` 1.16001, `focus_reinforce_gain` 1.13, `focus_compound_gain` 5.80947, `investment_leak_rate` 0.139294, `witness_weight` 0.852113, `symptom_leak_rate` 0.199337, `birth_focus_gain` 0.10126, `calm_transfer_rate` 0.0766678, `tie_wear_rate` 0.0724411; ratio 0.01817 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `symptom_load` +1.16 ± 0.71 |
-| 6 | `learning_rate` 0.121291, `credit_horizon` 5, `credit_discount` 0.437794, `cross_person_weight` 0.79644, `policy_temperature` 1.81847, `habituation_rate` 0.661091, `habituation_window` 15, `perceived_weakness_gain` 0.00951362, `focus_steer_gain` 1.22517, `focus_reinforce_gain` 0.773904, `focus_compound_gain` 8.46033, `investment_leak_rate` 0.1253, `witness_weight` 0.472288, `symptom_leak_rate` 0.0702896, `birth_focus_gain` 0.141418, `calm_transfer_rate` 0.0973886, `tie_wear_rate` 0.0401304; ratio 0.007924 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `symptom_load` +2.38 ± 1.8 |
-| 7 | `learning_rate` 0.247366, `credit_horizon` 3, `credit_discount` 0.49812, `cross_person_weight` 0.957124, `policy_temperature` 0.678228, `habituation_rate` 0.447957, `habituation_window` 7, `perceived_weakness_gain` 0.00795284, `focus_steer_gain` 1.22768, `focus_reinforce_gain` 0.654423, `focus_compound_gain` 5.62667, `investment_leak_rate` 0.191275, `witness_weight` 0.275873, `symptom_leak_rate` 0.0617984, `birth_focus_gain` 0.176947, `calm_transfer_rate` 0.0944129, `tie_wear_rate` 0.0386628; ratio 0.007875 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `symptom_load` +0.816 ± 2.2 |
-
-## `M11.C.6` — 2 of 8 samples held
-
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 2 of 5 below its central value 0.01923 and 0 of 3 at or above it.
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 3 of 4 below its central value 0.01923 and 4 of 4 at or above it.
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `development_rate` 0.133393, `development_band` 0.0106515, `development_band_projection` 0.159538, `development_band_support` 0.075051, `estimator_sd_weight` 0.776355, `estimator_rate` 0.453813, `calm_transfer_rate` 0.0646054, `tie_wear_rate` 0.0340115; ratio 0.01012 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | PASS | `development` -0.0778 ± 0.092 |
-| 1 | `development_rate` 0.172327, `development_band` 0.0193108, `development_band_projection` 0.175067, `development_band_support` 0.0554127, `estimator_sd_weight` 1.01407, `estimator_rate` 0.593047, `calm_transfer_rate` 0.070652, `tie_wear_rate` 0.0449065; ratio 0.01222 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `development` +0.0144 ± 0.11 |
-| 2 | `development_rate` 0.0940983, `development_band` 0.0364394, `development_band_projection` 0.0554397, `development_band_support` 0.0569251, `estimator_sd_weight` 1.91026, `estimator_rate` 0.255068, `calm_transfer_rate` 0.046544, `tie_wear_rate` 0.0286049; ratio 0.01182 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `development` +0.0424 ± 0.11 |
-| 3 | `development_rate` 0.076855, `development_band` 0.0153872, `development_band_projection` 0.0812149, `development_band_support` 0.0950593, `estimator_sd_weight` 1.01608, `estimator_rate` 0.916156, `calm_transfer_rate` 0.0758112, `tie_wear_rate` 0.18105; ratio 0.04593 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `development` +0.0402 ± 0.096 |
-| 4 | `development_rate` 0.119736, `development_band` 0.0177149, `development_band_projection` 0.0569236, `development_band_support` 0.0422829, `estimator_sd_weight` 1.03486, `estimator_rate` 0.919358, `calm_transfer_rate` 0.035332, `tie_wear_rate` 0.0194397; ratio 0.01058 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `development` +0.0389 ± 0.095 |
-| 5 | `development_rate` 0.145331, `development_band` 0.0215925, `development_band_projection` 0.138558, `development_band_support` 0.043696, `estimator_sd_weight` 0.645247, `estimator_rate` 0.343048, `calm_transfer_rate` 0.0286206, `tie_wear_rate` 0.0973264; ratio 0.0654 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `development` +0.151 ± 0.11 |
-| 6 | `development_rate` 0.165423, `development_band` 0.0106247, `development_band_projection` 0.134143, `development_band_support` 0.0641388, `estimator_sd_weight` 1.44067, `estimator_rate` 0.391847, `calm_transfer_rate` 0.0553664, `tie_wear_rate` 0.0338038; ratio 0.01174 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `development` -0.0781 ± 0.1 |
-| 7 | `development_rate` 0.0602457, `development_band` 0.0310826, `development_band_projection` 0.069509, `development_band_support` 0.0881477, `estimator_sd_weight` 1.63939, `estimator_rate` 0.298905, `calm_transfer_rate` 0.0819257, `tie_wear_rate` 0.304066; ratio 0.07137 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `development` +0.0337 ± 0.12 |
+| 0 | `learning_rate` 0.238526, `credit_horizon` 5, `credit_discount` 0.355068, `cross_person_weight` 0.588724, `policy_temperature` 1.0131, `habituation_rate` 0.455652, `habituation_window` 13, `perceived_weakness_gain` 0.0057173, `focus_steer_gain` 0.929502, `focus_reinforce_gain` 1.66595, `focus_compound_gain` 7.19919, `investment_leak_rate` 0.129473, `witness_weight` 0.309023, `symptom_leak_rate` 0.0714383, `birth_focus_gain` 0.195137, `calm_transfer_rate` 0.0540095, `tie_wear_rate` 0.0228859; ratio 0.008149 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `symptom_load` +7.35 ± 4 |
+| 1 | `learning_rate` 0.195987, `credit_horizon` 5, `credit_discount` 0.467033, `cross_person_weight` 0.341653, `policy_temperature` 0.759955, `habituation_rate` 0.622184, `habituation_window` 12, `perceived_weakness_gain` 0.014041, `focus_steer_gain` 1.25112, `focus_reinforce_gain` 0.584036, `focus_compound_gain` 11.488, `investment_leak_rate` 0.0730311, `witness_weight` 0.938235, `symptom_leak_rate` 0.0609428, `birth_focus_gain` 0.0756949, `calm_transfer_rate` 0.033984, `tie_wear_rate` 0.0396439; ratio 0.02243 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `symptom_load` +11.5 ± 7 |
+| 2 | `learning_rate` 0.203094, `credit_horizon` 4, `credit_discount` 0.821719, `cross_person_weight` 0.386515, `policy_temperature` 0.734499, `habituation_rate` 0.364287, `habituation_window` 14, `perceived_weakness_gain` 0.0120595, `focus_steer_gain` 0.503891, `focus_reinforce_gain` 1.83714, `focus_compound_gain` 8.10401, `investment_leak_rate` 0.0528356, `witness_weight` 0.620874, `symptom_leak_rate` 0.121625, `birth_focus_gain` 0.061994, `calm_transfer_rate` 0.0280685, `tie_wear_rate` 0.0983546; ratio 0.06739 (per week ÷ per contact) | 100 then 200 | yes (first PASS) | PASS | `symptom_load` +4.63 ± 2.5 |
+| 3 | `learning_rate` 0.342088, `credit_horizon` 3, `credit_discount` 0.601081, `cross_person_weight` 0.941375, `policy_temperature` 0.757708, `habituation_rate` 0.831929, `habituation_window` 7, `perceived_weakness_gain` 0.0177866, `focus_steer_gain` 0.717376, `focus_reinforce_gain` 1.54368, `focus_compound_gain` 15.6349, `investment_leak_rate` 0.186454, `witness_weight` 0.260729, `symptom_leak_rate` 0.10019, `birth_focus_gain` 0.0824805, `calm_transfer_rate` 0.0485519, `tie_wear_rate` 0.0570243; ratio 0.02259 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `symptom_load` +2.81 ± 2.4 |
+| 4 | `learning_rate` 0.132015, `credit_horizon` 4, `credit_discount` 0.861142, `cross_person_weight` 0.957385, `policy_temperature` 1.06158, `habituation_rate` 0.906067, `habituation_window` 12, `perceived_weakness_gain` 0.0188645, `focus_steer_gain` 1.542, `focus_reinforce_gain` 0.926615, `focus_compound_gain` 15.9603, `investment_leak_rate` 0.152261, `witness_weight` 0.295927, `symptom_leak_rate` 0.115641, `birth_focus_gain` 0.194109, `calm_transfer_rate` 0.0292344, `tie_wear_rate` 0.0370355; ratio 0.02436 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | PASS | `symptom_load` +3.04 ± 3 |
+| 5 | `learning_rate` 0.124141, `credit_horizon` 4, `credit_discount` 0.401326, `cross_person_weight` 0.449542, `policy_temperature` 1.11169, `habituation_rate` 0.624422, `habituation_window` 5, `perceived_weakness_gain` 0.0177565, `focus_steer_gain` 1.16001, `focus_reinforce_gain` 1.13, `focus_compound_gain` 5.80947, `investment_leak_rate` 0.139294, `witness_weight` 0.852113, `symptom_leak_rate` 0.199337, `birth_focus_gain` 0.10126, `calm_transfer_rate` 0.0766678, `tie_wear_rate` 0.0724411; ratio 0.01817 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `symptom_load` +2.24 ± 2 |
+| 6 | `learning_rate` 0.121291, `credit_horizon` 5, `credit_discount` 0.437794, `cross_person_weight` 0.79644, `policy_temperature` 1.81847, `habituation_rate` 0.661091, `habituation_window` 15, `perceived_weakness_gain` 0.00951362, `focus_steer_gain` 1.22517, `focus_reinforce_gain` 0.773904, `focus_compound_gain` 8.46033, `investment_leak_rate` 0.1253, `witness_weight` 0.472288, `symptom_leak_rate` 0.0702896, `birth_focus_gain` 0.141418, `calm_transfer_rate` 0.0973886, `tie_wear_rate` 0.0401304; ratio 0.007924 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `symptom_load` +7.02 ± 3.8 |
+| 7 | `learning_rate` 0.247366, `credit_horizon` 3, `credit_discount` 0.49812, `cross_person_weight` 0.957124, `policy_temperature` 0.678228, `habituation_rate` 0.447957, `habituation_window` 7, `perceived_weakness_gain` 0.00795284, `focus_steer_gain` 1.22768, `focus_reinforce_gain` 0.654423, `focus_compound_gain` 5.62667, `investment_leak_rate` 0.191275, `witness_weight` 0.275873, `symptom_leak_rate` 0.0617984, `birth_focus_gain` 0.176947, `calm_transfer_rate` 0.0944129, `tie_wear_rate` 0.0386628; ratio 0.007875 (per week ÷ per contact) | 150 then 200 | yes (first FAIL) | FAIL | `symptom_load` -0.386 ± 4.3 |
 
-## `M11.C.10` — 3 of 8 samples held
+## `M11.C.6` — 8 of 8 samples held
 
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 1 of 6 below its central value 0.01923 and 2 of 2 at or above it.
-
-| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
-|---|---|---|---|---|---|
-| 0 | `learning_rate` 0.357585, `credit_horizon` 2, `credit_discount` 0.534243, `cross_person_weight` 0.307818, `policy_temperature` 1.52319, `habituation_rate` 0.814186, `habituation_window` 7, `witnessed_cutoff_gain` 0.0286783, `witness_window` 23, `reactive_cutoff_gain` 0.134574, `origin_cutoff_anxiety_gain` 16.1541, `origin_fusion_gain` 0.622464, `rejection_cutoff_gain` 0.277297, `rejection_refusal_gain` 0.0725992, `rejection_relief` 0.211708, `rejection_refusal_threshold` 0.214074, `rejection_fade` 0.0689998, `calm_transfer_rate` 0.0602451, `tie_wear_rate` 0.0510811; ratio 0.01631 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` +37.6 ± 72 |
-| 1 | `learning_rate` 0.263708, `credit_horizon` 6, `credit_discount` 0.394778, `cross_person_weight` 0.726245, `policy_temperature` 0.557409, `habituation_rate` 0.959483, `habituation_window` 10, `witnessed_cutoff_gain` 0.0284212, `witness_window` 14, `reactive_cutoff_gain` 0.135885, `origin_cutoff_anxiety_gain` 16.2944, `origin_fusion_gain` 0.503939, `rejection_cutoff_gain` 0.264017, `rejection_refusal_gain` 0.0779647, `rejection_relief` 0.223592, `rejection_refusal_threshold` 0.155739, `rejection_fade` 0.0952386, `calm_transfer_rate` 0.0286765, `tie_wear_rate` 0.0277261; ratio 0.01859 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` +10.5 ± 69 |
-| 2 | `learning_rate` 0.12486, `credit_horizon` 3, `credit_discount` 0.619861, `cross_person_weight` 0.658071, `policy_temperature` 0.543395, `habituation_rate` 0.461049, `habituation_window` 4, `witnessed_cutoff_gain` 0.03569, `witness_window` 8, `reactive_cutoff_gain` 0.198312, `origin_cutoff_anxiety_gain` 8.30539, `origin_fusion_gain` 0.276445, `rejection_cutoff_gain` 0.755656, `rejection_refusal_gain` 0.142264, `rejection_relief` 0.137072, `rejection_refusal_threshold` 0.175106, `rejection_fade` 0.0609028, `calm_transfer_rate` 0.0292089, `tie_wear_rate` 0.0100411; ratio 0.006611 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` +21.5 ± 1.2e+02 |
-| 3 | `learning_rate` 0.114691, `credit_horizon` 5, `credit_discount` 0.352371, `cross_person_weight` 0.297733, `policy_temperature` 0.633876, `habituation_rate` 0.351883, `habituation_window` 16, `witnessed_cutoff_gain` 0.0272167, `witness_window` 15, `reactive_cutoff_gain` 0.131799, `origin_cutoff_anxiety_gain` 6.07791, `origin_fusion_gain` 0.660937, `rejection_cutoff_gain` 0.697776, `rejection_refusal_gain` 0.110448, `rejection_relief` 0.179856, `rejection_refusal_threshold` 0.341648, `rejection_fade` 0.095123, `calm_transfer_rate` 0.0804142, `tie_wear_rate` 0.0217851; ratio 0.00521 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` +28.7 ± 1.1e+02 |
-| 4 | `learning_rate` 0.289425, `credit_horizon` 4, `credit_discount` 0.804418, `cross_person_weight` 0.351417, `policy_temperature` 0.770746, `habituation_rate` 0.68673, `habituation_window` 12, `witnessed_cutoff_gain` 0.0832608, `witness_window` 8, `reactive_cutoff_gain` 0.166873, `origin_cutoff_anxiety_gain` 15.798, `origin_fusion_gain` 0.959046, `rejection_cutoff_gain` 0.956557, `rejection_refusal_gain` 0.099976, `rejection_relief` 0.181532, `rejection_refusal_threshold` 0.197058, `rejection_fade` 0.0325653, `calm_transfer_rate` 0.0443386, `tie_wear_rate` 0.0319528; ratio 0.01386 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +101 ± 1e+02 |
-| 5 | `learning_rate` 0.104634, `credit_horizon` 4, `credit_discount` 0.748001, `cross_person_weight` 0.629297, `policy_temperature` 1.07257, `habituation_rate` 0.4397, `habituation_window` 4, `witnessed_cutoff_gain` 0.0822201, `witness_window` 9, `reactive_cutoff_gain` 0.0783332, `origin_cutoff_anxiety_gain` 5.08826, `origin_fusion_gain` 0.639699, `rejection_cutoff_gain` 0.47392, `rejection_refusal_gain` 0.173038, `rejection_relief` 0.142868, `rejection_refusal_threshold` 0.190932, `rejection_fade` 0.0561129, `calm_transfer_rate` 0.0281946, `tie_wear_rate` 0.0143164; ratio 0.009765 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` -39.8 ± 1.1e+02 |
-| 6 | `learning_rate` 0.328304, `credit_horizon` 2, `credit_discount` 0.636216, `cross_person_weight` 0.406132, `policy_temperature` 1.1463, `habituation_rate` 0.480501, `habituation_window` 8, `witnessed_cutoff_gain` 0.0293431, `witness_window` 9, `reactive_cutoff_gain` 0.0632176, `origin_cutoff_anxiety_gain` 6.6713, `origin_fusion_gain` 0.375139, `rejection_cutoff_gain` 0.418657, `rejection_refusal_gain` 0.0711375, `rejection_relief` 0.239712, `rejection_refusal_threshold` 0.177604, `rejection_fade` 0.0864593, `calm_transfer_rate` 0.0682671, `tie_wear_rate` 0.134786; ratio 0.03797 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +79.3 ± 76 |
-| 7 | `learning_rate` 0.308492, `credit_horizon` 4, `credit_discount` 0.630264, `cross_person_weight` 0.276788, `policy_temperature` 1.94965, `habituation_rate` 0.479088, `habituation_window` 12, `witnessed_cutoff_gain` 0.0328265, `witness_window` 9, `reactive_cutoff_gain` 0.140874, `origin_cutoff_anxiety_gain` 10.8002, `origin_fusion_gain` 0.736296, `rejection_cutoff_gain` 0.53366, `rejection_refusal_gain` 0.137996, `rejection_relief` 0.287412, `rejection_refusal_threshold` 0.548847, `rejection_fade` 0.0331389, `calm_transfer_rate` 0.096158, `tie_wear_rate` 0.103892; ratio 0.02078 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +135 ± 1.4e+02 |
-
-## `M11.C.10[family of origin]` — 7 of 8 samples held
-
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 5 of 6 below its central value 0.01923 and 2 of 2 at or above it.
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 5 of 5 below its central value 0.01923 and 3 of 3 at or above it.
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `learning_rate` 0.100036, `credit_horizon` 3, `credit_discount` 0.897915, `cross_person_weight` 0.361846, `policy_temperature` 1.97919, `habituation_rate` 0.637591, `habituation_window` 11, `witnessed_cutoff_gain` 0.0619692, `witness_window` 20, `reactive_cutoff_gain` 0.125241, `origin_cutoff_anxiety_gain` 13.5376, `origin_fusion_gain` 0.930651, `rejection_cutoff_gain` 0.266879, `rejection_refusal_gain` 0.106089, `rejection_relief` 0.247612, `rejection_refusal_threshold` 0.431668, `rejection_fade` 0.0399105, `calm_transfer_rate` 0.05823, `tie_wear_rate` 0.0230119; ratio 0.0076 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` +104 ± 1.5e+02 |
-| 1 | `learning_rate` 0.108276, `credit_horizon` 3, `credit_discount` 0.924498, `cross_person_weight` 0.632482, `policy_temperature` 1.51099, `habituation_rate` 0.673624, `habituation_window` 9, `witnessed_cutoff_gain` 0.0868308, `witness_window` 17, `reactive_cutoff_gain` 0.0618916, `origin_cutoff_anxiety_gain` 5.14819, `origin_fusion_gain` 0.729649, `rejection_cutoff_gain` 0.321955, `rejection_refusal_gain` 0.123326, `rejection_relief` 0.465365, `rejection_refusal_threshold` 0.54367, `rejection_fade` 0.0626832, `calm_transfer_rate` 0.073871, `tie_wear_rate` 0.0614882; ratio 0.01601 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +171 ± 98 |
-| 2 | `learning_rate` 0.285148, `credit_horizon` 2, `credit_discount` 0.638462, `cross_person_weight` 0.5639, `policy_temperature` 1.72275, `habituation_rate` 0.56619, `habituation_window` 12, `witnessed_cutoff_gain` 0.0851994, `witness_window` 19, `reactive_cutoff_gain` 0.127921, `origin_cutoff_anxiety_gain` 14.3081, `origin_fusion_gain` 0.256843, `rejection_cutoff_gain` 0.675094, `rejection_refusal_gain` 0.142517, `rejection_relief` 0.170935, `rejection_refusal_threshold` 0.399982, `rejection_fade` 0.0826487, `calm_transfer_rate` 0.0337688, `tie_wear_rate` 0.0322308; ratio 0.01835 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +129 ± 1.2e+02 |
-| 3 | `learning_rate` 0.167235, `credit_horizon` 5, `credit_discount` 0.537824, `cross_person_weight` 0.410065, `policy_temperature` 0.847375, `habituation_rate` 0.705119, `habituation_window` 6, `witnessed_cutoff_gain` 0.0355531, `witness_window` 8, `reactive_cutoff_gain` 0.188619, `origin_cutoff_anxiety_gain` 7.97092, `origin_fusion_gain` 0.742934, `rejection_cutoff_gain` 0.40805, `rejection_refusal_gain` 0.14222, `rejection_relief` 0.163368, `rejection_refusal_threshold` 0.163412, `rejection_fade` 0.03741, `calm_transfer_rate` 0.0326648, `tie_wear_rate` 0.0820632; ratio 0.04831 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +175 ± 89 |
-| 4 | `learning_rate` 0.333285, `credit_horizon` 5, `credit_discount` 0.461979, `cross_person_weight` 0.584405, `policy_temperature` 0.637759, `habituation_rate` 0.566153, `habituation_window` 16, `witnessed_cutoff_gain` 0.0796423, `witness_window` 13, `reactive_cutoff_gain` 0.0743612, `origin_cutoff_anxiety_gain` 18.2022, `origin_fusion_gain` 0.41816, `rejection_cutoff_gain` 0.265688, `rejection_refusal_gain` 0.0536377, `rejection_relief` 0.143998, `rejection_refusal_threshold` 0.271735, `rejection_fade` 0.0865912, `calm_transfer_rate` 0.0283084, `tie_wear_rate` 0.0134656; ratio 0.009148 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +237 ± 98 |
-| 5 | `learning_rate` 0.20821, `credit_horizon` 3, `credit_discount` 0.497177, `cross_person_weight` 0.596516, `policy_temperature` 1.07266, `habituation_rate` 0.659282, `habituation_window` 6, `witnessed_cutoff_gain` 0.0751056, `witness_window` 19, `reactive_cutoff_gain` 0.108809, `origin_cutoff_anxiety_gain` 9.47073, `origin_fusion_gain` 0.577109, `rejection_cutoff_gain` 0.670497, `rejection_refusal_gain` 0.146793, `rejection_relief` 0.143306, `rejection_refusal_threshold` 0.304463, `rejection_fade` 0.0492382, `calm_transfer_rate` 0.073379, `tie_wear_rate` 0.0251353; ratio 0.006587 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +118 ± 1.2e+02 |
-| 6 | `learning_rate` 0.105686, `credit_horizon` 3, `credit_discount` 0.491468, `cross_person_weight` 0.675354, `policy_temperature` 0.632779, `habituation_rate` 0.773863, `habituation_window` 8, `witnessed_cutoff_gain` 0.0923187, `witness_window` 15, `reactive_cutoff_gain` 0.193905, `origin_cutoff_anxiety_gain` 12.0311, `origin_fusion_gain` 0.810522, `rejection_cutoff_gain` 0.475721, `rejection_refusal_gain` 0.0900292, `rejection_relief` 0.419411, `rejection_refusal_threshold` 0.297349, `rejection_fade` 0.0916676, `calm_transfer_rate` 0.0973225, `tie_wear_rate` 0.114754; ratio 0.02268 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +104 ± 84 |
-| 7 | `learning_rate` 0.25032, `credit_horizon` 2, `credit_discount` 0.462585, `cross_person_weight` 0.907695, `policy_temperature` 0.593559, `habituation_rate` 0.480975, `habituation_window` 7, `witnessed_cutoff_gain` 0.026927, `witness_window` 21, `reactive_cutoff_gain` 0.126444, `origin_cutoff_anxiety_gain` 8.69519, `origin_fusion_gain` 0.310608, `rejection_cutoff_gain` 0.645047, `rejection_refusal_gain` 0.0585807, `rejection_relief` 0.346456, `rejection_refusal_threshold` 0.162826, `rejection_fade` 0.0271727, `calm_transfer_rate` 0.0528552, `tie_wear_rate` 0.0139057; ratio 0.005059 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +327 ± 1.4e+02 |
+| 0 | `development_rate` 0.133393, `development_band` 0.0106515, `development_band_projection` 0.159538, `development_band_support` 0.075051, `estimator_sd_weight` 0.776355, `estimator_rate` 0.453813, `calm_transfer_rate` 0.0646054, `tie_wear_rate` 0.0340115; ratio 0.01012 (per week ÷ per contact) | 150 | no | PASS | `development` -1.69 ± 0.061 |
+| 1 | `development_rate` 0.172327, `development_band` 0.0193108, `development_band_projection` 0.175067, `development_band_support` 0.0554127, `estimator_sd_weight` 1.01407, `estimator_rate` 0.593047, `calm_transfer_rate` 0.070652, `tie_wear_rate` 0.0449065; ratio 0.01222 (per week ÷ per contact) | 150 | no | PASS | `development` -1.82 ± 0.061 |
+| 2 | `development_rate` 0.0940983, `development_band` 0.0364394, `development_band_projection` 0.0554397, `development_band_support` 0.0569251, `estimator_sd_weight` 1.91026, `estimator_rate` 0.255068, `calm_transfer_rate` 0.046544, `tie_wear_rate` 0.0286049; ratio 0.01182 (per week ÷ per contact) | 150 | no | PASS | `development` -0.214 ± 0.01 |
+| 3 | `development_rate` 0.076855, `development_band` 0.0153872, `development_band_projection` 0.0812149, `development_band_support` 0.0950593, `estimator_sd_weight` 1.01608, `estimator_rate` 0.916156, `calm_transfer_rate` 0.0758112, `tie_wear_rate` 0.18105; ratio 0.04593 (per week ÷ per contact) | 150 | no | PASS | `development` -0.733 ± 0.029 |
+| 4 | `development_rate` 0.119736, `development_band` 0.0177149, `development_band_projection` 0.0569236, `development_band_support` 0.0422829, `estimator_sd_weight` 1.03486, `estimator_rate` 0.919358, `calm_transfer_rate` 0.035332, `tie_wear_rate` 0.0194397; ratio 0.01058 (per week ÷ per contact) | 150 | no | PASS | `development` -0.485 ± 0.02 |
+| 5 | `development_rate` 0.145331, `development_band` 0.0215925, `development_band_projection` 0.138558, `development_band_support` 0.043696, `estimator_sd_weight` 0.645247, `estimator_rate` 0.343048, `calm_transfer_rate` 0.0286206, `tie_wear_rate` 0.0973264; ratio 0.0654 (per week ÷ per contact) | 150 | no | PASS | `development` -1.34 ± 0.049 |
+| 6 | `development_rate` 0.165423, `development_band` 0.0106247, `development_band_projection` 0.134143, `development_band_support` 0.0641388, `estimator_sd_weight` 1.44067, `estimator_rate` 0.391847, `calm_transfer_rate` 0.0553664, `tie_wear_rate` 0.0338038; ratio 0.01174 (per week ÷ per contact) | 150 | no | PASS | `development` -1.51 ± 0.051 |
+| 7 | `development_rate` 0.0602457, `development_band` 0.0310826, `development_band_projection` 0.069509, `development_band_support` 0.0881477, `estimator_sd_weight` 1.63939, `estimator_rate` 0.298905, `calm_transfer_rate` 0.0819257, `tie_wear_rate` 0.304066; ratio 0.07137 (per week ÷ per contact) | 150 | no | PASS | `development` -0.384 ± 0.018 |
 
-## `M11.C.15` — 5 of 8 samples held
+## `M11.C.10` — 2 of 8 samples held
 
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 3 of 3 below its central value 0.01923 and 2 of 5 at or above it.
-
-| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
-|---|---|---|---|---|---|
-| 0 | `lock_in_gain` 0.216243, `acute_decay_rate` 0.1302, `calm_transfer_rate` 0.0250005, `tie_wear_rate` 0.0655009; ratio 0.05038 (per week ÷ per contact) | 100 | no | PASS | `death_rise` +17.5 ± 2.3; `recovery_rise` +15.6 ± 1.9 |
-| 1 | `lock_in_gain` 0.120579, `acute_decay_rate` 0.119315, `calm_transfer_rate` 0.0525014, `tie_wear_rate` 0.199499; ratio 0.07307 (per week ÷ per contact) | 100 | no | PASS | `death_rise` +13.7 ± 2.2; `recovery_rise` +9.68 ± 1.9 |
-| 2 | `lock_in_gain` 0.278729, `acute_decay_rate` 0.328717, `calm_transfer_rate` 0.0824666, `tie_wear_rate` 0.12798; ratio 0.02984 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `death_rise` +0.093 ± 0.15; `recovery_rise` +2.8 ± 0.15 |
-| 3 | `lock_in_gain` 0.134022, `acute_decay_rate` 0.265334, `calm_transfer_rate` 0.0985835, `tie_wear_rate` 0.286975; ratio 0.05598 (per week ÷ per contact) | 100 then 200 | yes (first FAIL) | FAIL | `death_rise` -0.0201 ± 0.26; `recovery_rise` +2.24 ± 0.23 |
-| 4 | `lock_in_gain` 0.214458, `acute_decay_rate` 0.164651, `calm_transfer_rate` 0.0402576, `tie_wear_rate` 0.0122809; ratio 0.005866 (per week ÷ per contact) | 100 | no | PASS | `death_rise` +9.1 ± 1.1; `recovery_rise` +10.2 ± 1.1 |
-| 5 | `lock_in_gain` 0.228289, `acute_decay_rate` 0.145458, `calm_transfer_rate` 0.0797857, `tie_wear_rate` 0.0237084; ratio 0.005714 (per week ÷ per contact) | 150 | no | PASS | `death_rise` +13.2 ± 1.5; `recovery_rise` +12.6 ± 1.4 |
-| 6 | `lock_in_gain` 0.152639, `acute_decay_rate` 0.288631, `calm_transfer_rate` 0.053666, `tie_wear_rate` 0.0773196; ratio 0.02771 (per week ÷ per contact) | 50 then 200 | yes (first FAIL) | FAIL | `death_rise` -0.577 ± 0.2; `recovery_rise` +2.36 ± 0.2 |
-| 7 | `lock_in_gain` 0.183078, `acute_decay_rate` 0.1278, `calm_transfer_rate` 0.0523472, `tie_wear_rate` 0.0293682; ratio 0.01079 (per week ÷ per contact) | 100 | no | PASS | `death_rise` +15.7 ± 2.4; `recovery_rise` +13.3 ± 1.8 |
-
-## `M11.C.48` — 4 of 8 samples held
-
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 1 of 3 below its central value 0.01923 and 3 of 5 at or above it.
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 1 of 6 below its central value 0.01923 and 1 of 2 at or above it.
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `learning_rate` 0.247892, `credit_horizon` 5, `credit_discount` 0.672568, `cross_person_weight` 0.712342, `policy_temperature` 1.61102, `habituation_rate` 0.394202, `habituation_window` 7, `cutoff_stock_cap` 1712.32, `cutoff_threat_weight` 0.00382396, `cutoff_decay_weeks` 314, `cutoff_floor_share` 0.106912, `positive_bridge_dissipation` 0.732122, `calm_transfer_rate` 0.0458045, `tie_wear_rate` 0.0818156; ratio 0.03435 (per week ÷ per contact) | 200 | no | PASS | `negative_run` +0.0865 ± 0.14 |
-| 1 | `learning_rate` 0.376126, `credit_horizon` 6, `credit_discount` 0.571656, `cross_person_weight` 0.493781, `policy_temperature` 0.978477, `habituation_rate` 0.998807, `habituation_window` 14, `cutoff_stock_cap` 1872.46, `cutoff_threat_weight` 0.00622121, `cutoff_decay_weeks` 361, `cutoff_floor_share` 0.0619932, `positive_bridge_dissipation` 0.475072, `calm_transfer_rate` 0.0491674, `tie_wear_rate` 0.1283; ratio 0.05018 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` +0.077 ± 0.14 |
-| 2 | `learning_rate` 0.134183, `credit_horizon` 6, `credit_discount` 0.956053, `cross_person_weight` 0.559969, `policy_temperature` 0.558845, `habituation_rate` 0.601236, `habituation_window` 9, `cutoff_stock_cap` 910.191, `cutoff_threat_weight` 0.00200315, `cutoff_decay_weeks` 434, `cutoff_floor_share` 0.183506, `positive_bridge_dissipation` 0.690904, `calm_transfer_rate` 0.029131, `tie_wear_rate` 0.0150323; ratio 0.009924 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` +0.0254 ± 0.15 |
-| 3 | `learning_rate` 0.132511, `credit_horizon` 2, `credit_discount` 0.625784, `cross_person_weight` 0.853318, `policy_temperature` 0.627963, `habituation_rate` 0.682449, `habituation_window` 12, `cutoff_stock_cap` 1546.55, `cutoff_threat_weight` 0.00390046, `cutoff_decay_weeks` 179, `cutoff_floor_share` 0.0517486, `positive_bridge_dissipation` 0.888263, `calm_transfer_rate` 0.0302485, `tie_wear_rate` 0.0156122; ratio 0.009926 (per week ÷ per contact) | 200 | no | PASS | `negative_run` +0.161 ± 0.16 |
-| 4 | `learning_rate` 0.187776, `credit_horizon` 5, `credit_discount` 0.37549, `cross_person_weight` 0.250366, `policy_temperature` 1.54959, `habituation_rate` 0.456227, `habituation_window` 12, `cutoff_stock_cap` 2182.26, `cutoff_threat_weight` 0.00619186, `cutoff_decay_weeks` 162, `cutoff_floor_share` 0.121419, `positive_bridge_dissipation` 0.772162, `calm_transfer_rate` 0.0813982, `tie_wear_rate` 0.049161; ratio 0.01161 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` +0.0463 ± 0.16 |
-| 5 | `learning_rate` 0.194065, `credit_horizon` 2, `credit_discount` 0.435368, `cross_person_weight` 0.870515, `policy_temperature` 0.859063, `habituation_rate` 0.413353, `habituation_window` 6, `cutoff_stock_cap` 1555.53, `cutoff_threat_weight` 0.00210926, `cutoff_decay_weeks` 436, `cutoff_floor_share` 0.0770757, `positive_bridge_dissipation` 0.73602, `calm_transfer_rate` 0.0354213, `tie_wear_rate` 0.12847; ratio 0.06975 (per week ÷ per contact) | 200 | no | PASS | `negative_run` +0.147 ± 0.16 |
-| 6 | `learning_rate` 0.375307, `credit_horizon` 4, `credit_discount` 0.978037, `cross_person_weight` 0.464834, `policy_temperature` 0.555075, `habituation_rate` 0.818658, `habituation_window` 15, `cutoff_stock_cap` 1860.44, `cutoff_threat_weight` 0.0042895, `cutoff_decay_weeks` 362, `cutoff_floor_share` 0.0594356, `positive_bridge_dissipation` 0.7915, `calm_transfer_rate` 0.0337366, `tie_wear_rate` 0.036246; ratio 0.02066 (per week ÷ per contact) | 200 | no | PASS | `negative_run` +0.215 ± 0.27 |
-| 7 | `learning_rate` 0.217627, `credit_horizon` 5, `credit_discount` 0.694019, `cross_person_weight` 0.255281, `policy_temperature` 1.7415, `habituation_rate` 0.65354, `habituation_window` 12, `cutoff_stock_cap` 1185.86, `cutoff_threat_weight` 0.00184698, `cutoff_decay_weeks` 405, `cutoff_floor_share` 0.0854268, `positive_bridge_dissipation` 0.461717, `calm_transfer_rate` 0.0554836, `tie_wear_rate` 0.0663722; ratio 0.023 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` +0.0882 ± 0.15 |
+| 0 | `learning_rate` 0.357585, `credit_horizon` 2, `credit_discount` 0.534243, `cross_person_weight` 0.307818, `policy_temperature` 1.52319, `habituation_rate` 0.814186, `habituation_window` 7, `witnessed_cutoff_gain` 0.0286783, `witness_window` 23, `reactive_cutoff_gain` 0.134574, `origin_cutoff_anxiety_gain` 16.1541, `origin_fusion_gain` 0.622464, `rejection_cutoff_gain` 0.277297, `rejection_refusal_gain` 0.0725992, `rejection_relief` 0.211708, `rejection_refusal_threshold` 0.214074, `rejection_fade` 0.0689998, `calm_transfer_rate` 0.0602451, `tie_wear_rate` 0.0510811; ratio 0.01631 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` -7.99 ± 90 |
+| 1 | `learning_rate` 0.263708, `credit_horizon` 6, `credit_discount` 0.394778, `cross_person_weight` 0.726245, `policy_temperature` 0.557409, `habituation_rate` 0.959483, `habituation_window` 10, `witnessed_cutoff_gain` 0.0284212, `witness_window` 14, `reactive_cutoff_gain` 0.135885, `origin_cutoff_anxiety_gain` 16.2944, `origin_fusion_gain` 0.503939, `rejection_cutoff_gain` 0.264017, `rejection_refusal_gain` 0.0779647, `rejection_relief` 0.223592, `rejection_refusal_threshold` 0.155739, `rejection_fade` 0.0952386, `calm_transfer_rate` 0.0286765, `tie_wear_rate` 0.0277261; ratio 0.01859 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` +36.6 ± 99 |
+| 2 | `learning_rate` 0.12486, `credit_horizon` 3, `credit_discount` 0.619861, `cross_person_weight` 0.658071, `policy_temperature` 0.543395, `habituation_rate` 0.461049, `habituation_window` 4, `witnessed_cutoff_gain` 0.03569, `witness_window` 8, `reactive_cutoff_gain` 0.198312, `origin_cutoff_anxiety_gain` 8.30539, `origin_fusion_gain` 0.276445, `rejection_cutoff_gain` 0.755656, `rejection_refusal_gain` 0.142264, `rejection_relief` 0.137072, `rejection_refusal_threshold` 0.175106, `rejection_fade` 0.0609028, `calm_transfer_rate` 0.0292089, `tie_wear_rate` 0.0100411; ratio 0.006611 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` -81.3 ± 1.3e+02 |
+| 3 | `learning_rate` 0.114691, `credit_horizon` 5, `credit_discount` 0.352371, `cross_person_weight` 0.297733, `policy_temperature` 0.633876, `habituation_rate` 0.351883, `habituation_window` 16, `witnessed_cutoff_gain` 0.0272167, `witness_window` 15, `reactive_cutoff_gain` 0.131799, `origin_cutoff_anxiety_gain` 6.07791, `origin_fusion_gain` 0.660937, `rejection_cutoff_gain` 0.697776, `rejection_refusal_gain` 0.110448, `rejection_relief` 0.179856, `rejection_refusal_threshold` 0.341648, `rejection_fade` 0.095123, `calm_transfer_rate` 0.0804142, `tie_wear_rate` 0.0217851; ratio 0.00521 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` -43 ± 99 |
+| 4 | `learning_rate` 0.289425, `credit_horizon` 4, `credit_discount` 0.804418, `cross_person_weight` 0.351417, `policy_temperature` 0.770746, `habituation_rate` 0.68673, `habituation_window` 12, `witnessed_cutoff_gain` 0.0832608, `witness_window` 8, `reactive_cutoff_gain` 0.166873, `origin_cutoff_anxiety_gain` 15.798, `origin_fusion_gain` 0.959046, `rejection_cutoff_gain` 0.956557, `rejection_refusal_gain` 0.099976, `rejection_relief` 0.181532, `rejection_refusal_threshold` 0.197058, `rejection_fade` 0.0325653, `calm_transfer_rate` 0.0443386, `tie_wear_rate` 0.0319528; ratio 0.01386 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` -8.98 ± 87 |
+| 5 | `learning_rate` 0.104634, `credit_horizon` 4, `credit_discount` 0.748001, `cross_person_weight` 0.629297, `policy_temperature` 1.07257, `habituation_rate` 0.4397, `habituation_window` 4, `witnessed_cutoff_gain` 0.0822201, `witness_window` 9, `reactive_cutoff_gain` 0.0783332, `origin_cutoff_anxiety_gain` 5.08826, `origin_fusion_gain` 0.639699, `rejection_cutoff_gain` 0.47392, `rejection_refusal_gain` 0.173038, `rejection_relief` 0.142868, `rejection_refusal_threshold` 0.190932, `rejection_fade` 0.0561129, `calm_transfer_rate` 0.0281946, `tie_wear_rate` 0.0143164; ratio 0.009765 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +113 ± 84 |
+| 6 | `learning_rate` 0.328304, `credit_horizon` 2, `credit_discount` 0.636216, `cross_person_weight` 0.406132, `policy_temperature` 1.1463, `habituation_rate` 0.480501, `habituation_window` 8, `witnessed_cutoff_gain` 0.0293431, `witness_window` 9, `reactive_cutoff_gain` 0.0632176, `origin_cutoff_anxiety_gain` 6.6713, `origin_fusion_gain` 0.375139, `rejection_cutoff_gain` 0.418657, `rejection_refusal_gain` 0.0711375, `rejection_relief` 0.239712, `rejection_refusal_threshold` 0.177604, `rejection_fade` 0.0864593, `calm_transfer_rate` 0.0682671, `tie_wear_rate` 0.134786; ratio 0.03797 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +189 ± 84 |
+| 7 | `learning_rate` 0.308492, `credit_horizon` 4, `credit_discount` 0.630264, `cross_person_weight` 0.276788, `policy_temperature` 1.94965, `habituation_rate` 0.479088, `habituation_window` 12, `witnessed_cutoff_gain` 0.0328265, `witness_window` 9, `reactive_cutoff_gain` 0.140874, `origin_cutoff_anxiety_gain` 10.8002, `origin_fusion_gain` 0.736296, `rejection_cutoff_gain` 0.53366, `rejection_refusal_gain` 0.137996, `rejection_relief` 0.287412, `rejection_refusal_threshold` 0.548847, `rejection_fade` 0.0331389, `calm_transfer_rate` 0.096158, `tie_wear_rate` 0.103892; ratio 0.02078 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` +28.6 ± 58 |
 
-## `M11.C.48[phase_d]` — 6 of 8 samples held
+## `M11.C.10[family of origin]` — 3 of 8 samples held
 
-`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 4 of 4 below its central value 0.01923 and 2 of 4 at or above it.
-
-| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
-|---|---|---|---|---|---|
-| 0 | `learning_rate` 0.24419, `credit_horizon` 2, `credit_discount` 0.796021, `cross_person_weight` 0.309535, `policy_temperature` 1.3338, `habituation_rate` 0.639086, `habituation_window` 8, `cutoff_stock_cap` 1441.13, `cutoff_threat_weight` 0.00277184, `cutoff_decay_weeks` 301, `cutoff_floor_share` 0.0890746, `positive_bridge_dissipation` 0.609697, `calm_transfer_rate` 0.090142, `tie_wear_rate` 0.295153; ratio 0.06297 (per week ÷ per contact) | 200 | no | PASS | `negative_run` +0.127 ± 0.093 |
-| 1 | `learning_rate` 0.362105, `credit_horizon` 2, `credit_discount` 0.578237, `cross_person_weight` 0.901504, `policy_temperature` 1.18975, `habituation_rate` 0.773857, `habituation_window` 9, `cutoff_stock_cap` 1101.41, `cutoff_threat_weight` 0.00156209, `cutoff_decay_weeks` 217, `cutoff_floor_share` 0.199758, `positive_bridge_dissipation` 0.453333, `calm_transfer_rate` 0.075583, `tie_wear_rate` 0.0469057; ratio 0.01193 (per week ÷ per contact) | 200 | no | PASS | `negative_run` +0.132 ± 0.093 |
-| 2 | `learning_rate` 0.242537, `credit_horizon` 5, `credit_discount` 0.458654, `cross_person_weight` 0.287328, `policy_temperature` 1.30557, `habituation_rate` 0.989447, `habituation_window` 6, `cutoff_stock_cap` 1215.66, `cutoff_threat_weight` 0.00465533, `cutoff_decay_weeks` 274, `cutoff_floor_share` 0.131322, `positive_bridge_dissipation` 0.40812, `calm_transfer_rate` 0.0331747, `tie_wear_rate` 0.0113581; ratio 0.006584 (per week ÷ per contact) | 200 | no | PASS | `negative_run` +0.067 ± 0.089 |
-| 3 | `learning_rate` 0.104382, `credit_horizon` 6, `credit_discount` 0.959591, `cross_person_weight` 0.389648, `policy_temperature` 0.745754, `habituation_rate` 0.350142, `habituation_window` 6, `cutoff_stock_cap` 1114.98, `cutoff_threat_weight` 0.00206921, `cutoff_decay_weeks` 269, `cutoff_floor_share` 0.164162, `positive_bridge_dissipation` 0.983134, `calm_transfer_rate` 0.092571, `tie_wear_rate` 0.243201; ratio 0.05052 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.0176 ± 0.08 |
-| 4 | `learning_rate` 0.376206, `credit_horizon` 2, `credit_discount` 0.785203, `cross_person_weight` 0.477829, `policy_temperature` 1.9944, `habituation_rate` 0.564005, `habituation_window` 10, `cutoff_stock_cap` 1708.69, `cutoff_threat_weight` 0.00483194, `cutoff_decay_weeks` 474, `cutoff_floor_share` 0.0554266, `positive_bridge_dissipation` 0.5437, `calm_transfer_rate` 0.0967873, `tie_wear_rate` 0.0305304; ratio 0.006066 (per week ÷ per contact) | 200 | no | PASS | `negative_run` +0.123 ± 0.081 |
-| 5 | `learning_rate` 0.330207, `credit_horizon` 3, `credit_discount` 0.639876, `cross_person_weight` 0.948444, `policy_temperature` 0.851724, `habituation_rate` 0.847914, `habituation_window` 11, `cutoff_stock_cap` 2541.14, `cutoff_threat_weight` 0.00577269, `cutoff_decay_weeks` 317, `cutoff_floor_share` 0.0760002, `positive_bridge_dissipation` 0.459051, `calm_transfer_rate` 0.0849694, `tie_wear_rate` 0.192865; ratio 0.04365 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` +0.0361 ± 0.094 |
-| 6 | `learning_rate` 0.193397, `credit_horizon` 5, `credit_discount` 0.780096, `cross_person_weight` 0.828628, `policy_temperature` 1.28402, `habituation_rate` 0.837309, `habituation_window` 7, `cutoff_stock_cap` 1207.89, `cutoff_threat_weight` 0.0015714, `cutoff_decay_weeks` 354, `cutoff_floor_share` 0.137174, `positive_bridge_dissipation` 0.465099, `calm_transfer_rate` 0.0271436, `tie_wear_rate` 0.0610813; ratio 0.04328 (per week ÷ per contact) | 200 | no | PASS | `negative_run` +0.0799 ± 0.083 |
-| 7 | `learning_rate` 0.128485, `credit_horizon` 3, `credit_discount` 0.506122, `cross_person_weight` 0.339178, `policy_temperature` 1.70249, `habituation_rate` 0.482606, `habituation_window` 12, `cutoff_stock_cap` 831.482, `cutoff_threat_weight` 0.0034399, `cutoff_decay_weeks` 472, `cutoff_floor_share` 0.0551299, `positive_bridge_dissipation` 0.413452, `calm_transfer_rate` 0.0629708, `tie_wear_rate` 0.045015; ratio 0.01375 (per week ÷ per contact) | 200 | no | PASS | `negative_run` +0.109 ± 0.079 |
-
-## `M11.C.52` — 6 of 8 samples held
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 2 of 6 below its central value 0.01923 and 1 of 2 at or above it.
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `reappraisal_window` 8, `cue_leak_gain` 0.834413, `cue_leak_expectations_share` 0.450271, `cue_leak_distress_share` 0.499492, `cue_tone_share` 0.781687, `cue_face_share` 0.675026, `cue_posture_share` 0.262025 | 100 then 200 | yes (first PASS) | PASS | `escalation` -19.3 ± 16 |
-| 1 | `reappraisal_window` 6, `cue_leak_gain` 0.57229, `cue_leak_expectations_share` 0.355762, `cue_leak_distress_share` 0.504755, `cue_tone_share` 0.543409, `cue_face_share` 0.706918, `cue_posture_share` 0.844849 | 100 then 200 | yes (first FAIL) | PASS | `escalation` -16.1 ± 16 |
-| 2 | `reappraisal_window` 8, `cue_leak_gain` 0.393409, `cue_leak_expectations_share` 0.320007, `cue_leak_distress_share` 0.477702, `cue_tone_share` 0.696172, `cue_face_share` 0.781289, `cue_posture_share` 0.545063 | 100 then 200 | yes (first FAIL) | FAIL | `escalation` -12.9 ± 16 |
-| 3 | `reappraisal_window` 7, `cue_leak_gain` 0.967904, `cue_leak_expectations_share` 0.511327, `cue_leak_distress_share` 0.581995, `cue_tone_share` 0.622029, `cue_face_share` 0.631152, `cue_posture_share` 0.429903 | 100 then 200 | yes (first PASS) | PASS | `escalation` -19.5 ± 16 |
-| 4 | `reappraisal_window` 2, `cue_leak_gain` 0.691206, `cue_leak_expectations_share` 0.577764, `cue_leak_distress_share` 0.251876, `cue_tone_share` 0.546104, `cue_face_share` 0.59696, `cue_posture_share` 0.459313 | 100 then 200 | yes (first FAIL) | FAIL | `escalation` -15.1 ± 16 |
-| 5 | `reappraisal_window` 8, `cue_leak_gain` 0.652612, `cue_leak_expectations_share` 0.279758, `cue_leak_distress_share` 0.657791, `cue_tone_share` 0.521444, `cue_face_share` 0.597166, `cue_posture_share` 0.264126 | 100 then 200 | yes (first FAIL) | PASS | `escalation` -18 ± 17 |
-| 6 | `reappraisal_window` 6, `cue_leak_gain` 0.870236, `cue_leak_expectations_share` 0.667958, `cue_leak_distress_share` 0.533516, `cue_tone_share` 0.689351, `cue_face_share` 0.685083, `cue_posture_share` 0.401137 | 100 then 200 | yes (first FAIL) | PASS | `escalation` -17.5 ± 17 |
-| 7 | `reappraisal_window` 6, `cue_leak_gain` 0.357375, `cue_leak_expectations_share` 0.678501, `cue_leak_distress_share` 0.269732, `cue_tone_share` 0.868816, `cue_face_share` 0.980382, `cue_posture_share` 0.378369 | 100 then 200 | yes (first FAIL) | PASS | `escalation` -17.4 ± 17 |
+| 0 | `learning_rate` 0.100036, `credit_horizon` 3, `credit_discount` 0.897915, `cross_person_weight` 0.361846, `policy_temperature` 1.97919, `habituation_rate` 0.637591, `habituation_window` 11, `witnessed_cutoff_gain` 0.0619692, `witness_window` 20, `reactive_cutoff_gain` 0.125241, `origin_cutoff_anxiety_gain` 13.5376, `origin_fusion_gain` 0.930651, `rejection_cutoff_gain` 0.266879, `rejection_refusal_gain` 0.106089, `rejection_relief` 0.247612, `rejection_refusal_threshold` 0.431668, `rejection_fade` 0.0399105, `calm_transfer_rate` 0.05823, `tie_wear_rate` 0.0230119; ratio 0.0076 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +454 ± 77 |
+| 1 | `learning_rate` 0.108276, `credit_horizon` 3, `credit_discount` 0.924498, `cross_person_weight` 0.632482, `policy_temperature` 1.51099, `habituation_rate` 0.673624, `habituation_window` 9, `witnessed_cutoff_gain` 0.0868308, `witness_window` 17, `reactive_cutoff_gain` 0.0618916, `origin_cutoff_anxiety_gain` 5.14819, `origin_fusion_gain` 0.729649, `rejection_cutoff_gain` 0.321955, `rejection_refusal_gain` 0.123326, `rejection_relief` 0.465365, `rejection_refusal_threshold` 0.54367, `rejection_fade` 0.0626832, `calm_transfer_rate` 0.073871, `tie_wear_rate` 0.0614882; ratio 0.01601 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +271 ± 1.1e+02 |
+| 2 | `learning_rate` 0.285148, `credit_horizon` 2, `credit_discount` 0.638462, `cross_person_weight` 0.5639, `policy_temperature` 1.72275, `habituation_rate` 0.56619, `habituation_window` 12, `witnessed_cutoff_gain` 0.0851994, `witness_window` 19, `reactive_cutoff_gain` 0.127921, `origin_cutoff_anxiety_gain` 14.3081, `origin_fusion_gain` 0.256843, `rejection_cutoff_gain` 0.675094, `rejection_refusal_gain` 0.142517, `rejection_relief` 0.170935, `rejection_refusal_threshold` 0.399982, `rejection_fade` 0.0826487, `calm_transfer_rate` 0.0337688, `tie_wear_rate` 0.0322308; ratio 0.01835 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` -98 ± 91 |
+| 3 | `learning_rate` 0.167235, `credit_horizon` 5, `credit_discount` 0.537824, `cross_person_weight` 0.410065, `policy_temperature` 0.847375, `habituation_rate` 0.705119, `habituation_window` 6, `witnessed_cutoff_gain` 0.0355531, `witness_window` 8, `reactive_cutoff_gain` 0.188619, `origin_cutoff_anxiety_gain` 7.97092, `origin_fusion_gain` 0.742934, `rejection_cutoff_gain` 0.40805, `rejection_refusal_gain` 0.14222, `rejection_relief` 0.163368, `rejection_refusal_threshold` 0.163412, `rejection_fade` 0.03741, `calm_transfer_rate` 0.0326648, `tie_wear_rate` 0.0820632; ratio 0.04831 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` +49.5 ± 76 |
+| 4 | `learning_rate` 0.333285, `credit_horizon` 5, `credit_discount` 0.461979, `cross_person_weight` 0.584405, `policy_temperature` 0.637759, `habituation_rate` 0.566153, `habituation_window` 16, `witnessed_cutoff_gain` 0.0796423, `witness_window` 13, `reactive_cutoff_gain` 0.0743612, `origin_cutoff_anxiety_gain` 18.2022, `origin_fusion_gain` 0.41816, `rejection_cutoff_gain` 0.265688, `rejection_refusal_gain` 0.0536377, `rejection_relief` 0.143998, `rejection_refusal_threshold` 0.271735, `rejection_fade` 0.0865912, `calm_transfer_rate` 0.0283084, `tie_wear_rate` 0.0134656; ratio 0.009148 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` -88.9 ± 96 |
+| 5 | `learning_rate` 0.20821, `credit_horizon` 3, `credit_discount` 0.497177, `cross_person_weight` 0.596516, `policy_temperature` 1.07266, `habituation_rate` 0.659282, `habituation_window` 6, `witnessed_cutoff_gain` 0.0751056, `witness_window` 19, `reactive_cutoff_gain` 0.108809, `origin_cutoff_anxiety_gain` 9.47073, `origin_fusion_gain` 0.577109, `rejection_cutoff_gain` 0.670497, `rejection_refusal_gain` 0.146793, `rejection_relief` 0.143306, `rejection_refusal_threshold` 0.304463, `rejection_fade` 0.0492382, `calm_transfer_rate` 0.073379, `tie_wear_rate` 0.0251353; ratio 0.006587 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` +7.13 ± 92 |
+| 6 | `learning_rate` 0.105686, `credit_horizon` 3, `credit_discount` 0.491468, `cross_person_weight` 0.675354, `policy_temperature` 0.632779, `habituation_rate` 0.773863, `habituation_window` 8, `witnessed_cutoff_gain` 0.0923187, `witness_window` 15, `reactive_cutoff_gain` 0.193905, `origin_cutoff_anxiety_gain` 12.0311, `origin_fusion_gain` 0.810522, `rejection_cutoff_gain` 0.475721, `rejection_refusal_gain` 0.0900292, `rejection_relief` 0.419411, `rejection_refusal_threshold` 0.297349, `rejection_fade` 0.0916676, `calm_transfer_rate` 0.0973225, `tie_wear_rate` 0.114754; ratio 0.02268 (per week ÷ per contact) | 200 | no | PASS | `cut_off_tie_weeks` +156 ± 1e+02 |
+| 7 | `learning_rate` 0.25032, `credit_horizon` 2, `credit_discount` 0.462585, `cross_person_weight` 0.907695, `policy_temperature` 0.593559, `habituation_rate` 0.480975, `habituation_window` 7, `witnessed_cutoff_gain` 0.026927, `witness_window` 21, `reactive_cutoff_gain` 0.126444, `origin_cutoff_anxiety_gain` 8.69519, `origin_fusion_gain` 0.310608, `rejection_cutoff_gain` 0.645047, `rejection_refusal_gain` 0.0585807, `rejection_relief` 0.346456, `rejection_refusal_threshold` 0.162826, `rejection_fade` 0.0271727, `calm_transfer_rate` 0.0528552, `tie_wear_rate` 0.0139057; ratio 0.005059 (per week ÷ per contact) | 200 | no | FAIL | `cut_off_tie_weeks` +68.5 ± 1.2e+02 |
+
+## `M11.C.15` — 0 of 8 samples held
+
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 0 of 3 below its central value 0.01923 and 0 of 5 at or above it.
+
+| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
+|---|---|---|---|---|---|
+| 0 | `lock_in_gain` 0.216243, `acute_decay_rate` 0.1302, `calm_transfer_rate` 0.0250005, `tie_wear_rate` 0.0655009; ratio 0.05038 (per week ÷ per contact) | 100 | no | FAIL | `death_rise` -212 ± 6.6; `recovery_rise` +29.4 ± 5.5 |
+| 1 | `lock_in_gain` 0.120579, `acute_decay_rate` 0.119315, `calm_transfer_rate` 0.0525014, `tie_wear_rate` 0.199499; ratio 0.07307 (per week ÷ per contact) | 150 | no | FAIL | `death_rise` -199 ± 5.9; `recovery_rise` +39.1 ± 5.6 |
+| 2 | `lock_in_gain` 0.278729, `acute_decay_rate` 0.328717, `calm_transfer_rate` 0.0824666, `tie_wear_rate` 0.12798; ratio 0.02984 (per week ÷ per contact) | 150 | no | FAIL | `death_rise` -36.1 ± 1.5; `recovery_rise` +17.7 ± 1.5 |
+| 3 | `lock_in_gain` 0.134022, `acute_decay_rate` 0.265334, `calm_transfer_rate` 0.0985835, `tie_wear_rate` 0.286975; ratio 0.05598 (per week ÷ per contact) | 100 | no | FAIL | `death_rise` -48.9 ± 2.1; `recovery_rise` +20.9 ± 2 |
+| 4 | `lock_in_gain` 0.214458, `acute_decay_rate` 0.164651, `calm_transfer_rate` 0.0402576, `tie_wear_rate` 0.0122809; ratio 0.005866 (per week ÷ per contact) | 100 | no | FAIL | `death_rise` -157 ± 5.9; `recovery_rise` +30.8 ± 4.6 |
+| 5 | `lock_in_gain` 0.228289, `acute_decay_rate` 0.145458, `calm_transfer_rate` 0.0797857, `tie_wear_rate` 0.0237084; ratio 0.005714 (per week ÷ per contact) | 100 | no | FAIL | `death_rise` -194 ± 7.4; `recovery_rise` +24 ± 5.6 |
+| 6 | `lock_in_gain` 0.152639, `acute_decay_rate` 0.288631, `calm_transfer_rate` 0.053666, `tie_wear_rate` 0.0773196; ratio 0.02771 (per week ÷ per contact) | 100 | no | FAIL | `death_rise` -50.7 ± 1.8; `recovery_rise` +23.6 ± 1.9 |
+| 7 | `lock_in_gain` 0.183078, `acute_decay_rate` 0.1278, `calm_transfer_rate` 0.0523472, `tie_wear_rate` 0.0293682; ratio 0.01079 (per week ÷ per contact) | 100 | no | FAIL | `death_rise` -223 ± 7.4; `recovery_rise` +22.7 ± 6.2 |
+
+## `M11.C.48` — 0 of 8 samples held
+
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 0 of 3 below its central value 0.01923 and 0 of 5 at or above it.
+
+| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
+|---|---|---|---|---|---|
+| 0 | `learning_rate` 0.247892, `credit_horizon` 5, `credit_discount` 0.672568, `cross_person_weight` 0.712342, `policy_temperature` 1.61102, `habituation_rate` 0.394202, `habituation_window` 7, `cutoff_stock_cap` 1712.32, `cutoff_threat_weight` 0.00382396, `cutoff_decay_weeks` 314, `cutoff_floor_share` 0.106912, `positive_bridge_dissipation` 0.732122, `calm_transfer_rate` 0.0458045, `tie_wear_rate` 0.0818156; ratio 0.03435 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` +0.00953 ± 0.14 |
+| 1 | `learning_rate` 0.376126, `credit_horizon` 6, `credit_discount` 0.571656, `cross_person_weight` 0.493781, `policy_temperature` 0.978477, `habituation_rate` 0.998807, `habituation_window` 14, `cutoff_stock_cap` 1872.46, `cutoff_threat_weight` 0.00622121, `cutoff_decay_weeks` 361, `cutoff_floor_share` 0.0619932, `positive_bridge_dissipation` 0.475072, `calm_transfer_rate` 0.0491674, `tie_wear_rate` 0.1283; ratio 0.05018 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.105 ± 0.14 |
+| 2 | `learning_rate` 0.134183, `credit_horizon` 6, `credit_discount` 0.956053, `cross_person_weight` 0.559969, `policy_temperature` 0.558845, `habituation_rate` 0.601236, `habituation_window` 9, `cutoff_stock_cap` 910.191, `cutoff_threat_weight` 0.00200315, `cutoff_decay_weeks` 434, `cutoff_floor_share` 0.183506, `positive_bridge_dissipation` 0.690904, `calm_transfer_rate` 0.029131, `tie_wear_rate` 0.0150323; ratio 0.009924 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.0731 ± 0.13 |
+| 3 | `learning_rate` 0.132511, `credit_horizon` 2, `credit_discount` 0.625784, `cross_person_weight` 0.853318, `policy_temperature` 0.627963, `habituation_rate` 0.682449, `habituation_window` 12, `cutoff_stock_cap` 1546.55, `cutoff_threat_weight` 0.00390046, `cutoff_decay_weeks` 179, `cutoff_floor_share` 0.0517486, `positive_bridge_dissipation` 0.888263, `calm_transfer_rate` 0.0302485, `tie_wear_rate` 0.0156122; ratio 0.009926 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.115 ± 0.14 |
+| 4 | `learning_rate` 0.187776, `credit_horizon` 5, `credit_discount` 0.37549, `cross_person_weight` 0.250366, `policy_temperature` 1.54959, `habituation_rate` 0.456227, `habituation_window` 12, `cutoff_stock_cap` 2182.26, `cutoff_threat_weight` 0.00619186, `cutoff_decay_weeks` 162, `cutoff_floor_share` 0.121419, `positive_bridge_dissipation` 0.772162, `calm_transfer_rate` 0.0813982, `tie_wear_rate` 0.049161; ratio 0.01161 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.0504 ± 0.15 |
+| 5 | `learning_rate` 0.194065, `credit_horizon` 2, `credit_discount` 0.435368, `cross_person_weight` 0.870515, `policy_temperature` 0.859063, `habituation_rate` 0.413353, `habituation_window` 6, `cutoff_stock_cap` 1555.53, `cutoff_threat_weight` 0.00210926, `cutoff_decay_weeks` 436, `cutoff_floor_share` 0.0770757, `positive_bridge_dissipation` 0.73602, `calm_transfer_rate` 0.0354213, `tie_wear_rate` 0.12847; ratio 0.06975 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.0652 ± 0.13 |
+| 6 | `learning_rate` 0.375307, `credit_horizon` 4, `credit_discount` 0.978037, `cross_person_weight` 0.464834, `policy_temperature` 0.555075, `habituation_rate` 0.818658, `habituation_window` 15, `cutoff_stock_cap` 1860.44, `cutoff_threat_weight` 0.0042895, `cutoff_decay_weeks` 362, `cutoff_floor_share` 0.0594356, `positive_bridge_dissipation` 0.7915, `calm_transfer_rate` 0.0337366, `tie_wear_rate` 0.036246; ratio 0.02066 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.0426 ± 0.13 |
+| 7 | `learning_rate` 0.217627, `credit_horizon` 5, `credit_discount` 0.694019, `cross_person_weight` 0.255281, `policy_temperature` 1.7415, `habituation_rate` 0.65354, `habituation_window` 12, `cutoff_stock_cap` 1185.86, `cutoff_threat_weight` 0.00184698, `cutoff_decay_weeks` 405, `cutoff_floor_share` 0.0854268, `positive_bridge_dissipation` 0.461717, `calm_transfer_rate` 0.0554836, `tie_wear_rate` 0.0663722; ratio 0.023 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.031 ± 0.14 |
+
+## `M11.C.49` — 1 of 8 samples held
+
+| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
+|---|---|---|---|---|---|
+| 0 | `self_channel_exponent` 1.48808, `perspective_channel_gain` 0.317465, `assertion_gain` 0.360482 | 100 then 200 | yes (first FAIL) | FAIL | `family_excess` +0.37 ± 3.5; `conflict_share` +0.0101 ± 0.021 |
+| 1 | `self_channel_exponent` 1.71289, `perspective_channel_gain` 0.375682, `assertion_gain` 0.776243 | 150 then 200 | yes (first FAIL) | FAIL | `family_excess` +1.09 ± 3.9; `conflict_share` +0.0374 ± 0.025 |
+| 2 | `self_channel_exponent` 1.92027, `perspective_channel_gain` 0.537397, `assertion_gain` 0.261837 | 150 then 200 | yes (first FAIL) | FAIL | `family_excess` -2.4 ± 3.2; `conflict_share` +0.0334 ± 0.025 |
+| 3 | `self_channel_exponent` 3.73891, `perspective_channel_gain` 0.816355, `assertion_gain` 0.627723 | 100 then 200 | yes (first FAIL) | FAIL | `family_excess` -0.339 ± 2.8; `conflict_share` +0.0222 ± 0.019 |
+| 4 | `self_channel_exponent` 1.09549, `perspective_channel_gain` 0.853347, `assertion_gain` 0.295051 | 150 then 200 | yes (first FAIL) | PASS | `family_excess` +3.97 ± 3.1; `conflict_share` +0.0178 ± 0.022 |
+| 5 | `self_channel_exponent` 3.98478, `perspective_channel_gain` 0.305678, `assertion_gain` 0.696324 | 100 then 200 | yes (first FAIL) | FAIL | `family_excess` -1.95 ± 3.4; `conflict_share` +0.0183 ± 0.016 |
+| 6 | `self_channel_exponent` 2.35595, `perspective_channel_gain` 0.576774, `assertion_gain` 0.314622 | 150 then 200 | yes (first FAIL) | FAIL | `family_excess` -1.75 ± 3.4; `conflict_share` +0.0158 ± 0.022 |
+| 7 | `self_channel_exponent` 2.41284, `perspective_channel_gain` 0.41261, `assertion_gain` 0.252936 | 150 then 200 | yes (first FAIL) | FAIL | `family_excess` -2.85 ± 3.6; `conflict_share` +0.0146 ± 0.019 |
+
+## `M11.C.48[phase_d]` — 0 of 8 samples held
+
+`tie_wear_to_transfer_ratio` (per week ÷ per contact) entered: held 0 of 4 below its central value 0.01923 and 0 of 4 at or above it.
+
+| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
+|---|---|---|---|---|---|
+| 0 | `learning_rate` 0.24419, `credit_horizon` 2, `credit_discount` 0.796021, `cross_person_weight` 0.309535, `policy_temperature` 1.3338, `habituation_rate` 0.639086, `habituation_window` 8, `cutoff_stock_cap` 1441.13, `cutoff_threat_weight` 0.00277184, `cutoff_decay_weeks` 301, `cutoff_floor_share` 0.0890746, `positive_bridge_dissipation` 0.609697, `calm_transfer_rate` 0.090142, `tie_wear_rate` 0.295153; ratio 0.06297 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` +0.00835 ± 0.095 |
+| 1 | `learning_rate` 0.362105, `credit_horizon` 2, `credit_discount` 0.578237, `cross_person_weight` 0.901504, `policy_temperature` 1.18975, `habituation_rate` 0.773857, `habituation_window` 9, `cutoff_stock_cap` 1101.41, `cutoff_threat_weight` 0.00156209, `cutoff_decay_weeks` 217, `cutoff_floor_share` 0.199758, `positive_bridge_dissipation` 0.453333, `calm_transfer_rate` 0.075583, `tie_wear_rate` 0.0469057; ratio 0.01193 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` +0.0218 ± 0.093 |
+| 2 | `learning_rate` 0.242537, `credit_horizon` 5, `credit_discount` 0.458654, `cross_person_weight` 0.287328, `policy_temperature` 1.30557, `habituation_rate` 0.989447, `habituation_window` 6, `cutoff_stock_cap` 1215.66, `cutoff_threat_weight` 0.00465533, `cutoff_decay_weeks` 274, `cutoff_floor_share` 0.131322, `positive_bridge_dissipation` 0.40812, `calm_transfer_rate` 0.0331747, `tie_wear_rate` 0.0113581; ratio 0.006584 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.134 ± 0.12 |
+| 3 | `learning_rate` 0.104382, `credit_horizon` 6, `credit_discount` 0.959591, `cross_person_weight` 0.389648, `policy_temperature` 0.745754, `habituation_rate` 0.350142, `habituation_window` 6, `cutoff_stock_cap` 1114.98, `cutoff_threat_weight` 0.00206921, `cutoff_decay_weeks` 269, `cutoff_floor_share` 0.164162, `positive_bridge_dissipation` 0.983134, `calm_transfer_rate` 0.092571, `tie_wear_rate` 0.243201; ratio 0.05052 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.115 ± 0.1 |
+| 4 | `learning_rate` 0.376206, `credit_horizon` 2, `credit_discount` 0.785203, `cross_person_weight` 0.477829, `policy_temperature` 1.9944, `habituation_rate` 0.564005, `habituation_window` 10, `cutoff_stock_cap` 1708.69, `cutoff_threat_weight` 0.00483194, `cutoff_decay_weeks` 474, `cutoff_floor_share` 0.0554266, `positive_bridge_dissipation` 0.5437, `calm_transfer_rate` 0.0967873, `tie_wear_rate` 0.0305304; ratio 0.006066 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` +0.0107 ± 0.075 |
+| 5 | `learning_rate` 0.330207, `credit_horizon` 3, `credit_discount` 0.639876, `cross_person_weight` 0.948444, `policy_temperature` 0.851724, `habituation_rate` 0.847914, `habituation_window` 11, `cutoff_stock_cap` 2541.14, `cutoff_threat_weight` 0.00577269, `cutoff_decay_weeks` 317, `cutoff_floor_share` 0.0760002, `positive_bridge_dissipation` 0.459051, `calm_transfer_rate` 0.0849694, `tie_wear_rate` 0.192865; ratio 0.04365 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` +0.0395 ± 0.11 |
+| 6 | `learning_rate` 0.193397, `credit_horizon` 5, `credit_discount` 0.780096, `cross_person_weight` 0.828628, `policy_temperature` 1.28402, `habituation_rate` 0.837309, `habituation_window` 7, `cutoff_stock_cap` 1207.89, `cutoff_threat_weight` 0.0015714, `cutoff_decay_weeks` 354, `cutoff_floor_share` 0.137174, `positive_bridge_dissipation` 0.465099, `calm_transfer_rate` 0.0271436, `tie_wear_rate` 0.0610813; ratio 0.04328 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.101 ± 0.099 |
+| 7 | `learning_rate` 0.128485, `credit_horizon` 3, `credit_discount` 0.506122, `cross_person_weight` 0.339178, `policy_temperature` 1.70249, `habituation_rate` 0.482606, `habituation_window` 12, `cutoff_stock_cap` 831.482, `cutoff_threat_weight` 0.0034399, `cutoff_decay_weeks` 472, `cutoff_floor_share` 0.0551299, `positive_bridge_dissipation` 0.413452, `calm_transfer_rate` 0.0629708, `tie_wear_rate` 0.045015; ratio 0.01375 (per week ÷ per contact) | 200 | no | FAIL | `negative_run` -0.0098 ± 0.071 |
+
+## `M11.C.52` — 8 of 8 samples held
+
+| Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
+|---|---|---|---|---|---|
+| 0 | `reappraisal_window` 8, `cue_leak_gain` 0.834413, `cue_leak_expectations_share` 0.450271, `cue_leak_distress_share` 0.499492, `cue_tone_share` 0.781687, `cue_face_share` 0.675026, `cue_posture_share` 0.262025 | 100 | no | PASS | `escalation` -133 ± 60 |
+| 1 | `reappraisal_window` 6, `cue_leak_gain` 0.57229, `cue_leak_expectations_share` 0.355762, `cue_leak_distress_share` 0.504755, `cue_tone_share` 0.543409, `cue_face_share` 0.706918, `cue_posture_share` 0.844849 | 100 | no | PASS | `escalation` -135 ± 56 |
+| 2 | `reappraisal_window` 8, `cue_leak_gain` 0.393409, `cue_leak_expectations_share` 0.320007, `cue_leak_distress_share` 0.477702, `cue_tone_share` 0.696172, `cue_face_share` 0.781289, `cue_posture_share` 0.545063 | 100 | no | PASS | `escalation` -128 ± 56 |
+| 3 | `reappraisal_window` 7, `cue_leak_gain` 0.967904, `cue_leak_expectations_share` 0.511327, `cue_leak_distress_share` 0.581995, `cue_tone_share` 0.622029, `cue_face_share` 0.631152, `cue_posture_share` 0.429903 | 100 | no | PASS | `escalation` -132 ± 59 |
+| 4 | `reappraisal_window` 2, `cue_leak_gain` 0.691206, `cue_leak_expectations_share` 0.577764, `cue_leak_distress_share` 0.251876, `cue_tone_share` 0.546104, `cue_face_share` 0.59696, `cue_posture_share` 0.459313 | 100 | no | PASS | `escalation` -135 ± 57 |
+| 5 | `reappraisal_window` 8, `cue_leak_gain` 0.652612, `cue_leak_expectations_share` 0.279758, `cue_leak_distress_share` 0.657791, `cue_tone_share` 0.521444, `cue_face_share` 0.597166, `cue_posture_share` 0.264126 | 100 | no | PASS | `escalation` -131 ± 57 |
+| 6 | `reappraisal_window` 6, `cue_leak_gain` 0.870236, `cue_leak_expectations_share` 0.667958, `cue_leak_distress_share` 0.533516, `cue_tone_share` 0.689351, `cue_face_share` 0.685083, `cue_posture_share` 0.401137 | 100 then 200 | yes (first PASS) | PASS | `escalation` -111 ± 39 |
+| 7 | `reappraisal_window` 6, `cue_leak_gain` 0.357375, `cue_leak_expectations_share` 0.678501, `cue_leak_distress_share` 0.269732, `cue_tone_share` 0.868816, `cue_face_share` 0.980382, `cue_posture_share` 0.378369 | 100 | no | PASS | `escalation` -129 ± 57 |
 
 ## `M11.C.55` — 8 of 8 samples held
 
@@ -627,14 +642,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
 
 | Sample | Values | Seeds | Rerun | Verdict | Gating readouts (mean difference ± half-width) |
 |---|---|---|---|---|---|
-| 0 | `learning_rate` 0.185538, `credit_horizon` 2, `credit_discount` 0.632813, `cross_person_weight` 0.836202, `policy_temperature` 0.915178, `habituation_rate` 0.641182, `habituation_window` 4, `calm_transfer_rate` 0.0304204, `tie_wear_rate` 0.00918616; ratio 0.005807 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `predicted_main_supplier` +0.38 ± 0.14; `predicted_over_chance` +0.397 ± 0.097 |
-| 1 | `learning_rate` 0.154739, `credit_horizon` 5, `credit_discount` 0.880247, `cross_person_weight` 0.542807, `policy_temperature` 0.729661, `habituation_rate` 0.420798, `habituation_window` 7, `calm_transfer_rate` 0.0561269, `tie_wear_rate` 0.0200778; ratio 0.006879 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `predicted_main_supplier` +0.22 ± 0.14; `predicted_over_chance` +0.36 ± 0.097 |
-| 2 | `learning_rate` 0.296759, `credit_horizon` 6, `credit_discount` 0.648163, `cross_person_weight` 0.322061, `policy_temperature` 0.927177, `habituation_rate` 0.402575, `habituation_window` 7, `calm_transfer_rate` 0.0265436, `tie_wear_rate` 0.0139304; ratio 0.01009 (per week ÷ per contact) | 150 | no | PASS | `predicted_main_supplier` +0.453 ± 0.15; `predicted_over_chance` +0.42 ± 0.11 |
-| 3 | `learning_rate` 0.217003, `credit_horizon` 2, `credit_discount` 0.817914, `cross_person_weight` 0.319155, `policy_temperature` 0.982724, `habituation_rate` 0.390012, `habituation_window` 4, `calm_transfer_rate` 0.0870683, `tie_wear_rate` 0.0283089; ratio 0.006253 (per week ÷ per contact) | 150 | no | PASS | `predicted_main_supplier` +0.4 ± 0.15; `predicted_over_chance` +0.429 ± 0.11 |
-| 4 | `learning_rate` 0.167928, `credit_horizon` 6, `credit_discount` 0.73982, `cross_person_weight` 0.579873, `policy_temperature` 0.507255, `habituation_rate` 0.881803, `habituation_window` 9, `calm_transfer_rate` 0.0294764, `tie_wear_rate` 0.0403188; ratio 0.0263 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `predicted_main_supplier` +0.25 ± 0.14; `predicted_over_chance` +0.385 ± 0.093 |
-| 5 | `learning_rate` 0.140904, `credit_horizon` 2, `credit_discount` 0.425046, `cross_person_weight` 0.61814, `policy_temperature` 1.1722, `habituation_rate` 0.640217, `habituation_window` 13, `calm_transfer_rate` 0.0322645, `tie_wear_rate` 0.066964; ratio 0.03991 (per week ÷ per contact) | 150 | no | PASS | `predicted_main_supplier` +0.607 ± 0.14; `predicted_over_chance` +0.356 ± 0.12 |
-| 6 | `learning_rate` 0.186105, `credit_horizon` 5, `credit_discount` 0.359477, `cross_person_weight` 0.366983, `policy_temperature` 0.558294, `habituation_rate` 0.803718, `habituation_window` 6, `calm_transfer_rate` 0.0579594, `tie_wear_rate` 0.0465694; ratio 0.01545 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `predicted_main_supplier` +0.245 ± 0.14; `predicted_over_chance` +0.397 ± 0.094 |
-| 7 | `learning_rate` 0.169748, `credit_horizon` 6, `credit_discount` 0.424318, `cross_person_weight` 0.430164, `policy_temperature` 0.54066, `habituation_rate` 0.350717, `habituation_window` 8, `calm_transfer_rate` 0.0454208, `tie_wear_rate` 0.0683811; ratio 0.02895 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `predicted_main_supplier` +0.315 ± 0.15; `predicted_over_chance` +0.438 ± 0.099 |
+| 0 | `learning_rate` 0.185538, `credit_horizon` 2, `credit_discount` 0.632813, `cross_person_weight` 0.836202, `policy_temperature` 0.915178, `habituation_rate` 0.641182, `habituation_window` 4, `calm_transfer_rate` 0.0304204, `tie_wear_rate` 0.00918616; ratio 0.005807 (per week ÷ per contact) | 150 | no | PASS | `predicted_main_supplier` +0.38 ± 0.14; `predicted_over_chance` +0.498 ± 0.099 |
+| 1 | `learning_rate` 0.154739, `credit_horizon` 5, `credit_discount` 0.880247, `cross_person_weight` 0.542807, `policy_temperature` 0.729661, `habituation_rate` 0.420798, `habituation_window` 7, `calm_transfer_rate` 0.0561269, `tie_wear_rate` 0.0200778; ratio 0.006879 (per week ÷ per contact) | 150 | no | PASS | `predicted_main_supplier` +0.633 ± 0.15; `predicted_over_chance` +0.662 ± 0.11 |
+| 2 | `learning_rate` 0.296759, `credit_horizon` 6, `credit_discount` 0.648163, `cross_person_weight` 0.322061, `policy_temperature` 0.927177, `habituation_rate` 0.402575, `habituation_window` 7, `calm_transfer_rate` 0.0265436, `tie_wear_rate` 0.0139304; ratio 0.01009 (per week ÷ per contact) | 150 | no | PASS | `predicted_main_supplier` +0.493 ± 0.14; `predicted_over_chance` +0.547 ± 0.11 |
+| 3 | `learning_rate` 0.217003, `credit_horizon` 2, `credit_discount` 0.817914, `cross_person_weight` 0.319155, `policy_temperature` 0.982724, `habituation_rate` 0.390012, `habituation_window` 4, `calm_transfer_rate` 0.0870683, `tie_wear_rate` 0.0283089; ratio 0.006253 (per week ÷ per contact) | 150 then 200 | yes (first PASS) | PASS | `predicted_main_supplier` +0.375 ± 0.13; `predicted_over_chance` +0.548 ± 0.1 |
+| 4 | `learning_rate` 0.167928, `credit_horizon` 6, `credit_discount` 0.73982, `cross_person_weight` 0.579873, `policy_temperature` 0.507255, `habituation_rate` 0.881803, `habituation_window` 9, `calm_transfer_rate` 0.0294764, `tie_wear_rate` 0.0403188; ratio 0.0263 (per week ÷ per contact) | 150 | no | PASS | `predicted_main_supplier` +0.493 ± 0.15; `predicted_over_chance` +0.536 ± 0.1 |
+| 5 | `learning_rate` 0.140904, `credit_horizon` 2, `credit_discount` 0.425046, `cross_person_weight` 0.61814, `policy_temperature` 1.1722, `habituation_rate` 0.640217, `habituation_window` 13, `calm_transfer_rate` 0.0322645, `tie_wear_rate` 0.066964; ratio 0.03991 (per week ÷ per contact) | 150 | no | PASS | `predicted_main_supplier` +0.507 ± 0.14; `predicted_over_chance` +0.556 ± 0.1 |
+| 6 | `learning_rate` 0.186105, `credit_horizon` 5, `credit_discount` 0.359477, `cross_person_weight` 0.366983, `policy_temperature` 0.558294, `habituation_rate` 0.803718, `habituation_window` 6, `calm_transfer_rate` 0.0579594, `tie_wear_rate` 0.0465694; ratio 0.01545 (per week ÷ per contact) | 150 | no | PASS | `predicted_main_supplier` +0.353 ± 0.15; `predicted_over_chance` +0.569 ± 0.11 |
+| 7 | `learning_rate` 0.169748, `credit_horizon` 6, `credit_discount` 0.424318, `cross_person_weight` 0.430164, `policy_temperature` 0.54066, `habituation_rate` 0.350717, `habituation_window` 8, `calm_transfer_rate` 0.0454208, `tie_wear_rate` 0.0683811; ratio 0.02895 (per week ÷ per contact) | 150 | no | PASS | `predicted_main_supplier` +0.46 ± 0.14; `predicted_over_chance` +0.629 ± 0.11 |
 
 ## Machine-readable
 
@@ -647,7 +662,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "held": 8,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 0,
+  "reruns": 1,
   "constants": [
    {
     "constant": "learning_rate",
@@ -732,8 +747,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "repertoire_entropy",
-      "mean_difference": -0.031968106958010147,
-      "half_width": 0.008133574624170357,
+      "mean_difference": -0.07270498461250653,
+      "half_width": 0.025184921926928037,
       "direction": -1
      }
     ],
@@ -755,12 +770,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.00951686"
     },
     "outcome": "PASS",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "repertoire_entropy",
-      "mean_difference": -0.03048509982835321,
-      "half_width": 0.004959314305881733,
+      "mean_difference": -0.21315520162932117,
+      "half_width": 0.02472609077683932,
       "direction": -1
      }
     ],
@@ -786,8 +801,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "repertoire_entropy",
-      "mean_difference": -0.044011503816029765,
-      "half_width": 0.007882301610231025,
+      "mean_difference": -0.17992777396956675,
+      "half_width": 0.023925042159816935,
       "direction": -1
      }
     ],
@@ -813,8 +828,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "repertoire_entropy",
-      "mean_difference": -0.02752852023321577,
-      "half_width": 0.0038479388946947614,
+      "mean_difference": -0.11893398764522857,
+      "half_width": 0.019522196644327833,
       "direction": -1
      }
     ],
@@ -840,8 +855,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "repertoire_entropy",
-      "mean_difference": -0.03500990596089882,
-      "half_width": 0.007649836814139593,
+      "mean_difference": -0.06624092761143703,
+      "half_width": 0.021333818230845472,
       "direction": -1
      }
     ],
@@ -863,12 +878,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.00946668"
     },
     "outcome": "PASS",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "repertoire_entropy",
-      "mean_difference": -0.0297249581828691,
-      "half_width": 0.008440651340843387,
+      "mean_difference": -0.15426970043483715,
+      "half_width": 0.02535187406483729,
       "direction": -1
      }
     ],
@@ -894,8 +909,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "repertoire_entropy",
-      "mean_difference": -0.033429863471591784,
-      "half_width": 0.004814211645596015,
+      "mean_difference": -0.10060283455059045,
+      "half_width": 0.024466302137855774,
       "direction": -1
      }
     ],
@@ -921,14 +936,24 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "repertoire_entropy",
-      "mean_difference": -0.03109728044944422,
-      "half_width": 0.005580983167369655,
+      "mean_difference": -0.04679343816651138,
+      "half_width": 0.023526242759623665,
       "direction": -1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.029265678303820115
+    "ratio": 0.029265678303820115,
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "repertoire_entropy",
+      "mean_difference": -0.04492010304575832,
+      "half_width": 0.02074623657477275,
+      "direction": -1
+     }
+    ]
    }
   ],
   "ratio_split": {
@@ -1050,8 +1075,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": 0.16,
-      "half_width": 0.3509694372143903,
+      "mean_difference": 0.26,
+      "half_width": 0.5907126652860024,
       "direction": 1
      }
     ],
@@ -1062,8 +1087,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.09,
-      "half_width": 0.27055649926860453,
+      "mean_difference": 0.08,
+      "half_width": 0.3901142582274605,
       "direction": 1
      }
     ]
@@ -1083,12 +1108,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "triangle_activity_window": "6"
     },
     "outcome": "FAIL",
-    "seeds": 50,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": 0.1,
-      "half_width": 0.3808411742445924,
+      "mean_difference": 0.12,
+      "half_width": 0.5580552899728366,
       "direction": 1
      }
     ],
@@ -1099,8 +1124,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.025,
-      "half_width": 0.20581875961399929,
+      "mean_difference": 0.03,
+      "half_width": 0.36041928793500755,
       "direction": 1
      }
     ]
@@ -1124,8 +1149,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.06,
-      "half_width": 0.28926982685249547,
+      "mean_difference": -0.27,
+      "half_width": 0.5479331537789085,
       "direction": 1
      }
     ],
@@ -1136,8 +1161,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.065,
-      "half_width": 0.22706394778103708,
+      "mean_difference": -0.235,
+      "half_width": 0.4205057474257522,
       "direction": 1
      }
     ]
@@ -1157,12 +1182,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "triangle_activity_window": "4"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": 0.09,
-      "half_width": 0.3579484055141201,
+      "mean_difference": -0.38,
+      "half_width": 0.6080321044155481,
       "direction": 1
      }
     ],
@@ -1173,8 +1198,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.045,
-      "half_width": 0.24671172891844773,
+      "mean_difference": -0.11,
+      "half_width": 0.37250366184838,
       "direction": 1
      }
     ]
@@ -1198,8 +1223,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.08,
-      "half_width": 0.3754974849611129,
+      "mean_difference": 0.05,
+      "half_width": 0.5266420784440593,
       "direction": 1
      }
     ],
@@ -1210,8 +1235,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": 0.1,
-      "half_width": 0.26030534833510294,
+      "mean_difference": -0.09,
+      "half_width": 0.3935212191861434,
       "direction": 1
      }
     ]
@@ -1235,8 +1260,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.11,
-      "half_width": 0.26265891082227427,
+      "mean_difference": -0.12,
+      "half_width": 0.4738192230815633,
       "direction": 1
      }
     ],
@@ -1247,8 +1272,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.115,
-      "half_width": 0.18494126243962922,
+      "mean_difference": -0.105,
+      "half_width": 0.33645391659178187,
       "direction": 1
      }
     ]
@@ -1272,8 +1297,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.15,
-      "half_width": 0.29923289129426134,
+      "mean_difference": 0.23,
+      "half_width": 0.474289893025629,
       "direction": 1
      }
     ],
@@ -1284,8 +1309,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": 0.015,
-      "half_width": 0.19964843019265632,
+      "mean_difference": 0.14,
+      "half_width": 0.33949333102293067,
       "direction": 1
      }
     ]
@@ -1305,12 +1330,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "triangle_activity_window": "7"
     },
     "outcome": "FAIL",
-    "seeds": 50,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.24,
-      "half_width": 0.33860324865541375,
+      "mean_difference": -0.15,
+      "half_width": 0.4664693522254774,
       "direction": 1
      }
     ],
@@ -1321,8 +1346,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_reuse",
-      "mean_difference": -0.06,
-      "half_width": 0.18879584357915247,
+      "mean_difference": -0.015,
+      "half_width": 0.3277580278561009,
       "direction": 1
      }
     ]
@@ -1435,14 +1460,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -8.780289599080508,
-      "half_width": 17.25865377985746,
+      "mean_difference": -378.2236919526322,
+      "half_width": 398.27693820056584,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -2.3763672216872442,
-      "half_width": 9.164711669021505,
+      "mean_difference": -12.869199332355702,
+      "half_width": 42.166820932021515,
       "direction": 1
      }
     ],
@@ -1454,14 +1479,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -10.824213530891557,
-      "half_width": 14.202398644209126,
+      "mean_difference": -321.39977244680995,
+      "half_width": 347.4307498090133,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -2.347829571815255,
-      "half_width": 7.834681561589269,
+      "mean_difference": -21.50233474491383,
+      "half_width": 35.879471899726234,
       "direction": 1
      }
     ]
@@ -1481,18 +1506,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0120988"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -20.37860136451919,
-      "half_width": 19.208027363639623,
+      "mean_difference": -71.66864578749315,
+      "half_width": 400.0180732851654,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -6.901910721368352,
-      "half_width": 11.413943297057138,
+      "mean_difference": -17.320019892551016,
+      "half_width": 38.95654235656477,
       "direction": 1
      }
     ],
@@ -1504,14 +1529,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -21.091645466403616,
-      "half_width": 15.49667367880262,
+      "mean_difference": 73.2396104199115,
+      "half_width": 340.57520100909534,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -5.06191220832437,
-      "half_width": 8.432546420333408,
+      "mean_difference": -10.276061041642052,
+      "half_width": 33.00948403000118,
       "direction": 1
      }
     ]
@@ -1531,18 +1556,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.107879"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -8.543550529009751,
-      "half_width": 17.273586643271006,
+      "mean_difference": 131.62140148334652,
+      "half_width": 575.8117077454237,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -1.5007047419662551,
-      "half_width": 10.202663187245314,
+      "mean_difference": 14.130086467143029,
+      "half_width": 56.57247288357026,
       "direction": 1
      }
     ],
@@ -1554,14 +1579,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -7.124102367916294,
-      "half_width": 14.823077709537525,
+      "mean_difference": -97.15935236584527,
+      "half_width": 445.340578777888,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -2.7465070426148874,
-      "half_width": 8.773236962234286,
+      "mean_difference": 1.3494600043829303,
+      "half_width": 42.87726435481339,
       "direction": 1
      }
     ]
@@ -1585,14 +1610,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -14.857001784016704,
-      "half_width": 15.338255189314886,
+      "mean_difference": -105.97309364062754,
+      "half_width": 293.1951762154938,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -2.083541580129969,
-      "half_width": 9.448726548430608,
+      "mean_difference": -8.443359547846255,
+      "half_width": 32.29244351385578,
       "direction": 1
      }
     ],
@@ -1604,14 +1629,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -14.0162324074426,
-      "half_width": 13.409632731398442,
+      "mean_difference": -113.94582693118797,
+      "half_width": 255.2778994240225,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -1.1139479593790371,
-      "half_width": 8.17026834005496,
+      "mean_difference": -6.4336970541107075,
+      "half_width": 26.767357991537345,
       "direction": 1
      }
     ]
@@ -1635,14 +1660,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -17.327975688017254,
-      "half_width": 21.971211469794692,
+      "mean_difference": 266.3415664536373,
+      "half_width": 529.2948222308753,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -2.6223680719688702,
-      "half_width": 11.544804746083262,
+      "mean_difference": 18.983113042025444,
+      "half_width": 54.45212624679002,
       "direction": 1
      }
     ],
@@ -1654,14 +1679,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -6.0645148199357655,
-      "half_width": 14.695400947322039,
+      "mean_difference": 254.3199306402601,
+      "half_width": 346.3449619572169,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -5.077417974951276,
-      "half_width": 8.75805583429397,
+      "mean_difference": 24.58831971657402,
+      "half_width": 35.93858281313562,
       "direction": 1
      }
     ]
@@ -1681,18 +1706,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0242995"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -30.731847025754945,
-      "half_width": 16.088511689027495,
+      "mean_difference": -47.502684901068065,
+      "half_width": 348.3434004845471,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -1.5745562218851996,
-      "half_width": 10.097280646370502,
+      "mean_difference": -15.47847467579083,
+      "half_width": 37.95675574992957,
       "direction": 1
      }
     ],
@@ -1704,14 +1729,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -16.91443251408205,
-      "half_width": 12.129036543286311,
+      "mean_difference": -75.23542755444501,
+      "half_width": 306.9304867806707,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -0.90083070288252,
-      "half_width": 7.640918639312069,
+      "mean_difference": -11.946829588768065,
+      "half_width": 30.788451915490363,
       "direction": 1
      }
     ]
@@ -1735,14 +1760,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -17.510245194004504,
-      "half_width": 19.35608636997186,
+      "mean_difference": -15.55576257566542,
+      "half_width": 424.58944869593836,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": -2.321331526499529,
-      "half_width": 11.779561954993792,
+      "mean_difference": -18.09805876896832,
+      "half_width": 46.35446936814642,
       "direction": 1
      }
     ],
@@ -1754,14 +1779,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": -12.358501905878745,
-      "half_width": 13.119719212191985,
+      "mean_difference": -206.8020748636245,
+      "half_width": 281.9981464217793,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": 1.6501059915324605,
-      "half_width": 7.521324503188239,
+      "mean_difference": -28.94433592955944,
+      "half_width": 31.25708771737378,
       "direction": 1
      }
     ]
@@ -1781,18 +1806,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.159856"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": 12.219471272733648,
-      "half_width": 19.23985212245874,
+      "mean_difference": -175.49387554171847,
+      "half_width": 618.747783108204,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": 2.623957982975975,
-      "half_width": 10.040142632463589,
+      "mean_difference": -2.6186800841790125,
+      "half_width": 53.31451522490262,
       "direction": 1
      }
     ],
@@ -1804,14 +1829,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_reaction",
-      "mean_difference": 6.437016241217193,
-      "half_width": 17.281695888890106,
+      "mean_difference": -244.11374825338874,
+      "half_width": 431.7559257307136,
       "direction": 1
      },
      {
       "readout": "third_person_symptom_load",
-      "mean_difference": 1.2955760076134908,
-      "half_width": 8.85535827353221,
+      "mean_difference": -10.373013206776942,
+      "half_width": 39.33066319652386,
       "direction": 1
      }
     ]
@@ -1843,7 +1868,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "held": 2,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 3,
+  "reruns": 2,
   "constants": [
    {
     "constant": "appraisal_gain",
@@ -1912,20 +1937,20 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.07172577936526457,
-      "half_width": 0.03859913951407911,
+      "mean_difference": 0.03908491257660425,
+      "half_width": 0.03712216953637613,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.10847837951096503,
-      "half_width": 0.021568093366210715,
+      "mean_difference": 0.07002158014311007,
+      "half_width": 0.01917937541479175,
       "direction": 1
      }
     ]
@@ -1946,23 +1971,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.030296003478308298,
-      "half_width": 0.043540838860657904,
+      "mean_difference": -0.08551795012244578,
+      "half_width": 0.030653173813782675,
       "direction": 1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "pair_deviation",
-      "mean_difference": -0.026621081879015848,
-      "half_width": 0.022049976262638715,
-      "direction": 1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 2,
@@ -1980,8 +1995,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.16030105665029215,
-      "half_width": 0.02447712076965469,
+      "mean_difference": -0.15179873568172908,
+      "half_width": 0.05283362804501507,
       "direction": 1
      }
     ],
@@ -2004,8 +2019,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.16951620748247972,
-      "half_width": 0.035682376987738164,
+      "mean_difference": -0.1618934634688418,
+      "half_width": 0.039866004660547245,
       "direction": 1
      }
     ],
@@ -2028,8 +2043,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.005239105397816036,
-      "half_width": 0.025539381859753938,
+      "mean_difference": -0.007977404777483443,
+      "half_width": 0.021854397950500683,
       "direction": 1
      }
     ],
@@ -2040,8 +2055,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.0019895678979235613,
-      "half_width": 0.011744068903213205,
+      "mean_difference": -0.009659743031365865,
+      "half_width": 0.011796526908805805,
       "direction": 1
      }
     ]
@@ -2062,8 +2077,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.18620068370010895,
-      "half_width": 0.03796069106700545,
+      "mean_difference": 0.1210629214739047,
+      "half_width": 0.03938238164754258,
       "direction": 1
      }
     ],
@@ -2086,8 +2101,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.11943010333122231,
-      "half_width": 0.05311137516559907,
+      "mean_difference": -0.14103430614247386,
+      "half_width": 0.045776300377278895,
       "direction": 1
      }
     ],
@@ -2110,8 +2125,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.14450875709126287,
-      "half_width": 0.02917909319036085,
+      "mean_difference": -0.16489248926310715,
+      "half_width": 0.0420153147573194,
       "direction": 1
      }
     ],
@@ -2130,7 +2145,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.27[stable,remove_one]",
   "samples": 8,
   "counted": 8,
-  "held": 3,
+  "held": 2,
   "undetermined": 0,
   "errored": 0,
   "reruns": 3,
@@ -2202,23 +2217,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.0888718504733821,
-      "half_width": 0.058398488354488146,
+      "mean_difference": -0.2956563347255512,
+      "half_width": 0.05174967951486756,
       "direction": 1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "pair_deviation",
-      "mean_difference": -0.07131697599678147,
-      "half_width": 0.02767455111543896,
-      "direction": 1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 1,
@@ -2236,23 +2241,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.05684219786385629,
-      "half_width": 0.04384158482054688,
+      "mean_difference": -0.23206994340012577,
+      "half_width": 0.04636684084437065,
       "direction": 1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "pair_deviation",
-      "mean_difference": -0.03073370566778956,
-      "half_width": 0.021635766986104497,
-      "direction": 1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 2,
@@ -2270,13 +2265,23 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.19308009064641346,
-      "half_width": 0.036382170838746467,
+      "mean_difference": 0.06323198771288045,
+      "half_width": 0.036939797685682105,
       "direction": 1
      }
     ],
-    "rerun": false,
-    "error": ""
+    "rerun": true,
+    "error": "",
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "pair_deviation",
+      "mean_difference": 0.08004203984606865,
+      "half_width": 0.026840783043350677,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 3,
@@ -2294,8 +2299,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.2846346087399578,
-      "half_width": 0.06593852721668052,
+      "mean_difference": -0.5084527803212123,
+      "half_width": 0.059603304294063804,
       "direction": 1
      }
     ],
@@ -2318,23 +2323,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.012032849685568687,
-      "half_width": 0.03586077136741526,
+      "mean_difference": -0.12577104157746963,
+      "half_width": 0.04210122968907487,
       "direction": 1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "pair_deviation",
-      "mean_difference": -0.005774468924059115,
-      "half_width": 0.026022335482025233,
-      "direction": 1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 5,
@@ -2347,18 +2342,28 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "interactive_resting_contact": "0.319156",
      "contact_relaxation_rate": "0.101521"
     },
-    "outcome": "PASS",
-    "seeds": 50,
+    "outcome": "FAIL",
+    "seeds": 100,
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.17248653920585166,
-      "half_width": 0.05109495360196205,
+      "mean_difference": -0.04178343022864448,
+      "half_width": 0.041579626730067126,
       "direction": 1
      }
     ],
-    "rerun": false,
-    "error": ""
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "pair_deviation",
+      "mean_difference": -0.018558477239843166,
+      "half_width": 0.029131704152453034,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 6,
@@ -2376,13 +2381,23 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.2232939943026188,
-      "half_width": 0.03554124637527028,
+      "mean_difference": 0.07086800445634645,
+      "half_width": 0.04472709864651429,
       "direction": 1
      }
     ],
-    "rerun": false,
-    "error": ""
+    "rerun": true,
+    "error": "",
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "pair_deviation",
+      "mean_difference": 0.07834359426420309,
+      "half_width": 0.029592386289778064,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 7,
@@ -2400,8 +2415,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.25236768228330697,
-      "half_width": 0.06544556786300056,
+      "mean_difference": -0.4955800826367684,
+      "half_width": 0.06296126800592504,
       "direction": 1
      }
     ],
@@ -2423,7 +2438,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "held": 6,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 5,
+  "reruns": 1,
   "constants": [
    {
     "constant": "appraisal_gain",
@@ -2492,23 +2507,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.0361049531558069,
-      "half_width": 0.030757860152749526,
+      "mean_difference": -0.08511032262155858,
+      "half_width": 0.022119600032208496,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "pair_deviation",
-      "mean_difference": -0.01752137298205189,
-      "half_width": 0.017671598400429873,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 1,
@@ -2526,23 +2531,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.0435074285864736,
-      "half_width": 0.03640834138342841,
+      "mean_difference": -0.07643335462866352,
+      "half_width": 0.02303267360223593,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "pair_deviation",
-      "mean_difference": -0.026490599495239655,
-      "half_width": 0.019852380117941115,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 2,
@@ -2560,20 +2555,20 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.019481917221232613,
-      "half_width": 0.042392481464950345,
+      "mean_difference": -0.019756733689002066,
+      "half_width": 0.03819274580798761,
       "direction": -1
      }
     ],
     "rerun": true,
     "error": "",
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.030886932978449688,
-      "half_width": 0.0213445326632844,
+      "mean_difference": -0.005483978258359898,
+      "half_width": 0.01875020003817842,
       "direction": -1
      }
     ]
@@ -2594,8 +2589,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.1418231552382481,
-      "half_width": 0.030303920299327703,
+      "mean_difference": -0.1408029173668498,
+      "half_width": 0.04463409405261725,
       "direction": -1
      }
     ],
@@ -2618,8 +2613,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.17155484313316985,
-      "half_width": 0.03656417104586248,
+      "mean_difference": -0.21243525293661136,
+      "half_width": 0.04102630327677366,
       "direction": -1
      }
     ],
@@ -2642,23 +2637,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.047166436073804406,
-      "half_width": 0.028805752395078186,
+      "mean_difference": -0.09276454460712057,
+      "half_width": 0.020517600335338598,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "pair_deviation",
-      "mean_difference": -0.02996448001151572,
-      "half_width": 0.015900897363037635,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 6,
@@ -2676,8 +2661,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.15587067324551143,
-      "half_width": 0.04130137737167585,
+      "mean_difference": 0.13598510593444435,
+      "half_width": 0.045309377209264604,
       "direction": -1
      }
     ],
@@ -2700,23 +2685,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.06144679900422095,
-      "half_width": 0.040974879178856664,
+      "mean_difference": -0.11104745939566221,
+      "half_width": 0.03416378195509956,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "pair_deviation",
-      "mean_difference": -0.06749569829849526,
-      "half_width": 0.020852189303114492,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    }
   ],
   "ratio_scope": {
@@ -2730,10 +2705,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.27[unstable,remove_one]",
   "samples": 8,
   "counted": 8,
-  "held": 6,
+  "held": 8,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 3,
+  "reruns": 1,
   "constants": [
    {
     "constant": "appraisal_gain",
@@ -2797,25 +2772,25 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "interactive_resting_contact": "0.975383",
      "contact_relaxation_rate": "0.0925568"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 100,
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.00534872742532752,
-      "half_width": 0.014338615304622776,
+      "mean_difference": -0.020925623680370823,
+      "half_width": 0.02240904779905397,
       "direction": -1
      }
     ],
     "rerun": true,
     "error": "",
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.00016278885415110133,
-      "half_width": 0.009464609522981957,
+      "mean_difference": -0.02168243332399838,
+      "half_width": 0.01403778641384289,
       "direction": -1
      }
     ]
@@ -2836,8 +2811,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.2882074768532369,
-      "half_width": 0.06991717160046149,
+      "mean_difference": -0.5744659828495081,
+      "half_width": 0.05472762141611538,
       "direction": -1
      }
     ],
@@ -2856,12 +2831,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "contact_relaxation_rate": "0.101606"
     },
     "outcome": "PASS",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.3486494233424341,
-      "half_width": 0.051632564519727274,
+      "mean_difference": -0.5533055168218275,
+      "half_width": 0.060986029160595916,
       "direction": -1
      }
     ],
@@ -2879,28 +2854,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "interactive_resting_contact": "0.482914",
      "contact_relaxation_rate": "0.159016"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 50,
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": 0.03332178793293,
-      "half_width": 0.04876209507168516,
+      "mean_difference": -0.14617049152854608,
+      "half_width": 0.048090366970513575,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "pair_deviation",
-      "mean_difference": 0.03888437140303134,
-      "half_width": 0.021506062865953496,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 4,
@@ -2918,8 +2883,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.3821530707514277,
-      "half_width": 0.06911408223947152,
+      "mean_difference": -0.6175514521557403,
+      "half_width": 0.05407975736933932,
       "direction": -1
      }
     ],
@@ -2942,8 +2907,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.11281898621334358,
-      "half_width": 0.04389562371998671,
+      "mean_difference": -0.24676131473816498,
+      "half_width": 0.045958945649241904,
       "direction": -1
      }
     ],
@@ -2962,12 +2927,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "contact_relaxation_rate": "0.0771954"
     },
     "outcome": "PASS",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.2493691220619977,
-      "half_width": 0.055630602392414866,
+      "mean_difference": -0.48015226196749994,
+      "half_width": 0.07390705922853104,
       "direction": -1
      }
     ],
@@ -2990,23 +2955,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pair_deviation",
-      "mean_difference": -0.0799367599664196,
-      "half_width": 0.05230536364682594,
+      "mean_difference": -0.33143394598400744,
+      "half_width": 0.046218564417669576,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "pair_deviation",
-      "mean_difference": -0.04931274413578584,
-      "half_width": 0.038058525966188646,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    }
   ],
   "ratio_scope": {
@@ -3088,12 +3043,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.019149"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 1.22,
-      "half_width": 1.3683409794198214,
+      "mean_difference": 0.06,
+      "half_width": 0.0869353782990561,
       "direction": -1
      }
     ],
@@ -3105,8 +3060,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 0.7,
-      "half_width": 1.0544858948855422,
+      "mean_difference": -0.085,
+      "half_width": 0.06178957808400212,
       "direction": -1
      }
     ]
@@ -3127,8 +3082,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 2.11,
-      "half_width": 2.4135411860935156,
+      "mean_difference": 0.57,
+      "half_width": 0.4729790411142266,
       "direction": -1
      }
     ],
@@ -3140,8 +3095,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 2.165,
-      "half_width": 1.675533876427235,
+      "mean_difference": 0.255,
+      "half_width": 0.303768226576426,
       "direction": -1
      }
     ]
@@ -3158,12 +3113,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0606697"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 0.45,
-      "half_width": 2.07415210375106,
+      "mean_difference": 0.14,
+      "half_width": 0.13728568752787013,
       "direction": -1
      }
     ],
@@ -3175,8 +3130,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 0.935,
-      "half_width": 1.3334746112672982,
+      "mean_difference": 0.075,
+      "half_width": 0.0734384164114745,
       "direction": -1
      }
     ]
@@ -3193,12 +3148,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0266025"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 0.91,
-      "half_width": 3.1054232962494646,
+      "mean_difference": 0.04,
+      "half_width": 0.1676262509274726,
       "direction": -1
      }
     ],
@@ -3210,8 +3165,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 0.49,
-      "half_width": 2.068816999661993,
+      "mean_difference": -0.04,
+      "half_width": 0.08082481334504464,
       "direction": -1
      }
     ]
@@ -3228,12 +3183,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0126083"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": -1.65,
-      "half_width": 3.477302118051007,
+      "mean_difference": 0.42,
+      "half_width": 0.4194022412911023,
       "direction": -1
      }
     ],
@@ -3245,8 +3200,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": -0.395,
-      "half_width": 2.217264753414366,
+      "mean_difference": 0.265,
+      "half_width": 0.22680875037403464,
       "direction": -1
      }
     ]
@@ -3263,12 +3218,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0259137"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 1.15,
-      "half_width": 2.863356192803942,
+      "mean_difference": 0.14,
+      "half_width": 0.1771760706190314,
       "direction": -1
      }
     ],
@@ -3280,8 +3235,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 1.585,
-      "half_width": 1.8840318847924453,
+      "mean_difference": -0.04,
+      "half_width": 0.09509068509564855,
       "direction": -1
      }
     ]
@@ -3298,12 +3253,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0196019"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 1.45,
-      "half_width": 2.4888133637530876,
+      "mean_difference": 0.12,
+      "half_width": 0.22843607420895676,
       "direction": -1
      }
     ],
@@ -3315,8 +3270,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 1.39,
-      "half_width": 1.5249837047321169,
+      "mean_difference": 0.03,
+      "half_width": 0.12497715489732975,
       "direction": -1
      }
     ]
@@ -3337,8 +3292,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 1.14,
-      "half_width": 3.270112073945114,
+      "mean_difference": 1.1,
+      "half_width": 1.0065651965717348,
       "direction": -1
      }
     ],
@@ -3350,8 +3305,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "third_symptom_weeks",
-      "mean_difference": 0.56,
-      "half_width": 2.2421019685524866,
+      "mean_difference": 1.1,
+      "half_width": 0.688563051126681,
       "direction": -1
      }
     ]
@@ -3492,14 +3447,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 57.67804471133256,
-      "half_width": 6.47468079204354,
+      "mean_difference": 2074.2643733763066,
+      "half_width": 190.89607039989227,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.01991168013335613,
-      "half_width": 0.002172153347590385,
+      "mean_difference": 0.017886383485518173,
+      "half_width": 0.001943643045939439,
       "direction": 1
      }
     ],
@@ -3528,14 +3483,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 1029.3002482817733,
-      "half_width": 312.50188268175947,
+      "mean_difference": 40916.473068160165,
+      "half_width": 954.9589172611667,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.02323584276638385,
-      "half_width": 0.0024038499614781024,
+      "mean_difference": 0.012022905507596975,
+      "half_width": 0.0020407654539843496,
       "direction": 1
      }
     ],
@@ -3564,14 +3519,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 116.44715299493517,
-      "half_width": 15.583594742116262,
+      "mean_difference": 1080.4151689153516,
+      "half_width": 160.26077909996823,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.022677761258058874,
-      "half_width": 0.0022532050473540654,
+      "mean_difference": 0.01593326212225516,
+      "half_width": 0.002160714872621827,
       "direction": 1
      }
     ],
@@ -3600,14 +3555,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 74.84478238714667,
-      "half_width": 6.826566376927861,
+      "mean_difference": 967.9437757378207,
+      "half_width": 93.49829103384506,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.08675181746077763,
-      "half_width": 0.0033334652391840305,
+      "mean_difference": 0.09217756946485445,
+      "half_width": 0.0034511362597354554,
       "direction": 1
      }
     ],
@@ -3636,14 +3591,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 125.7125800310083,
-      "half_width": 22.176824948626187,
+      "mean_difference": 4649.163253663634,
+      "half_width": 646.065645382669,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.09319426016734512,
-      "half_width": 0.0031629434102099295,
+      "mean_difference": 0.08827249556108537,
+      "half_width": 0.0033508814133376566,
       "direction": 1
      }
     ],
@@ -3672,14 +3627,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 103.86875360059106,
-      "half_width": 16.85606395534357,
+      "mean_difference": 1678.101735927668,
+      "half_width": 150.10814511559073,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.1008098109024249,
-      "half_width": 0.0036060764306443407,
+      "mean_difference": 0.10705238656973251,
+      "half_width": 0.00339539099704625,
       "direction": 1
      }
     ],
@@ -3708,14 +3663,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 73.88077066464587,
-      "half_width": 7.762614981168426,
+      "mean_difference": 1046.4324466960197,
+      "half_width": 68.70997824521228,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.03916438055198449,
-      "half_width": 0.00250084371028259,
+      "mean_difference": 0.033039149741068974,
+      "half_width": 0.0021835313586461864,
       "direction": 1
      }
     ],
@@ -3744,14 +3699,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 33.907304798722606,
-      "half_width": 3.0616019232757608,
+      "mean_difference": 371.29786916136123,
+      "half_width": 21.32342848052629,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0678402744248068,
-      "half_width": 0.003122183444728851,
+      "mean_difference": 0.06904225939406324,
+      "half_width": 0.002965443740809834,
       "direction": 1
      }
     ],
@@ -3895,14 +3850,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 39.87622760245503,
-      "half_width": 3.9037407974655416,
+      "mean_difference": 904.5635245748745,
+      "half_width": 69.46195687498209,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.08928846546299958,
-      "half_width": 0.003264153959428815,
+      "mean_difference": 0.10467742419142885,
+      "half_width": 0.00341443363922303,
       "direction": 1
      }
     ],
@@ -3931,14 +3886,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 98.55712321778152,
-      "half_width": 12.696705080534159,
+      "mean_difference": 878.071324661052,
+      "half_width": 37.815195437722586,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.10319712346214656,
-      "half_width": 0.0035029435156489204,
+      "mean_difference": 0.11079275697047983,
+      "half_width": 0.0031073117543808184,
       "direction": 1
      }
     ],
@@ -3967,14 +3922,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 95.71350468688951,
-      "half_width": 29.04712055223526,
+      "mean_difference": 1863.7068692425942,
+      "half_width": 222.17291754077252,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.03766511712984692,
-      "half_width": 0.002564842239523571,
+      "mean_difference": 0.025752793921993304,
+      "half_width": 0.002197369178323108,
       "direction": 1
      }
     ],
@@ -4003,14 +3958,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 74.89834717994661,
-      "half_width": 9.253150578963284,
+      "mean_difference": 2039.2288520992197,
+      "half_width": 104.24192523669137,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.057897305653629834,
-      "half_width": 0.0028775978452416067,
+      "mean_difference": 0.04887973477769929,
+      "half_width": 0.0022916472845428437,
       "direction": 1
      }
     ],
@@ -4039,14 +3994,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 88.5358916590527,
-      "half_width": 9.711085425222363,
+      "mean_difference": 639.2644370696213,
+      "half_width": 43.62350256902042,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.08048097740807418,
-      "half_width": 0.0031477311738374613,
+      "mean_difference": 0.07873459932927314,
+      "half_width": 0.0029180988944372196,
       "direction": 1
      }
     ],
@@ -4075,14 +4030,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 53.730927089508086,
-      "half_width": 4.85485839687387,
+      "mean_difference": 776.3177889056341,
+      "half_width": 32.48831840140409,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.09534643323439568,
-      "half_width": 0.003628312584960358,
+      "mean_difference": 0.11757289312428147,
+      "half_width": 0.0040549443507462875,
       "direction": 1
      }
     ],
@@ -4111,14 +4066,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 53.27110761497807,
-      "half_width": 6.058339855462606,
+      "mean_difference": 302.6702967414946,
+      "half_width": 17.055103858766337,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0786206281749678,
-      "half_width": 0.0030655941807662622,
+      "mean_difference": 0.07912199503966628,
+      "half_width": 0.003273837109808247,
       "direction": 1
      }
     ],
@@ -4147,14 +4102,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 120.1335054290556,
-      "half_width": 22.777574329843024,
+      "mean_difference": 1084.7230399504735,
+      "half_width": 62.32967810322088,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.07301501054896697,
-      "half_width": 0.003679774243134494,
+      "mean_difference": 0.06597760823640933,
+      "half_width": 0.0025990502040686885,
       "direction": 1
      }
     ],
@@ -4186,7 +4141,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.41[higher level: heavier stress]",
   "samples": 8,
   "counted": 8,
-  "held": 0,
+  "held": 1,
   "undetermined": 0,
   "errored": 0,
   "reruns": 8,
@@ -4298,14 +4253,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 35.60516609681267,
-      "half_width": 17.117311860014205,
+      "mean_difference": 33.268103927043875,
+      "half_width": 56.02775450438707,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.00025096013588010426,
-      "half_width": 0.0019069979200232196,
+      "mean_difference": 0.0013367088351451616,
+      "half_width": 0.0020405780039574745,
       "direction": 1
      }
     ],
@@ -4317,14 +4272,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 43.64651114066384,
-      "half_width": 15.259781304674359,
+      "mean_difference": 21.982118469485403,
+      "half_width": 47.86797814874738,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0003545201848171539,
-      "half_width": 0.00158123675567653,
+      "mean_difference": 0.0010217563877578668,
+      "half_width": 0.0017410119746055213,
       "direction": 1
      }
     ]
@@ -4350,14 +4305,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 9.12581172404856,
-      "half_width": 4.2500840783309375,
+      "mean_difference": 5.633114872871981,
+      "half_width": 17.39776998726234,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0007037947087546136,
-      "half_width": 0.0029965520286414993,
+      "mean_difference": 0.0015111462059672369,
+      "half_width": 0.002198503314584891,
       "direction": 1
      }
     ],
@@ -4369,14 +4324,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 10.404676630569261,
-      "half_width": 3.468591405928939,
+      "mean_difference": 12.00038548627515,
+      "half_width": 15.25021382934369,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -1.2253183251932711e-05,
-      "half_width": 0.0024771833053632416,
+      "mean_difference": 0.0018395151416377975,
+      "half_width": 0.0018499335080711984,
       "direction": 1
      }
     ]
@@ -4397,38 +4352,38 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0272947",
      "tie_wear_rate": "0.0135223"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 4.693528134893098,
-      "half_width": 35.3186230849037,
+      "mean_difference": 57.33783584415833,
+      "half_width": 45.40938593536571,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0004673580045798927,
-      "half_width": 0.002047520932912696,
+      "mean_difference": 0.0021202524590120332,
+      "half_width": 0.0016855696075862468,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.00952727931683553,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 1.5804669914111604,
-      "half_width": 29.07260912911898,
+      "mean_difference": 65.24771485337561,
+      "half_width": 39.29690523207465,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0003664305301457646,
-      "half_width": 0.0017676691812970964,
+      "mean_difference": 0.0017722641914665524,
+      "half_width": 0.001412075145322142,
       "direction": 1
      }
     ]
@@ -4450,18 +4405,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0330079"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 33.01263206702344,
-      "half_width": 28.799499000292585,
+      "mean_difference": -84.77747256936973,
+      "half_width": 170.5676082751185,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0017473095944213239,
-      "half_width": 0.0023418422945931058,
+      "mean_difference": -0.0019214022438800548,
+      "half_width": 0.00262398942337149,
       "direction": 1
      }
     ],
@@ -4473,14 +4428,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 27.896473645017817,
-      "half_width": 26.04831552417282,
+      "mean_difference": -85.68911183070435,
+      "half_width": 138.77702925460167,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.002047925370508894,
-      "half_width": 0.0021052586191864266,
+      "mean_difference": -0.0014174103669390254,
+      "half_width": 0.0016947762961589154,
       "direction": 1
      }
     ]
@@ -4506,14 +4461,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 23.172130273995112,
-      "half_width": 8.700229314662446,
+      "mean_difference": 25.31275518220531,
+      "half_width": 22.977741089016416,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0004179529935475627,
-      "half_width": 0.0020283966761893645,
+      "mean_difference": -0.0006051546010414932,
+      "half_width": 0.001836148574497966,
       "direction": 1
      }
     ],
@@ -4525,14 +4480,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 21.746757203904725,
-      "half_width": 7.8257235488957155,
+      "mean_difference": 28.531668110126656,
+      "half_width": 19.708791081576074,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0004180488228249041,
-      "half_width": 0.0017423721408731897,
+      "mean_difference": -0.0003676654000931151,
+      "half_width": 0.0016246883219349615,
       "direction": 1
      }
     ]
@@ -4558,14 +4513,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 13.416614014492145,
-      "half_width": 7.032873003417001,
+      "mean_difference": 29.187360121141126,
+      "half_width": 17.342343933495737,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0002245222299684352,
-      "half_width": 0.002294518384977432,
+      "mean_difference": -0.0002652340418362211,
+      "half_width": 0.00207273262075335,
       "direction": 1
      }
     ],
@@ -4577,14 +4532,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 10.807431933900162,
-      "half_width": 6.493352333918703,
+      "mean_difference": 23.241413708471672,
+      "half_width": 14.81536786610947,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.000564746837273959,
-      "half_width": 0.0018743043740835678,
+      "mean_difference": -8.593136629631473e-05,
+      "half_width": 0.0017376356553257095,
       "direction": 1
      }
     ]
@@ -4610,14 +4565,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 23.372528445542063,
-      "half_width": 29.938708759990128,
+      "mean_difference": 69.86857058635402,
+      "half_width": 95.08783066832277,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.00038502643908248924,
-      "half_width": 0.0020614384387280375,
+      "mean_difference": -0.00027129943568155715,
+      "half_width": 0.0021351218109733347,
       "direction": 1
      }
     ],
@@ -4629,14 +4584,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 15.24934063708721,
-      "half_width": 26.39214284296904,
+      "mean_difference": 68.43777923721836,
+      "half_width": 81.60314849803052,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.00017923473295738054,
-      "half_width": 0.0017323621582381802,
+      "mean_difference": -0.0005400313084815389,
+      "half_width": 0.0017250358396110597,
       "direction": 1
      }
     ]
@@ -4658,18 +4613,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0216461"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 35.863235292489094,
-      "half_width": 19.395911430790765,
+      "mean_difference": 23.089338521156925,
+      "half_width": 82.49883956736315,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0002398111624207742,
-      "half_width": 0.002225078213449953,
+      "mean_difference": -0.0005292893574915211,
+      "half_width": 0.0035608362338748105,
       "direction": 1
      }
     ],
@@ -4681,14 +4636,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 33.91515325048199,
-      "half_width": 16.66972170246333,
+      "mean_difference": 56.66619000145901,
+      "half_width": 66.41239447558965,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -2.7629424467995392e-05,
-      "half_width": 0.0019493257566572907,
+      "mean_difference": 0.0013980703359867863,
+      "half_width": 0.0022932129391412823,
       "direction": 1
      }
     ]
@@ -4698,7 +4653,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 0,
+    "held": 1,
     "counted": 6
    },
    "above": {
@@ -4825,18 +4780,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.182902"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 19.397826867251514,
-      "half_width": 12.45095683196769,
+      "mean_difference": 90.86953790274251,
+      "half_width": 149.0760646018078,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0012397127645899942,
-      "half_width": 0.00200597882310751,
+      "mean_difference": 0.0014166238350407801,
+      "half_width": 0.0022974403444707475,
       "direction": 1
      }
     ],
@@ -4848,14 +4803,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 16.98699025451195,
-      "half_width": 10.442490249356691,
+      "mean_difference": -20.94026282909358,
+      "half_width": 146.59968723039307,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0007717738964494458,
-      "half_width": 0.0017169691933738617,
+      "mean_difference": 0.0010775992784465246,
+      "half_width": 0.0017928586771900612,
       "direction": 1
      }
     ]
@@ -4881,14 +4836,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 5.146631278030621,
-      "half_width": 3.612200802652319,
+      "mean_difference": 14.213874549527915,
+      "half_width": 46.10606686696468,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0002589882449003348,
-      "half_width": 0.0022542763697132595,
+      "mean_difference": 0.0015039979450311041,
+      "half_width": 0.002070083262535385,
       "direction": 1
      }
     ],
@@ -4900,14 +4855,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 6.6417915532263,
-      "half_width": 3.4571788868191526,
+      "mean_difference": 4.681983450823566,
+      "half_width": 38.17824578729082,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -5.2690826281695245e-05,
-      "half_width": 0.0018604458225321438,
+      "mean_difference": 0.001978531145837179,
+      "half_width": 0.0017770489916793346,
       "direction": 1
      }
     ]
@@ -4933,14 +4888,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 11.610312588538758,
-      "half_width": 10.625830647026639,
+      "mean_difference": 254.74689844749585,
+      "half_width": 295.0001624428876,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0014978689546231818,
-      "half_width": 0.0025048698344692396,
+      "mean_difference": -0.0006664502328036964,
+      "half_width": 0.002670813213498578,
       "direction": 1
      }
     ],
@@ -4952,14 +4907,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 13.955956398457815,
-      "half_width": 8.90050237188449,
+      "mean_difference": 115.5908165777969,
+      "half_width": 250.81524893327173,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0016798756097180416,
-      "half_width": 0.0023383214842986264,
+      "mean_difference": 0.00032347982747575664,
+      "half_width": 0.0023014767057407907,
       "direction": 1
      }
     ]
@@ -4981,18 +4936,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0157189"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 88.5431174253458,
-      "half_width": 87.1039495628931,
+      "mean_difference": -610.906215693632,
+      "half_width": 1758.8885978179744,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0001897440113053154,
-      "half_width": 0.0024665822231837767,
+      "mean_difference": 0.00047580947396244963,
+      "half_width": 0.002256189850280154,
       "direction": 1
      }
     ],
@@ -5004,14 +4959,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 93.4217744019303,
-      "half_width": 70.67577877049365,
+      "mean_difference": 116.32733024526271,
+      "half_width": 1092.0764330822112,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0005353429203372472,
-      "half_width": 0.0021880130766362533,
+      "mean_difference": -4.8653786852524696e-05,
+      "half_width": 0.0014630476630293318,
       "direction": 1
      }
     ]
@@ -5037,14 +4992,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 9.130890341119667,
-      "half_width": 4.465725283454768,
+      "mean_difference": 17.265207414342363,
+      "half_width": 18.09916585022445,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0018581911980022692,
-      "half_width": 0.0031623244258493373,
+      "mean_difference": 0.0016296037981854271,
+      "half_width": 0.002634289774226425,
       "direction": 1
      }
     ],
@@ -5056,14 +5011,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 7.678096309187261,
-      "half_width": 3.0508321900523123,
+      "mean_difference": 18.691393046509233,
+      "half_width": 18.143024869681803,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0006652581612416272,
-      "half_width": 0.0022098272278456245,
+      "mean_difference": 0.001444853620678447,
+      "half_width": 0.001797942011836961,
       "direction": 1
      }
     ]
@@ -5085,18 +5040,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.238434"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 32.010190933687106,
-      "half_width": 22.63554877645412,
+      "mean_difference": 40.338692508864156,
+      "half_width": 221.16208285621798,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0018053626423852353,
-      "half_width": 0.0024900864343780447,
+      "mean_difference": 0.0023271159619176213,
+      "half_width": 0.00286471493792662,
       "direction": 1
      }
     ],
@@ -5108,14 +5063,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 32.058914013226804,
-      "half_width": 19.319097243074708,
+      "mean_difference": 71.28866711207048,
+      "half_width": 175.33065329913927,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": 0.0014125657408349296,
-      "half_width": 0.0020825526869639073,
+      "mean_difference": 0.00023137054189773464,
+      "half_width": 0.0018863514666883625,
       "direction": 1
      }
     ]
@@ -5141,14 +5096,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 30.475818444884798,
-      "half_width": 33.05118589061493,
+      "mean_difference": 97.50475879623201,
+      "half_width": 663.174113627502,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.001067621135223164,
-      "half_width": 0.003101368079479718,
+      "mean_difference": 0.0020007484225999846,
+      "half_width": 0.0023520226515107113,
       "direction": 1
      }
     ],
@@ -5160,14 +5115,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 34.12613616384675,
-      "half_width": 26.347960386208403,
+      "mean_difference": 217.91303646454122,
+      "half_width": 479.0112895156083,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.00014263706175500295,
-      "half_width": 0.0020275359678127397,
+      "mean_difference": 0.001767411615925091,
+      "half_width": 0.0016750121038406147,
       "direction": 1
      }
     ]
@@ -5189,18 +5144,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.11287"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 45.000223010958116,
-      "half_width": 21.499411947377816,
+      "mean_difference": 56.51193907343853,
+      "half_width": 637.7927782440953,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.0001210241259791652,
-      "half_width": 0.002133369276398137,
+      "mean_difference": 0.001493642830615121,
+      "half_width": 0.002363562886253301,
       "direction": 1
      }
     ],
@@ -5212,14 +5167,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "mean_acute",
-      "mean_difference": 43.77198968559089,
-      "half_width": 20.04040121831771,
+      "mean_difference": -93.48698545955025,
+      "half_width": 436.3091794667405,
       "direction": 1
      },
      {
       "readout": "reactive_over_chance",
-      "mean_difference": -0.00011076377003472027,
-      "half_width": 0.0018763701488680807,
+      "mean_difference": 0.0008583238258559631,
+      "half_width": 0.0018015276862452735,
       "direction": 1
      }
     ]
@@ -5248,10 +5203,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.44",
   "samples": 8,
   "counted": 8,
-  "held": 1,
+  "held": 4,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 8,
+  "reruns": 7,
   "constants": [
    {
     "constant": "appraisal_gain",
@@ -5388,28 +5343,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0204833"
     },
     "outcome": "PASS",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": 0.02124087212272146,
-      "half_width": 0.07657379585475814,
+      "mean_difference": 0.2198385877437737,
+      "half_width": 0.09551710686187194,
       "direction": 1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.008505452412186216,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "outside_inside_ratio",
-      "mean_difference": 0.04850698855647948,
-      "half_width": 0.057663365747824914,
-      "direction": 1
-     }
-    ]
+    "ratio": 0.008505452412186216
    },
    {
     "index": 1,
@@ -5431,26 +5376,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0898341",
      "tie_wear_rate": "0.0227518"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 100,
     "readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": -0.06056320962721704,
-      "half_width": 0.08327682694029305,
+      "mean_difference": 0.10522904663328995,
+      "half_width": 0.08743940183526767,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.0048704736328923585,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": -0.041785142596395514,
-      "half_width": 0.054370515616800875,
+      "mean_difference": 0.07696360390862624,
+      "half_width": 0.061366397040519584,
       "direction": 1
      }
     ]
@@ -5476,12 +5421,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0856162"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": -0.02975564650668473,
-      "half_width": 0.12250075221630659,
+      "mean_difference": 0.04331416892445631,
+      "half_width": 0.12964352265507023,
       "direction": 1
      }
     ],
@@ -5493,8 +5438,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": -0.009613476779704673,
-      "half_width": 0.08730426096609728,
+      "mean_difference": 0.03503140889776521,
+      "half_width": 0.11462565452206427,
       "direction": 1
      }
     ]
@@ -5519,26 +5464,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0334052",
      "tie_wear_rate": "0.0200972"
     },
-    "outcome": "FAIL",
-    "seeds": 100,
+    "outcome": "PASS",
+    "seeds": 150,
     "readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": 0.011114422488598672,
-      "half_width": 0.06312221596134719,
+      "mean_difference": 0.08846909389580268,
+      "half_width": 0.05869378372371432,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.011569594415977612,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": 0.027529913065698946,
-      "half_width": 0.04311995499188548,
+      "mean_difference": 0.09932252494655001,
+      "half_width": 0.050676747273271414,
       "direction": 1
      }
     ]
@@ -5564,12 +5509,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.156615"
     },
     "outcome": "FAIL",
-    "seeds": 50,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": 0.016663196266269525,
-      "half_width": 0.07363780952294277,
+      "mean_difference": 0.02991655617659883,
+      "half_width": 0.043823028621643674,
       "direction": 1
      }
     ],
@@ -5581,8 +5526,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": 0.026700912017293375,
-      "half_width": 0.04162647660183926,
+      "mean_difference": 0.026953649899576673,
+      "half_width": 0.032641723052243776,
       "direction": 1
      }
     ]
@@ -5612,8 +5557,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": 0.015420353536454996,
-      "half_width": 0.05744802671100609,
+      "mean_difference": -0.014174772139050572,
+      "half_width": 0.07258785370544361,
       "direction": 1
      }
     ],
@@ -5625,8 +5570,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": 0.03359376327549067,
-      "half_width": 0.0410020503707883,
+      "mean_difference": 0.015222064234057064,
+      "half_width": 0.052987037668150404,
       "direction": 1
      }
     ]
@@ -5656,8 +5601,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": -0.05517085379616655,
-      "half_width": 0.09945116558938046,
+      "mean_difference": 0.07760271460858185,
+      "half_width": 0.149843479927317,
       "direction": 1
      }
     ],
@@ -5669,8 +5614,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": -0.0030906728350946944,
-      "half_width": 0.08447160652177987,
+      "mean_difference": 0.09224407733293521,
+      "half_width": 0.12132113761974499,
       "direction": 1
      }
     ]
@@ -5695,13 +5640,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0275105",
      "tie_wear_rate": "0.0952338"
     },
-    "outcome": "FAIL",
-    "seeds": 100,
+    "outcome": "PASS",
+    "seeds": 150,
     "readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": -0.007694522495851111,
-      "half_width": 0.07450734846855533,
+      "mean_difference": 0.05451196950188703,
+      "half_width": 0.06230166927317879,
       "direction": 1
      }
     ],
@@ -5713,8 +5658,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "outside_inside_ratio",
-      "mean_difference": 0.005101501183754833,
-      "half_width": 0.05309447659563375,
+      "mean_difference": 0.07109347917198694,
+      "half_width": 0.055079394659999524,
       "direction": 1
      }
     ]
@@ -5724,11 +5669,11 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 1,
+    "held": 3,
     "counted": 4
    },
    "above": {
-    "held": 0,
+    "held": 1,
     "counted": 4
    }
   },
@@ -5843,12 +5788,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.132872"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.009333333333333334,
-      "half_width": 0.00642008069568985,
+      "mean_difference": 0.004916666666666667,
+      "half_width": 0.013667427551071315,
       "direction": 1
      }
     ],
@@ -5860,8 +5805,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.0069166666666666664,
-      "half_width": 0.004879588699246434,
+      "mean_difference": 0.00275,
+      "half_width": 0.011617900559065522,
       "direction": 1
      }
     ]
@@ -5882,12 +5827,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0151688"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.0031666666666666653,
-      "half_width": 0.0059585752558548545,
+      "mean_difference": -0.0006388888888888894,
+      "half_width": 0.013189352711494769,
       "direction": 1
      }
     ],
@@ -5899,8 +5844,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.0038541666666666663,
-      "half_width": 0.00449173661815486,
+      "mean_difference": 0.002520833333333332,
+      "half_width": 0.01179276487167775,
       "direction": 1
      }
     ]
@@ -5925,8 +5870,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.002361111111111111,
-      "half_width": 0.005387556071100879,
+      "mean_difference": 0.00024999999999999995,
+      "half_width": 0.014178843933378319,
       "direction": 1
      }
     ],
@@ -5938,8 +5883,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.0033541666666666668,
-      "half_width": 0.004579579199162458,
+      "mean_difference": 0.0023333333333333327,
+      "half_width": 0.011978271473506545,
       "direction": 1
      }
     ]
@@ -5964,8 +5909,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": 0.0030555555555555557,
-      "half_width": 0.005333138900880435,
+      "mean_difference": 0.0006944444444444457,
+      "half_width": 0.010063033678888172,
       "direction": 1
      }
     ],
@@ -5977,8 +5922,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": 0.0017500000000000007,
-      "half_width": 0.004691878587405081,
+      "mean_difference": -0.004270833333333331,
+      "half_width": 0.008919766867984923,
       "direction": 1
      }
     ]
@@ -5999,25 +5944,25 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0314597"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.004750000000000002,
-      "half_width": 0.005579981136657957,
+      "mean_difference": 0.0115,
+      "half_width": 0.012733547100996187,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.011628600686751932,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.002791666666666667,
-      "half_width": 0.004918470144491652,
+      "mean_difference": 0.0049999999999999975,
+      "half_width": 0.010461480153480912,
       "direction": 1
      }
     ]
@@ -6042,8 +5987,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.001749999999999999,
-      "half_width": 0.005150166641044199,
+      "mean_difference": 0.008222222222222223,
+      "half_width": 0.01292913446015649,
       "direction": 1
      }
     ],
@@ -6055,8 +6000,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.0023333333333333322,
-      "half_width": 0.004429261243673989,
+      "mean_difference": 0.007749999999999999,
+      "half_width": 0.011832080998681183,
       "direction": 1
      }
     ]
@@ -6077,12 +6022,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0312519"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.0005416666666666672,
-      "half_width": 0.005056509874963209,
+      "mean_difference": 0.00538888888888889,
+      "half_width": 0.009324577834618144,
       "direction": 1
      }
     ],
@@ -6094,8 +6039,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": -0.0030625,
-      "half_width": 0.0036575067322195255,
+      "mean_difference": 0.004125,
+      "half_width": 0.007810694592285546,
       "direction": 1
      }
     ]
@@ -6120,8 +6065,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": 0.0021944444444444455,
-      "half_width": 0.005987907213964585,
+      "mean_difference": -0.0008888888888888887,
+      "half_width": 0.015426755860758245,
       "direction": 1
      }
     ],
@@ -6133,8 +6078,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "triangle_rate",
-      "mean_difference": 0.0007291666666666668,
-      "half_width": 0.0052737125596472485,
+      "mean_difference": 0.002541666666666667,
+      "half_width": 0.013224961688243173,
       "direction": 1
      }
     ]
@@ -6163,7 +6108,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.2",
   "samples": 8,
   "counted": 8,
-  "held": 3,
+  "held": 0,
   "undetermined": 0,
   "errored": 0,
   "reruns": 8,
@@ -6303,12 +6248,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.100365"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": -1.0230994970518759,
-      "half_width": 1.4205109952174744,
+      "mean_difference": -0.37817318293966806,
+      "half_width": 1.01544651544726,
       "direction": 1
      }
     ],
@@ -6320,8 +6265,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": -1.025227723624827,
-      "half_width": 1.193768831184671,
+      "mean_difference": -0.3459674683668609,
+      "half_width": 0.46598421096119574,
       "direction": 1
      }
     ]
@@ -6347,12 +6292,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0553794"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": -1.0423971383353994,
-      "half_width": 3.1120466627098575,
+      "mean_difference": -4.189680287885034,
+      "half_width": 3.9382980084030703,
       "direction": 1
      }
     ],
@@ -6364,8 +6309,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": -0.5539968676971397,
-      "half_width": 2.287672184205711,
+      "mean_difference": 0.36667804275399246,
+      "half_width": 2.070370083348601,
       "direction": 1
      }
     ]
@@ -6390,26 +6335,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0300917",
      "tie_wear_rate": "0.0223341"
     },
-    "outcome": "PASS",
-    "seeds": 100,
+    "outcome": "FAIL",
+    "seeds": 50,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 5.572597276615952,
-      "half_width": 4.234872330093688,
+      "mean_difference": 1.4517087463088005,
+      "half_width": 5.053324362809367,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.01427310265212411,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 5.726749646455744,
-      "half_width": 3.1644246358450263,
+      "mean_difference": -0.22583839896775232,
+      "half_width": 2.5669040556249754,
       "direction": 1
      }
     ]
@@ -6435,12 +6380,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0477898"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": -0.20990974680980673,
-      "half_width": 1.6160924743774596,
+      "mean_difference": 1.5860028080460866,
+      "half_width": 1.7034135729337518,
       "direction": 1
      }
     ],
@@ -6452,8 +6397,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 0.32818455131591934,
-      "half_width": 1.308947816599592,
+      "mean_difference": 0.724793622335445,
+      "half_width": 0.8938839194666609,
       "direction": 1
      }
     ]
@@ -6479,12 +6424,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0500176"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 2.8773033355202995,
-      "half_width": 6.228539998984109,
+      "mean_difference": 2.238925079335733,
+      "half_width": 2.421313873350708,
       "direction": 1
      }
     ],
@@ -6496,8 +6441,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 2.293006371429651,
-      "half_width": 4.16598459817179,
+      "mean_difference": -0.035795287056614174,
+      "half_width": 0.9573978438964188,
       "direction": 1
      }
     ]
@@ -6522,26 +6467,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0421111",
      "tie_wear_rate": "0.0319748"
     },
-    "outcome": "PASS",
-    "seeds": 100,
+    "outcome": "FAIL",
+    "seeds": 50,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 8.357529769426359,
-      "half_width": 7.073919405516511,
+      "mean_difference": 1.5172512446428528,
+      "half_width": 8.753482710252719,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.014601850818430294,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 5.469551665888041,
-      "half_width": 4.796395730668087,
+      "mean_difference": 0.9356904820403669,
+      "half_width": 4.3988665434287775,
       "direction": 1
      }
     ]
@@ -6567,12 +6512,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0355767"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 1.7084410600207374,
-      "half_width": 2.8226396284383957,
+      "mean_difference": 0.6765208971141603,
+      "half_width": 2.809107899254341,
       "direction": 1
      }
     ],
@@ -6584,8 +6529,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 1.2544077609421558,
-      "half_width": 2.366957360454214,
+      "mean_difference": 0.1902569664847675,
+      "half_width": 1.3978450337892436,
       "direction": 1
      }
     ]
@@ -6610,13 +6555,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0738145",
      "tie_wear_rate": "0.206255"
     },
-    "outcome": "PASS",
-    "seeds": 100,
+    "outcome": "FAIL",
+    "seeds": 50,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 3.2887525289045545,
-      "half_width": 4.010328314330113,
+      "mean_difference": 0.2775991335503738,
+      "half_width": 3.7247263735057463,
       "direction": 1
      }
     ],
@@ -6628,8 +6573,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 3.367760830158752,
-      "half_width": 2.8360920685960225,
+      "mean_difference": 0.22347975038450196,
+      "half_width": 1.7218433184918895,
       "direction": 1
      }
     ]
@@ -6639,11 +6584,11 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 2,
+    "held": 0,
     "counted": 4
    },
    "above": {
-    "held": 1,
+    "held": 0,
     "counted": 4
    }
   },
@@ -6658,7 +6603,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.7[joint over one spouse]",
   "samples": 8,
   "counted": 8,
-  "held": 3,
+  "held": 1,
   "undetermined": 0,
   "errored": 0,
   "reruns": 8,
@@ -6778,8 +6723,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.021297154061132022,
-      "half_width": 0.0717193626196515,
+      "mean_difference": 0.03506544498200266,
+      "half_width": 0.053536118442246115,
       "direction": 1
      }
     ],
@@ -6791,8 +6736,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.007068919774083183,
-      "half_width": 0.04977396722901569,
+      "mean_difference": 0.007457456065025014,
+      "half_width": 0.03832831519110525,
       "direction": 1
      }
     ]
@@ -6814,13 +6759,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0290945",
      "tie_wear_rate": "0.0227825"
     },
-    "outcome": "FAIL",
-    "seeds": 100,
+    "outcome": "PASS",
+    "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.08988992550337478,
-      "half_width": 0.07868331317592873,
+      "mean_difference": 0.1516496518724921,
+      "half_width": 0.09418086148215597,
       "direction": 1
      }
     ],
@@ -6832,8 +6777,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.04444893384173488,
-      "half_width": 0.06062311804378272,
+      "mean_difference": 0.08981231665119516,
+      "half_width": 0.08258548342308021,
       "direction": 1
      }
     ]
@@ -6855,26 +6800,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0381936",
      "tie_wear_rate": "0.106547"
     },
-    "outcome": "PASS",
-    "seeds": 100,
+    "outcome": "FAIL",
+    "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.08404330898432442,
-      "half_width": 0.07476489720732751,
+      "mean_difference": 0.007121720423556289,
+      "half_width": 0.1094631963147017,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.05364722804948392,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.06967476734231129,
-      "half_width": 0.05231137404953885,
+      "mean_difference": -0.01639868905807331,
+      "half_width": 0.09595991890925208,
       "direction": 1
      }
     ]
@@ -6896,26 +6841,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0267508",
      "tie_wear_rate": "0.0919042"
     },
-    "outcome": "PASS",
-    "seeds": 100,
+    "outcome": "FAIL",
+    "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.08492169015297996,
-      "half_width": 0.05630595666949554,
+      "mean_difference": -0.016046629938771245,
+      "half_width": 0.04784675308460875,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.06606862080903979,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.06583146058481043,
-      "half_width": 0.039029608633341505,
+      "mean_difference": -0.021485553034231865,
+      "half_width": 0.04090809760666297,
       "direction": 1
      }
     ]
@@ -6942,8 +6887,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.025987165275900708,
-      "half_width": 0.05387980079905284,
+      "mean_difference": -0.0435536921943055,
+      "half_width": 0.06932617626651608,
       "direction": 1
      }
     ],
@@ -6955,8 +6900,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.009687655921334061,
-      "half_width": 0.03895668835483526,
+      "mean_difference": -0.028702160918754258,
+      "half_width": 0.05060317038667272,
       "direction": 1
      }
     ]
@@ -6979,12 +6924,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0518078"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.04699328232771463,
-      "half_width": 0.07538154404057021,
+      "mean_difference": 0.034268478250793113,
+      "half_width": 0.04694485198873689,
       "direction": 1
      }
     ],
@@ -6996,8 +6941,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.03016148426686736,
-      "half_width": 0.05081771460196067,
+      "mean_difference": 0.03279503014942726,
+      "half_width": 0.04156981554448167,
       "direction": 1
      }
     ]
@@ -7020,12 +6965,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0123301"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.03832751973563191,
-      "half_width": 0.06577722569669395,
+      "mean_difference": 0.06800469190726752,
+      "half_width": 0.09426265000009612,
       "direction": 1
      }
     ],
@@ -7037,8 +6982,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.0167126460922553,
-      "half_width": 0.05311813529820198,
+      "mean_difference": 0.043117494275070924,
+      "half_width": 0.08315951274729676,
       "direction": 1
      }
     ]
@@ -7060,26 +7005,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0331717",
      "tie_wear_rate": "0.0120079"
     },
-    "outcome": "PASS",
-    "seeds": 100,
+    "outcome": "FAIL",
+    "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.1438924290239914,
-      "half_width": 0.09205479735785285,
+      "mean_difference": 0.023506199130002143,
+      "half_width": 0.06898842215520225,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.006961390397421713,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.09909368647052204,
-      "half_width": 0.06569421782586433,
+      "mean_difference": 0.00023479337327146467,
+      "half_width": 0.06365209390548775,
       "direction": 1
      }
     ]
@@ -7093,7 +7038,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "counted": 4
    },
    "above": {
-    "held": 2,
+    "held": 0,
     "counted": 4
    }
   },
@@ -7108,10 +7053,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.7[joint over sided]",
   "samples": 8,
   "counted": 8,
-  "held": 8,
+  "held": 4,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 5,
+  "reruns": 8,
   "constants": [
    {
     "constant": "appraisal_gain",
@@ -7223,38 +7168,38 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0254284",
      "tie_wear_rate": "0.0310886"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.07056013637194865,
-      "half_width": 0.06847780016510553,
+      "mean_difference": 0.05872148404096883,
+      "half_width": 0.06113249290055566,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 6.98,
-      "half_width": 0.565566260317784,
+      "mean_difference": 9.806666666666667,
+      "half_width": 0.5018736718742148,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.023511416066590594,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.0653839589535103,
-      "half_width": 0.059499235998380605,
+      "mean_difference": 0.04327392738821581,
+      "half_width": 0.06079767902567516,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 7.07,
-      "half_width": 0.5027868873293652,
+      "mean_difference": 10.005,
+      "half_width": 0.4377178364216016,
       "direction": 1
      }
     ]
@@ -7281,20 +7226,36 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.14594833022088474,
-      "half_width": 0.05677527782770076,
+      "mean_difference": 0.07069389734138026,
+      "half_width": 0.04365485441225948,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 1.5533333333333332,
-      "half_width": 0.2958063425189225,
+      "mean_difference": 7.2,
+      "half_width": 0.40536500523853286,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.0075141212313893525
+    "ratio": 0.0075141212313893525,
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "deviation_fall",
+      "mean_difference": 0.06739865643484849,
+      "half_width": 0.035861849370132294,
+      "direction": 1
+     },
+     {
+      "readout": "landed_contacts",
+      "mean_difference": 7.115,
+      "half_width": 0.3403841964692694,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 2,
@@ -7318,33 +7279,33 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.05375848024574101,
-      "half_width": 0.06681156660132855,
+      "mean_difference": 0.05619926508431845,
+      "half_width": 0.051471920203130836,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 3.34,
-      "half_width": 0.42677657924328977,
+      "mean_difference": 7.786666666666667,
+      "half_width": 0.42587212149046444,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.013466875020316474,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.06971860632692696,
-      "half_width": 0.0573865640706218,
+      "mean_difference": 0.05258961157486198,
+      "half_width": 0.04350608073046478,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 3.375,
-      "half_width": 0.36719208205737247,
+      "mean_difference": 7.83,
+      "half_width": 0.3596686481783088,
       "direction": 1
      }
     ]
@@ -7371,20 +7332,36 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.16307529991308656,
-      "half_width": 0.0770821874663501,
+      "mean_difference": 0.1106823449629601,
+      "half_width": 0.0576528580900912,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 4.246666666666667,
-      "half_width": 0.43479910747699213,
+      "mean_difference": 6.806666666666667,
+      "half_width": 0.43311971826561385,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.009267122547631101
+    "ratio": 0.009267122547631101,
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "deviation_fall",
+      "mean_difference": 0.1072733691642536,
+      "half_width": 0.052894554469952414,
+      "direction": 1
+     },
+     {
+      "readout": "landed_contacts",
+      "mean_difference": 6.865,
+      "half_width": 0.37479950311825183,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 4,
@@ -7403,38 +7380,38 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0448419",
      "tie_wear_rate": "0.0740911"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.0435353533680809,
-      "half_width": 0.04805025022646133,
+      "mean_difference": 0.08904158447151261,
+      "half_width": 0.10307131167843225,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 7.786666666666667,
-      "half_width": 0.5086400641607977,
+      "mean_difference": 5.68,
+      "half_width": 0.3872887357414553,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.03177449764960553,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.05324241485577513,
-      "half_width": 0.04126595055285892,
+      "mean_difference": 0.06395771541741106,
+      "half_width": 0.09062263896470758,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 7.94,
-      "half_width": 0.42019862639963573,
+      "mean_difference": 5.67,
+      "half_width": 0.3311660058295317,
       "direction": 1
      }
     ]
@@ -7456,38 +7433,38 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0755999",
      "tie_wear_rate": "0.0727062"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.09225515930475912,
-      "half_width": 0.04691326876738049,
+      "mean_difference": -0.0004384072074976212,
+      "half_width": 0.10764876799125159,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 13.68,
-      "half_width": 0.6749827613674121,
+      "mean_difference": 9.82,
+      "half_width": 0.5711910952501491,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.01849468258352397,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.09155147167688121,
-      "half_width": 0.04370122327953004,
+      "mean_difference": -0.010069382044597673,
+      "half_width": 0.09165900759072779,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 13.875,
-      "half_width": 0.5704929324099013,
+      "mean_difference": 9.68,
+      "half_width": 0.49039577986002547,
       "direction": 1
      }
     ]
@@ -7514,14 +7491,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.06878415882956598,
-      "half_width": 0.05232280278154601,
+      "mean_difference": 0.1186411578535026,
+      "half_width": 0.07663486526404742,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 8.506666666666666,
-      "half_width": 0.6095288380744954,
+      "mean_difference": 7.6,
+      "half_width": 0.509454944077239,
       "direction": 1
      }
     ],
@@ -7533,14 +7510,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.07157551886996096,
-      "half_width": 0.04829819441627208,
+      "mean_difference": 0.11878778097098888,
+      "half_width": 0.06410256248772114,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 8.595,
-      "half_width": 0.5241394649265282,
+      "mean_difference": 7.8,
+      "half_width": 0.4325052879683704,
       "direction": 1
      }
     ]
@@ -7562,36 +7539,52 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0420366",
      "tie_wear_rate": "0.0126996"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.15477491146005276,
-      "half_width": 0.07467159426389612,
+      "mean_difference": -0.12833152872044867,
+      "half_width": 0.08800984566738397,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 9.293333333333333,
-      "half_width": 0.45925733986593054,
+      "mean_difference": 6.54,
+      "half_width": 0.4270986565898447,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.005809772363204373
+    "ratio": 0.005809772363204373,
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "deviation_fall",
+      "mean_difference": -0.11054610774311342,
+      "half_width": 0.07314714231286516,
+      "direction": 1
+     },
+     {
+      "readout": "landed_contacts",
+      "mean_difference": 6.465,
+      "half_width": 0.3709684598331167,
+      "direction": 1
+     }
+    ]
    }
   ],
   "ratio_split": {
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 6,
+    "held": 4,
     "counted": 6
    },
    "above": {
-    "held": 2,
+    "held": 0,
     "counted": 2
    }
   },
@@ -7606,10 +7599,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.7[one spouse over sided]",
   "samples": 8,
   "counted": 8,
-  "held": 6,
+  "held": 5,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 6,
+  "reruns": 7,
   "constants": [
    {
     "constant": "appraisal_gain",
@@ -7726,14 +7719,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.033037695400790705,
-      "half_width": 0.05601767688824083,
+      "mean_difference": -0.032287264678680705,
+      "half_width": 0.08421636731346778,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 8.366666666666667,
-      "half_width": 0.5394167258956549,
+      "mean_difference": 7.213333333333333,
+      "half_width": 0.4354508927194564,
       "direction": 1
      }
     ],
@@ -7745,14 +7738,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.036541848664346954,
-      "half_width": 0.048662668140414485,
+      "mean_difference": -0.037191100340743466,
+      "half_width": 0.06981394343431535,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 8.42,
-      "half_width": 0.4575265253589514,
+      "mean_difference": 7.165,
+      "half_width": 0.3766235370276479,
       "direction": 1
      }
     ]
@@ -7774,41 +7767,25 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0645684",
      "tie_wear_rate": "0.0247977"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.07435067358417226,
-      "half_width": 0.05878783140627631,
+      "mean_difference": -0.23744673939406424,
+      "half_width": 0.09135005536032623,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 19.26,
-      "half_width": 0.9134939237971523,
+      "mean_difference": 18.14666666666667,
+      "half_width": 0.829464505764797,
       "direction": 1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.007385638271257243,
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "deviation_fall",
-      "mean_difference": 0.04866344269227337,
-      "half_width": 0.05288667957888632,
-      "direction": 1
-     },
-     {
-      "readout": "landed_contacts",
-      "mean_difference": 19.52,
-      "half_width": 0.7827629436359697,
-      "direction": 1
-     }
-    ]
+    "ratio": 0.007385638271257243
    },
    {
     "index": 2,
@@ -7832,20 +7809,36 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.26425629400399253,
-      "half_width": 0.08688016761471741,
+      "mean_difference": 0.04495697613513785,
+      "half_width": 0.05093430946725372,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 4.046666666666667,
-      "half_width": 0.7545822992975149,
+      "mean_difference": 15.573333333333334,
+      "half_width": 0.6082867976194215,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.01451093579653082
+    "ratio": 0.01451093579653082,
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "deviation_fall",
+      "mean_difference": 0.05265238061114598,
+      "half_width": 0.042795561193385755,
+      "direction": 1
+     },
+     {
+      "readout": "landed_contacts",
+      "mean_difference": 15.64,
+      "half_width": 0.5215442890370248,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 3,
@@ -7869,20 +7862,36 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.2042481748444094,
-      "half_width": 0.07261096624991208,
+      "mean_difference": 0.07153086096356165,
+      "half_width": 0.043742684731508386,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 6.366666666666666,
-      "half_width": 1.0156009303922344,
+      "mean_difference": 19.706666666666667,
+      "half_width": 0.7126936818062178,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.006622796081169947
+    "ratio": 0.006622796081169947,
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "deviation_fall",
+      "mean_difference": 0.08109104451791566,
+      "half_width": 0.036490880684682966,
+      "direction": 1
+     },
+     {
+      "readout": "landed_contacts",
+      "mean_difference": 19.97,
+      "half_width": 0.6073648434551728,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 4,
@@ -7901,38 +7910,38 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0663908",
      "tie_wear_rate": "0.105947"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.05008902971866197,
-      "half_width": 0.05226693958896521,
+      "mean_difference": -0.029538829489805418,
+      "half_width": 0.08200669482461577,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 10.393333333333333,
-      "half_width": 0.6279057364289783,
+      "mean_difference": 8.92,
+      "half_width": 0.5311007211611533,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.03068862414208456,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.06127800541391651,
-      "half_width": 0.04460380322652768,
+      "mean_difference": -0.016652730282954473,
+      "half_width": 0.07464184617208847,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 10.605,
-      "half_width": 0.5560923170891935,
+      "mean_difference": 9.04,
+      "half_width": 0.45061368227481324,
       "direction": 1
      }
     ]
@@ -7959,14 +7968,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.04667060565664983,
-      "half_width": 0.04255193754248399,
+      "mean_difference": 0.049489256785333696,
+      "half_width": 0.047869909378453965,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 4.92,
-      "half_width": 0.5176615836314158,
+      "mean_difference": 6.68,
+      "half_width": 0.41637572432015296,
       "direction": 1
      }
     ],
@@ -7978,14 +7987,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.07088463866335803,
-      "half_width": 0.03807889991986498,
+      "mean_difference": 0.04976239574111282,
+      "half_width": 0.04184670477848653,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 4.93,
-      "half_width": 0.4488258280442403,
+      "mean_difference": 6.74,
+      "half_width": 0.3607752947006373,
       "direction": 1
      }
     ]
@@ -8007,38 +8016,38 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0771942",
      "tie_wear_rate": "0.0983439"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": -0.011739511702058487,
-      "half_width": 0.03867403780785506,
+      "mean_difference": 0.11211740388283223,
+      "half_width": 0.10153234521551278,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 9.273333333333333,
-      "half_width": 0.6776707465178463,
+      "mean_difference": 9.933333333333334,
+      "half_width": 0.522995422333936,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.024499623626565804,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.005024148696200208,
-      "half_width": 0.034085762500295144,
+      "mean_difference": 0.1345927785623107,
+      "half_width": 0.0830171006047125,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 9.27,
-      "half_width": 0.5811825553241128,
+      "mean_difference": 10.055,
+      "half_width": 0.4524003383405601,
       "direction": 1
      }
     ]
@@ -8065,14 +8074,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.04676621586961661,
-      "half_width": 0.05847648451499094,
+      "mean_difference": 0.03619564938372675,
+      "half_width": 0.030270539304215305,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 2.3866666666666667,
-      "half_width": 0.36886112392029935,
+      "mean_difference": 5.9,
+      "half_width": 0.3896911873221026,
       "direction": 1
      }
     ],
@@ -8084,14 +8093,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "deviation_fall",
-      "mean_difference": 0.048383450665965416,
-      "half_width": 0.050751656330842304,
+      "mean_difference": 0.06206780445298647,
+      "half_width": 0.02792706174156683,
       "direction": 1
      },
      {
       "readout": "landed_contacts",
-      "mean_difference": 2.495,
-      "half_width": 0.33605204161463864,
+      "mean_difference": 5.87,
+      "half_width": 0.3404217673687927,
       "direction": 1
      }
     ]
@@ -8101,7 +8110,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 3,
+    "held": 2,
     "counted": 3
    },
    "above": {
@@ -8123,7 +8132,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "held": 7,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 1,
+  "reruns": 3,
   "constants": [
    {
     "constant": "lock_in_gain",
@@ -8224,14 +8233,24 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "disturbance",
-      "mean_difference": 6.0816128097591955,
-      "half_width": 1.0194755558908315,
+      "mean_difference": 3.0492161122547263,
+      "half_width": 3.6505152066426465,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.04461361655832961
+    "ratio": 0.04461361655832961,
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "disturbance",
+      "mean_difference": 3.5812930108997048,
+      "half_width": 3.049670949864462,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 1,
@@ -8253,8 +8272,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "disturbance",
-      "mean_difference": 3.956060267563268,
-      "half_width": 1.604709739658097,
+      "mean_difference": 7.515869357815391,
+      "half_width": 3.5233216547106747,
       "direction": 1
      }
     ],
@@ -8282,8 +8301,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "disturbance",
-      "mean_difference": 3.9101595797942834,
-      "half_width": 0.5643134719930774,
+      "mean_difference": 6.672376574907056,
+      "half_width": 1.8391376813698137,
       "direction": 1
      }
     ],
@@ -8311,8 +8330,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "disturbance",
-      "mean_difference": 4.522890893613618,
-      "half_width": 0.5760346684839284,
+      "mean_difference": 8.116646883975916,
+      "half_width": 2.6826262350254773,
       "direction": 1
      }
     ],
@@ -8340,8 +8359,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "disturbance",
-      "mean_difference": 2.333890532316351,
-      "half_width": 4.936089518020971,
+      "mean_difference": -6.195328348930438,
+      "half_width": 9.535794922563193,
       "direction": 1
      }
     ],
@@ -8353,8 +8372,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "disturbance",
-      "mean_difference": 2.4687976148735995,
-      "half_width": 4.2448058817171646,
+      "mean_difference": -8.146508117334578,
+      "half_width": 8.728941531858155,
       "direction": 1
      }
     ]
@@ -8379,14 +8398,24 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "disturbance",
-      "mean_difference": 3.8870406384457827,
-      "half_width": 1.2504688360944287,
+      "mean_difference": -0.6831675432938944,
+      "half_width": 9.629618947597447,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.01594405406633536
+    "ratio": 0.01594405406633536,
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "disturbance",
+      "mean_difference": -1.872523452175836,
+      "half_width": 8.719935045536525,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 6,
@@ -8408,8 +8437,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "disturbance",
-      "mean_difference": 2.8756968249574335,
-      "half_width": 0.9372606802140312,
+      "mean_difference": 10.223157847279104,
+      "half_width": 2.955906573341405,
       "direction": 1
      }
     ],
@@ -8433,12 +8462,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0688796"
     },
     "outcome": "PASS",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "disturbance",
-      "mean_difference": 6.797490679052055,
-      "half_width": 1.7673900184943296,
+      "mean_difference": 17.71188982745521,
+      "half_width": 8.270859224677489,
       "direction": 1
      }
     ],
@@ -8470,7 +8499,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.12",
   "samples": 8,
   "counted": 8,
-  "held": 0,
+  "held": 6,
   "undetermined": 0,
   "errored": 0,
   "reruns": 8,
@@ -8569,13 +8598,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0867955",
      "tie_wear_rate": "0.0504397"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 100,
     "readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": 0.32,
-      "half_width": 0.572200114744074,
+      "mean_difference": 2.14,
+      "half_width": 2.0471570250600033,
       "direction": 1
      }
     ],
@@ -8587,8 +8616,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": 0.43,
-      "half_width": 0.4301578543959094,
+      "mean_difference": 1.67,
+      "half_width": 1.3846130779674126,
       "direction": 1
      }
     ]
@@ -8608,26 +8637,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0670508",
      "tie_wear_rate": "0.0513584"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 100,
     "readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": -0.15,
-      "half_width": 0.3883950399666647,
+      "mean_difference": 1.41,
+      "half_width": 1.216896014248937,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.014730048537251435,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": -0.14,
-      "half_width": 0.30058757066484126,
+      "mean_difference": 1.92,
+      "half_width": 0.990517710834787,
       "direction": 1
      }
     ]
@@ -8647,13 +8676,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0272578",
      "tie_wear_rate": "0.00745201"
     },
-    "outcome": "FAIL",
-    "seeds": 50,
+    "outcome": "PASS",
+    "seeds": 100,
     "readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": -0.14,
-      "half_width": 0.31184508974809916,
+      "mean_difference": 1.15,
+      "half_width": 1.1905522188709683,
       "direction": 1
      }
     ],
@@ -8665,8 +8694,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": 0.0,
-      "half_width": 0.18640853173478295,
+      "mean_difference": 1.49,
+      "half_width": 0.847309427262342,
       "direction": 1
      }
     ]
@@ -8686,13 +8715,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0389251",
      "tie_wear_rate": "0.0350345"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 50,
     "readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": 0.1,
-      "half_width": 0.2325854681617061,
+      "mean_difference": 0.56,
+      "half_width": 0.6339635320742038,
       "direction": 1
      }
     ],
@@ -8704,8 +8733,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": 0.055,
-      "half_width": 0.10133865707164974,
+      "mean_difference": 0.55,
+      "half_width": 0.3328057969634277,
       "direction": 1
      }
     ]
@@ -8730,8 +8759,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": -0.2,
-      "half_width": 0.4409444409446614,
+      "mean_difference": -1.7,
+      "half_width": 1.3788400922514548,
       "direction": 1
      }
     ],
@@ -8743,8 +8772,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": 0.075,
-      "half_width": 0.25045485254997385,
+      "mean_difference": 0.175,
+      "half_width": 0.8407276789488697,
       "direction": 1
      }
     ]
@@ -8764,26 +8793,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0285839",
      "tie_wear_rate": "0.0795404"
     },
-    "outcome": "FAIL",
-    "seeds": 50,
+    "outcome": "PASS",
+    "seeds": 150,
     "readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": 0.04,
-      "half_width": 0.34954049836893003,
+      "mean_difference": 1.76,
+      "half_width": 1.2408158205358963,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.05351344907178786,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": 0.08,
-      "half_width": 0.20903998992282474,
+      "mean_difference": 1.62,
+      "half_width": 1.0525215498336942,
       "direction": 1
      }
     ]
@@ -8808,8 +8837,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": -0.23,
-      "half_width": 0.471005922886262,
+      "mean_difference": -0.41,
+      "half_width": 1.6479018402658319,
       "direction": 1
      }
     ],
@@ -8821,8 +8850,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": 0.005,
-      "half_width": 0.31789729987266585,
+      "mean_difference": 0.0,
+      "half_width": 1.20894392220449,
       "direction": 1
      }
     ]
@@ -8842,13 +8871,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0411978",
      "tie_wear_rate": "0.0207808"
     },
-    "outcome": "FAIL",
-    "seeds": 50,
+    "outcome": "PASS",
+    "seeds": 100,
     "readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": -0.02,
-      "half_width": 0.30921940430703887,
+      "mean_difference": 0.66,
+      "half_width": 0.6993580248118175,
       "direction": 1
      }
     ],
@@ -8860,8 +8889,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "marital_conflict",
-      "mean_difference": -0.005,
-      "half_width": 0.1556492636228378,
+      "mean_difference": 0.93,
+      "half_width": 0.4893613526498968,
       "direction": 1
      }
     ]
@@ -8871,11 +8900,11 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 0,
+    "held": 5,
     "counted": 6
    },
    "above": {
-    "held": 0,
+    "held": 1,
     "counted": 2
    }
   },
@@ -8890,7 +8919,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.17",
   "samples": 8,
   "counted": 8,
-  "held": 3,
+  "held": 7,
   "undetermined": 0,
   "errored": 0,
   "reruns": 8,
@@ -9010,21 +9039,21 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 2.6084340104569985e-05,
-      "half_width": 0.00017027716516750363,
+      "mean_difference": 0.004610694966744309,
+      "half_width": 0.005471084074725434,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.0059703013613309945,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": -0.00015192034709734514,
-      "half_width": 0.0005208006077497501,
+      "mean_difference": 0.0033735172983020336,
+      "half_width": 0.00420535691067879,
       "direction": 1
      }
     ]
@@ -9046,26 +9075,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0885533",
      "tie_wear_rate": "0.181914"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": -1.6094845094490514e-06,
-      "half_width": 0.0005117190798357665,
+      "mean_difference": 0.0033014788528669212,
+      "half_width": 0.0026346298259802676,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.03950554246816498,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 9.593216953511786e-06,
-      "half_width": 0.0003836811809992293,
+      "mean_difference": 0.0031847072159787793,
+      "half_width": 0.0020897210742986147,
       "direction": 1
      }
     ]
@@ -9087,26 +9116,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0403024",
      "tie_wear_rate": "0.0972841"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 0.002027507444312159,
-      "half_width": 0.003675878932418172,
+      "mean_difference": 0.0026831830319540965,
+      "half_width": 0.0029001821571653353,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.046420264721780256,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 0.004787261045605238,
-      "half_width": 0.00682486181275476,
+      "mean_difference": 0.0019239622038838711,
+      "half_width": 0.0021946611973211842,
       "direction": 1
      }
     ]
@@ -9133,8 +9162,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 9.446581089441963e-05,
-      "half_width": 0.00010488186388592146,
+      "mean_difference": 0.0014163617295563568,
+      "half_width": 0.0010775299428340036,
       "direction": 1
      }
     ],
@@ -9146,8 +9175,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 9.772013494389497e-05,
-      "half_width": 9.133067789800113e-05,
+      "mean_difference": 0.0013599888056077525,
+      "half_width": 0.0008847823459224626,
       "direction": 1
      }
     ]
@@ -9169,26 +9198,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0504064",
      "tie_wear_rate": "0.0423193"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 2.1407650278675305e-05,
-      "half_width": 0.00016113236492214128,
+      "mean_difference": 0.0059696039528193265,
+      "half_width": 0.005503055968516698,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.016145423841172794,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 6.114134411312477e-06,
-      "half_width": 0.00012445492049215377,
+      "mean_difference": 0.004985996249225213,
+      "half_width": 0.004223681854641924,
       "direction": 1
      }
     ]
@@ -9215,8 +9244,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 0.0008450057135166607,
-      "half_width": 0.001064936848962511,
+      "mean_difference": 0.0013593148922131822,
+      "half_width": 0.001132221593604859,
       "direction": 1
      }
     ],
@@ -9228,8 +9257,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 0.0007950116580986766,
-      "half_width": 0.0008160842586746046,
+      "mean_difference": 0.0009708224669333809,
+      "half_width": 0.0009051638693265019,
       "direction": 1
      }
     ]
@@ -9256,8 +9285,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 0.00329101277010596,
-      "half_width": 0.0017782608996567198,
+      "mean_difference": 0.004687268948126733,
+      "half_width": 0.004120817654345809,
       "direction": 1
      }
     ],
@@ -9269,8 +9298,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 0.0031824011144391483,
-      "half_width": 0.0014164077514319097,
+      "mean_difference": 0.0035076776819589917,
+      "half_width": 0.003188933656244553,
       "direction": 1
      }
     ]
@@ -9292,26 +9321,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0291691",
      "tie_wear_rate": "0.0311693"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 0.00031256946807907583,
-      "half_width": 0.0008147621417381901,
+      "mean_difference": 0.0015487575465856433,
+      "half_width": 0.0015447821704283192,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.020549472400060866,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "coached_rise",
-      "mean_difference": 0.0003003437112324825,
-      "half_width": 0.0006215375392503829,
+      "mean_difference": 0.0014914539832351537,
+      "half_width": 0.0017943249050486768,
       "direction": 1
      }
     ]
@@ -9321,11 +9350,11 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 0,
+    "held": 1,
     "counted": 2
    },
    "above": {
-    "held": 3,
+    "held": 6,
     "counted": 6
    }
   },
@@ -9424,12 +9453,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0309702"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -0.031513085706035324,
-      "half_width": 1.0042596194872484,
+      "mean_difference": -0.11540837538489594,
+      "half_width": 0.21511412138944314,
       "direction": 1
      }
     ],
@@ -9441,8 +9470,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -0.20376011721219556,
-      "half_width": 0.7871807475745692,
+      "mean_difference": -0.06857734690137805,
+      "half_width": 0.1714358350635709,
       "direction": 1
      }
     ]
@@ -9465,8 +9494,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -2.191363133344772,
-      "half_width": 1.475896515582285,
+      "mean_difference": -0.11326209205792288,
+      "half_width": 0.8177703069570204,
       "direction": 1
      }
     ],
@@ -9478,8 +9507,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -1.0444809629966914,
-      "half_width": 1.0088516399968654,
+      "mean_difference": -0.2908568625436671,
+      "half_width": 0.48627067369935706,
       "direction": 1
      }
     ]
@@ -9498,12 +9527,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.124427"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -1.0319378656341314,
-      "half_width": 0.9450102353679599,
+      "mean_difference": -0.06566050581499738,
+      "half_width": 0.28485821754861357,
       "direction": 1
      }
     ],
@@ -9515,8 +9544,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -0.6955657900152795,
-      "half_width": 0.6335632413616741,
+      "mean_difference": -0.12196196821542264,
+      "half_width": 0.2697827493095673,
       "direction": 1
      }
     ]
@@ -9535,12 +9564,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0102495"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -0.7788524559806327,
-      "half_width": 1.8302270825466913,
+      "mean_difference": -0.05026209981484371,
+      "half_width": 0.5663948489200482,
       "direction": 1
      }
     ],
@@ -9552,8 +9581,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -0.8214956273534699,
-      "half_width": 1.1907809818075072,
+      "mean_difference": -0.4929325726376708,
+      "half_width": 0.3488921684990966,
       "direction": 1
      }
     ]
@@ -9572,12 +9601,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0833149"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -1.4687415717258514,
-      "half_width": 2.110862605785368,
+      "mean_difference": 0.5837116683656455,
+      "half_width": 0.8341881903383463,
       "direction": 1
      }
     ],
@@ -9589,8 +9618,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -1.0955256832670877,
-      "half_width": 1.5232762179406498,
+      "mean_difference": 0.1310184821518683,
+      "half_width": 0.4536955939311949,
       "direction": 1
      }
     ]
@@ -9613,8 +9642,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -0.45483560020486485,
-      "half_width": 1.6903449668370554,
+      "mean_difference": -1.3830585425514728,
+      "half_width": 0.9870698309887164,
       "direction": 1
      }
     ],
@@ -9626,8 +9655,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": 0.4519270535699186,
-      "half_width": 0.9118915594813273,
+      "mean_difference": -0.6462477911706245,
+      "half_width": 0.44260094404510214,
       "direction": 1
      }
     ]
@@ -9646,12 +9675,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0435593"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -1.093213890910412,
-      "half_width": 1.21522494240572,
+      "mean_difference": -0.2775924930537027,
+      "half_width": 0.3677191339262131,
       "direction": 1
      }
     ],
@@ -9663,8 +9692,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -0.8236097055883362,
-      "half_width": 0.8389009078476846,
+      "mean_difference": -0.3315243250015804,
+      "half_width": 0.3094093747055004,
       "direction": 1
      }
     ]
@@ -9683,12 +9712,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0408101"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -0.058468801322782156,
-      "half_width": 1.056721240677137,
+      "mean_difference": -0.7806893800823894,
+      "half_width": 0.6286892262813122,
       "direction": 1
      }
     ],
@@ -9700,8 +9729,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "target_rise",
-      "mean_difference": -0.2729260958840241,
-      "half_width": 0.8695868083888488,
+      "mean_difference": -0.33134501916600034,
+      "half_width": 0.3732095742274027,
       "direction": 1
      }
     ]
@@ -9730,10 +9759,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.22",
   "samples": 8,
   "counted": 8,
-  "held": 8,
+  "held": 0,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 5,
+  "reruns": 2,
   "constants": [
    {
     "constant": "lock_in_gain",
@@ -9797,38 +9826,38 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0322859",
      "tie_wear_rate": "0.029788"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "mild_removal_effect",
-      "mean_difference": 0.8716081195005438,
-      "half_width": 0.43728149437903685,
+      "mean_difference": 19.446291182434017,
+      "half_width": 2.548079600157417,
       "direction": 1
      },
      {
       "readout": "severe_removal_effect",
-      "mean_difference": -0.9466238294960125,
-      "half_width": 0.49616046570801076,
+      "mean_difference": 4.472228219022389,
+      "half_width": 2.3427775154278616,
       "direction": -1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.017742920403214835,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "mild_removal_effect",
-      "mean_difference": 0.8773307458125469,
-      "half_width": 0.3959669236791562,
+      "mean_difference": 20.040943989658576,
+      "half_width": 2.2558327299048626,
       "direction": 1
      },
      {
       "readout": "severe_removal_effect",
-      "mean_difference": -1.0164211376941485,
-      "half_width": 0.41781293548095777,
+      "mean_difference": 5.658895284404229,
+      "half_width": 2.160303045213876,
       "direction": -1
      }
     ]
@@ -9844,41 +9873,25 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.030944",
      "tie_wear_rate": "0.0353946"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "mild_removal_effect",
-      "mean_difference": 2.643582458111488,
-      "half_width": 1.0845460220050827,
+      "mean_difference": 40.82604015948011,
+      "half_width": 3.5548570141446736,
       "direction": 1
      },
      {
       "readout": "severe_removal_effect",
-      "mean_difference": -1.678232959960218,
-      "half_width": 1.2156560845280675,
+      "mean_difference": 32.483440229080735,
+      "half_width": 3.6716104168627286,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.021996683835812585,
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "mild_removal_effect",
-      "mean_difference": 2.429124584946862,
-      "half_width": 0.9499505239814144,
-      "direction": 1
-     },
-     {
-      "readout": "severe_removal_effect",
-      "mean_difference": -1.7105221001202568,
-      "half_width": 1.0105767079052936,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.021996683835812585
    },
    {
     "index": 2,
@@ -9891,19 +9904,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0467022",
      "tie_wear_rate": "0.0372834"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "mild_removal_effect",
-      "mean_difference": 0.6393357891178312,
-      "half_width": 0.30654845103298184,
+      "mean_difference": 21.35486035308642,
+      "half_width": 2.396083464621894,
       "direction": 1
      },
      {
       "readout": "severe_removal_effect",
-      "mean_difference": -1.379967551171691,
-      "half_width": 0.36250540916249274,
+      "mean_difference": 7.733706470567107,
+      "half_width": 2.699200416525907,
       "direction": -1
      }
     ],
@@ -9922,19 +9935,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0258792",
      "tie_wear_rate": "0.0441287"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "mild_removal_effect",
-      "mean_difference": 2.3477330528477123,
-      "half_width": 0.7788409788517296,
+      "mean_difference": 31.174797109875648,
+      "half_width": 3.9020947181546646,
       "direction": 1
      },
      {
       "readout": "severe_removal_effect",
-      "mean_difference": -2.1166872344973395,
-      "half_width": 0.9342988037781346,
+      "mean_difference": 22.64819995557323,
+      "half_width": 3.6756654031903726,
       "direction": -1
      }
     ],
@@ -9953,41 +9966,25 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0764981",
      "tie_wear_rate": "0.0213038"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "mild_removal_effect",
-      "mean_difference": 0.24147631166646458,
-      "half_width": 0.42999255153175686,
+      "mean_difference": 22.804059080660796,
+      "half_width": 2.359716776847643,
       "direction": 1
      },
      {
       "readout": "severe_removal_effect",
-      "mean_difference": -1.0210927530647524,
-      "half_width": 0.5007039839530855,
+      "mean_difference": 6.100538031824645,
+      "half_width": 2.4062343503974204,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.005355537739348579,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "mild_removal_effect",
-      "mean_difference": 0.36683201254921655,
-      "half_width": 0.36535330847376896,
-      "direction": 1
-     },
-     {
-      "readout": "severe_removal_effect",
-      "mean_difference": -0.9154026967991332,
-      "half_width": 0.44426217874034996,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.005355537739348579
    },
    {
     "index": 5,
@@ -10000,41 +9997,25 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0299518",
      "tie_wear_rate": "0.105959"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "mild_removal_effect",
-      "mean_difference": 1.015882654531681,
-      "half_width": 0.3722246583801281,
+      "mean_difference": 17.68409242665137,
+      "half_width": 2.8557448094620765,
       "direction": 1
      },
      {
       "readout": "severe_removal_effect",
-      "mean_difference": -0.6898994761464816,
-      "half_width": 0.39605922262092064,
+      "mean_difference": 5.139514971827665,
+      "half_width": 2.563761749379628,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.06803174022673351,
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "mild_removal_effect",
-      "mean_difference": 0.9127116556650434,
-      "half_width": 0.3254868866695103,
-      "direction": 1
-     },
-     {
-      "readout": "severe_removal_effect",
-      "mean_difference": -0.7660602349604995,
-      "half_width": 0.3438232887985304,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.06803174022673351
    },
    {
     "index": 6,
@@ -10047,25 +10028,41 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0351063",
      "tie_wear_rate": "0.0126233"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "mild_removal_effect",
-      "mean_difference": 0.5625159354505256,
-      "half_width": 0.1795359934677903,
+      "mean_difference": 9.209188446773043,
+      "half_width": 1.3797177490343184,
       "direction": 1
      },
      {
       "readout": "severe_removal_effect",
-      "mean_difference": -0.8111776982032712,
-      "half_width": 0.2041051418805914,
+      "mean_difference": 2.083056565723125,
+      "half_width": 1.3535162505354552,
       "direction": -1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.006914877649617568
+    "ratio": 0.006914877649617568,
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "mild_removal_effect",
+      "mean_difference": 8.782919225618171,
+      "half_width": 1.132909738683215,
+      "direction": 1
+     },
+     {
+      "readout": "severe_removal_effect",
+      "mean_difference": 1.8524061021698768,
+      "half_width": 1.1527660457410114,
+      "direction": -1
+     }
+    ]
    },
    {
     "index": 7,
@@ -10078,52 +10075,36 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0834044",
      "tie_wear_rate": "0.0302857"
     },
-    "outcome": "PASS",
-    "seeds": 100,
+    "outcome": "FAIL",
+    "seeds": 150,
     "readouts": [
      {
       "readout": "mild_removal_effect",
-      "mean_difference": 0.16859012692343253,
-      "half_width": 0.18134017701712968,
+      "mean_difference": 6.445084377749151,
+      "half_width": 0.8339065091982258,
       "direction": 1
      },
      {
       "readout": "severe_removal_effect",
-      "mean_difference": -0.33931979741809426,
-      "half_width": 0.18098590497476835,
+      "mean_difference": 2.4355476335882917,
+      "half_width": 0.9003183382817008,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.006983052545097232,
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "mild_removal_effect",
-      "mean_difference": 0.12911865448216134,
-      "half_width": 0.13367305718825215,
-      "direction": 1
-     },
-     {
-      "readout": "severe_removal_effect",
-      "mean_difference": -0.288646148781862,
-      "half_width": 0.13583322243135224,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.006983052545097232
    }
   ],
   "ratio_split": {
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 5,
+    "held": 0,
     "counted": 5
    },
    "above": {
-    "held": 3,
+    "held": 0,
     "counted": 3
    }
   },
@@ -10138,10 +10119,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.23",
   "samples": 8,
   "counted": 8,
-  "held": 0,
+  "held": 2,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 2,
+  "reruns": 4,
   "constants": [
    {
     "constant": "appraisal_gain",
@@ -10218,13 +10199,23 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "relapses",
-      "mean_difference": -0.2733333333333333,
-      "half_width": 0.07843653138449026,
+      "mean_difference": -0.006666666666666667,
+      "half_width": 0.013066666666666664,
       "direction": 1
      }
     ],
-    "rerun": false,
-    "error": ""
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "relapses",
+      "mean_difference": -0.005,
+      "half_width": 0.009800000000000001,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 1,
@@ -10243,23 +10234,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "relapses",
-      "mean_difference": -0.06,
-      "half_width": 0.04240168837126396,
+      "mean_difference": -0.32666666666666666,
+      "half_width": 0.12642798470642352,
       "direction": 1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "relapses",
-      "mean_difference": -0.06,
-      "half_width": 0.035802518088921306,
-      "direction": 1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 2,
@@ -10273,13 +10254,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "symptom_leak_rate": "0.100477",
      "acute_decay_rate": "0.168432"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "relapses",
-      "mean_difference": -0.36,
-      "half_width": 0.17321666560653992,
+      "mean_difference": 0.13333333333333333,
+      "half_width": 0.06055453412653039,
       "direction": 1
      }
     ],
@@ -10298,18 +10279,28 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "symptom_leak_rate": "0.0537232",
      "acute_decay_rate": "0.238419"
     },
-    "outcome": "FAIL",
-    "seeds": 50,
+    "outcome": "PASS",
+    "seeds": 150,
     "readouts": [
      {
       "readout": "relapses",
-      "mean_difference": 0.0,
-      "half_width": 0.0,
+      "mean_difference": 0.05333333333333334,
+      "half_width": 0.03607952770152074,
       "direction": 1
      }
     ],
-    "rerun": false,
-    "error": ""
+    "rerun": true,
+    "error": "",
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "relapses",
+      "mean_difference": 0.055,
+      "half_width": 0.03167574091973336,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 4,
@@ -10324,12 +10315,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "acute_decay_rate": "0.166008"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "relapses",
-      "mean_difference": -0.5466666666666666,
-      "half_width": 0.08412504736600503,
+      "mean_difference": 0.0,
+      "half_width": 0.0,
       "direction": 1
      }
     ],
@@ -10349,12 +10340,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "acute_decay_rate": "0.306218"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 50,
     "readouts": [
      {
       "readout": "relapses",
-      "mean_difference": -0.7933333333333333,
-      "half_width": 0.07010511421802794,
+      "mean_difference": 0.0,
+      "half_width": 0.0,
       "direction": 1
      }
     ],
@@ -10374,17 +10365,27 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "acute_decay_rate": "0.261158"
     },
     "outcome": "FAIL",
-    "seeds": 50,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "relapses",
-      "mean_difference": 0.0,
-      "half_width": 0.0,
+      "mean_difference": 0.013333333333333334,
+      "half_width": 0.08889356110017667,
       "direction": 1
      }
     ],
-    "rerun": false,
-    "error": ""
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "relapses",
+      "mean_difference": 0.02,
+      "half_width": 0.07854759975413428,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 7,
@@ -10403,8 +10404,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "relapses",
-      "mean_difference": -0.08,
-      "half_width": 0.04356140154652955,
+      "mean_difference": -0.013333333333333334,
+      "half_width": 0.05558167392013625,
       "direction": 1
      }
     ],
@@ -10415,8 +10416,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "relapses",
-      "mean_difference": -0.075,
-      "half_width": 0.03659578194657694,
+      "mean_difference": -0.035,
+      "half_width": 0.05081793494980697,
       "direction": 1
      }
     ]
@@ -10433,7 +10434,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.34",
   "samples": 8,
   "counted": 8,
-  "held": 0,
+  "held": 2,
   "undetermined": 0,
   "errored": 0,
   "reruns": 8,
@@ -10529,8 +10530,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": -0.04666666666666667,
-      "half_width": 0.1554974232913877,
+      "mean_difference": -0.05333333333333334,
+      "half_width": 0.1842813865014245,
       "direction": -1
      }
     ],
@@ -10541,8 +10542,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": -0.055,
-      "half_width": 0.1334102216330552,
+      "mean_difference": -0.09,
+      "half_width": 0.15914019987445158,
       "direction": -1
      }
     ]
@@ -10566,8 +10567,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": 0.08,
-      "half_width": 0.06817429432827916,
+      "mean_difference": -0.08,
+      "half_width": 0.11655764749752201,
       "direction": -1
      }
     ],
@@ -10578,8 +10579,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": 0.03,
-      "half_width": 0.06041924549454959,
+      "mean_difference": -0.075,
+      "half_width": 0.1057570696877742,
       "direction": -1
      }
     ]
@@ -10603,8 +10604,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": -0.013333333333333334,
-      "half_width": 0.06934089100092661,
+      "mean_difference": -0.1,
+      "half_width": 0.13337900783685425,
       "direction": -1
      }
     ],
@@ -10615,8 +10616,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": 0.02,
-      "half_width": 0.06360996729836049,
+      "mean_difference": -0.05,
+      "half_width": 0.1143626428094059,
       "direction": -1
      }
     ]
@@ -10635,25 +10636,25 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "capacity_level_per_layer": "16.3733",
      "symptom_event_intensity": "167.321"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": -0.04,
-      "half_width": 0.10631589752767033,
+      "mean_difference": -0.15333333333333332,
+      "half_width": 0.10608391371313092,
       "direction": -1
      }
     ],
     "rerun": true,
     "error": "",
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": -0.025,
-      "half_width": 0.09157184070471801,
+      "mean_difference": -0.13,
+      "half_width": 0.09143734873517817,
       "direction": -1
      }
     ]
@@ -10677,8 +10678,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": 0.06,
-      "half_width": 0.14269316528251982,
+      "mean_difference": 0.0,
+      "half_width": 0.13624770178469336,
       "direction": -1
      }
     ],
@@ -10689,8 +10690,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": 0.05,
-      "half_width": 0.1160383752153272,
+      "mean_difference": 0.04,
+      "half_width": 0.11776403969474777,
       "direction": -1
      }
     ]
@@ -10709,13 +10710,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "capacity_level_per_layer": "24.9092",
      "symptom_event_intensity": "70.7909"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": -0.02666666666666667,
-      "half_width": 0.08070467867681598,
+      "mean_difference": -0.06666666666666667,
+      "half_width": 0.10597043472142818,
       "direction": -1
      }
     ],
@@ -10726,8 +10727,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": -0.01,
-      "half_width": 0.07083251673585853,
+      "mean_difference": -0.11,
+      "half_width": 0.10094977705491572,
       "direction": -1
      }
     ]
@@ -10751,8 +10752,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": -0.06,
-      "half_width": 0.10847652268188891,
+      "mean_difference": 0.10666666666666667,
+      "half_width": 0.15305749958908363,
       "direction": -1
      }
     ],
@@ -10763,8 +10764,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": -0.075,
-      "half_width": 0.08997685352830621,
+      "mean_difference": 0.045,
+      "half_width": 0.13348255226355976,
       "direction": -1
      }
     ]
@@ -10788,8 +10789,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": -0.013333333333333334,
-      "half_width": 0.1270924124897053,
+      "mean_difference": 0.06,
+      "half_width": 0.14743272625022893,
       "direction": -1
      }
     ],
@@ -10800,8 +10801,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "automatic_reaction",
-      "mean_difference": 0.005,
-      "half_width": 0.1124454521023081,
+      "mean_difference": 0.04,
+      "half_width": 0.12569336222145008,
       "direction": -1
      }
     ]
@@ -10818,10 +10819,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.39",
   "samples": 8,
   "counted": 8,
-  "held": 8,
+  "held": 3,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 1,
+  "reruns": 3,
   "constants": [
    {
     "constant": "learning_rate",
@@ -10925,19 +10926,29 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.041189",
      "tie_wear_rate": "0.135631"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "pattern_after_spell",
-      "mean_difference": 4.506666666666667,
-      "half_width": 1.5775894389864213,
+      "mean_difference": -1.7466666666666666,
+      "half_width": 4.155169664881601,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.06332487949545901
+    "ratio": 0.06332487949545901,
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "pattern_after_spell",
+      "mean_difference": 0.1,
+      "half_width": 3.711459976313754,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 1,
@@ -10955,13 +10966,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0513688",
      "tie_wear_rate": "0.143941"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "pattern_after_spell",
-      "mean_difference": 9.44,
-      "half_width": 1.5247031667105506,
+      "mean_difference": -11.986666666666666,
+      "half_width": 4.176945695702439,
       "direction": 1
      }
     ],
@@ -10985,13 +10996,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0896252",
      "tie_wear_rate": "0.159453"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "pattern_after_spell",
-      "mean_difference": 4.786666666666667,
-      "half_width": 1.147831919453771,
+      "mean_difference": -9.04,
+      "half_width": 2.857647958993401,
       "direction": 1
      }
     ],
@@ -11020,8 +11031,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pattern_after_spell",
-      "mean_difference": 4.26,
-      "half_width": 1.353798913357374,
+      "mean_difference": 25.626666666666665,
+      "half_width": 3.827779464760562,
       "direction": 1
      }
     ],
@@ -11045,13 +11056,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0986233",
      "tie_wear_rate": "0.18037"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 150,
     "readouts": [
      {
       "readout": "pattern_after_spell",
-      "mean_difference": 6.046666666666667,
-      "half_width": 1.406834851275059,
+      "mean_difference": -8.753333333333334,
+      "half_width": 3.8304005281037177,
       "direction": 1
      }
     ],
@@ -11080,8 +11091,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "pattern_after_spell",
-      "mean_difference": 4.1466666666666665,
-      "half_width": 1.3955554062991222,
+      "mean_difference": 14.233333333333333,
+      "half_width": 4.28269842246425,
       "direction": 1
      }
     ],
@@ -11106,18 +11117,28 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.00881975"
     },
     "outcome": "PASS",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "pattern_after_spell",
-      "mean_difference": 3.37,
-      "half_width": 1.4250388510032583,
+      "mean_difference": 4.293333333333333,
+      "half_width": 3.299174044485847,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.006354955204221769
+    "ratio": 0.006354955204221769,
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "pattern_after_spell",
+      "mean_difference": 4.0,
+      "half_width": 2.892604230824,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 7,
@@ -11135,26 +11156,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.047129",
      "tie_wear_rate": "0.0725735"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 100,
     "readouts": [
      {
       "readout": "pattern_after_spell",
-      "mean_difference": 2.02,
-      "half_width": 1.0190096170282001,
+      "mean_difference": -0.85,
+      "half_width": 2.621986809326627,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.029613279101386215,
-    "first_outcome": "PASS",
+    "first_outcome": "FAIL",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "pattern_after_spell",
-      "mean_difference": 1.665,
-      "half_width": 0.7860014590751988,
+      "mean_difference": -1.395,
+      "half_width": 1.825413339796093,
       "direction": 1
      }
     ]
@@ -11168,7 +11189,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "counted": 1
    },
    "above": {
-    "held": 7,
+    "held": 2,
     "counted": 7
    }
   },
@@ -11186,7 +11207,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "held": 0,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 8,
+  "reruns": 7,
   "constants": [
    {
     "constant": "learning_rate",
@@ -11271,8 +11292,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -0.6212800975665679,
-      "half_width": 1.7199833399130606,
+      "mean_difference": -4.8611611743295065,
+      "half_width": 4.757924711361815,
       "direction": 1
      }
     ],
@@ -11283,8 +11304,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -0.6753181618364947,
-      "half_width": 1.505776931312554,
+      "mean_difference": -3.948258748790498,
+      "half_width": 4.074167183407068,
       "direction": 1
      }
     ]
@@ -11307,8 +11328,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": 1.275981433313264,
-      "half_width": 2.2836837061218866,
+      "mean_difference": -3.183720776675747,
+      "half_width": 6.148667785420061,
       "direction": 1
      }
     ],
@@ -11319,8 +11340,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": 1.1310555280872783,
-      "half_width": 1.9126760463502435,
+      "mean_difference": -3.4278005018799136,
+      "half_width": 5.373416188376087,
       "direction": 1
      }
     ]
@@ -11343,23 +11364,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": 0.11838387840876938,
-      "half_width": 1.2190432782052816,
+      "mean_difference": -6.46587347875026,
+      "half_width": 3.1653882022565836,
       "direction": 1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "loss_rise",
-      "mean_difference": 0.023371763212376103,
-      "half_width": 1.0393845743558956,
-      "direction": 1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 3,
@@ -11379,8 +11390,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -1.829491434005258,
-      "half_width": 1.6691645490275389,
+      "mean_difference": 1.111257658527852,
+      "half_width": 4.346710952878157,
       "direction": 1
      }
     ],
@@ -11391,8 +11402,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -1.807279414590151,
-      "half_width": 1.4532847845356636,
+      "mean_difference": 2.1178096414280283,
+      "half_width": 3.8490277193875437,
       "direction": 1
      }
     ]
@@ -11415,8 +11426,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -0.24882486284119296,
-      "half_width": 0.45359225588100865,
+      "mean_difference": -0.9456647366981086,
+      "half_width": 1.4197017828654794,
       "direction": 1
      }
     ],
@@ -11427,8 +11438,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -0.11805057665252022,
-      "half_width": 0.3934702359596794,
+      "mean_difference": -0.7513443063439936,
+      "half_width": 1.2133149498089242,
       "direction": 1
      }
     ]
@@ -11447,12 +11458,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "acute_decay_rate": "0.245904"
     },
     "outcome": "FAIL",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": 0.4619233254639926,
-      "half_width": 0.8689003380565484,
+      "mean_difference": -2.607566682989336,
+      "half_width": 2.07725207597875,
       "direction": 1
      }
     ],
@@ -11463,8 +11474,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -0.07763456706322032,
-      "half_width": 0.6751260390994266,
+      "mean_difference": -3.421930314018846,
+      "half_width": 1.7247174994747247,
       "direction": 1
      }
     ]
@@ -11483,12 +11494,12 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "acute_decay_rate": "0.200319"
     },
     "outcome": "FAIL",
-    "seeds": 150,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -0.333691512161518,
-      "half_width": 1.1768150335359415,
+      "mean_difference": -5.197299256909093,
+      "half_width": 3.6780770274754815,
       "direction": 1
      }
     ],
@@ -11499,8 +11510,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -0.31458648780277015,
-      "half_width": 1.0194371251626337,
+      "mean_difference": -6.498915163969679,
+      "half_width": 2.819478479621076,
       "direction": 1
      }
     ]
@@ -11523,8 +11534,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -0.29678259846931504,
-      "half_width": 0.5565397202291759,
+      "mean_difference": -0.5278545865687899,
+      "half_width": 1.748603829944646,
       "direction": 1
      }
     ],
@@ -11535,8 +11546,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "loss_rise",
-      "mean_difference": -0.44288957672314916,
-      "half_width": 0.4994808563307919,
+      "mean_difference": -1.3143734670761846,
+      "half_width": 1.532846152496339,
       "direction": 1
      }
     ]
@@ -11553,10 +11564,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.2[twelve-person family]",
   "samples": 8,
   "counted": 8,
-  "held": 3,
+  "held": 7,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 7,
+  "reruns": 8,
   "constants": [
    {
     "constant": "learning_rate",
@@ -11700,26 +11711,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0540095",
      "tie_wear_rate": "0.0228859"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 1.6178699944364054,
-      "half_width": 2.627558319487285,
+      "mean_difference": 9.09909349581839,
+      "half_width": 4.58263158971048,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.0081488156998021,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 1.1054217288476007,
-      "half_width": 2.1897049380676266,
+      "mean_difference": 7.349604133480667,
+      "half_width": 3.950966197503614,
       "direction": 1
      }
     ]
@@ -11750,14 +11761,24 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 6.744978192363505,
-      "half_width": 2.8747101581388064,
+      "mean_difference": 8.506574947973757,
+      "half_width": 7.971837693520041,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.02243357733956251
+    "ratio": 0.02243357733956251,
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "symptom_load",
+      "mean_difference": 11.52712339670029,
+      "half_width": 7.022335916079827,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 2,
@@ -11780,26 +11801,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0280685",
      "tie_wear_rate": "0.0983546"
     },
-    "outcome": "FAIL",
-    "seeds": 150,
+    "outcome": "PASS",
+    "seeds": 100,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": -0.8279965238686829,
-      "half_width": 1.0517477159865112,
+      "mean_difference": 6.7223716659266195,
+      "half_width": 3.8675508720752587,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.06738638029765094,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": -0.570372859552053,
-      "half_width": 0.9400015544837912,
+      "mean_difference": 4.625502572116759,
+      "half_width": 2.4557897404850415,
       "direction": 1
      }
     ]
@@ -11825,26 +11846,26 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0485519",
      "tie_wear_rate": "0.0570243"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 0.403574083370505,
-      "half_width": 1.5347763028184553,
+      "mean_difference": 3.689841726541657,
+      "half_width": 2.7712169453240754,
       "direction": 1
      }
     ],
     "rerun": true,
     "error": "",
     "ratio": 0.022586575475854784,
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 0.4610842179617911,
-      "half_width": 1.3724825967715228,
+      "mean_difference": 2.8062147034933727,
+      "half_width": 2.4383331952446916,
       "direction": 1
      }
     ]
@@ -11870,13 +11891,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0292344",
      "tie_wear_rate": "0.0370355"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": -0.07218338079761157,
-      "half_width": 1.500969989445226,
+      "mean_difference": 0.8893720056861018,
+      "half_width": 3.485818611626275,
       "direction": 1
      }
     ],
@@ -11888,8 +11909,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 0.43978948248134797,
-      "half_width": 1.3035065645690083,
+      "mean_difference": 3.0439376379059193,
+      "half_width": 2.989771811950368,
       "direction": 1
      }
     ]
@@ -11920,8 +11941,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 1.225204728065199,
-      "half_width": 0.8349143315514344,
+      "mean_difference": 2.4225633633485444,
+      "half_width": 2.2820911774661674,
       "direction": 1
      }
     ],
@@ -11933,8 +11954,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 1.161841579206113,
-      "half_width": 0.7124623031443511,
+      "mean_difference": 2.2353477617266697,
+      "half_width": 1.9975021913792101,
       "direction": 1
      }
     ]
@@ -11965,8 +11986,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 2.5633714835477828,
-      "half_width": 2.062133557036147,
+      "mean_difference": 7.744800518655271,
+      "half_width": 4.6557315502745915,
       "direction": 1
      }
     ],
@@ -11978,8 +11999,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 2.379360142897633,
-      "half_width": 1.761033344875817,
+      "mean_difference": 7.023517428211173,
+      "half_width": 3.846419584546777,
       "direction": 1
      }
     ]
@@ -12010,8 +12031,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 1.1734510497877508,
-      "half_width": 2.4970807430165864,
+      "mean_difference": 1.0656870968917986,
+      "half_width": 5.057022674306546,
       "direction": 1
      }
     ],
@@ -12023,8 +12044,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "rerun_readouts": [
      {
       "readout": "symptom_load",
-      "mean_difference": 0.8163987610465092,
-      "half_width": 2.158257959313872,
+      "mean_difference": -0.3858343051758558,
+      "half_width": 4.295993630391241,
       "direction": 1
      }
     ]
@@ -12034,11 +12055,11 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 2,
+    "held": 3,
     "counted": 4
    },
    "above": {
-    "held": 1,
+    "held": 4,
     "counted": 4
    }
   },
@@ -12053,10 +12074,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.6",
   "samples": 8,
   "counted": 8,
-  "held": 2,
+  "held": 8,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 8,
+  "reruns": 0,
   "constants": [
    {
     "constant": "development_rate",
@@ -12129,28 +12150,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0340115"
     },
     "outcome": "PASS",
-    "seeds": 100,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "development",
-      "mean_difference": -0.10128513294083198,
-      "half_width": 0.14277279805047363,
+      "mean_difference": -1.6942233396663973,
+      "half_width": 0.06082310088353604,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.01012403464249595,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "development",
-      "mean_difference": -0.0777705284274827,
-      "half_width": 0.09231062620248114,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.01012403464249595
    },
    {
     "index": 1,
@@ -12164,29 +12175,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.070652",
      "tie_wear_rate": "0.0449065"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "development",
-      "mean_difference": 0.01751271876143581,
-      "half_width": 0.12336558265925304,
+      "mean_difference": -1.8168379017951481,
+      "half_width": 0.06128287319308526,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.01222310109355062,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "development",
-      "mean_difference": 0.014389792441757834,
-      "half_width": 0.11079381982408566,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.01222310109355062
    },
    {
     "index": 2,
@@ -12200,29 +12201,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.046544",
      "tie_wear_rate": "0.0286049"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "development",
-      "mean_difference": 0.05784776379908711,
-      "half_width": 0.136270836495595,
+      "mean_difference": -0.21361155160365872,
+      "half_width": 0.010309404739380945,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.011818800076685088,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "development",
-      "mean_difference": 0.0424168673023372,
-      "half_width": 0.11459712023832504,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.011818800076685088
    },
    {
     "index": 3,
@@ -12236,29 +12227,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0758112",
      "tie_wear_rate": "0.18105"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "development",
-      "mean_difference": 0.05284672257596114,
-      "half_width": 0.11414501852865841,
+      "mean_difference": -0.732837014875048,
+      "half_width": 0.028739079767202157,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.04592633765500044,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "development",
-      "mean_difference": 0.040167906655467295,
-      "half_width": 0.09556325930350877,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.04592633765500044
    },
    {
     "index": 4,
@@ -12272,29 +12253,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.035332",
      "tie_wear_rate": "0.0194397"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "development",
-      "mean_difference": 0.05191156946497386,
-      "half_width": 0.1090986566198026,
+      "mean_difference": -0.48524835800220245,
+      "half_width": 0.019622286868631003,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.01058078751883235,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "development",
-      "mean_difference": 0.03893035880405847,
-      "half_width": 0.09492916850971708,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.01058078751883235
    },
    {
     "index": 5,
@@ -12308,29 +12279,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0286206",
      "tie_wear_rate": "0.0973264"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "development",
-      "mean_difference": 0.11843719058216304,
-      "half_width": 0.1266142488459803,
+      "mean_difference": -1.3403920597427064,
+      "half_width": 0.048704949011987374,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.06539560800477762,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "development",
-      "mean_difference": 0.15102516400445382,
-      "half_width": 0.11047388181186003,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.06539560800477762
    },
    {
     "index": 6,
@@ -12349,24 +12310,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "development",
-      "mean_difference": -0.06640800534167156,
-      "half_width": 0.11083367819762242,
+      "mean_difference": -1.5138703534414653,
+      "half_width": 0.05115114575918107,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.01174129213608031,
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "development",
-      "mean_difference": -0.07810023574495588,
-      "half_width": 0.10424974443585926,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.01174129213608031
    },
    {
     "index": 7,
@@ -12380,40 +12331,30 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0819257",
      "tie_wear_rate": "0.304066"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 150,
     "readouts": [
      {
       "readout": "development",
-      "mean_difference": 0.01748497081729056,
-      "half_width": 0.144303216749549,
+      "mean_difference": -0.3843387086442322,
+      "half_width": 0.018125262388283214,
       "direction": -1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.07137470997407501,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "development",
-      "mean_difference": 0.03369463079180772,
-      "half_width": 0.11833945077918764,
-      "direction": -1
-     }
-    ]
+    "ratio": 0.07137470997407501
    }
   ],
   "ratio_split": {
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 2,
+    "held": 5,
     "counted": 5
    },
    "above": {
-    "held": 0,
+    "held": 3,
     "counted": 3
    }
   },
@@ -12428,7 +12369,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.10",
   "samples": 8,
   "counted": 8,
-  "held": 3,
+  "held": 2,
   "undetermined": 0,
   "errored": 0,
   "reruns": 0,
@@ -12596,8 +12537,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 37.575,
-      "half_width": 72.24777155447731,
+      "mean_difference": -7.985,
+      "half_width": 90.07746673360613,
       "direction": 1
      }
     ],
@@ -12633,8 +12574,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 10.5,
-      "half_width": 68.81032481251646,
+      "mean_difference": 36.585,
+      "half_width": 98.90929546117152,
       "direction": 1
      }
     ],
@@ -12670,8 +12611,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 21.455,
-      "half_width": 124.7163180776196,
+      "mean_difference": -81.295,
+      "half_width": 128.70218019660973,
       "direction": 1
      }
     ],
@@ -12707,8 +12648,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 28.71,
-      "half_width": 113.52100909123678,
+      "mean_difference": -42.965,
+      "half_width": 98.53456988479783,
       "direction": 1
      }
     ],
@@ -12739,13 +12680,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0443386",
      "tie_wear_rate": "0.0319528"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 101.27,
-      "half_width": 100.78390617622183,
+      "mean_difference": -8.985,
+      "half_width": 87.39686638287398,
       "direction": 1
      }
     ],
@@ -12776,13 +12717,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0281946",
      "tie_wear_rate": "0.0143164"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 200,
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": -39.845,
-      "half_width": 112.71896385395559,
+      "mean_difference": 113.095,
+      "half_width": 83.86096383181992,
       "direction": 1
      }
     ],
@@ -12818,8 +12759,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 79.325,
-      "half_width": 76.25223081323573,
+      "mean_difference": 188.695,
+      "half_width": 83.85450265030165,
       "direction": 1
      }
     ],
@@ -12850,13 +12791,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.096158",
      "tie_wear_rate": "0.103892"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 134.625,
-      "half_width": 142.0395986747124,
+      "mean_difference": 28.62,
+      "half_width": 57.958159352609805,
       "direction": 1
      }
     ],
@@ -12873,7 +12814,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "counted": 6
    },
    "above": {
-    "held": 2,
+    "held": 1,
     "counted": 2
    }
   },
@@ -12888,7 +12829,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.10[family of origin]",
   "samples": 8,
   "counted": 8,
-  "held": 7,
+  "held": 3,
   "undetermined": 0,
   "errored": 0,
   "reruns": 0,
@@ -13051,13 +12992,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.05823",
      "tie_wear_rate": "0.0230119"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 200,
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 103.585,
-      "half_width": 146.25999104624077,
+      "mean_difference": 453.755,
+      "half_width": 77.47994560798868,
       "direction": 1
      }
     ],
@@ -13093,8 +13034,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 170.53,
-      "half_width": 97.62082879892873,
+      "mean_difference": 270.665,
+      "half_width": 106.35649210483783,
       "direction": 1
      }
     ],
@@ -13125,13 +13066,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0337688",
      "tie_wear_rate": "0.0322308"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 128.8,
-      "half_width": 119.53038481553865,
+      "mean_difference": -98.035,
+      "half_width": 90.99183838616887,
       "direction": 1
      }
     ],
@@ -13162,13 +13103,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0326648",
      "tie_wear_rate": "0.0820632"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 175.34,
-      "half_width": 89.24588599498773,
+      "mean_difference": 49.475,
+      "half_width": 76.1728939445947,
       "direction": 1
      }
     ],
@@ -13199,13 +13140,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0283084",
      "tie_wear_rate": "0.0134656"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 237.29,
-      "half_width": 98.0912054968555,
+      "mean_difference": -88.86,
+      "half_width": 95.62355342829751,
       "direction": 1
      }
     ],
@@ -13236,13 +13177,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.073379",
      "tie_wear_rate": "0.0251353"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 117.655,
-      "half_width": 122.74842234713796,
+      "mean_difference": 7.13,
+      "half_width": 92.40292343579942,
       "direction": 1
      }
     ],
@@ -13278,8 +13219,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 103.68,
-      "half_width": 84.02381283467909,
+      "mean_difference": 156.075,
+      "half_width": 100.10166689848012,
       "direction": 1
      }
     ],
@@ -13310,13 +13251,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0528552",
      "tie_wear_rate": "0.0139057"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "cut_off_tie_weeks",
-      "mean_difference": 326.985,
-      "half_width": 137.47408154733975,
+      "mean_difference": 68.49,
+      "half_width": 121.9161747658896,
       "direction": 1
      }
     ],
@@ -13329,11 +13270,11 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 5,
+    "held": 2,
     "counted": 6
    },
    "above": {
-    "held": 2,
+    "held": 1,
     "counted": 2
    }
   },
@@ -13348,10 +13289,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.15",
   "samples": 8,
   "counted": 8,
-  "held": 5,
+  "held": 0,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 3,
+  "reruns": 0,
   "constants": [
    {
     "constant": "lock_in_gain",
@@ -13391,19 +13332,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0250005",
      "tie_wear_rate": "0.0655009"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 100,
     "readouts": [
      {
       "readout": "death_rise",
-      "mean_difference": 17.45358974607736,
-      "half_width": 2.3156986972239055,
+      "mean_difference": -212.0075970256401,
+      "half_width": 6.6294386424125635,
       "direction": 1
      },
      {
       "readout": "recovery_rise",
-      "mean_difference": 15.630079643585931,
-      "half_width": 1.9430532281305033,
+      "mean_difference": 29.372210012839854,
+      "half_width": 5.521214298304299,
       "direction": 1
      }
     ],
@@ -13419,19 +13360,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0525014",
      "tie_wear_rate": "0.199499"
     },
-    "outcome": "PASS",
-    "seeds": 100,
+    "outcome": "FAIL",
+    "seeds": 150,
     "readouts": [
      {
       "readout": "death_rise",
-      "mean_difference": 13.6938250629665,
-      "half_width": 2.157820804198259,
+      "mean_difference": -199.33453909139124,
+      "half_width": 5.857152928948764,
       "direction": 1
      },
      {
       "readout": "recovery_rise",
-      "mean_difference": 9.675968234644287,
-      "half_width": 1.9319928482741582,
+      "mean_difference": 39.08581152572802,
+      "half_width": 5.634250170786412,
       "direction": 1
      }
     ],
@@ -13448,40 +13389,24 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.12798"
     },
     "outcome": "FAIL",
-    "seeds": 50,
+    "seeds": 150,
     "readouts": [
      {
       "readout": "death_rise",
-      "mean_difference": -0.02125065014461022,
-      "half_width": 0.29576531882043694,
+      "mean_difference": -36.14924743841855,
+      "half_width": 1.472999617940648,
       "direction": 1
      },
      {
       "readout": "recovery_rise",
-      "mean_difference": 2.7241865485445693,
-      "half_width": 0.3128767789442901,
+      "mean_difference": 17.688561057073198,
+      "half_width": 1.4807029416761792,
       "direction": 1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.02984425023165556,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "death_rise",
-      "mean_difference": 0.09295935485609734,
-      "half_width": 0.14729258948784082,
-      "direction": 1
-     },
-     {
-      "readout": "recovery_rise",
-      "mean_difference": 2.796989541226959,
-      "half_width": 0.1490006291273688,
-      "direction": 1
-     }
-    ]
+    "ratio": 0.02984425023165556
    },
    {
     "index": 3,
@@ -13496,36 +13421,20 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "death_rise",
-      "mean_difference": 0.019318124099545884,
-      "half_width": 0.39341630404974304,
+      "mean_difference": -48.94683426106921,
+      "half_width": 2.1213084618737623,
       "direction": 1
      },
      {
       "readout": "recovery_rise",
-      "mean_difference": 2.109723103169286,
-      "half_width": 0.3598010670804189,
+      "mean_difference": 20.87101005770182,
+      "half_width": 2.025651221803802,
       "direction": 1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.05598046326210775,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "death_rise",
-      "mean_difference": -0.02011069172215886,
-      "half_width": 0.26325240148734486,
-      "direction": 1
-     },
-     {
-      "readout": "recovery_rise",
-      "mean_difference": 2.2372019270821464,
-      "half_width": 0.22579747039338185,
-      "direction": 1
-     }
-    ]
+    "ratio": 0.05598046326210775
    },
    {
     "index": 4,
@@ -13535,19 +13444,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0402576",
      "tie_wear_rate": "0.0122809"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 100,
     "readouts": [
      {
       "readout": "death_rise",
-      "mean_difference": 9.095476942059157,
-      "half_width": 1.145468422931054,
+      "mean_difference": -156.88872623492017,
+      "half_width": 5.912082246410949,
       "direction": 1
      },
      {
       "readout": "recovery_rise",
-      "mean_difference": 10.193819456075945,
-      "half_width": 1.1181430745200063,
+      "mean_difference": 30.843428352921265,
+      "half_width": 4.579321767070203,
       "direction": 1
      }
     ],
@@ -13563,19 +13472,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0797857",
      "tie_wear_rate": "0.0237084"
     },
-    "outcome": "PASS",
-    "seeds": 150,
+    "outcome": "FAIL",
+    "seeds": 100,
     "readouts": [
      {
       "readout": "death_rise",
-      "mean_difference": 13.180273792226547,
-      "half_width": 1.5143813716529873,
+      "mean_difference": -193.85513289317004,
+      "half_width": 7.418513679641208,
       "direction": 1
      },
      {
       "readout": "recovery_rise",
-      "mean_difference": 12.6478220884449,
-      "half_width": 1.4344950868096449,
+      "mean_difference": 24.00108942868069,
+      "half_width": 5.61952647449988,
       "direction": 1
      }
     ],
@@ -13592,40 +13501,24 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "tie_wear_rate": "0.0773196"
     },
     "outcome": "FAIL",
-    "seeds": 50,
+    "seeds": 100,
     "readouts": [
      {
       "readout": "death_rise",
-      "mean_difference": -0.7160899376345141,
-      "half_width": 0.3907156708103821,
+      "mean_difference": -50.74721634682549,
+      "half_width": 1.8261631651710661,
       "direction": 1
      },
      {
       "readout": "recovery_rise",
-      "mean_difference": 2.4922176582244484,
-      "half_width": 0.37731210933907444,
+      "mean_difference": 23.58063698602557,
+      "half_width": 1.899988457030571,
       "direction": 1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.02770684203434921,
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "death_rise",
-      "mean_difference": -0.5774511837240961,
-      "half_width": 0.20494564500924642,
-      "direction": 1
-     },
-     {
-      "readout": "recovery_rise",
-      "mean_difference": 2.3581791778359285,
-      "half_width": 0.20220239580789548,
-      "direction": 1
-     }
-    ]
+    "ratio": 0.02770684203434921
    },
    {
     "index": 7,
@@ -13635,19 +13528,19 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0523472",
      "tie_wear_rate": "0.0293682"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 100,
     "readouts": [
      {
       "readout": "death_rise",
-      "mean_difference": 15.71034811910673,
-      "half_width": 2.4211653906123596,
+      "mean_difference": -222.5605666051954,
+      "half_width": 7.372676991247739,
       "direction": 1
      },
      {
       "readout": "recovery_rise",
-      "mean_difference": 13.27876068207852,
-      "half_width": 1.8270814216779283,
+      "mean_difference": 22.66554315518436,
+      "half_width": 6.157582041042171,
       "direction": 1
      }
     ],
@@ -13660,11 +13553,11 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 3,
+    "held": 0,
     "counted": 3
    },
    "above": {
-    "held": 2,
+    "held": 0,
     "counted": 5
    }
   },
@@ -13679,7 +13572,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.48",
   "samples": 8,
   "counted": 8,
-  "held": 4,
+  "held": 0,
   "undetermined": 0,
   "errored": 0,
   "reruns": 0,
@@ -13802,13 +13695,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0458045",
      "tie_wear_rate": "0.0818156"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.08647638888888888,
-      "half_width": 0.1448656186196044,
+      "mean_difference": 0.009531944444444438,
+      "half_width": 0.13862630782215138,
       "direction": 1
      }
     ],
@@ -13839,8 +13732,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.07703750000000001,
-      "half_width": 0.14447022883772567,
+      "mean_difference": -0.10465694444444446,
+      "half_width": 0.1384315627388184,
       "direction": 1
      }
     ],
@@ -13871,8 +13764,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.02544999999999999,
-      "half_width": 0.15388413239891324,
+      "mean_difference": -0.07309027777777778,
+      "half_width": 0.13257859497503566,
       "direction": 1
      }
     ],
@@ -13898,13 +13791,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0302485",
      "tie_wear_rate": "0.0156122"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.16136111111111112,
-      "half_width": 0.1629940373500689,
+      "mean_difference": -0.11514444444444441,
+      "half_width": 0.1352283975805938,
       "direction": 1
      }
     ],
@@ -13935,8 +13828,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.04630972222222221,
-      "half_width": 0.15818088085655285,
+      "mean_difference": -0.05037638888888889,
+      "half_width": 0.15110963483618256,
       "direction": 1
      }
     ],
@@ -13962,13 +13855,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0354213",
      "tie_wear_rate": "0.12847"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.14746527777777776,
-      "half_width": 0.16387102068550607,
+      "mean_difference": -0.06523472222222222,
+      "half_width": 0.1287308028396469,
       "direction": 1
      }
     ],
@@ -13994,13 +13887,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0337366",
      "tie_wear_rate": "0.036246"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.21549305555555553,
-      "half_width": 0.2653589147141412,
+      "mean_difference": -0.04258749999999999,
+      "half_width": 0.1338335124926186,
       "direction": 1
      }
     ],
@@ -14031,8 +13924,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.08823333333333334,
-      "half_width": 0.1517646770370703,
+      "mean_difference": -0.03101944444444442,
+      "half_width": 0.1399166967684908,
       "direction": 1
      }
     ],
@@ -14045,11 +13938,11 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 1,
+    "held": 0,
     "counted": 3
    },
    "above": {
-    "held": 3,
+    "held": 0,
     "counted": 5
    }
   },
@@ -14061,10 +13954,386 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   }
  },
  {
+  "criterion": "M11.C.49",
+  "samples": 8,
+  "counted": 8,
+  "held": 1,
+  "undetermined": 0,
+  "errored": 0,
+  "reruns": 8,
+  "constants": [
+   {
+    "constant": "self_channel_exponent",
+    "low": 1.0,
+    "high": 4.0,
+    "scale": "log",
+    "grade": "[I] \u2014 not named in `model_explainer.md`; `constants.md` grades it [I]"
+   },
+   {
+    "constant": "perspective_channel_gain",
+    "low": 0.25,
+    "high": 1.0,
+    "scale": "log",
+    "grade": "[I] \u2014 not named in `model_explainer.md`; `constants.md` grades it [I]"
+   },
+   {
+    "constant": "assertion_gain",
+    "low": 0.25,
+    "high": 1.0,
+    "scale": "log",
+    "grade": "[I] \u2014 not named in `model_explainer.md`; `constants.md` grades it [I]"
+   }
+  ],
+  "rows": [
+   {
+    "index": 0,
+    "values": {
+     "self_channel_exponent": "1.48808",
+     "perspective_channel_gain": "0.317465",
+     "assertion_gain": "0.360482"
+    },
+    "outcome": "FAIL",
+    "seeds": 100,
+    "readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": 3.6565620870680533,
+      "half_width": 5.188494662881056,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.007817460317460317,
+      "half_width": 0.030107242391068677,
+      "direction": 1
+     }
+    ],
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": 0.36979721827157336,
+      "half_width": 3.5198431392564324,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.010121031746031744,
+      "half_width": 0.02114936222676955,
+      "direction": 1
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "values": {
+     "self_channel_exponent": "1.71289",
+     "perspective_channel_gain": "0.375682",
+     "assertion_gain": "0.776243"
+    },
+    "outcome": "FAIL",
+    "seeds": 150,
+    "readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": 0.9381127332989543,
+      "half_width": 4.52492221735792,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.024364838864838867,
+      "half_width": 0.025595087826096787,
+      "direction": 1
+     }
+    ],
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": 1.0869780206005668,
+      "half_width": 3.892999621937402,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.0373946608946609,
+      "half_width": 0.024684222661011803,
+      "direction": 1
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "values": {
+     "self_channel_exponent": "1.92027",
+     "perspective_channel_gain": "0.537397",
+     "assertion_gain": "0.261837"
+    },
+    "outcome": "FAIL",
+    "seeds": 150,
+    "readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": -1.2940653130945285,
+      "half_width": 3.3778484996440397,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.026830447330447326,
+      "half_width": 0.023316713658457507,
+      "direction": 1
+     }
+    ],
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": -2.3999846283001642,
+      "half_width": 3.2218159432656694,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.03339664502164502,
+      "half_width": 0.025211629671710412,
+      "direction": 1
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "values": {
+     "self_channel_exponent": "3.73891",
+     "perspective_channel_gain": "0.816355",
+     "assertion_gain": "0.627723"
+    },
+    "outcome": "FAIL",
+    "seeds": 100,
+    "readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": 0.29498845822394487,
+      "half_width": 4.269982527413992,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.0020158730158730156,
+      "half_width": 0.02432132925110624,
+      "direction": 1
+     }
+    ],
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": -0.33947633801705196,
+      "half_width": 2.8493303347740655,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.022188492063492063,
+      "half_width": 0.01928915978026357,
+      "direction": 1
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "values": {
+     "self_channel_exponent": "1.09549",
+     "perspective_channel_gain": "0.853347",
+     "assertion_gain": "0.295051"
+    },
+    "outcome": "PASS",
+    "seeds": 150,
+    "readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": 2.7804831707610056,
+      "half_width": 3.5882559926159967,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.006732804232804231,
+      "half_width": 0.02556641845483428,
+      "direction": 1
+     }
+    ],
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": 3.9655192073322314,
+      "half_width": 3.124418227827716,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.017779761904761906,
+      "half_width": 0.022341810050179906,
+      "direction": 1
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "values": {
+     "self_channel_exponent": "3.98478",
+     "perspective_channel_gain": "0.305678",
+     "assertion_gain": "0.696324"
+    },
+    "outcome": "FAIL",
+    "seeds": 100,
+    "readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": -2.4406693327261553,
+      "half_width": 5.07731131819772,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.012817460317460316,
+      "half_width": 0.023316144372252098,
+      "direction": 1
+     }
+    ],
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": -1.9530252038223397,
+      "half_width": 3.378425145879792,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.018291666666666664,
+      "half_width": 0.016469506600916013,
+      "direction": 1
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "values": {
+     "self_channel_exponent": "2.35595",
+     "perspective_channel_gain": "0.576774",
+     "assertion_gain": "0.314622"
+    },
+    "outcome": "FAIL",
+    "seeds": 150,
+    "readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": -1.031395343886259,
+      "half_width": 3.6834700185990057,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.02052140452140452,
+      "half_width": 0.024398765863376783,
+      "direction": 1
+     }
+    ],
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": -1.7508357212026417,
+      "half_width": 3.3776879874944385,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.015817460317460313,
+      "half_width": 0.02157394378775337,
+      "direction": 1
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "values": {
+     "self_channel_exponent": "2.41284",
+     "perspective_channel_gain": "0.41261",
+     "assertion_gain": "0.252936"
+    },
+    "outcome": "FAIL",
+    "seeds": 150,
+    "readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": -2.5921855398432876,
+      "half_width": 4.096743764244122,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.019762145262145262,
+      "half_width": 0.021075776308500962,
+      "direction": 1
+     }
+    ],
+    "rerun": true,
+    "error": "",
+    "first_outcome": "FAIL",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "family_excess",
+      "mean_difference": -2.853826009443622,
+      "half_width": 3.6441887290908133,
+      "direction": 1
+     },
+     {
+      "readout": "conflict_share",
+      "mean_difference": 0.0146271645021645,
+      "half_width": 0.019063508287422662,
+      "direction": 1
+     }
+    ]
+   }
+  ],
+  "ratio_scope": {
+   "ratio": "tie_wear_to_transfer_ratio",
+   "run_ticks": 25,
+   "period": 52,
+   "entered": false
+  }
+ },
+ {
   "criterion": "M11.C.48[phase_d]",
   "samples": 8,
   "counted": 8,
-  "held": 6,
+  "held": 0,
   "undetermined": 0,
   "errored": 0,
   "reruns": 0,
@@ -14187,13 +14456,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.090142",
      "tie_wear_rate": "0.295153"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.127491100498416,
-      "half_width": 0.09284989153902566,
+      "mean_difference": 0.008352913796688686,
+      "half_width": 0.09489352567869727,
       "direction": 1
      }
     ],
@@ -14219,13 +14488,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.075583",
      "tie_wear_rate": "0.0469057"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.13171154311160116,
-      "half_width": 0.09305629855447696,
+      "mean_difference": 0.02179943193007381,
+      "half_width": 0.09261986125043259,
       "direction": 1
      }
     ],
@@ -14251,13 +14520,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0331747",
      "tie_wear_rate": "0.0113581"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.06699822911794884,
-      "half_width": 0.089291888135434,
+      "mean_difference": -0.13366108115927125,
+      "half_width": 0.11817114678514262,
       "direction": 1
      }
     ],
@@ -14288,8 +14557,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": -0.01758043264039829,
-      "half_width": 0.07959743054037915,
+      "mean_difference": -0.11458636874534708,
+      "half_width": 0.10321159739783575,
       "direction": 1
      }
     ],
@@ -14315,13 +14584,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0967873",
      "tie_wear_rate": "0.0305304"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.12331561805645867,
-      "half_width": 0.08059141190741667,
+      "mean_difference": 0.010741623488433527,
+      "half_width": 0.07475337134862757,
       "direction": 1
      }
     ],
@@ -14352,8 +14621,8 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.03605839291038871,
-      "half_width": 0.0939556803390165,
+      "mean_difference": 0.039486910559601685,
+      "half_width": 0.10632777581622369,
       "direction": 1
      }
     ],
@@ -14379,13 +14648,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0271436",
      "tie_wear_rate": "0.0610813"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.07986748342614455,
-      "half_width": 0.08304875492395089,
+      "mean_difference": -0.10057585940067558,
+      "half_width": 0.09853839989363689,
       "direction": 1
      }
     ],
@@ -14411,13 +14680,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "calm_transfer_rate": "0.0629708",
      "tie_wear_rate": "0.045015"
     },
-    "outcome": "PASS",
+    "outcome": "FAIL",
     "seeds": 200,
     "readouts": [
      {
       "readout": "negative_run",
-      "mean_difference": 0.10928163151061758,
-      "half_width": 0.07925420696793058,
+      "mean_difference": -0.009797190559401679,
+      "half_width": 0.07133511934154527,
       "direction": 1
      }
     ],
@@ -14430,11 +14699,11 @@ Directional criteria of the ensemble records with no ranges declared in `config/
    "ratio": "tie_wear_to_transfer_ratio",
    "central": 0.019230769230769232,
    "below": {
-    "held": 4,
+    "held": 0,
     "counted": 4
    },
    "above": {
-    "held": 2,
+    "held": 0,
     "counted": 4
    }
   },
@@ -14449,10 +14718,10 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "criterion": "M11.C.52",
   "samples": 8,
   "counted": 8,
-  "held": 6,
+  "held": 8,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 8,
+  "reruns": 1,
   "constants": [
    {
     "constant": "reappraisal_window",
@@ -14521,23 +14790,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "escalation",
-      "mean_difference": -25.79439549316047,
-      "half_width": 24.34422206150257,
+      "mean_difference": -133.21748007216337,
+      "half_width": 60.290104509910535,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "escalation",
-      "mean_difference": -19.30320230292021,
-      "half_width": 16.309377696388133,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 1,
@@ -14555,23 +14814,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "escalation",
-      "mean_difference": -18.14461998945574,
-      "half_width": 23.763491100483016,
+      "mean_difference": -135.13042509080498,
+      "half_width": 56.09165556646309,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "escalation",
-      "mean_difference": -16.148272487540314,
-      "half_width": 16.11663285120794,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 2,
@@ -14584,28 +14833,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "cue_face_share": "0.781289",
      "cue_posture_share": "0.545063"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 100,
     "readouts": [
      {
       "readout": "escalation",
-      "mean_difference": -13.62605092272549,
-      "half_width": 23.668604419870938,
+      "mean_difference": -128.11702344519293,
+      "half_width": 55.605784933495535,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "escalation",
-      "mean_difference": -12.891720789499274,
-      "half_width": 16.45641712789062,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 3,
@@ -14623,23 +14862,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "escalation",
-      "mean_difference": -24.514497128126163,
-      "half_width": 24.46890533973929,
+      "mean_difference": -131.98379399207485,
+      "half_width": 59.36366664652839,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "escalation",
-      "mean_difference": -19.476688576791535,
-      "half_width": 16.372518379714123,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 4,
@@ -14652,28 +14881,18 @@ Directional criteria of the ensemble records with no ranges declared in `config/
      "cue_face_share": "0.59696",
      "cue_posture_share": "0.459313"
     },
-    "outcome": "FAIL",
+    "outcome": "PASS",
     "seeds": 100,
     "readouts": [
      {
       "readout": "escalation",
-      "mean_difference": -20.333502908495646,
-      "half_width": 24.15372619478487,
+      "mean_difference": -135.48629606785775,
+      "half_width": 56.5747351938351,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "escalation",
-      "mean_difference": -15.138275739290242,
-      "half_width": 16.208819022913644,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 5,
@@ -14691,23 +14910,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "escalation",
-      "mean_difference": -22.565090469689444,
-      "half_width": 24.95082479196464,
+      "mean_difference": -131.35659941862843,
+      "half_width": 56.642612071265646,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "escalation",
-      "mean_difference": -17.973382415094157,
-      "half_width": 16.840663488112213,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    },
    {
     "index": 6,
@@ -14725,20 +14934,20 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "escalation",
-      "mean_difference": -22.43166072698107,
-      "half_width": 25.001476844472993,
+      "mean_difference": -120.394871817616,
+      "half_width": 60.27139135713164,
       "direction": -1
      }
     ],
     "rerun": true,
     "error": "",
-    "first_outcome": "FAIL",
+    "first_outcome": "PASS",
     "rerun_seeds": 200,
     "rerun_readouts": [
      {
       "readout": "escalation",
-      "mean_difference": -17.53758809958886,
-      "half_width": 16.557617505479737,
+      "mean_difference": -111.46115922496952,
+      "half_width": 39.37974409912638,
       "direction": -1
      }
     ]
@@ -14759,23 +14968,13 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "escalation",
-      "mean_difference": -21.836521653468175,
-      "half_width": 24.613619921765512,
+      "mean_difference": -129.2188309596764,
+      "half_width": 57.14176293480375,
       "direction": -1
      }
     ],
-    "rerun": true,
-    "error": "",
-    "first_outcome": "FAIL",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "escalation",
-      "mean_difference": -17.3772571892339,
-      "half_width": 16.767479747208455,
-      "direction": -1
-     }
-    ]
+    "rerun": false,
+    "error": ""
    }
   ],
   "ratio_scope": {
@@ -14792,7 +14991,7 @@ Directional criteria of the ensemble records with no ranges declared in `config/
   "held": 8,
   "undetermined": 0,
   "errored": 0,
-  "reruns": 5,
+  "reruns": 1,
   "constants": [
    {
     "constant": "learning_rate",
@@ -14877,36 +15076,20 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "predicted_main_supplier",
-      "mean_difference": 0.32,
-      "half_width": 0.16303401657103378,
+      "mean_difference": 0.38,
+      "half_width": 0.1408014998903231,
       "direction": 1
      },
      {
       "readout": "predicted_over_chance",
-      "mean_difference": 0.3377777777777778,
-      "half_width": 0.11089960385138398,
+      "mean_difference": 0.49777777777777793,
+      "half_width": 0.09864278056331546,
       "direction": 1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.00580718606845811,
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "predicted_main_supplier",
-      "mean_difference": 0.38,
-      "half_width": 0.13510868433566572,
-      "direction": 1
-     },
-     {
-      "readout": "predicted_over_chance",
-      "mean_difference": 0.3966666666666667,
-      "half_width": 0.09730149728310628,
-      "direction": 1
-     }
-    ]
+    "ratio": 0.00580718606845811
    },
    {
     "index": 1,
@@ -14926,36 +15109,20 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "predicted_main_supplier",
-      "mean_difference": 0.19333333333333333,
-      "half_width": 0.16447900654591938,
+      "mean_difference": 0.6333333333333333,
+      "half_width": 0.15336041002054732,
       "direction": 1
      },
      {
       "readout": "predicted_over_chance",
-      "mean_difference": 0.34222222222222226,
-      "half_width": 0.11660133313583772,
+      "mean_difference": 0.6622222222222223,
+      "half_width": 0.11226884296782431,
       "direction": 1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.0068792600065483486,
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "predicted_main_supplier",
-      "mean_difference": 0.22,
-      "half_width": 0.13835593454245312,
-      "direction": 1
-     },
-     {
-      "readout": "predicted_over_chance",
-      "mean_difference": 0.36,
-      "half_width": 0.09740835364083159,
-      "direction": 1
-     }
-    ]
+    "ratio": 0.0068792600065483486
    },
    {
     "index": 2,
@@ -14975,14 +15142,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "predicted_main_supplier",
-      "mean_difference": 0.4533333333333333,
-      "half_width": 0.15129547624923378,
+      "mean_difference": 0.49333333333333335,
+      "half_width": 0.1396697910410681,
       "direction": 1
      },
      {
       "readout": "predicted_over_chance",
-      "mean_difference": 0.42,
-      "half_width": 0.10906647413054665,
+      "mean_difference": 0.5466666666666669,
+      "half_width": 0.11008607790653704,
       "direction": 1
      }
     ],
@@ -15008,20 +15175,36 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "predicted_main_supplier",
-      "mean_difference": 0.4,
-      "half_width": 0.14716433767009993,
+      "mean_difference": 0.28,
+      "half_width": 0.14134977068739119,
       "direction": 1
      },
      {
       "readout": "predicted_over_chance",
-      "mean_difference": 0.42888888888888893,
-      "half_width": 0.11485036958647676,
+      "mean_difference": 0.46222222222222237,
+      "half_width": 0.11964735900218827,
       "direction": 1
      }
     ],
-    "rerun": false,
+    "rerun": true,
     "error": "",
-    "ratio": 0.006252584730342996
+    "ratio": 0.006252584730342996,
+    "first_outcome": "PASS",
+    "rerun_seeds": 200,
+    "rerun_readouts": [
+     {
+      "readout": "predicted_main_supplier",
+      "mean_difference": 0.375,
+      "half_width": 0.1253838929169735,
+      "direction": 1
+     },
+     {
+      "readout": "predicted_over_chance",
+      "mean_difference": 0.5483333333333333,
+      "half_width": 0.10177374529668308,
+      "direction": 1
+     }
+    ]
    },
    {
     "index": 4,
@@ -15041,36 +15224,20 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "predicted_main_supplier",
-      "mean_difference": 0.3,
-      "half_width": 0.16763943410120363,
+      "mean_difference": 0.49333333333333335,
+      "half_width": 0.15372982333674526,
       "direction": 1
      },
      {
       "readout": "predicted_over_chance",
-      "mean_difference": 0.42666666666666675,
-      "half_width": 0.1076015052746019,
+      "mean_difference": 0.5355555555555558,
+      "half_width": 0.10284185807334384,
       "direction": 1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.02630448557020323,
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "predicted_main_supplier",
-      "mean_difference": 0.25,
-      "half_width": 0.14220227648383807,
-      "direction": 1
-     },
-     {
-      "readout": "predicted_over_chance",
-      "mean_difference": 0.385,
-      "half_width": 0.09263843236644344,
-      "direction": 1
-     }
-    ]
+    "ratio": 0.02630448557020323
    },
    {
     "index": 5,
@@ -15090,14 +15257,14 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "predicted_main_supplier",
-      "mean_difference": 0.6066666666666667,
-      "half_width": 0.14349396378785273,
+      "mean_difference": 0.5066666666666667,
+      "half_width": 0.13718642736743464,
       "direction": 1
      },
      {
       "readout": "predicted_over_chance",
-      "mean_difference": 0.3555555555555556,
-      "half_width": 0.11556815166821105,
+      "mean_difference": 0.5555555555555557,
+      "half_width": 0.10073481288579256,
       "direction": 1
      }
     ],
@@ -15123,36 +15290,20 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "predicted_main_supplier",
-      "mean_difference": 0.25333333333333335,
-      "half_width": 0.16289338511505952,
+      "mean_difference": 0.35333333333333333,
+      "half_width": 0.14848599649749414,
       "direction": 1
      },
      {
       "readout": "predicted_over_chance",
-      "mean_difference": 0.42444444444444457,
-      "half_width": 0.10449983306104084,
+      "mean_difference": 0.568888888888889,
+      "half_width": 0.11151099145233283,
       "direction": 1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.015451598612397376,
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "predicted_main_supplier",
-      "mean_difference": 0.245,
-      "half_width": 0.144055125545674,
-      "direction": 1
-     },
-     {
-      "readout": "predicted_over_chance",
-      "mean_difference": 0.3966666666666667,
-      "half_width": 0.09439224101965399,
-      "direction": 1
-     }
-    ]
+    "ratio": 0.015451598612397376
    },
    {
     "index": 7,
@@ -15172,36 +15323,20 @@ Directional criteria of the ensemble records with no ranges declared in `config/
     "readouts": [
      {
       "readout": "predicted_main_supplier",
-      "mean_difference": 0.25333333333333335,
-      "half_width": 0.16706084001187568,
+      "mean_difference": 0.46,
+      "half_width": 0.1419685846082152,
       "direction": 1
      },
      {
       "readout": "predicted_over_chance",
-      "mean_difference": 0.46222222222222237,
-      "half_width": 0.11641118115906346,
+      "mean_difference": 0.628888888888889,
+      "half_width": 0.1083825842806784,
       "direction": 1
      }
     ],
-    "rerun": true,
+    "rerun": false,
     "error": "",
-    "ratio": 0.02895195931921397,
-    "first_outcome": "PASS",
-    "rerun_seeds": 200,
-    "rerun_readouts": [
-     {
-      "readout": "predicted_main_supplier",
-      "mean_difference": 0.315,
-      "half_width": 0.14610427267011156,
-      "direction": 1
-     },
-     {
-      "readout": "predicted_over_chance",
-      "mean_difference": 0.4383333333333334,
-      "half_width": 0.09906964551364808,
-      "direction": 1
-     }
-    ]
+    "ratio": 0.02895195931921397
    }
   ],
   "ratio_split": {

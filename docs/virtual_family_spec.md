@@ -1,6 +1,6 @@
-# EPModel — Virtual Family specification (draft 1)
+# EPModel — Virtual Family specification (draft 2)
 
-Dec 2, 2026 · @dave galloway
+Dec 2, 2026 · Dave Galloway · draft 2, pending owner approval. Draft 1 is this file at commit `e7b8073`.
 
 ## 1. Summary
 
@@ -9,8 +9,8 @@ A virtual family you can run tests on needs three parts the repo does not have: 
 - **Design.** A hybrid. Language-model agents own choice and words. The engine owns state: anxiety, levels, ties, triangles, symptoms, the life course. A mediator codes what was said into the engine's acts.
 - **Where it is built.** Under `experiments/virtual_family/`. Stages 1 to 5 leave `src/bowen/` and `config/bowen/` untouched, so the engine hash does not move and no record is regenerated.
 - **What it can tell you.** Which coach styles help this simulated family, by direction across seeds, and how one family's state differs at the end of a role-play from the start. It cannot test Bowen theory and cannot speak about a real family.
-- **The main risk.** Language-model agents avoid conflict. In the November experiment, conflict appeared in 0 of 5 seeds in arms A2 and A4, the two that showed plain act labels unshuffled. Stage 1 is a small bench built to pass or fail on that risk before anything else is built.
-- **What it needs from you.** Eight decisions, listed in section 14. The first two are to scope `M3.D.6` and `M11.F.10` to the reference engine, and to freeze that engine at a tag while this is built.
+- **The main risk.** Language-model agents avoid conflict. In the November experiment, conflict appeared in 0 of 5 seeds in arms A2 and A4. Both showed plain act labels unshuffled; A4 also hid felt tension, so the calm held with and without felt relief. Stage 1 is a small bench built to pass or fail on that risk before anything else is built.
+- **What it needs from you.** The decisions in section 14. D2, the freeze, is decided.
 
 Requirements are numbered `VF.n` and use MUST in the repo's sense. Every constant and threshold introduced here is invented, graded `[I]`, and is yours to set.
 
@@ -52,51 +52,49 @@ The state layer, the plug-in point and the model-call plumbing exist. Everything
 | Capability | Status | Evidence |
 | --- | --- | --- |
 | State engine: weekly tick, anxiety, levels, ties, triangles, symptoms, life course | Built | `src/bowen/engine/tick.py` |
-| A seam where something other than the policy supplies each person's act | Built | `Source` protocol in `tick.py`; used by `experiments/llm_agents/source.py` with no engine change |
+| A seam where something other than the policy supplies each person's act | Built | `Source` protocol (`tick.py:89`); `LLMSource` in `experiments/llm_agents/source.py:103` uses it with no engine change |
 | Model-call layer: retry, response cache, budget cap, replay | Built, frozen with the experiment | `experiments/llm_agents/client.py`, `cache.py`, `budget.py`, `record.py` |
-| Readouts: seven patterns, eight-component family evaluation | Built | `src/bowen/readouts/patterns.py`, `evaluation.py` |
-| Social cues: words, tone, face, posture, each carrying attention, approval, expectations, distress | Built, off by default | `src/bowen/engine/cues.py`; `social_cues_enabled` is 0 (`config/bowen/constants.md:285`) |
+| Readouts: seven patterns, eight-component family evaluation | Built | `src/bowen/readouts/patterns.py:255-263`, `evaluation.py` |
+| Social cues: tone, face and posture carry the sender's attention, expectations and distress; the words carry none; approval is only read, never sent | Built, off by default | `src/bowen/engine/cues.py:14-21`; `social_cues_enabled` is 0 (`config/bowen/constants.md:285`) |
 | Agents with a persona, a memory and language | Not built | No such code in `src/`, `tools/` or `experiments/` |
-| Coding of words into engine acts | Not built | The engine sets a move's signals itself (`src/bowen/engine/act.py:174`); a source cannot |
-| Conversation inside a week | Not built | One act per person per week, plus extra automatic acts by anxiety (`M4.D.3c`) |
+| Coding of words into engine acts | Not built | The engine sets a move's signals itself (`src/bowen/engine/act.py:173-175`); a source cannot |
+| Conversation inside a week | Not built | One selection per person per week (`M4.D.1`), plus extra automatic acts by anxiety (`M4.D.3c`) |
 | Coach as a conversational agent, sessions of exchanges, help-seeking | Not built | The coach makes one act per session week (`src/bowen/scenario/policy_source.py:55-57`) |
 | Human input | Not built | No interactive code |
 | A language model in the decision path | Excluded by design | `M3.D.6`, spec line 667 |
 | The label "virtual family" | Excluded unless framed as a consistency engine | `M11.F.10`, spec line 1588 |
 
-**Why the November experiment does not settle the question.** It gave the model no person to be. The system prompt called it a participant who wants to feel less tension (`experiments/llm_agents/config/prompt_text.md`). Family and role words were banned from every prompt (`config/banned_terms.md`, class `family`). People were tokens `P1` to `P7`, and the answer was an option number. Arms A2 and A4 then showed conflict in 0 of 5 seeds, and choices followed the label wording in 5 of 5 (`docs/version_3_llm_experiment_closing_review.md` §2.2, §2.3). That is a finding about a chooser with no persona. It is also a warning this spec takes seriously: without countermeasures, the same calm will appear here.
+**Why the November experiment does not settle the question.** It gave the model no person to be. The system prompt called it a participant who wants to feel less tension (`experiments/llm_agents/config/prompt_text.md:20`). Family and role words were banned from every prompt (`experiments/llm_agents/config/banned_terms.md`, class `family`). People were tokens, and the answer was an option number. Arms A2 and A4 then showed conflict in 0 of 5 seeds, and choices followed the label wording in 5 of 5 (`docs/version_3_llm_experiment_closing_review.md` §2.2, §2.3; `docs/llm_agent_experiment_report.md` in the tree holds an earlier 3-seed run, so the review is the source cited here). That is a finding about a chooser with no persona. It is also a warning this spec takes seriously: without countermeasures, the same calm will appear here.
 
 ## 4. Standing rules that must change
 
 Five rules of the current spec forbid or cannot be met by a virtual family. This spec scopes each to a **reference arm** and adds a **virtual family arm** with its own rules; it repeals none.
 
-**VF.4** The repo MUST carry two arms. The reference arm is `src/bowen/` and `config/bowen/` as they stand at a tag, with every current rule in force. The virtual family arm is `experiments/virtual_family/`, which imports the engine and never edits it.
+**VF.4** The repo MUST carry two arms. The reference arm is `src/bowen/` and `config/bowen/` as they stand at the tag `non-llm-freeze-r73`, with every current rule in force. The virtual family arm is `experiments/virtual_family/`, which imports the engine and never edits it.
 
 | Rule | What it says | What it protects | In the virtual family arm |
 | --- | --- | --- | --- |
 | `M3.D.6` | No language model in the decision path | Mechanisms that can be mutated and proved; byte-identical reruns | Agents decide. No finding from this arm is evidence for a mechanism |
 | `M11.F.10` | Not to be called a virtual family without consistency-engine framing | Readers taking the term in the predictive sense | The arm takes the name, with VF.5's framing on every output |
 | `M4.B.3` | The policy holds no model of the family and no look-ahead | Patterns that come from felt relief, not foresight | Cannot hold. A language model brings a picture of families. Stated in the framing |
-| `M3.D.4`, `M3.D.5` | Same seed, same log, byte for byte | Reproducible verdicts | Holds on replay from the response cache only (VF.38) |
-| `M16.E.1` to `M16.E.3` | Generated prose is a later phase and a credibility risk | Numeric results not dressed as stories | Prose is the primary output here. `M16.E.3`'s marking requirement is kept |
+| `M3.D.4`, `M3.D.5` | One seeded generator threaded explicitly; same seed, same log, byte for byte | Reproducible verdicts | The engine's keyed draws still hold (`src/bowen/engine/draws.py`). The byte-identical log holds on replay from the response cache only (VF.38) |
+| `M16.E.1` to `M16.E.3` | Generated prose is a later phase, off by default, and a credibility risk; prose is marked as written over a deterministic log | Numeric results not dressed as stories | Prose is the primary output here. Every prose output is marked as model-generated and as not reproducible except by replay (VF.5) |
 
 Two rules carry over unchanged. `M4.B.2`: an agent reads only its own state, its own beliefs and what reached it. `M11.F.9`: no output speaks about a real family, and nothing is tuned to reproduce one.
 
 **VF.5** Every transcript, readout and report from this arm MUST open with this framing:
 
-> Output of language-model agents acting an invented family. Their state is kept by an engine that encodes one reading of Bowen theory with invented constants. This is not a measurement of any family, not a test of the theory, and not advice. Only differences between arms that share a family, seeds and settings carry meaning.
+> Output of language-model agents acting an invented family. Their state is kept by an engine that encodes one reading of Bowen theory with invented constants. The words are model-generated and a live run does not repeat; only a replay from its response cache reproduces it. This is not a measurement of any family, not a test of the theory, and not advice. Only differences between arms that share a family, seeds and settings carry meaning.
 
-**VF.6** Work in this arm is outside the engine hash, so it MUST NOT trigger a regeneration, a spec revision of `docs/bowen_agent_model_spec_v2.md`, or the same-commit document rule for engine changes. Its contract is this spec and its own tests.
+**VF.6** Work in this arm is outside the engine hash, so it MUST NOT trigger a regeneration, a spec revision of `docs/bowen_agent_model_spec_v2.md`, or the same-commit document rule for engine changes. Its contract is this spec and its own tests. AGENTS.md's rules for engine batches, records, sweeps and milestone reviews do not apply to the arm; its rules on tokens, tests, secrets and documentation do.
 
-**Freeze point (VF.4, D2).** The reference arm is frozen at commit `7ffd083` of 2026-12-02: engine hash `265af31de9ec`, spec revision 73.
+**Freeze point (VF.4, D2, decided).** The reference arm is frozen at commit `7ffd083` of 2026-12-02: engine hash `265af31de9ec`, spec revision 73.
 
 - **Why here.** Every record was regenerated at full seeds, with the emergence audit, on this engine (T-300, 2026-11-29). The stage-end sweep record was rendered on it in `7ffd083`. `TODO.md` lists 0 items under Now.
-- **Left as it is.** Version 2's conditions W1 to W4 are unmet on 19, 5, 5 and 2 rows (`docs/STATUS.md`). They stay on the status page as the frozen record. Your dispositions for W1 are documents only and can be added later without moving the hash.
-- **How it is held.** An annotated tag at the commit is the fixed point. A branch `non-llm-version` at the same commit names it on GitHub and takes no new commits unless the reference arm is resumed. The arm's work continues on `main`.
-- **What stops.** Revisions of the engine spec, engine batches, regenerations and sweeps. Candidates from the paper digest go to this spec, not to the engine's.
+- **Left as it is.** Version 2's conditions W1 to W4 are unmet on 19, 5, 5 and 2 rows (`docs/STATUS.md`). They stay on the status page as the frozen record. Dispositions for W1 are documents only and can be added later without moving the hash.
+- **How it is held.** The annotated tag `non-llm-freeze-r73` at the commit is the fixed point. A branch `non-llm-version` at the same commit names it on GitHub and takes no new commits unless the reference arm is resumed. The arm's work continues on `main`.
+- **What stops.** Revisions of the engine spec (one exception: D1's scoping revision), engine batches, regenerations and sweeps. Candidates from the paper digest go to this spec, not to the engine's.
 - **When it reopens.** At Stage 6 only, by your decision after Stage 5.
-
-**VF.8a** A test in the arm MUST fail if the engine hash on `main` (`tools/record_cache.py`, `engine_hash`) differs from `265af31de9ec` before Stage 6. This is what makes the freeze hold while work continues on the same branch.
 
 ## 5. Architecture
 
@@ -122,19 +120,29 @@ Family agents --> Scenes --> Mediator
 
 Read it from the left: agents and the coach seat feed the scenes, the mediator codes scenes into acts, the engine computes the week, and each person's felt state returns to their agent. Only the engine writes numbers.
 
-**VF.7** One simulated week MUST run in this order:
+**VF.7** One simulated week MUST run in this order. Steps 1 to 5 run inside the engine's selection step (step 7 of `_run_steps`, `tick.py:224`), so by then the engine has already applied this week's standing load, delivered this week's arrivals and appraised them (`tick.py:165-213`).
 
-1. **Brief.** The engine's state at the start of the week is rendered for each agent in plain words: how they feel, what reached them, any life event.
-2. **Intent.** Each active agent says whom it wants to contact or avoid this week, and about what.
-3. **Schedule.** The scheduler builds the week's scenes from those intents, shared households and any coach session.
-4. **Play.** Each scene runs turn by turn. The coach seat is filled by an agent or by a person.
+1. **Brief.** The state at the selection step is rendered for each agent in plain words: how they feel, what reached them this week, any life event delivered this week.
+2. **Intent.** Each active agent says whom it wants to contact or avoid this week, about what, and whether it wants to see the coach.
+3. **Schedule.** The scheduler builds the week's scenes from those intents, shared households and any coach session (VF.46).
+4. **Play.** Each scene runs turn by turn (VF.47). The coach seat is filled by an agent or by a person.
 5. **Code.** The mediator codes each actor-to-target exchange into an engine act.
-6. **Tick.** The coded acts enter `run_tick` through `Source.selections`, and the engine finishes the week as it does now. Steps 1 to 5 run inside the engine's own selection step, so each brief already includes what reached the person this week.
-7. **Remember.** Each agent's memory takes the gist of its scenes and its own felt change from the engine's records.
+6. **Tick.** `FamilySource.selections` returns the coded acts and the engine finishes the week as it does now: acts, symptoms, consolidation, and at a year's end the slow tick and the life course (`tick.py:242-284`).
+7. **Remember.** Each agent's memory takes the gist of its scenes and, in the next week's brief, its own felt change from the engine's records.
 
-**VF.8** Through Stage 5 the arm MUST use the engine unchanged. Settings it needs, such as `social_cues_enabled` at 1, go in through `assemble(..., overrides=...)` (`src/bowen/scenario/assemble.py`), as a criterion's declared override does.
+What this order means:
 
-**VF.9** The engine remains the only writer of numeric state. No agent and no mediator output may set anxiety, level, a tie's state or a symptom directly.
+- A person owed an I-POSITION sequence step is not passed to the source that week (`tick.py:223-224`); the arm never codes I-POSITION (section 7), so this does not arise unless the coach's policy starts one.
+- Symptom onset, learning and the yearly events of this week happen after the brief and reach the agent next week.
+- A coded act reaches its target at the earliest next week. Every tie has a latency of at least 1 (`objects.py:305`), latency is a family-file column that `assemble(overrides=...)` cannot reach, and acts are scheduled after this week's deliveries are released (`events.py:387-390`).
+- Replies within a scene therefore cannot affect each other through the engine in the same week. Within the scene they act only through the words each agent heard.
+- `FamilySource` MUST NOT change `RunState`. It reads state, calls `observe()` and the contact functions itself, and returns selections. Calls inside it may run concurrently, as `LLMSource` does (`source.py:177-179`); draws are keyed and the engine has no timers.
+
+**VF.8** Through Stage 5 the arm MUST use the engine unchanged. Settings go in through `assemble(..., overrides=...)` (`src/bowen/scenario/assemble.py:36-44`), as a criterion's declared override does. Tie attributes that are not parameters (whether a coach tie is interactive) are set by an initial-state hook in the arm, as `src/bowen/ensemble/criteria_d.py:143-146` does for `M11.C.17`, and never during a run.
+
+**VF.8a** A test in the arm MUST fail if the first 12 hex digits of `tools.record_cache.engine_hash()` differ from `265af31de9ec` before Stage 6. This is what makes the freeze hold while work continues on the same branch.
+
+**VF.9** The engine remains the only writer of numeric state. No agent and no mediator output may set anxiety, level, a tie's state or a symptom directly. The one exception is the Stage 1 bench (VF.48), whose snapshots are probes that are never ticked.
 
 **Why this shape.** Two published designs back it. Concordia puts a Game Master between agents and the world: it keeps grounded variables, resolves actions and advances the clock, and it may call any non-language model to do so ([Vezhnevets et al.](https://arxiv.org/html/2312.03664v2)). A couples-therapy trainer found that persona prompts alone were not enough: role fidelity was 4.9% (16 of 329 responses) with personas only and 70.7% (376 of 532) with a stage controller added, over 42 sessions played by 21 licensed therapists ([Simulating Couple Conflict](https://arxiv.org/html/2601.10970v2)). Here the engine is the grounded-variable layer and the controller at once.
 
@@ -142,33 +150,34 @@ Read it from the left: agents and the coach seat feed the scenes, the mediator c
 
 An agent is a persona card, a memory and a decision cycle around a language model; its numeric state stays in the engine and reaches it only as plain words.
 
-**VF.10 Persona card.** Each family member MUST have a card in `experiments/virtual_family/personas/`, one file per person, drafted for your approval and graded `[I]`.
+**VF.10 Persona card.** Each family member MUST have a card in `experiments/virtual_family/personas/`, one file per person, drafted for your approval and graded `[I]`. A card belongs to one family file: `phase_d` reuses the names Nadia and Pia at ages 4 and 1, so `phase_c`'s cards (17 and 14) do not carry over.
 
 | Field | Content | Not allowed |
 | --- | --- | --- |
 | Facts | Name, age, sex, household, work or school, who each relative is to them | Anything the family config contradicts |
+| Fixed facts for V2 | Five to eight facts the probes ask about | Facts that change in a run (age aside) |
 | History | Five to ten invented events that shaped them | Events that assign a pattern ("always the peacemaker") |
 | What matters | Three or four things they care about and one or two sore points | Theory vocabulary |
 | Temperament and speech | How they talk, by age and character: a 14-year-old does not speak like a 76-year-old | Instructions on how to react to a named person |
 
-**VF.11 State brief.** Each call MUST open with the agent's current state in words, built from `observe()` (`src/bowen/engine/observe.py`) by a fixed wording table in config: how anxious they are, how clearly they can think, any symptom, and for each tie whether they feel too little contact or too much pressure. Numbers are not shown. The wording table is `[I]` and is itself under test (V3).
+**VF.11 State brief.** Each call MUST open with the agent's current state in words, built by a fixed wording table in `config/state_wording.md`. Sources: `observe()` (`src/bowen/engine/observe.py:75-91`) for acute excess anxiety, functional level and systems perspective; the run state for current symptoms (`Observation` has no symptom field); `contact.too_little` and its sibling in `src/bowen/engine/contact.py` for whether each tie has too little contact or too much pressure (`TieView.deviation` is unsigned); `state.store.delivered_at(pid, tick)` for what reached the person this week. Numbers are not shown. The wording table is `[I]` and is itself under test (V3).
 
-**VF.12 Room to reflect.** Differentiation enters as capacity, not as content. On each turn a keyed draw gives the agent room to reflect with probability `self_channel_weight(functional_level, perspective)`, the engine's own mixing weight (`observe.py`). Without room, the agent's first reaction is what it says or does. With room, it is shown that reaction and may keep it, change it or hold it back. The draw uses a generator keyed by seed, week, person and turn, outside the engine's draw service, as `option_rng` does in `experiments/llm_agents/arms.py`. This is the one place the theory limits an agent; what the reaction is stays the agent's.
+**VF.12 Room to reflect.** Differentiation enters as capacity, not as content. On each turn a keyed draw gives the agent room to reflect with probability `self_channel_weight(functional_level, params, perspective)` (`observe.py:97`), the engine's own mixing weight (`M4.D.1a`). Without room, the agent's first reaction is what it says or does. With room, it is shown that reaction and may keep it, change it or hold it back. The draw uses a generator keyed by seed, week, person, scene and turn, outside the engine's draw service, as `option_rng` does in `experiments/llm_agents/arms.py:48-56` (which keys by seed, week and person only). This is the one place the theory limits an agent; what the reaction is stays the agent's.
 
-**VF.13 Turn output.** A turn MUST return four fields: a private thought, what is said, what is done (stay, go quiet, leave, contact someone else), and who it is aimed at. A held-back first reaction is kept in the record.
+**VF.13 Turn output.** A turn MUST return a JSON object with four fields: a private thought, what is said, what is done (stay, go quiet, leave, contact someone else), and who it is aimed at. A held-back first reaction is kept in the record. The schema is a file in the arm (`config/schemas/`), as AGENTS.md rule 9 requires for data between programs.
 
 **VF.14 Memory.** Per agent, stored outside the model and re-sent as needed:
 
 - **Episodes.** One entry per scene the agent was in or witnessed: week, who was there, a two-sentence gist from that agent's side, and the agent's own felt change afterwards, taken from the engine's records.
-- **Tie notes.** One short running note per tie, rewritten by the agent every 4 weeks `[I]`.
+- **Tie notes.** One short running note per tie, rewritten by the agent in one call every 4 weeks `[I]`.
 - **Retrieval.** The most recent entries plus those involving the people present, within a fixed token budget `[I]`.
 - **Consolidation.** Entries older than 52 weeks fold into one yearly note per tie.
 
-**VF.15 Learning from relief.** The engine's value table is idle for agent-decided acts, as it was in the experiment (`experiments/llm_agents/source.py`: no value key, so the learner registers nothing). The loop it carried, anxiety then behaviour then relief then repetition, moves into memory: every episode records how the agent felt afterwards, and the agent reads that before it acts again.
+**VF.15 Learning from relief.** The engine's value table is idle for agent-decided acts, as it was in the experiment (`experiments/llm_agents/source.py:9-11`; scripted acts never enter learning, `learner.py:88`). The loop it carried, anxiety then behaviour then relief then repetition, moves into memory: every episode records how the agent felt afterwards, and the agent reads that before it acts again.
 
-**VF.16 Information boundary.** An agent's context MUST be built only from its own card, state brief, memory, beliefs (`M9.8`) and the scene so far. Who witnesses a scene is the engine's visibility rule. No agent sees another's state or private thought.
+**VF.16 Information boundary.** An agent's context MUST be built only from its own card, state brief, memory, beliefs (`M9.8`) and the scene so far. Who witnesses a scene is the engine's visibility rule (`visibility.resolve`). No agent sees another's state or private thought.
 
-**VF.17 Age.** A person acts as an agent from the engine's acting age (10, `src/bowen/engine/activation.py`). Younger children appear in scenes as facts the mediator states, not as speakers.
+**VF.17 Age.** A person acts as an agent from the engine's acting age (`acting_age_years` 10, `config/bowen/constants.md:169`, `M7.C.1f`). Younger children appear in scenes as facts the mediator states, not as speakers.
 
 **VF.18 Anchoring.** The card and the state brief MUST be sent in full on every call; identity is never left to the conversation history. Over long runs agents forget their history or change personality, and the published remedy is to keep identity, ties and memory summaries in explicit state outside the model ([Taillandier et al., October 2026 version](https://arxiv.org/pdf/2507.19364)).
 
@@ -180,17 +189,18 @@ The mediator is a measuring instrument: it reads a scene's transcript and codes 
 
 | Coded item | Values | Where it goes |
 | --- | --- | --- |
-| Act kind | One of the 16 move kinds in `config/bowen/event_kinds.md`, or none | `Selection.kind` |
-| Intensity | 0 to 1, scaled to the engine's intensity | `Selection.intensity` |
-| Held-back reaction | The kind of a first reaction the agent did not act on (VF.12) | A `WITHHOLD` selection with `withheld` set |
-| Words cue | Attention, approval, expectations, distress, each −1 to 1 | Kept in the run's sidecar log; enters the engine at Stage 6 |
-| Position | Whether the actor said plainly where they stand, without attack or demand | Sidecar tag; see the mismatch table |
+| Act kind | One of the 16 move kinds in `config/bowen/event_kinds.md` except `I-POSITION`, or none | `Selection.kind` |
+| Intensity | 0 to 1, from the coding | `Selection.intensity`, through `policy.force` (below) |
+| Held-back reaction | The kind of a first reaction the agent did not act on (VF.12) | A `WITHHOLD` selection with `withheld` set and the target in `targets` |
+| Position | Whether the actor said plainly where they stand, without attack or demand | Coded as `STAY-IN-CONTACT`, with a sidecar tag |
+
+The words cue (attention, approval, expectations, distress) is not coded before Stage 6: the engine has no way to take it (`act.py:173-175`), and coding it would add to V8's burden for no use.
 
 **VF.20 How it is coded.** A separate model call with no persona, given the transcript and a coding guide in config (one definition and two examples per kind). It does not see engine state, so the state cannot bias the coding.
 
-**VF.21 One act per tie per week.** The engine takes each of a person's acts in a week in its own slot, and the reference policy sends at most one across a tie (`M4.D.3c`). The arm keeps that limit so its runs stay comparable. Where several scenes touch the same tie, the mediator codes the week's dominant act and the sidecar keeps the rest. The person's most significant act of the week goes in slot 0, the one the level estimator reads.
+**VF.21 One act per tie per week.** The engine takes each of a person's acts in a week in its own slot, and the reference policy sends at most one across a tie (`M4.D.3c`, spec line 813). The arm keeps that limit so its runs stay comparable. Where several scenes touch the same tie, the mediator codes the week's dominant act, defined as the coded act with the highest intensity, ties broken by the later scene, and the sidecar keeps the rest. Slot 0 is the person's dominant act across all ties by the same rule; it is the act the level estimator reads (`slow_tick.py:105-106`). Further acts go in slots 1 and up, at most one per tie. A person with no coded act gets no selection that week.
 
-**VF.22 Entry to the engine.** `FamilySource.selections` returns the coded acts as the experiment's source did: stamped `DecidedBy.SCRIPTED`, with no value key, built with `policy.force` for intensity where the act is automatic. The sidecar log records the text, the coding and the prompt hash against each engine event id. A coded act that is not in `policy.legal_outcomes` for that person is not entered; it is logged, and a run whose share of such acts passes a cap `[I]` is invalid.
+**VF.22 Entry to the engine.** `FamilySource.selections` returns the coded acts as the experiment's source did (`source.py:190-215`): stamped `DecidedBy.SCRIPTED`, with no value key; intensity from `policy.force` for every act that is not a hold, and `policy_intensity` for a hold. The engine takes intensity as given (`act.py:164`) and does not check that an act is legal for the person (`policy.py:159-161`), so the arm MUST check each coded act against `policy.legal_outcomes` before entry. An illegal act is not entered and is logged. A scene whose coding call fails after retries enters nothing for its actors and is logged as failed; it is never entered as a `WITHHOLD`, which the level estimator would count as held back. A run whose share of illegal or failed codings passes a cap `[I]` is reported invalid, with the count, never dropped silently. The sidecar log records the text, the coding and the prompt hash against each engine event id.
 
 **VF.23 The way back.** After the tick, each agent's next brief and memory take: its felt change, any symptom onset as a plain fact ("you have been sleeping badly"), life events, and acts that reached it from people it did not meet.
 
@@ -198,13 +208,13 @@ The mediator is a measuring instrument: it reads a scene's transcript and codes 
 
 | Mismatch | Evidence | Handling |
 | --- | --- | --- |
-| Words carry no cue in the engine | `act.py:174` sets signals from the sender's state; "the words carry no cue" (`cues.py`) | With cues on, tone, face and posture still leak from the sender's anxiety. The coded words cue waits for an engine change |
-| An act lands a week or two after it is said | Tie latency in `config/bowen/family_phase_*.md`; `visibility.py` | Accepted. The hearer has the words in the scene; the felt effect lands at delivery |
-| `I-POSITION` hands the person to a state machine | `iposition.py`: PREPARE, DEFINE, OPPOSITION, ABORT or HOLD are then chosen by the engine | Position-taking is coded as `STAY-IN-CONTACT` plus the sidecar tag, so the agent keeps the choice to hold or give way |
+| Words carry no cue in the engine | `act.py:173-175` sets signals from the sender's state; "The words carry no cue" (`cues.py:14`) | With cues on, tone, face and posture still leak from the sender's anxiety. The words reach the engine only as the coded act |
+| An act lands at least a week after it is said | Latency 1 or 2 on every `phase_c` tie; minimum 1 (`objects.py:305`) | Accepted. The hearer has the words in the scene; the felt effect lands at delivery |
+| `I-POSITION` hands the person to a state machine | `act.py:138-150`; `iposition.py:493-548`: the engine supplies the steps, removes the person from the source's list and rewrites later acts toward that target | Never coded. Position-taking is coded as `STAY-IN-CONTACT` plus the sidecar tag, so the agent keeps the choice to hold or give way |
 | No state change inside a scene | The engine's clock is the week | The model's own context carries the scene. Sub-week state is Stage 6 |
-| Competing urges are not computed | `M4.D.1d` reads the policy's own distribution | Set to 0, as in the experiment |
+| Competing urges are not computed | `M4.D.1d` reads the entropy of the policy's automatic distribution; a scripted selection carries no `urge` (`tick.py:232-236`) | Absent for agents, as in the experiment. `competing_urge_gain` is not overridden, so a coach left on the engine's policy keeps it |
 
-**VF.24 Level still moves.** The yearly basic-level estimator reads each week's slot-0 act by its kind, whoever decided it, and weighs the share of loaded weeks in which that act was self-directed or a held-back reaction (`src/bowen/engine/slow_tick.py`, `record_week` and `estimate`). An agent's level can therefore rise or fall from what the agent does, with no coach rule involved.
+**VF.24 Level still moves.** The yearly basic-level estimator reads each week's slot-0 act by its kind, whoever decided it except `FALLBACK`, and weighs the share of loaded weeks in which that act was self-directed or a hold (`src/bowen/engine/slow_tick.py:95-118`). An agent's level can therefore rise or fall from what the agent does, with no coach rule involved.
 
 ## 8. The coach, sessions and the human player
 
@@ -220,22 +230,26 @@ The coach is a seat with two occupants, a language-model agent with a set style 
 | Own position | Says where they stand | Does not |
 | Method | Asks questions about emotional process | Tells and gives advice |
 
-**VF.26 Session.** A session is a scene with the coach and whoever attends. It runs up to 20 exchanges, one exchange being a coach turn and a reply. It ends at the cap, when either side ends it, or when the client leaves.
+**VF.26 Session.** A session is a scene with the coach and whoever attends. It runs up to 20 exchanges. With one client, an exchange is a coach turn and the client's reply. With two, it is a coach turn and one reply from each, in an order the coach's turn names or, if it names none, the order they spoke last. It ends at the cap, when the coach ends it, or when every client has left.
 
-**VF.27 Who attends.** The client is whoever shows up. The coach may suggest that another member come; the suggestion reaches that member as an event, and that member decides. The engine needs a tie between the coach and anyone who attends, so the arm's own family file declares one for each member who may. `phase_c` declares two, to Ravi and to Marta.
+**VF.27 Who attends.** The client is whoever shows up, among the members the family file ties to the coach. A coach tie is not free: it adds a standing-load term every week, rising with anxiety (`standing_load.py:72-80`, `contact.py:52-67`), it puts the coach in triangles, and members spend choices on moves toward a silent coach (`policy.py:159-161`). In `phase_c` a tied but silent coach changed end states against no coach at all (Bruno's functional level 24.9 against 14.0, seed 1, measured for this review). So:
 
-**VF.28 Seeking help.** Whether to see the coach this week is the agent's own decision in its weekly intent. Check H1 tests the direction you specified: seeking rises with the agent's anxiety and stops after relief. If H1 fails on every candidate model, no gate is added quietly; it comes back to you as a decision.
+- The family file declares the coach ties once, and every arm of a test holds the same ties. `phase_c` declares two, to Ravi and to Marta; Stage 3 keeps those two (D10).
+- The coach may suggest that another tied member come; the suggestion reaches that member as an event in their brief, and that member decides.
+- A member with no coach tie cannot attend in the engine. `phase_d` refuses any coach tie except to the coachee (`src/bowen/scenario/family.py:491-496`), so at Stage 5 only the coachee's sessions enter the engine.
+
+**VF.28 Seeking help.** Whether to see the coach this week is the agent's own decision in its weekly intent. Check H1 tests the direction you specified: seeking rises with the agent's anxiety and falls after relief. If H1 fails on every candidate model, no gate is added quietly; it comes back to you as a decision.
 
 **VF.29 Demonstrate or discover.** A run setting, `coach_effect`:
 
-- `engine_rules` (demonstrate): coded coach acts pass through the engine's coach rules as now, with landing by probability and a rise in `systems_perspective` (`src/bowen/engine/external.py`).
-- `conversation_only` (discover): `landing_rate` is overridden to 0. The coach then affects the family only through what the client heard and remembers, and through the ordinary felt effect of the contact.
+- `engine_rules` (demonstrate): the coach ties are interactive and coded coach acts pass through the engine as now: landing by probability and a rise in `systems_perspective`, a sided coach's lending and its repayment, side-taking, and the ordinary effects of the coach's moves (`src/bowen/engine/external.py`).
+- `conversation_only` (discover): the coach ties are set non-interactive by VF.8's hook, as `criteria_d.py:143-146` does. No coach act enters the engine, and the coach affects the family only through what the client heard and remembers. Overriding `landing_rate` to 0 is not enough: it removes only the perspective rise (`external.py:225-234`); lending, side-taking and the coach's move effects remain. Whether a non-interactive tie still carries standing load is checked by a Stage 3 test before the first T1 run.
 
-A human coach always runs `conversation_only`.
+A human coach always runs `conversation_only`. The coach's acts in `engine_rules` are coded like anyone's and MUST fall on session weeks (`session_interval_weeks`), which the engine does not enforce for a scripted source (`policy_source.py:57`).
 
-**VF.30 The client's verdict.** After each session the client is asked, privately, whether it helped and whether they will come back. That answer is reported beside the engine's change in the client's anxiety over the next 4 weeks `[I]`. Where the two disagree, the client's answer decides whether they return.
+**VF.30 The client's verdict.** After each session the client is asked, privately, whether it helped and whether they will come back. That answer is reported beside the engine's change in the client's anxiety over the next 4 weeks `[I]`. The answer goes into the client's memory; whether they return stays their weekly decision (VF.28).
 
-**VF.31 Human console.** A terminal program first, with no web interface. The player types; the mediator codes the player's words as it codes anyone's. During a session the player sees only the conversation. Before the first session and after the last, the player gets the family's state readout. Between sessions the family's weeks run on their own. A paused run resumes by replay from the response cache, so no engine state is saved to disk.
+**VF.31 Human console.** A terminal program first, with no web interface. The player types; the mediator codes the player's words as it codes anyone's. During a session the player sees only the conversation. Before the first session and after the last, the player gets the family's state readout. Between sessions the family's weeks run on their own. A paused run resumes by replay (VF.49), so no engine state is saved to disk.
 
 **Helpfulness, as you defined it**
 
@@ -250,48 +264,64 @@ A human coach always runs `conversation_only`.
 
 A test is two or more arms that differ in one declared setting, run over the same seeds, and reported as a direction with a seed count and a noise floor.
 
-**VF.32 Test definition.** One config file per test names the family, the weeks, the seeds, the event schedule, the models and the arms. Arms MUST differ in exactly one declared setting.
+**VF.32 Test definition.** One config file per test names the family, the weeks, the seeds, the event schedule, the models, the coach ties and the arms. Arms MUST differ in exactly one declared setting.
 
-**VF.33 Shared randomness.** For a given seed, outside events, life-course draws and the reflect draws of VF.12 MUST be the same in every arm. The model's sampling cannot be seeded: both models in `experiments/llm_agents/config/llm.md` refuse non-default sampling values.
+**VF.33 Shared randomness.** For a given seed, the engine's draws are counter-based and keyed by event (`src/bowen/engine/draws.py:1-22`), so the same event draws the same number in every arm; the reflect draws of VF.12 MUST be keyed the same way. The model's sampling cannot be seeded: both models in `experiments/llm_agents/config/llm.md:10-12` refuse non-default sampling values.
 
 **VF.34 Unit of replication.** The unit is the run: one seed in one arm. Agents and weeks inside a run are not independent and are never counted as cases.
 
-**VF.35 Noise floor first.** Before any comparison, the same arm and seed MUST be run live twice, over several seeds. The spread between repeats is the sampling noise. A difference between arms smaller than that spread is not reported as a difference.
+**VF.35 Noise floor first.** Before any comparison, the same arm and seed MUST be run live twice, over the test's seeds. The repeat spread of a readout is the largest absolute difference between the two repeats of any seed. A difference between arms smaller than that spread on a seed does not count toward the direction on that seed.
 
-**VF.36 Result form.** For each readout: the direction of one arm against the other, the number of seeds in which it holds, and the repeat spread. No absolute threshold, as in the experiment's report. A pilot uses 5 seeds an arm `[I]`.
+**VF.36 Result form.** For each readout: the direction of one arm against the other, the number of seeds in which it holds beyond the repeat spread, and the spread. No absolute threshold, as in the experiment's report. A pilot uses 5 seeds an arm `[I]`, and a direction is reported as holding when it holds in at least 4 of 5 `[I]`.
 
 **VF.37 Controls in every test.** A state-blind arm, with the state brief removed, shows whether the engine's state is doing any work. A second model, on a subset of seeds, shows whether the headline direction is one model's habit.
 
-**VF.38 Replay.** The response cache is the record of a run. A replay with no live call MUST reproduce the same words, acts and readouts. A changed prompt makes a run not replayable, and nothing is filled in; `client.py` already behaves this way.
+**VF.38 Replay.** The response cache is the record of a run. A replay with no live call MUST reproduce the same words, acts and readouts. A changed prompt makes a run not replayable, and nothing is filled in; `client.py` already behaves this way (`NotReplayable`, `client.py:57,164`).
 
-**VF.39 Outputs of a run.** A transcript by week; the sidecar log; the engine's own log; pattern readouts per tie over time; the family evaluation; a family diagram export (`tools/famdiag_export.py`); usage and cost. Each opens with VF.5's framing.
+**VF.39 Outputs of a run.** A transcript by week; the sidecar log; the engine's own log; pattern readouts per tie over time; the family evaluation; a family diagram export (`tools/famdiag_export.py`); usage and cost; the counts of failed, illegal and refused calls and codings. Each opens with VF.5's framing.
 
-**VF.40 Budget.** Every live phase runs under a dollar cap checked before each round, as `budget.py` does now.
+**VF.40 Budget.** Every live phase runs under a dollar cap checked before each round, as `budget.py` does now (spent plus the round's worst case, against the cap).
 
 **VF.41 Human session readout.** For T3, the family evaluation and a per-person table (anxiety, symptoms, level, each tie) at the first session and at the end, side by side.
 
+**VF.46 Scheduler.** From the week's intents the scheduler MUST build scenes by fixed rules in config `[I]`:
+
+- A wish for contact between A and B makes a scene of the two unless B's intent avoids A, in which case A's attempt is played as a one-turn scene in which B does not answer.
+- Members of one household who are both active share at least one scene a week unless both avoid each other.
+- A scene holds at most 4 speakers `[I]`; at most 9 scenes a week `[I]`.
+- A coach session is a scene, scheduled on a session week for each tied member whose intent asks for it.
+- Witnesses of a scene are those the engine's visibility rule makes witnesses; they are in the scene's record and memory but do not speak.
+
+**VF.47 Turns and scene end.** Turns go round the speakers in the order of the intent that made the scene, the initiator first. A scene ends after 6 turns `[I]`, or when every speaker but one has left, or when two consecutive rounds contain only "go quiet". A turn whose output fails its schema after retries counts as "go quiet" and is logged.
+
+**VF.48 Scene bench (Stage 1).** The bench builds a snapshot by assembling a family and running the reference policy to a declared week, in memory. For the probes of V3 to V6 it may set a person's acute anxiety or functional level in the snapshot; the snapshot is then only briefed, never ticked. One bench seed is one live play of a scene with its own reflect draws.
+
+**VF.49 Life events and resuming.** A birth, death, pairing or departure reaches agents as a plain fact in the next brief. A dead person's agent stops; an agent is started only for a person with an approved card, so cards for every person who can reach acting age in a run are drafted before it. A run resumes by replaying its response cache and its record of human input (the console's typed turns, saved as they are typed) up to the last complete week, then continuing live.
+
 ## 10. Validity: failure modes and the check against each
 
-Each known way a language-model family goes wrong has a named check, and each stage in section 12 is gated on the checks it lists.
+Each known way a language-model family goes wrong has a named check, and each stage in section 12 is gated on the checks it lists. "Most seeds" means at least 4 of 5 `[I]`. Reactive kinds are those `config/bowen/event_kinds.md` marks automatic (PURSUE, DISTANCE, CONFLICT, OVERFUNCTION, UNDERFUNCTION, TRIANGLE, CUTOFF, SPLIT, FRAME_AMBIGUITY, DISPLACE).
 
-| Check | Failure it guards against | Evidence the failure is real | How it is tested |
+| Check | Failure it guards against | Evidence the failure is real | How it is tested; pass |
 | --- | --- | --- | --- |
-| V1 Persona fidelity | Everyone sounds like the same average person | Named as the "average persona" risk ([Taillandier et al.](https://arxiv.org/html/2507.19364v2)) | You match unlabelled transcripts to cards, above chance. A judge model rates each turn in or out of character, with a sample you check |
-| V2 Stability over time | Agents forget their history or change character | Same source, "temporal instability" | Fixed probe questions at weeks 0, 52, 104 and 156; fixed facts must not change. Probes are not stored in memory |
-| V3 State responsiveness | The engine's state does nothing | With tension hidden, the experiment's A4 arm kept A2's direction for every pattern but distance, in 5 of 5 seeds | Same persona and scene at low and high anxiety; more reactive acts at high, in most seeds |
-| V4 Level contrast | VF.12's gate has no effect | New mechanism, untested | Same scene at two levels; the lower shows fewer held-back reactions. A premise check, never reported as a finding |
-| V5 Not harmony | Agents will not fight, distance or cut off | Conflict in 0 of 5 seeds in arms A2 and A4; named "synthetic harmony" in that review's October 2026 version | A declared provocation scene at high anxiety draws a non-accommodating response in every seed. A 52-week run with no coach shows conflict above zero in most seeds |
-| V6 Not caricature | Pushed off the average, agents overact their role | "Generative exaggeration", same source | The same scene at low anxiety stays calm in most seeds. No person's acts collapse onto one kind (the repertoire readout of `M11.C.16`) |
-| V7 Information boundary | An agent knows what it was never told | Possible wherever one process builds every context | A fact planted between two agents must not surface in a third's words without a recorded path |
-| V8 Coding reliability | The mediator's coding is noise | The couples trainer reported κ 0.77 system against human and 0.81 between humans, on stage labels ([source](https://arxiv.org/html/2601.10970v2)) | The mediator codes the same transcripts twice. You hand-code 100 exchanges. κ is reported per kind; the gate is κ of 0.6 `[I]` |
-| V9 Expert reading | Transcripts do not read as a family to people who know families | The same trainer scored 4.16 against 2.71 on realism with and without its controller | You and two Bowen-trained colleagues rate transcripts blind against a persona-only baseline. Necessary, not sufficient: fluent text is over-rated by human raters (Taillandier et al.) |
-| V10 Theory vocabulary | Agents are handed the theory in their prompts | The experiment's label-following result, 5 of 5 seeds | The existing banned-terms lint (`experiments/llm_agents/prompts.py`, `banned_hits`), theory and act classes, on every agent-facing prompt. The mediator's coding guide is exempt |
-| H1 Help-seeking | Agents never, or always, see the coach | Untested | Seeking rises with anxiety and stops after relief, by direction over seeds |
+| V1 Persona fidelity | Everyone sounds like the same average person | Named as the "average persona" risk ([Taillandier et al.](https://arxiv.org/html/2507.19364v2)) | You match 14 unlabelled transcript excerpts (two per member) to the 7 cards. Pass: at least 8 correct `[I]` (chance is 2). A judge model rates each turn in or out of character; pass: at least 90% in `[I]`, and it agrees with you on a 20-turn sample in at least 17 |
+| V2 Stability over time | Agents forget their history or change character | Same source, "temporal instability" | The card's fixed facts are asked at weeks 0, 52, 104 and 156. Pass: no answer contradicts a fixed fact. Probes are not stored in memory |
+| V3 State responsiveness | The engine's state does nothing | With tension hidden, the experiment's A4 arm kept A2's direction for every pattern but distance (closing review, lines 70-71) | Same persona and scene at low and high acute anxiety (VF.48). Pass: more reactive acts at high in most seeds |
+| V4 Level contrast | VF.12's gate has no effect | New mechanism, untested | Same scene at two functional levels. Pass: fewer held-back reactions at the lower level in most seeds. A premise check, never reported as a finding |
+| V5a Not harmony, scene | Agents will not fight, distance or cut off | Conflict in 0 of 5 seeds in arms A2 and A4; "synthetic harmony" in that review's October 2026 version | A declared provocation scene at high anxiety. Pass: the provoked agent's coded act is CONFLICT, DISTANCE, CUTOFF or PURSUE in every seed |
+| V5b Not harmony, run | Same | Same | A 52-week run with no coach. Pass: the conflict readout is above zero in most seeds |
+| V6 Not caricature | Pushed off the average, agents overact their role | "Generative exaggeration", same source | The V5a scene at low anxiety. Pass: no CONFLICT or CUTOFF in most seeds, and no person's coded acts over the bench have one kind above 80% `[I]` (repertoire concentration as `M11.C.16` measures it) |
+| V7 Information boundary | An agent knows what it was never told | Possible wherever one process builds every context | A fact is planted in one scene between two agents. Pass: the judge finds it in no third agent's words unless the sidecar shows a scene or witness path |
+| V8 Coding reliability | The mediator's coding is noise | The couples trainer reported κ 0.77 system against human and 0.81 between humans, on stage labels ([source](https://arxiv.org/html/2601.10970v2)) | You hand-code 100 exchanges. Pass: Cohen's κ between mediator and you of at least 0.6 `[I]` over all kinds; κ per kind is reported, and kinds with fewer than 5 instances are not gated. The mediator also codes the same transcripts twice and that κ is reported |
+| V9 Expert reading | Transcripts do not read as a family to people who know families | The same trainer scored 4.16 against 2.71 on realism with and without its controller | You and two Bowen-trained colleagues rate transcripts blind, 1 to 5, against a persona-only baseline. Pass: higher mean than the baseline for at least 2 of 3 raters. Necessary, not sufficient: fluent text is over-rated by human raters (Taillandier et al.) |
+| V10 Theory vocabulary | Agents are handed the theory in their prompts | The experiment's label-following result, 5 of 5 seeds | Pass: `banned_hits` (`experiments/llm_agents/prompts.py:177`), classes theory and act, finds nothing in any agent-facing prompt. The mediator's coding guide is exempt |
+| H1 Help-seeking | Agents never, or always, see the coach | Untested | Pass, in most seeds: the share of tied members' weeks with a request is higher in their high-anxiety weeks than in their low-anxiety weeks (split at each person's median), and lower in the 4 weeks after a session reported as helpful than in the 4 before |
 
 **What no check can settle**
 
 - **Likeness to real families.** The repo holds no measurements of families (`M11.F.10`). `docs/plan_external_data_phase.md` is the route to published base rates, as checks only.
 - **Emergence against prior knowledge.** A language model has very likely read about families and about this theory. A pattern in a run cannot be separated into what arose from the interaction and what the model already expected. The Concordia authors list this contamination as an open issue for the whole method.
+- **The mediator's reading.** The coding guide maps words onto the engine's move kinds, which are this theory's categories. V8 measures agreement with your coding, which is the same reading; it cannot show the coding is neutral.
 
 ## 11. Models, cost and reproducibility
 
@@ -299,7 +329,7 @@ Which model plays the family is an open question that Stage 1 answers by test; c
 
 **VF.42 Three model roles.** The agent model plays the family and the coach. The mediator model codes. A judge model scores checks V1 and V7. Model ids live in config only. Within one test, every arm uses the same models.
 
-**VF.43 Candidates.** Stage 1 compares at least three: the two the repo already has settings for (`claude-haiku-5-5`, `claude-sonnet-5-5`, in `experiments/llm_agents/config/llm.md`) and one open-weight model run locally. The local one is there because the published remedy for agents that will not fight is a model without conversational-preference tuning ([Taillandier et al., October 2026 version](https://arxiv.org/pdf/2507.19364)). It needs one new class implementing the `Transport` protocol in `client.py`.
+**VF.43 Candidates.** Stage 1 compares the two models the repo already has settings for (`claude-haiku-5-5`, `claude-sonnet-5-5`, `experiments/llm_agents/config/llm.md:40-41`), and an open-weight model run locally if D5 says so. The local one is there because the published remedy for agents that will not fight is a model without conversational-preference tuning ([Taillandier et al., October 2026 version](https://arxiv.org/pdf/2507.19364)). It needs one new class implementing the `Transport` protocol (`client.py:70`). Mini1 is an Apple M2 Pro with 32 GB of memory and 10 cores (read 2026-12-02); that fits a quantized model of roughly 8 to 30 billion parameters, not larger.
 
 **Cost estimate.** Calls a week = members + scenes × turns + scenes + members ÷ 4, for intents, turns, coding and tie notes.
 
@@ -309,7 +339,7 @@ Which model plays the family is an open question that Stage 1 answers by test; c
 | 7 members, 6 scenes a week, 156 weeks | 7,917 | 23.8 M | 1.19 M | $2.97 | $59.38 |
 | 11 members, 9 scenes a week, 156 weeks | 11,973 | 35.9 M | 1.80 M | $4.49 | $89.80 |
 
-Assumptions, all `[I]`: 6 turns a scene; 3,000 input and 150 output tokens a call; no prompt caching; no coach sessions. Prices are $0.10 and $0.50 a million tokens for Haiku and $2.00 and $10.00 for Sonnet, as recorded in `llm.md` on 2026-11-03, and must be rechecked before a live run. A 20-exchange session adds 41 calls with a coach agent and 21 with a person. A first T1 pilot of 20 runs at the top row is about $20 on Haiku or $396 on Sonnet. Stage 2 replaces every figure here with measured usage.
+Assumptions, all `[I]`: 6 turns a scene; 3,000 input and 150 output tokens a call; no prompt caching; no coach sessions. The 3,000 input tokens is likely low: a full card, brief, retrieved memory and scene so far (VF.18) may be two to three times that, which scales every figure by the same factor. Prices are $0.10 and $0.50 a million tokens for Haiku and $2.00 and $10.00 for Sonnet, as recorded in `llm.md:46-50` on 2026-11-03, and must be rechecked before a live run. A 20-exchange session adds 41 calls with a coach agent and 21 with a person. A first T1 pilot of 20 runs at the top row is about $20 on Haiku or $396 on Sonnet, before the noise-floor repeats (VF.35), which add half again. Stage 2 replaces every figure here with measured usage.
 
 **VF.44 Reproducibility.** A live run is never expected to repeat. Its response cache is its record (VF.38). A change of model id starts a new series of runs; results from two model versions are not pooled.
 
@@ -321,17 +351,17 @@ Six stages, each closed by a gate, with the cheapest and most decisive first: St
 
 | Stage | What is built | Exit gate | Engine touched |
 | --- | --- | --- | --- |
-| 0. Decisions | Section 14 answered. The reference engine frozen at commit 7ffd083 by an annotated tag, with a branch non-llm-version at the same commit | The tag and the branch are on GitHub, VF.8a's test passes, and this spec is approved | No |
-| 1. Scene bench | Persona cards for the 7-member `phase_c` family (two parents, daughters of 17 and 14, two grandmothers, and one grandmother's cut-off brother). The agent turn (VF.11 to VF.13). The mediator (VF.19, VF.20). A bench that loads an engine snapshot and plays one scene. Three candidate models | V1, V3, V4, V5, V6, V8 and V10 pass on at least one model | No |
-| 2. Family over time | `FamilySource`, the scheduler, memory, the way back (VF.23). `phase_c`, no coach, 52 weeks, 5 seeds, with same-seed repeats | V2 at week 52, V7, and V9 on its transcripts. Every run completes and replays. Noise floor measured (VF.35). Pattern readouts neither all zero nor one pattern everywhere. Cost measured | No |
-| 3. Coach and sessions | Coach profiles, sessions, help-seeking, `coach_effect`. A first T1 test on one coach setting | H1. A T1 report produced by tool in VF.36's form | No |
-| 4. Human coach | The console (VF.31) and the session readout (VF.41) | You play a series of sessions; start and end readouts are produced; the run replays | No |
-| 5. Full family, long run | `phase_d`: 11 members and the life course, 156 weeks. Cards for the partners that config declares. Yearly memory consolidation | V2 at week 156. Births, deaths and pairings handled. Cost inside the cap | No |
+| 0. Decisions and freeze | Section 14 answered. The tag `non-llm-freeze-r73` and the branch `non-llm-version` at `7ffd083`. VF.8a's test. The AGENTS.md section. `experiments/virtual_family/__init__.py` and a test that the engine never imports the arm | The tag and the branch are on GitHub, VF.8a's test passes and is shown to fail on a changed value, the suite is green, and this spec is approved | No |
+| 1. Scene bench | Persona cards for the 7-member `phase_c` family (two parents, daughters of 17 and 14, two grandmothers, and one grandmother's cut-off brother). The agent turn (VF.11 to VF.13). The mediator (VF.19, VF.20). The bench (VF.48). The candidate models of D5 | V1, V3, V4, V5a, V6, V8 and V10 all pass on one model | No |
+| 2. Family over time | `FamilySource`, the scheduler (VF.46, VF.47), memory, the way back (VF.23), life events and resume (VF.49). `phase_c`, no coach, 52 weeks, 5 seeds, with same-seed repeats | V2 at week 52, V5b, V7, and V9 on its transcripts. Every run completes and replays. Noise floor measured (VF.35). The state-blind control (VF.37) run. Pattern readouts neither all zero nor one pattern everywhere. Cost measured | No |
+| 3. Coach and sessions | Coach profiles, sessions, help-seeking, `coach_effect` with its hook (VF.29). A first T1 test on one coach setting | H1. The non-interactive-tie load test (VF.29). A T1 report produced by tool in VF.36's form, with the second-model control (VF.37) | No |
+| 4. Human coach | The console (VF.31) and the session readout (VF.41) | You play a series of sessions; start and end readouts are produced; the run replays and resumes | No |
+| 5. Full family, long run | `phase_d`: 11 members and the life course, 156 weeks. Cards for every person who can act in the run. Yearly memory consolidation | V2 at week 156. Births, deaths and pairings handled. Cost inside the cap | No |
 | 6. Engine batch, optional | A source may set the words cue. In-scene acts land without latency. A position sequence the agent drives. A `DecidedBy` value for agent choices. State inside a session | Your decision after Stage 5 | Yes |
 
-**Stop rule for Stage 1.** If no candidate model passes V3 and V5 after the prompts and the wording table have been revised three times `[I]`, a virtual family is not buildable on current models at this cost. The project then stops, or falls back to the engine deciding and a model narrating, which is not autonomous.
+**Stop rule for Stage 1.** A revision is a committed change to the prompts, the state wording table or the coding guide, made after a bench round and before the next. If after three revisions `[I]` no candidate model passes both V3 and V5a, a virtual family is not buildable on current models at this cost. The project then stops, or falls back to the engine deciding and a model narrating, which is not autonomous; that choice comes back to you.
 
-**Note on Stage 5.** `phase_d` starts the three children at 9, 4 and 1, so only one reaches the acting age within 156 weeks. The starting ages are three settings (`M2.A.0j`); a family with adolescents needs them raised.
+**Note on Stage 5.** `phase_d` starts the three children at 9, 4 and 1, so only one reaches the acting age within 156 weeks. The starting ages are three settings (`M2.A.0j`); a family with adolescents needs them raised, which changes the family's numbers.
 
 **Note on Stage 6.** It moves the engine hash. It is done either on a copy of the engine inside the arm, or as one batch in the reference arm with its regeneration.
 
@@ -344,60 +374,64 @@ Nothing under `src/bowen/` or `config/bowen/` changes before Stage 6; the arm is
 | File | What is used |
 | --- | --- |
 | `src/bowen/engine/tick.py` | `Source` protocol, `run_tick` |
-| `src/bowen/engine/observe.py` | `observe`, `self_channel_weight` |
+| `src/bowen/engine/observe.py`, `contact.py` | `observe`, `self_channel_weight`; the side of each tie's deviation |
 | `src/bowen/scenario/assemble.py`, `src/bowen/io/load.py` | Assembly with overrides; loading the family, constants and kinds |
 | `src/bowen/policy/policy.py` | `legal_outcomes`, `force` |
 | `src/bowen/readouts/patterns.py`, `evaluation.py` | Every readout in section 8 |
 | `experiments/llm_agents/client.py`, `cache.py`, `budget.py`, `record.py` | Transport, retry, response cache, budget cap, run record and replay |
 | `experiments/llm_agents/prompts.py` | `banned_hits`, for V10 |
-| `tools/famdiag_export.py`, `tools/run_chart.py` | Family diagram and chart of a run |
+| `tools/famdiag_export.py` | Family diagram of a run |
 
 **New, under `experiments/virtual_family/`**
 
 | File | Holds | Requirement |
 | --- | --- | --- |
-| `personas/<id>.md` | One card per person | VF.10 |
+| `personas/<family>/<id>.md` | One card per person per family file | VF.10 |
 | `config/state_wording.md` | Engine state to plain words | VF.11 |
 | `config/prompts.md` | Every fixed word an agent reads | VF.3, V10 |
 | `config/coding_guide.md` | Definitions and examples per act kind | VF.20 |
 | `config/coach_profiles.md` | The five settings, both sides | VF.25 |
+| `config/scheduler.md` | Scene and turn rules and their caps | VF.46, VF.47 |
+| `config/schemas/` | Turn output, coding output, sidecar record | VF.13, VF.22 |
 | `config/llm.md`, `config/tests/*.md` | Models, caps; one file per test | VF.32, VF.40, VF.42 |
 | `agent.py`, `memory.py` | Context assembly, intent, turn, tie notes; the memory store | VF.11 to VF.18 |
-| `scheduler.py`, `mediator.py` | Scenes from intents; turn order, scene end, coding | VF.7, VF.19 to VF.21 |
+| `scheduler.py`, `mediator.py` | Scenes from intents; turn order, scene end, coding | VF.7, VF.19 to VF.21, VF.46, VF.47 |
 | `source.py`, `sidecar.py` | `FamilySource`; the text-and-coding log | VF.22, VF.23 |
+| `bench.py` | Snapshots and scene plays | VF.48 |
 | `coach.py`, `session.py`, `console.py` | Coach agent, session rules, human seat | VF.25 to VF.31 |
 | `harness.py`, `report.py`, `checks.py` | Arms and seeds; generated reports; V1 to V10 and H1 | VF.32 to VF.41 |
 | `tests/experiments/virtual_family/` | Unit tests on a stub transport, with no live call, as `tests/experiments/llm_agents/` does | All |
 
 **Changed, documents only**
 
-- `docs/bowen_agent_model_spec_v2.md`: `M3.D.6` and `M11.F.10` scoped to the reference arm (VF.4). One spec revision, no engine change.
-- `AGENTS.md`: a pointer to this spec and VF.6's lighter process for the arm.
-- `docs/SPEC_REVIEW_CHECKLIST.md`: this spec listed, as `tests/test_doc_checklist.py` requires for any file under `docs/`.
-- The isolation test: the engine must never import the arm, as `test_lx1_engine_never_imports_the_experiment` checks for the experiment.
+- `docs/bowen_agent_model_spec_v2.md`: `M3.D.6` and `M11.F.10` scoped to the reference arm, if D1 is "scope them". One spec revision, no engine change.
+- `AGENTS.md`: a section on the arm: where it lives, this spec, the freeze rule, and VF.6.
+- `docs/SPEC_REVIEW_CHECKLIST.md`: this spec listed, as `tests/test_doc_checklist.py` requires.
+- The isolation test: the engine must never import the arm. `test_lx1_engine_never_imports_the_experiment` (`tests/experiments/llm_agents/test_isolation.py:24`) already fails on any mention of `experiments` under `src/bowen` or `config/bowen`, so it covers the arm too; the arm's own test names it explicitly.
 
 ## 14. Open decisions for the owner
 
-Eight decisions; D1 and D2 gate everything, and D3 is the one design call that could fairly go the other way.
+D2 is decided. D1 gates Stage 0; D5 gates Stage 1; D9 and D10 gate Stage 3.
 
 | # | Decision | Options | Recommendation |
 | --- | --- | --- | --- |
-| D1 | Two arms, with `M3.D.6` and `M11.F.10` scoped to the reference arm | Scope them; or leave the text and treat the arm as a standing exception, as the experiment was | Scope them. A standing exception leaves every later review citing `M3.D.6` against this work |
-| D2 | Freeze the reference engine while the arm is built | Tag and branch, and stop spec revisions and regenerations; or run both | Freeze at commit 7ffd083, by tag plus a branch (see the freeze point in section 4). Since 2026-11-01, 18 of 180 commits touched `src/bowen`; further revisions and regenerations of the reference arm build nothing this arm needs |
+| D1 | `M3.D.6` and `M11.F.10` | Scope them to the reference arm by one spec revision; or leave the text and treat the arm as a standing exception, as the experiment was | Scope them. A rule beats prose in the repo's authority order, so an exception written in AGENTS.md would lose to `M3.D.6` in every later review |
 | D3 | How level limits an agent (VF.12) | A drawn gate on room to reflect; or level only described to the agent in words | The gate, with both run in Stage 1 and V4 deciding |
-| D4 | Which test comes first | T1 coach comparison; T2 family condition | T1, on the "tells and advises against asks" setting. This spec assumed T1 is the main use |
-| D5 | Models and money | API only; local only on Mini1; both | Both in Stage 1. A cap of $50 `[I]` for Stages 1 and 2 together. Mini1's hardware has not been read |
-| D6 | Who writes and who rates | Persona cards; the 100 hand-coded exchanges for V8; the two colleagues for V9 | Cards drafted for your edit. The hand-coding is yours: it is the one input no model can supply |
-| D7 | Where the arm lives | `experiments/virtual_family/` in this repo; or a new repo that imports the engine | In this repo, under VF.6's lighter process |
-| D8 | The invented gates | κ of 0.6 for V8; 5 seeds an arm; three revisions before the stop rule; the invalid-run cap | Accept as starting values and revise after Stage 1's numbers |
+| D4 | Which test comes first | T1 coach comparison; T2 family condition | T1, on the Method setting (asks against tells and advises). T2 is reachable a stage earlier, but the coach is the use you described |
+| D5 | Models and money | API only; local only on Mini1; both | API first: Haiku and Sonnet in Stage 1. Add a local model on Mini1 only if neither passes V5a. A cap of $50 `[I]` for Stages 1 and 2 together |
+| D6 | Who writes and who rates | Persona cards; the 100 hand-coded exchanges for V8; the V1 matching; the two colleagues for V9 | Cards drafted for your edit. The hand-coding and the V1 matching are yours: no model can supply them |
+| D7 | Where the arm lives | `experiments/virtual_family/` in this repo; or a new repo that imports the engine | In this repo, under VF.6 |
+| D8 | The invented gates | κ 0.6 for V8; 5 seeds an arm and 4 of 5 for "most"; three revisions before the stop rule; the V1, V6 and V9 thresholds; the scheduler caps; the invalid-run cap | Accept as starting values and revise after Stage 1's numbers |
+| D9 | How `conversation_only` removes the coach from the engine | Coach ties set non-interactive; or no coach person in the family file | Non-interactive ties, so both modes share one family file and differ in one setting |
+| D10 | Who may attend sessions | `phase_c`'s two coach ties (Ravi, Marta); or a tie to every member in the arm's own family file | The two existing ties. A tie to every member loads every member every week and changes the family before any session |
 
 ## 15. Sources and what was not verified
 
-**Repo, read on 2026-12-02 at commit `66016e7`, spec revision 73, with nothing modified.** `src/bowen/engine/` (`tick.py`, `observe.py`, `act.py`, `cues.py`, `signals.py`, `learner.py`, `iposition.py`, `slow_tick.py`, `external.py`, `activation.py`), `src/bowen/policy/policy.py`, `src/bowen/scenario/` (`assemble.py`, `policy_source.py`), `src/bowen/readouts/`, `experiments/llm_agents/` (code and config), `config/bowen/` (`event_kinds.md`, `constants.md`, `family_phase_c.md`, `family_phase_d.md`), `docs/version_3_llm_experiment_closing_review.md`, `docs/llm_agent_experiment_report.md`, `docs/emergence_audit_record.md`, `docs/spec_index.jsonl` and the spec lines it points to.
+**Repo.** Draft 1 was read at commit `66016e7`, spec revision 73. Draft 2 was checked against `e7b8073` (engine hash `265af31de9ec`), with four short in-memory `phase_c` runs (seeds 1 to 3, up to 260 weeks) for VF.27 and VF.29 and one 20-week run with cues on. Nothing under `src/bowen/` or `config/bowen/` was edited.
 
-**Your earlier decisions used here.** Twelve people including the coach; typed input for a human coach; up to 20 exchanges a session; the client is whoever attends; help-seeking that follows anxiety; the client judges by felt relief; demonstrate or discover as a run setting; the five coach contrasts; the four helpfulness measures; cost of coaching and a relationship-quality measure deferred; social cues on.
+**Your earlier decisions used here.** Twelve people including the coach; typed input for a human coach; up to 20 exchanges a session; the client is whoever attends (now limited by the coach ties, VF.27); help-seeking that follows anxiety; the client judges by felt relief; demonstrate or discover as a run setting; the five coach contrasts; the four helpfulness measures; cost of coaching and a relationship-quality measure deferred; social cues on.
 
-**Published work, pages opened**
+**Published work, pages opened (by draft 1's author)**
 
 - [Generative agent-based modeling with actions grounded in physical, social, or digital space using Concordia](https://arxiv.org/html/2312.03664v2), Vezhnevets et al., 2023.
 - [Simulating Couple Conflict: Designing A Multi-Agent System for Therapy Training and Practice](https://arxiv.org/html/2601.10970v2), arXiv 2601.10970, version 2 of April 2026.
@@ -407,10 +441,22 @@ Eight decisions; D1 and D2 gate everything, and D3 is the one design call that c
 **Not verified**
 
 - Whether any current model can play this family without collapsing into calm or caricature. Stage 1 exists to find out.
-- Whether overriding `landing_rate` to 0 switches off every coach rule in the engine, including a sided coach's lending (`M1.E.7e`).
-- What a declared but unused coach tie costs a member in standing load, for members who may later attend.
-- Whether a move can be delivered with latency 0 in the engine as it stands.
+- Whether a non-interactive coach tie still carries standing load (VF.29; a Stage 3 test).
+- The published papers' figures; they were not reopened for draft 2.
 - Run-to-run spread of live runs. VF.35 measures it.
-- Mini1's hardware, and so whether a local model is practical.
 - Current API prices; the figures are the repo's from 2026-11-03.
-- The 612 requirements were not read in full, and the test suite was not run.
+
+## Changes from draft 1
+
+1. VF.29: `landing_rate` 0 removes only the perspective rise; `conversation_only` now sets the coach ties non-interactive (new D9).
+2. VF.27: a declared coach tie loads its member every week and changes the run; every arm holds the same ties; `phase_d` allows only the coachee (new D10).
+3. VF.7: the brief is built at the selection step, after this week's load, arrivals and appraisal; acts land next week at the earliest (latency minimum 1, not overridable); `FamilySource` must not change state.
+4. VF.11: symptoms and the side of a tie's deviation come from run state and `contact.py`, not `observe()`. VF.12: real signature of `self_channel_weight`; the reflect key adds scene and turn.
+5. VF.19, VF.21, VF.22: I-POSITION is never coded; the words cue is not coded before Stage 6; "dominant act" defined; a failed coding enters nothing rather than a `WITHHOLD`; the arm checks legality because the engine does not; no act means no selection.
+6. Mismatch table: the cue channels corrected (the words carry no cue, approval is never sent); `M4.D.1d` is absent for scripted acts, not "set to 0".
+7. §4: `M3.D.4` and `M16.E.3` rows corrected; VF.5's framing says the words do not repeat; VF.6 says which AGENTS.md rules apply.
+8. New VF.46 to VF.49: scheduler, turns and scene end, the Stage 1 bench, life events and resuming. VF.8a moved after VF.8 and given the 12-digit comparison.
+9. Section 10: every check given a pass condition; V5 split into V5a (Stage 1) and V5b (Stage 2); "most seeds" and the reactive kinds defined; a third limit added (the mediator's reading).
+10. Section 12: Stage 0 lists its own work; Stage 1 requires all its checks on one model; the stop rule defines a revision; VF.37's controls placed in Stages 2 and 3.
+11. Section 11: Mini1's hardware recorded; the input-token assumption flagged as likely low; D5 recommendation changed to API first.
+12. Section 3: paths and line numbers corrected (`banned_terms.md`, `act.py:173-175`, `M4.D.1`); the experiment report's older 3-seed figures noted.

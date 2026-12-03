@@ -642,7 +642,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M17.G.2 | not done | — | no test named for it; Phase E builds it and is not built yet |
 | M17.G.3 | not done | — | no test named for it; Phase E builds it and is not built yet |
 
-## Tests named for no spec ID (379)
+## Tests named for no spec ID (381)
 
 Their names embed no requirement ID, so they count only where an override cites them (marked *cited*). The rest check spec documents, tooling or helpers.
 
@@ -882,6 +882,8 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/llm_agents/test_source.py::test_lx3_choice_is_always_legal`
 - `tests/experiments/llm_agents/test_source.py::test_lx3_illegal_choice_fails_to_parse`
 - `tests/experiments/llm_agents/test_source.py::test_lx7_history_change_is_to_the_next_round`
+- `tests/experiments/virtual_family/test_vf_freeze.py::test_vf4_engine_never_imports_the_arm`
+- `tests/experiments/virtual_family/test_vf_freeze.py::test_vf8a_engine_hash_is_the_frozen_one`
 - `tests/test_asr_quotations.py::test_sp1_2_every_citation_form_is_read`
 - `tests/test_asr_quotations.py::test_sp1_2_mutant_new_quotation_fails`
 - `tests/test_asr_quotations.py::test_sp1_2_mutant_unlisted_quotation_in_an_allowlisted_file_fails`

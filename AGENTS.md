@@ -93,14 +93,29 @@ full table.
   the ASR no-quotation rule. It must never judge a wording: D5a and D5b were retired on 2026-11-10 for it
   (`docs/plan_doc_claim_tests.md`), so do not rebuild them.
 - Run tests before declaring done: `python3 -m pytest tests/`
-- **A red suite is never normal — 1564 tests: 1560 pass, 1 skips and 3 are strict expected failures** (each marked
+- **A red suite is never normal — 1566 tests: 1562 pass, 1 skips and 3 are strict expected failures** (each marked
   `xfail(strict=True)` with a reason naming why, so it turns the suite red if it starts passing: `M5.B.3`'s third-party
   cost (G1's A6); `test_m5d8_success_usually_follows_several_failures`, whose 3 completed sequences at revision 67 are
   all first attempts; and the availability inversion,
   which acts as a deletion since revision 66 (T-264)). The skip is `test_t172_the_installed_ruff_is_the_pinned_version` where the installed
-  ruff is not the pin (this Mac has 0.15.1; CI fails instead). Measured 2026-12-02 on this Mac with `python3 -m pytest tests/`;
+  ruff is not the pin (this Mac has 0.15.1; CI fails instead). Measured 2026-12-03 on this Mac with `python3 -m pytest tests/`;
   the 60 `ensemble`-marked tests (58 criterion tests, 2 slow stage 3 probes) are deselected by `pytest.ini` and run with `python3 -m pytest -m ensemble`.
   No test checks this count since T-222 (2026-11-11); the dated history of counts is in `CHANGELOG.md`.
+
+## The virtual family arm (owner, 2026-12-03)
+
+- **Where.** `experiments/virtual_family/`, tests under `tests/experiments/virtual_family/`. The contract is
+  `docs/virtual_family_spec.md` (approved 2026-12-03): language-model agents own choice and words, the engine owns
+  state, a mediator codes words into engine acts.
+- **The freeze.** The reference engine is frozen at the tag `non-llm-freeze-r73` (`7ffd083`, engine `265af31de9ec`,
+  spec revision 73; revision 74 scoped `M3.D.6` and `M11.F.10` to it, text only). The branch `non-llm-version` names
+  it on GitHub and takes no commits. No engine spec revisions, engine batches, regenerations or sweeps until Stage 6
+  by the owner's decision. `src/bowen/` and `config/bowen/` are not edited; `test_vf8a_engine_hash_is_the_frozen_one`
+  fails if the hash moves. The arm's work goes on `main`.
+- **Rules that do not apply to the arm** (VF.6): the engine spec's revisions and its same-commit document rule, the
+  records, sweeps, run mix and milestone reviews of "Generated records and reviews", and `M3.D.6`, `M11.F.10`,
+  `M4.B.3`. The token rules, the suite rule, minimal documentation, no secrets and no live model call without the
+  owner's budget go-ahead do apply. Where an owner brief for the arm conflicts with this file, the brief wins.
 
 ## Token budget — how to read this repo (owner rule, 2026-10-22)
 

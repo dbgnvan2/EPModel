@@ -6,6 +6,15 @@ The spec holds the current rules; this file holds how they got there. Until revi
 
 The sections `### Revision 34` to `### Revision 5` and the undated section are the spec's text as it stood, moved whole; a statement inside one of them (revision 34's, that revisions 13 to 33 are "not here") was true when written, before the bodies' narratives were moved under their own revisions. Those narratives are the bullets `- \`ID\`: sentence`, each the sentence as it stood in the body, under the revision it names, in sections titled "inline narratives moved from the bodies at revision 35" where no section existed.
 
+### Revision 74 — the reference arm, 2026-12-03 ⟦rev74 · owner 2026-12-03⟧
+
+The engine hash does not move: the change is text only, and the engine stays frozen at the tag `non-llm-freeze-r73`
+(`7ffd083`, engine `265af31de9ec`). The owner's answer to D1 of `docs/virtual_family_spec.md`, "scope them".
+
+- **`M3.D.6`.** Binds the reference arm, the engine and policy under `src/bowen/` and `config/bowen/` at the freeze
+  tag. The language-model arm (`docs/virtual_family_spec.md`) puts language-model agents in the decision path under its own contract (VF.4).
+- **`M11.F.10`.** Binds the reference arm. The language-model arm takes the name under its own framing (VF.5).
+
 ### Revision 73 — the sweep's seed cap, 2026-12-01 ⟦rev73 · owner 2026-12-01⟧
 
 The engine hash does not move: the change is in `tools/version_2_sweep.py`, which is not hashed.

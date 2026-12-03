@@ -1,6 +1,6 @@
 # EPModel — Virtual Family specification (draft 2)
 
-Dec 2, 2026 · Dave Galloway · draft 2, pending owner approval. Draft 1 is this file at commit `e7b8073`.
+Dec 2, 2026 · Dave Galloway · draft 2, **approved 2026-12-03** with D1 and D3 to D10 as recommended. Draft 1 is this file at commit `e7b8073`. Stage 0 built 2026-12-03.
 
 ## 1. Summary
 
@@ -10,7 +10,7 @@ A virtual family you can run tests on needs three parts the repo does not have: 
 - **Where it is built.** Under `experiments/virtual_family/`. Stages 1 to 5 leave `src/bowen/` and `config/bowen/` untouched, so the engine hash does not move and no record is regenerated.
 - **What it can tell you.** Which coach styles help this simulated family, by direction across seeds, and how one family's state differs at the end of a role-play from the start. It cannot test Bowen theory and cannot speak about a real family.
 - **The main risk.** Language-model agents avoid conflict. In the November experiment, conflict appeared in 0 of 5 seeds in arms A2 and A4. Both showed plain act labels unshuffled; A4 also hid felt tension, so the calm held with and without felt relief. Stage 1 is a small bench built to pass or fail on that risk before anything else is built.
-- **What it needs from you.** The decisions in section 14. D2, the freeze, is decided.
+- **Decisions.** Section 14, all decided 2026-12-03.
 
 Requirements are numbered `VF.n` and use MUST in the repo's sense. Every constant and threshold introduced here is invented, graded `[I]`, and is yours to set.
 
@@ -88,7 +88,7 @@ Two rules carry over unchanged. `M4.B.2`: an agent reads only its own state, its
 
 **VF.6** Work in this arm is outside the engine hash, so it MUST NOT trigger a regeneration, a spec revision of `docs/bowen_agent_model_spec_v2.md`, or the same-commit document rule for engine changes. Its contract is this spec and its own tests. AGENTS.md's rules for engine batches, records, sweeps and milestone reviews do not apply to the arm; its rules on tokens, tests, secrets and documentation do.
 
-**Freeze point (VF.4, D2, decided).** The reference arm is frozen at commit `7ffd083` of 2026-12-02: engine hash `265af31de9ec`, spec revision 73.
+**Freeze point (VF.4, D2).** The reference arm is frozen at commit `7ffd083` of 2026-12-02: engine hash `265af31de9ec`, spec revision 73.
 
 - **Why here.** Every record was regenerated at full seeds, with the emergence audit, on this engine (T-300, 2026-11-29). The stage-end sweep record was rendered on it in `7ffd083`. `TODO.md` lists 0 items under Now.
 - **Left as it is.** Version 2's conditions W1 to W4 are unmet on 19, 5, 5 and 2 rows (`docs/STATUS.md`). They stay on the status page as the frozen record. Dispositions for W1 are documents only and can be added later without moving the hash.
@@ -409,9 +409,9 @@ Nothing under `src/bowen/` or `config/bowen/` changes before Stage 6; the arm is
 - `docs/SPEC_REVIEW_CHECKLIST.md`: this spec listed, as `tests/test_doc_checklist.py` requires.
 - The isolation test: the engine must never import the arm. `test_lx1_engine_never_imports_the_experiment` (`tests/experiments/llm_agents/test_isolation.py:24`) already fails on any mention of `experiments` under `src/bowen` or `config/bowen`, so it covers the arm too; the arm's own test names it explicitly.
 
-## 14. Open decisions for the owner
+## 14. Decisions
 
-D2 is decided. D1 gates Stage 0; D5 gates Stage 1; D9 and D10 gate Stage 3.
+All decided: D2 by the owner on 2026-12-02; D1 and D3 to D10 on 2026-12-03, each as recommended below. D1 was applied as spec revision 74.
 
 | # | Decision | Options | Recommendation |
 | --- | --- | --- | --- |

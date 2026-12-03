@@ -1,6 +1,6 @@
 ---
 tags: [model-bt, spec]
-version: 2.0, revision 73
+version: 2.0, revision 74
 status: APPROVED; what each revision changed is in `docs/spec_revision_log.md`, and where the project stands is in `docs/STATUS.md` (generated)
 date: 2026-10-06
 supersedes: bowen_individual_family_model_spec.md (v1.2, frozen)
@@ -664,7 +664,7 @@ Step 2 also delivers the life events the last slow tick queued (deaths, births, 
 
 **M3.D.5** Two runs with the same seed **MUST** produce byte-identical event logs. This is a test, not an aspiration (M11.D.5).
 
-**M3.D.6** An LLM **MUST NOT** appear in the decision path. → `agent_model_proposal.html` §9, Decisions settled
+**M3.D.6** An LLM **MUST NOT** appear in the decision path. → `agent_model_proposal.html` §9, Decisions settled ⟦rev74 · owner 2026-12-03⟧ This rule binds the reference arm: the engine and its policy under `src/bowen/` and `config/bowen/`, frozen at the tag `non-llm-freeze-r73`. The virtual family arm (`docs/virtual_family_spec.md`, VF.4) puts language-model agents in the decision path under its own contract, outside the engine hash, and no finding from it is evidence for a mechanism of this spec.
 
 ### M3.E Activation and visibility ⟦rev10 · C6 · Li & Tao 2026⟧
 
@@ -1585,7 +1585,7 @@ Under `M0.4` both arms share one parameter set, so fitting absorbs no error asym
 
 **M11.F.8** — *societal readouts **MUST NOT** inherit an editorial symptom list.* `M1.D.7`'s readouts **MUST NOT** score any of the 1988 societal symptom list as evidence of regression, and specifically **MUST NOT** score claims of **rights**. "an incessant clamor for '**rights**'" is an editorial judgement of its period, not an observation, and a readout that treats rights claims as regression is one-sided by construction and fails `M11.F.6`. → `theory/family_evaluation/fe10.md` · FE10.17 `[K]` `[X]`
 
-**M11.F.10** — *the model **MUST NOT** be called a "virtual family" without this section's framing beside it.* The term borrows from virtual-cell models, which are calibrated and validated against measured behaviour and are used to predict it. This model has no measurements to calibrate against (§0.5), reports a direction rather than a magnitude (`M0.4`), and **MUST NOT** speak about a particular real family (`M11.F.9`). A reader who meets the term alone will take it in the predictive sense. Any document, readout or description that applies the term to this model **MUST** carry `M11.F`'s framing block in the same place, and **MUST** describe the model as a consistency engine for one theory, not as a predictive model of families. Checked by review, not by a named test, like the rest of `M11.F`. → `model_explainer.md` §1.1 ⟦rev10 · owner decision 2026-10-06⟧
+**M11.F.10** — *the model **MUST NOT** be called a "virtual family" without this section's framing beside it.* The term borrows from virtual-cell models, which are calibrated and validated against measured behaviour and are used to predict it. This model has no measurements to calibrate against (§0.5), reports a direction rather than a magnitude (`M0.4`), and **MUST NOT** speak about a particular real family (`M11.F.9`). A reader who meets the term alone will take it in the predictive sense. Any document, readout or description that applies the term to this model **MUST** carry `M11.F`'s framing block in the same place, and **MUST** describe the model as a consistency engine for one theory, not as a predictive model of families. Checked by review, not by a named test, like the rest of `M11.F`. → `model_explainer.md` §1.1 ⟦rev10 · owner decision 2026-10-06⟧ ⟦rev74 · owner 2026-12-03⟧ This rule binds the reference arm. The virtual family arm (`docs/virtual_family_spec.md`, VF.4) takes the name under its own framing (VF.5), which states that its output is not a measurement of any family and not a test of the theory.
 
 ---
 

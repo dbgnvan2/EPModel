@@ -1,0 +1,110 @@
+{
+  "type": "object",
+  "properties": {
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "acts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "PURSUE",
+                    "DISTANCE",
+                    "CONFLICT",
+                    "OVERFUNCTION",
+                    "UNDERFUNCTION",
+                    "TRIANGLE",
+                    "CUTOFF",
+                    "STAY-IN-CONTACT",
+                    "DETRIANGLE",
+                    "PREVENT_ALIGNMENT",
+                    "REDUCE_CUTOFF",
+                    "PROVOKE",
+                    "SPLIT",
+                    "FRAME_AMBIGUITY",
+                    "DISPLACE"
+                  ]
+                },
+                "intensity": {
+                  "type": "number"
+                },
+                "turn": {
+                  "type": "integer"
+                },
+                "position": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "intensity",
+                "turn",
+                "position"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "held_back": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "PURSUE",
+                    "DISTANCE",
+                    "CONFLICT",
+                    "OVERFUNCTION",
+                    "UNDERFUNCTION",
+                    "TRIANGLE",
+                    "CUTOFF",
+                    "STAY-IN-CONTACT",
+                    "DETRIANGLE",
+                    "PREVENT_ALIGNMENT",
+                    "REDUCE_CUTOFF",
+                    "PROVOKE",
+                    "SPLIT",
+                    "FRAME_AMBIGUITY",
+                    "DISPLACE"
+                  ]
+                },
+                "turn": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "turn"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "actor",
+          "target",
+          "acts",
+          "held_back"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "pairs"
+  ],
+  "additionalProperties": false
+}

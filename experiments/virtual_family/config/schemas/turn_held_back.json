@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "properties": {
+    "thought": {
+      "type": "string"
+    },
+    "says": {
+      "type": "string"
+    },
+    "does": {
+      "type": "string",
+      "enum": [
+        "stay",
+        "go_quiet",
+        "leave",
+        "contact_other"
+      ]
+    },
+    "aimed_at": {
+      "type": "string"
+    },
+    "held_back": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "thought",
+    "says",
+    "does",
+    "aimed_at",
+    "held_back"
+  ],
+  "additionalProperties": false
+}

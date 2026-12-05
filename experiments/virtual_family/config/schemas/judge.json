@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "turn": {
+            "type": "integer"
+          },
+          "in_character": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "turn",
+          "in_character"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "turns"
+  ],
+  "additionalProperties": false
+}

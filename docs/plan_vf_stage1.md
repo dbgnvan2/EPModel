@@ -1,6 +1,6 @@
-# Virtual family, Stage 1: the scene bench — plan
+# The language-model family arm, Stage 1: the scene bench — plan
 
-Dec 3, 2026 · **awaiting the owner's approval**. Contract: `docs/virtual_family_spec.md` (approved 2026-12-03), §12 Stage 1.
+Dec 3, 2026 · **approved by the owner 2026-12-04; offline parts built 2026-12-04, live round awaiting the budget go-ahead (D5)**. Contract: `docs/virtual_family_spec.md` (approved 2026-12-03), §12 Stage 1.
 Exit gate: V1, V3, V4, V5a, V6, V8 and V10 pass on one model. No live call before the owner's budget go-ahead (D5).
 
 ## 1. What is built
@@ -27,7 +27,9 @@ function is bound to the experiment's own config type, the arm passes an adapter
 
 ## 2. The bench
 
-**Snapshot.** `phase_c`, engine seed 1, the reference policy run to week 26 in memory, never ticked afterwards (VF.9).
+**Snapshot.** `phase_c`, engine seed 3, the reference policy run to week 3 in memory, never ticked afterwards (VF.9).
+The first draft named seed 1, week 26; there every tie but one is cut off and acute excess runs 70–190, which
+contradicts every scene (`config/tests/bench.md` records the search).
 Every play starts from the same snapshot, so a bench seed varies only the play and its reflect draws.
 
 **Scenes** (premises are plain facts, no theory words; `[I]`):
@@ -113,9 +115,11 @@ from later rounds once the owner judges it out.
 2. **V3, V5a, V6 anxiety values.** Set to the middle of the wording table's lowest and highest bands, so the brief
    reads unmistakably calm or strained `[I]`.
 3. **The words-only variant (D3).** One call a turn, no draw; the brief adds one level sentence from `state_wording.md`;
-   the turn schema's own "held back" field is what V4 counts in both variants.
+   V4 counts the turn schema's own "held back" field here, and a reflect "hold" in the gate variant.
 4. **Mediator and judge on Sonnet** for both candidates, as above. Haiku for them would save about $1.30 a round.
-5. **The snapshot** is one fixed state (seed 1, week 26), so the arms differ only in the probe.
+5. **The snapshot** is one fixed state (seed 3, week 3), so the arms differ only in the probe.
+6. **The high anxiety probe** is an excess of 52, not the middle of the top band: Marta's chronic anxiety is 46 at the
+   snapshot, and the engine's scale ends at 100. It still reads as the top band.
 
 ## 6. Order
 

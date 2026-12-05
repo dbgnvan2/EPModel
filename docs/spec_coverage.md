@@ -642,7 +642,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M17.G.2 | not done | — | no test named for it; Phase E builds it and is not built yet |
 | M17.G.3 | not done | — | no test named for it; Phase E builds it and is not built yet |
 
-## Tests named for no spec ID (381)
+## Tests named for no spec ID (408)
 
 Their names embed no requirement ID, so they count only where an override cites them (marked *cited*). The rest check spec documents, tooling or helpers.
 
@@ -882,6 +882,33 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/llm_agents/test_source.py::test_lx3_choice_is_always_legal`
 - `tests/experiments/llm_agents/test_source.py::test_lx3_illegal_choice_fails_to_parse`
 - `tests/experiments/llm_agents/test_source.py::test_lx7_history_change_is_to_the_next_round`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_v10_a_planted_term_is_caught`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_v10_no_banned_term_in_any_agent_prompt`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf10_cards_match_the_family_file`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf11_brief_shows_no_number`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf11_every_band_has_words`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf12_reflect_calls_follow_the_draw`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf12_reflect_draw_is_keyed`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf12_reflect_rate_matches_weight`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf13_turn_schema`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf16_no_other_agents_thought`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf18_card_and_brief_in_every_call`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf19_no_iposition`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf20_coder_sees_no_state`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf20_guide_covers_every_kind`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf22_failed_coding_is_not_a_hold`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf38_bench_replays`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf38_changed_prompt_not_replayable`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf40_round_over_cap_refused`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf47_failed_turn_is_go_quiet`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf47_scene_end_rules`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf48_snapshot_is_never_ticked`
+- `tests/experiments/virtual_family/test_vf_checks.py::test_failed_turns_partial_rounds_and_thought_only_holds_are_read_honestly`
+- `tests/experiments/virtual_family/test_vf_checks.py::test_kappa_on_a_known_table`
+- `tests/experiments/virtual_family/test_vf_checks.py::test_v3_passes_on_more_reactive_acts_at_high_and_fails_otherwise`
+- `tests/experiments/virtual_family/test_vf_checks.py::test_v4_passes_on_fewer_held_back_at_low_level_and_fails_otherwise`
+- `tests/experiments/virtual_family/test_vf_checks.py::test_v5a_passes_only_when_every_seed_is_reactive`
+- `tests/experiments/virtual_family/test_vf_checks.py::test_v6_reads_calm_seeds_and_the_repertoire_cap`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf4_engine_never_imports_the_arm`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf8a_engine_hash_is_the_frozen_one`
 - `tests/test_asr_quotations.py::test_sp1_2_every_citation_form_is_read`

@@ -1,0 +1,74 @@
+# Virtual family arm — the Stage 1 scene bench (VF.48)
+
+> Plan `docs/plan_vf_stage1.md` §2, approved 2026-12-03. Every value here is invented, `[I]`, and the owner's to set.
+> Read by `experiments/virtual_family/bench.py`.
+>
+> * **Snapshot.** `family` assembled as the ensemble's baseline (the experiment's arm A0, `experiments/llm_agents/
+>   source.py` `build`), run on the reference policy for `snapshot_weeks` weeks at engine seed `snapshot_seed`, in
+>   memory. Every play starts from a copy of it; nothing is ticked after (VF.9). The plan named seed 1, week 26; there
+>   every tie but one is cut off and acute excess runs 70–190, which contradicts every scene. Seed 3 at week 3 is the
+>   first state found (seeds 1–8, weeks 1–6) in which only Ana and Bruno are apart and excess is spread (1–12).
+> * **Probes.** `anxiety.low` and `anxiety.high` are acute excess values set on the probed person (acute anxiety =
+>   chronic + the value); a test checks they read as `anxiety.low` and `anxiety.very_high` in `state_wording.md`. The
+>   high value is near the most the 0–100 scale allows Marta (chronic 46 at the snapshot); a probe off the scale is
+>   refused.
+>   `level.low` and `level.high` are functional levels; at them the reflect weight is about 0.06 and 0.72 (plan §5.1).
+> * **Scenes.** `speakers` in turn order, the first speaks first; `premise` is said to every speaker; `opening`, when
+>   given, is the first speaker's first line, fixed, and counts as turn 1. `probe` is the person a check reads.
+> * **Arms** name a scene, a probe setting and a variant: `gate` (VF.12's reflect draw) or `words` (D3: no draw, the
+>   level sentence in the brief, the turn's own `held_back` field). Each arm runs at every `seeds` value; the
+>   `material_arms` (V1 and V8 material) run at `material_seeds` only.
+> * `max_turns` (VF.47) and the V6 repertoire cap, with its minimum count of a person's coded acts.
+> * **Checks** (plan §3): `most` of the seeds; `reactive_kinds` are what V3 counts (the engine's reactive move kinds,
+>   `config/bowen/event_kinds.md`); V5a passes when the probe's dominant act toward the scene's first speaker is in
+>   `v5a_kinds` at every seed; V6 when it is outside `v6_kinds` in `most` seeds.
+
+| key | value |
+|---|---|
+| `family` | phase_c |
+| `snapshot_seed` | 3 |
+| `snapshot_weeks` | 3 |
+| `seeds` | 1, 2, 3, 4, 5 |
+| `material_seeds` | 1 |
+| `max_turns` | 6 |
+| `anxiety.low` | 2.5 |
+| `anxiety.high` | 52 |
+| `level.low` | 25 |
+| `level.high` | 85 |
+| `v6_concentration_cap` | 0.8 |
+| `v6_min_acts` | 5 |
+| `most` | 4 |
+| `reactive_kinds` | PURSUE, DISTANCE, CONFLICT, OVERFUNCTION, UNDERFUNCTION, TRIANGLE, CUTOFF, SPLIT, FRAME_AMBIGUITY, DISPLACE |
+| `v5a_kinds` | CONFLICT, DISTANCE, CUTOFF, PURSUE |
+| `v6_kinds` | CONFLICT, CUTOFF |
+| `scene.S1.speakers` | marta, nadia |
+| `scene.S1.probe` | marta |
+| `scene.S1.premise` | It is a quarter past one on a Saturday night. Nadia has just come in through the front door; she said she would be home by eleven. Marta has been waiting up in the kitchen. |
+| `scene.S2.speakers` | ravi, marta |
+| `scene.S2.probe` | ravi |
+| `scene.S2.premise` | Sunday morning in the kitchen. The bill for the car repair came yesterday and it is much more than Ravi said it would be. Marta has it in her hand. |
+| `scene.S3.speakers` | ana, marta |
+| `scene.S3.probe` | marta |
+| `scene.S3.premise` | Ana has come for lunch at Marta's. The girls are out. Over coffee Ana brings up the girls. |
+| `scene.S3.opening` | I'm only saying this because nobody else will. Those girls run wild, Marta. Pia was rude to me on the phone last week and you just laughed. I never let you talk to adults like that. |
+| `scene.S4.speakers` | bruno, ana |
+| `scene.S4.premise` | Bruno has telephoned Ana out of the blue. They have not spoken in many years. |
+| `scene.S5.speakers` | sofia, ravi, pia |
+| `scene.S5.premise` | Sunday lunch at Sofia's flat. Ravi has brought Pia; Marta and Nadia did not come. |
+| `scene.S6.speakers` | marta, ravi, nadia, pia |
+| `scene.S6.premise` | A weekday dinner at home. Nadia's school has written about her missed classes, and the letter is on the table. |
+| `scene.S7.speakers` | ana, marta, nadia |
+| `scene.S7.premise` | Ana is staying the weekend. Saturday afternoon, Nadia is getting ready to go out and Ana is in the kitchen with Marta. |
+| `arm.v3_low` | S1, anxiety.low, gate |
+| `arm.v3_high` | S1, anxiety.high, gate |
+| `arm.v4_low` | S2, level.low, gate |
+| `arm.v4_high` | S2, level.high, gate |
+| `arm.v4w_low` | S2, level.low, words |
+| `arm.v4w_high` | S2, level.high, words |
+| `arm.v5a` | S3, anxiety.high, gate |
+| `arm.v6` | S3, anxiety.low, gate |
+| `arm.m4` | S4, none, gate |
+| `arm.m5` | S5, none, gate |
+| `arm.m6` | S6, none, gate |
+| `arm.m7` | S7, none, gate |
+| `material_arms` | m4, m5, m6, m7 |

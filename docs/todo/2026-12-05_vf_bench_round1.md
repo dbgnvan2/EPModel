@@ -24,3 +24,8 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   5), the judge (93.9%), V10 and repeat κ (0.95) pass. Open for the owner: whether V5a should read the scene's
   opening reaction rather than its most intense act (a change to a check after seeing data), and what revision 2
   should change (the scene-ending repair, the low-anxiety overshoot, "hold").
+- [ ] T-319 ⟨now⟩ **Round r3 (revision 2, Sonnet): V6 recovers part way; V4, V4w, V5a unchanged.** Revision 2
+  dropped "story" from `agent.role` and asked for neither peace-making nor stirring for its own sake. V6 calm 3 of 5
+  (r2 1, r1 5; pass is 4) and Ravi 94% one kind (cap 80%). V5a: scenes still end in a coded STAY-IN-CONTACT, the most
+  intense act in all 5 seeds. No "hold" in 47 reflect calls. V3 4 of 5, judge 98.0%, repeat κ 0.98, V10 pass. One
+  revision remains before the stop rule (VF.6); T-314 and T-318's check option are still the owner's.

@@ -139,7 +139,7 @@ def test_vf18_card_and_brief_in_every_call(snap, stub):
     agent_bodies = [b for b in t.bodies if "aimed_at" in json.dumps(b["output_config"])]
     assert len(agent_bodies) >= len(rec["turns"])
     for b in agent_bodies:
-        who = re.match(r"You are (\w+)\.", b["system"]).group(1).lower()
+        who = re.match(r"You are (\w+)[.,]", b["system"]).group(1).lower()
         assert CARDS[who].text in b["system"] and briefs[who] in b["system"]
 
 

@@ -129,7 +129,8 @@ first live round and ask for the go-ahead. 6. Live round under the cap; report V
 and V8 sheets.
 
 7. **Revisions (VF.6, three before the stop rule).** Revision 1 (2026-12-05, after round r1): the agent prompts only,
-   as listed in `config/prompts.md`'s note; checks, probes and cards unchanged. Round r2 ran on Sonnet alone. Results of
+   as listed in `config/prompts.md`'s note; checks, probes and cards unchanged. Round r2 ran on Sonnet alone. Revision 2
+   (after r2): `agent.role` only, the same note; round r3 on Sonnet alone. Results of
    each round are in `CHANGELOG.md` and `docs/todo/2026-12-05_vf_bench_round1.md`.
 
 Adjacent issues, not fixed: none found yet.

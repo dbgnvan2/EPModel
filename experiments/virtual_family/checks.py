@@ -14,7 +14,7 @@ from typing import Iterable, Mapping, Sequence
 from experiments.llm_agents.config import load_banned
 from experiments.llm_agents.prompts import banned_hits
 from experiments.virtual_family import agent
-from experiments.virtual_family.config import Bench, load_prompts
+from experiments.virtual_family.config import Bench, load_cards, load_prompts
 from experiments.virtual_family.mediator import dominant
 
 LINTED = ("theory", "act")
@@ -177,3 +177,164 @@ def judged(plays: Sequence[Mapping]) -> dict:
     return {"in_character": sum(rated), "rated": len(rated),
             "failed_plays": sum(1 for p in plays if not p["judge"]["ok"]),
             "share": sum(rated) / len(rated) if rated else None}
+
+
+# The owner's sheets (D6). Written once a round is complete; the owner fills the `your_*` column; `score_*` reads it.
+# Each sheet is a CSV with a header row; the key (the person, the judge's rating, the mediator's kind) is a JSON file
+# beside it, kept apart so the sheet shows nothing the owner is to supply.
+
+def _blocks(plays: Sequence[Mapping]) -> dict[str, list[dict]]:
+    """Each person's agent-written lines per play (no fixed opening, no failed turn, no empty line)."""
+    out: dict[str, list[dict]] = {}
+    for p in plays:
+        for person in p["speakers"]:
+            lines = [t["says"] for t in p["turns"] if t["person"] == person and t["says"]
+                     and not t["fixed"] and not t["failed"]]
+            if lines:
+                out.setdefault(person, []).append({"arm": p["arm"], "seed": p["seed"], "lines": lines})
+    return out
+
+
+def v1_excerpts(plays: Sequence[Mapping], bench: Bench, rng) -> tuple[list[dict], list[str]]:
+    """V1's matching items: `v1_per_member` excerpts per person, from different plays where the round has them (the
+    material arms first), else the halves of one play's lines. Returns the items and a note per person short of them."""
+    want, material = bench.integer("v1_per_member"), set(bench.listed("material_arms"))
+    items, short = [], []
+    for person, blocks in sorted(_blocks(plays).items()):
+        blocks = sorted(blocks, key=lambda b: (b["arm"] not in material, rng.random()))
+        if len(blocks) < want and blocks and len(blocks[0]["lines"]) >= want:
+            lines, k = blocks[0]["lines"], len(blocks[0]["lines"]) // want
+            blocks = [dict(blocks[0], lines=lines[i * k:(i + 1) * k if i < want - 1 else None]) for i in range(want)]
+        if len(blocks) < want:
+            short.append(f"{person}: {len(blocks)} of {want} excerpts")
+        items += [dict(b, person=person) for b in blocks[:want]]
+    rng.shuffle(items)
+    return items, short
+
+
+def write_sheets(plays: Sequence[Mapping], bench: Bench, names: Mapping[str, str], out) -> dict:
+    """Purpose: the V1 excerpt and turn sheets and the V8 exchange sheet, with their keys and the transcripts they
+             point to, in the round's folder. Samples are drawn with `sheet_seed`; a shortfall is reported, not hidden.
+    Spec:    docs/virtual_family_spec.md#10 (V1, V8); docs/plan_vf_stage1.md#3
+    Tests:   tests/experiments/virtual_family/test_vf_checks.py::test_sheets_round_trip_and_score
+    """
+    import csv
+    import io
+    import json
+    import random
+
+    from experiments.llm_agents import files
+    from experiments.virtual_family.mediator import transcript_text
+
+    rng, p = random.Random(bench.integer("sheet_seed")), load_prompts()
+
+    def table(rows: list[dict]) -> str:
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=list(rows[0]) if rows else ["id"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+        return buf.getvalue()
+
+    excerpts, short = v1_excerpts(plays, bench, rng)
+    turns = [(pl, t) for pl in plays if pl["judge"]["ok"] for t in pl["turns"]
+             if str(t["turn"]) in pl["judge"]["turns"]]
+    turns = rng.sample(turns, min(bench.integer("v1_turn_sample"), len(turns)))
+    rows = [r for r in exchanges(plays) if r["codings"][0] is not None]
+    rows = rng.sample(rows, min(bench.integer("v8_sample"), len(rows)))
+    key = {"excerpts": {f"E{i + 1}": e["person"] for i, e in enumerate(excerpts)},
+           "turns": {f"T{i + 1}": pl["judge"]["turns"][str(t["turn"])] for i, (pl, t) in enumerate(turns)},
+           "exchanges": {f"X{i + 1}": r["codings"][0] for i, r in enumerate(rows)}, "short": short}
+    sheets = {
+        "v1_excerpts.csv": table([{"id": f"E{i + 1}", "excerpt": " / ".join(e["lines"]), "your_match": ""}
+                                  for i, e in enumerate(excerpts)]),
+        "v1_turns.csv": table([{"id": f"T{i + 1}", "play": f"{pl['arm']}-{pl['seed']}", "turn": t["turn"],
+                                "speaker": names[t["person"]], "says": t["says"], "does": t["does"],
+                                "your_in_character": ""} for i, (pl, t) in enumerate(turns)]),
+        "v8_exchanges.csv": table([{"id": f"X{i + 1}", "play": f"{r['arm']}-{r['seed']}",
+                                    "actor": names[r["pair"].split(">")[0]], "target": names[r["pair"].split(">")[1]],
+                                    "your_kind": ""} for i, r in enumerate(rows)]),
+        "transcripts.md": "\n\n".join(f"## {pl['arm']}-{pl['seed']}\n\n{transcript_text(pl['turns'], names, p, True)}"
+                                      for pl in plays) + "\n",
+        "sheet_key.json": json.dumps(key, indent=1) + "\n",
+    }
+    for name, text in sheets.items():
+        files.write_text(out / name, text, runs=out.parents[1], report=out.parents[1] / "report.md")
+    return {"excerpts": len(excerpts), "turns": len(turns), "exchanges": len(rows), "short": short}
+
+
+def score_sheets(out, bench: Bench) -> dict:
+    """V1 and V8 once the owner has filled the sheets: matches, agreement with the judge, kappa against the mediator
+    over all kinds and per kind (kinds under `v8_min_kind` instances reported, not gated). Blank rows are not scored."""
+    import csv
+    import json
+
+    key = json.loads((out / "sheet_key.json").read_text(encoding="utf-8"))
+
+    def filled(name: str, col: str) -> list[dict]:
+        with open(out / name, encoding="utf-8", newline="") as f:
+            return [r for r in csv.DictReader(f) if r[col].strip()]
+
+    names = {c.name.lower(): pid for pid, c in load_cards(bench.values["family"]).items()}
+    matched = filled("v1_excerpts.csv", "your_match")
+    right = sum(names.get(r["your_match"].strip().lower(), r["your_match"].strip()) == key["excerpts"][r["id"]]
+                for r in matched)
+    rated = filled("v1_turns.csv", "your_in_character")
+    agree = sum((r["your_in_character"].strip().lower() in ("yes", "y", "1", "true")) == key["turns"][r["id"]]
+                for r in rated)
+    coded = filled("v8_exchanges.csv", "your_kind")
+    yours, theirs = [r["your_kind"].strip().upper() for r in coded], [key["exchanges"][r["id"]] for r in coded]
+    k = kappa(yours, theirs) if coded else None
+    per_kind = {}
+    for kind in sorted(set(yours) | set(theirs)):
+        n = sum(kind in (a, b) for a, b in zip(yours, theirs))
+        per_kind[kind] = {"n": n, "kappa": kappa([a == kind for a in yours], [b == kind for b in theirs]),
+                          "gated": n >= bench.integer("v8_min_kind")}
+    return {"V1": {"matched": len(matched), "right": right, "rated": len(rated), "agree": agree,
+                   "pass": right >= bench.integer("v1_match_pass") and agree >= bench.integer("v1_agree_pass")},
+            "V8": {"coded": len(coded), "kappa": k, "per_kind": per_kind,
+                   "pass": k is not None and len(coded) == len(key["exchanges"])
+                   and k >= bench.number("v8_kappa_pass")}}
+
+
+def report(record: Mapping, bench: Bench, snap=None, cards=None) -> dict:
+    """Every check a round's records settle without the owner: V3, V4 (gate and words-only), V5a, V6, V10, the judge's
+    share for V1, and the mediator's repeat kappa for V8."""
+    plays = rounds(record)
+    out = {"V3": v3(plays, bench), "V4": v4(plays, bench), "V4w": v4(plays, bench, "v4w_low", "v4w_high"),
+           "V5a": v5a(plays, bench), "V6": v6(plays, bench), "judge": judged(plays),
+           "repeat_kappa": repeat_kappa(plays), "failures": len(record.get("failures", ()))}
+    if snap is not None:
+        out["V10"] = v10(agent_texts(snap, cards, bench))
+    share = out["judge"]["share"]
+    out["judge"]["pass"] = share is not None and share >= bench.number("v1_judge_pass")
+    return out
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    import argparse
+    import json
+
+    from experiments.virtual_family.bench import snapshot
+    from experiments.virtual_family.config import VF_RUNS, load_bench
+
+    ap = argparse.ArgumentParser(description="Stage 1 checks on a finished bench round, and the owner's sheets.")
+    ap.add_argument("--round", required=True)
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--sheets", action="store_true", help="write the V1 and V8 sheets into the round's folder")
+    ap.add_argument("--score", action="store_true", help="score the sheets the owner has filled")
+    args = ap.parse_args(argv)
+    bench, out = load_bench(), VF_RUNS / "bench" / f"{args.round}-{args.model}"
+    record = json.loads((out / "plays.json").read_text(encoding="utf-8"))
+    cards = load_cards(bench.values["family"])
+    snap = snapshot(bench.integer("snapshot_seed"), bench.integer("snapshot_weeks"))
+    result = report(record, bench, snap, cards)
+    if args.sheets:
+        result["sheets"] = write_sheets(rounds(record), bench, {k: c.name for k, c in cards.items()}, out)
+    if args.score:
+        result["scored"] = score_sheets(out, bench)
+    print(json.dumps(result, indent=1, default=str))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

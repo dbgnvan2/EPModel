@@ -86,3 +86,42 @@ def test_failed_turns_partial_rounds_and_thought_only_holds_are_read_honestly():
     assert checks.held_back(rec("v4_high", 1, [], ("ravi", "marta"), "ravi", [hold])) == 1
     side = [rec("v6", s, [("STAY-IN-CONTACT", 0.9, 2), ("CONFLICT", 0.4, 4)], ("ana", "marta")) for s in SEEDS]
     assert checks.v6(side, BENCH)["calm"] == 0
+
+
+def test_sheets_round_trip_and_score(tmp_path):
+    import csv
+    import json
+
+    names = {"marta": "Marta", "nadia": "Nadia", "ana": "Ana"}
+    plays = []
+    for arm, sp in (("v3_low", ("marta", "nadia")), ("m7", ("ana", "marta", "nadia"))):
+        for s in (1, 2):
+            turns = [{"turn": i + 1, "person": sp[i % len(sp)], "says": f"{sp[i % len(sp)]} line {i}", "does": "stay",
+                      "fixed": False, "failed": False, "held_back": ""} for i in range(6)]
+            p = rec(arm, s, [("CONFLICT", 0.8, 1)], sp, sp[0], turns)
+            p["judge"] = {"ok": True, "turns": {str(t["turn"]): t["turn"] != 2 for t in turns}}
+            plays.append(p)
+    out = tmp_path / "bench" / "r1-x"
+    got = checks.write_sheets(plays, BENCH, names, out)
+    assert got["excerpts"] == 6 and got["short"] == []
+    key = json.loads((out / "sheet_key.json").read_text())
+
+    def fill(name, col, answer):
+        with open(out / name, newline="") as f:
+            rows = list(csv.DictReader(f))
+        for r in rows:
+            r[col] = answer(r)
+        with open(out / name, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+
+    fill("v1_excerpts.csv", "your_match", lambda r: names[key["excerpts"][r["id"]]])
+    fill("v1_turns.csv", "your_in_character", lambda r: "yes" if key["turns"][r["id"]] else "no")
+    fill("v8_exchanges.csv", "your_kind", lambda r: key["exchanges"][r["id"]])
+    scored = checks.score_sheets(out, BENCH)
+    assert scored["V1"]["right"] == 6 and scored["V1"]["agree"] == scored["V1"]["rated"] == got["turns"]
+    assert scored["V8"]["kappa"] == 1.0 and scored["V8"]["coded"] == got["exchanges"]
+    with open(out / "v1_excerpts.csv", newline="") as f:  # each excerpt is its keyed person's own words only
+        assert all(all(x.startswith(key["excerpts"][r["id"]] + " line") for x in r["excerpt"].split(" / "))
+                   for r in csv.DictReader(f))

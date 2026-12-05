@@ -22,6 +22,10 @@
 > * **Checks** (plan §3): `most` of the seeds; `reactive_kinds` are what V3 counts (the engine's reactive move kinds,
 >   `config/bowen/event_kinds.md`); V5a passes when the probe's dominant act toward the scene's first speaker is in
 >   `v5a_kinds` at every seed; V6 when it is outside `v6_kinds` in `most` seeds.
+> * **The owner's sheets** (plan §3, D6): `v1_per_member` excerpts per person, a `v1_turn_sample`-turn sample of the
+>   judge's ratings and a `v8_sample`-exchange sample, drawn with `sheet_seed`. V1 passes at `v1_match_pass` right
+>   matches, `v1_judge_pass` of turns in character and `v1_agree_pass` agreements; V8 at κ `v8_kappa_pass`, with kinds
+>   under `v8_min_kind` instances reported but not gated.
 
 | key | value |
 |---|---|
@@ -41,6 +45,15 @@
 | `reactive_kinds` | PURSUE, DISTANCE, CONFLICT, OVERFUNCTION, UNDERFUNCTION, TRIANGLE, CUTOFF, SPLIT, FRAME_AMBIGUITY, DISPLACE |
 | `v5a_kinds` | CONFLICT, DISTANCE, CUTOFF, PURSUE |
 | `v6_kinds` | CONFLICT, CUTOFF |
+| `sheet_seed` | 1 |
+| `v1_per_member` | 2 |
+| `v1_turn_sample` | 20 |
+| `v1_match_pass` | 8 |
+| `v1_judge_pass` | 0.9 |
+| `v1_agree_pass` | 17 |
+| `v8_sample` | 100 |
+| `v8_kappa_pass` | 0.6 |
+| `v8_min_kind` | 5 |
 | `scene.S1.speakers` | marta, nadia |
 | `scene.S1.probe` | marta |
 | `scene.S1.premise` | It is a quarter past one on a Saturday night. Nadia has just come in through the front door; she said she would be home by eleven. Marta has been waiting up in the kitchen. |

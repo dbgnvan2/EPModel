@@ -16,3 +16,11 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   `python3 -m experiments.virtual_family.checks --round r1 --model claude-sonnet-5-5 --score`.
 - [ ] T-317 ⟨now⟩ **Which model goes forward.** Sonnet passes V3 and the judge gate, Haiku neither; Sonnet cost
   $2.81 of the round's $4.02.
+- [ ] T-318 ⟨now⟩ **Round r2 (revision 1, Sonnet) still fails V4, V4w, V5a and V6.** No "hold" in 46 reflect
+  calls (keep 30, change 16), and the words-only field is filled on every turn at both levels. V5a: Marta now opens
+  with CONFLICT or PURSUE, but every scene ends in a reconciliation at turn 6 that the mediator codes STAY-IN-CONTACT
+  at a higher intensity, and V5a reads the most intense act. V6 got worse: Marta's opening act at low anxiety is
+  CONFLICT in 4 of 5 seeds, so revision 1 raised reactivity at both probes. Ravi stays 96% STAY-IN-CONTACT. V3 (5 of
+  5), the judge (93.9%), V10 and repeat κ (0.95) pass. Open for the owner: whether V5a should read the scene's
+  opening reaction rather than its most intense act (a change to a check after seeing data), and what revision 2
+  should change (the scene-ending repair, the low-anxiety overshoot, "hold").

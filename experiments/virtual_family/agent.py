@@ -224,6 +224,8 @@ def turn(caller: Caller, seat: Seat, n: int, user: str, room: bool) -> dict:
            "failed": False, "fixed": False, "thought": "", "says": "", "does": QUIET, "aimed_at": ""}
     token = f"{seat.scene}:{n}:{seat.person}"
     common = dict(model=seat.model, system=seat.system, arm=seat.arm, seed=seat.seed, week=seat.week)
+    if seat.variant != "words":  # the gate's first call asks for the immediate reaction the reflect call weighs
+        user = f"{user}\n\n{p['agent.first_reaction']}"
     first = caller.call(role="turn", user=user, retry_text=p["agent.retry"], token=f"{token}:turn",
                         schema_name="turn_held_back" if seat.variant == "words" else "turn", **common)
     if first is None:

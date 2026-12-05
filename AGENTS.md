@@ -93,7 +93,7 @@ full table.
   the ASR no-quotation rule. It must never judge a wording: D5a and D5b were retired on 2026-11-10 for it
   (`docs/plan_doc_claim_tests.md`), so do not rebuild them.
 - Run tests before declaring done: `python3 -m pytest tests/`
-- **A red suite is never normal — 1601 tests: 1597 pass, 1 skips and 3 are strict expected failures** (each marked
+- **A red suite is never normal — 1602 tests: 1598 pass, 1 skips and 3 are strict expected failures** (each marked
   `xfail(strict=True)` with a reason naming why, so it turns the suite red if it starts passing: `M5.B.3`'s third-party
   cost (G1's A6); `test_m5d8_success_usually_follows_several_failures`, whose 3 completed sequences at revision 67 are
   all first attempts; and the availability inversion,

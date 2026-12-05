@@ -642,7 +642,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M17.G.2 | not done | — | no test named for it; Phase E builds it and is not built yet |
 | M17.G.3 | not done | — | no test named for it; Phase E builds it and is not built yet |
 
-## Tests named for no spec ID (409)
+## Tests named for no spec ID (410)
 
 Their names embed no requirement ID, so they count only where an override cites them (marked *cited*). The rest check spec documents, tooling or helpers.
 
@@ -887,6 +887,7 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf10_cards_match_the_family_file`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf11_brief_shows_no_number`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf11_every_band_has_words`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf12_first_reaction_asked_only_in_the_gate_variant`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf12_reflect_calls_follow_the_draw`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf12_reflect_draw_is_keyed`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf12_reflect_rate_matches_weight`

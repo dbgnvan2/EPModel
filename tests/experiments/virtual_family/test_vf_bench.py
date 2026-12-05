@@ -193,6 +193,16 @@ def test_vf47_failed_turn_is_go_quiet(snap, stub):
     assert rec["first"]["says"] and rec["first"]["says"] in rec["held_back"] and rec["says"] == ""
 
 
+def test_vf12_first_reaction_asked_only_in_the_gate_variant(snap, stub):
+    """Revision 1: the gate's first call asks for the immediate reaction; the words-only turn does not."""
+    line = agent.load_prompts()["agent.first_reaction"]
+    for arm, asked in (("v4_high", True), ("v4w_high", False)):
+        t = stub()
+        seat = B.seats(snap.state, snap, CARDS, BENCH.arms[arm], ("ravi", "marta"), MODEL, 1)["ravi"]
+        agent.turn(caller(t), seat, 1, "u", True)
+        assert (line in t.bodies[0]["messages"][0]["content"]) is asked, arm
+
+
 # S1.7 -------------------------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("arm,pattern,end,turns", [

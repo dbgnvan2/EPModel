@@ -128,4 +128,8 @@ from later rounds once the owner judges it out.
 first live round and ask for the go-ahead. 6. Live round under the cap; report V3–V6 and V10, and hand the owner the V1
 and V8 sheets.
 
+7. **Revisions (VF.6, three before the stop rule).** Revision 1 (2026-12-05, after round r1): the agent prompts only,
+   as listed in `config/prompts.md`'s note; checks, probes and cards unchanged. Round r2 ran on Sonnet alone. Results of
+   each round are in `CHANGELOG.md` and `docs/todo/2026-12-05_vf_bench_round1.md`.
+
 Adjacent issues, not fixed: none found yet.

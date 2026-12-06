@@ -127,3 +127,17 @@ def test_sheets_round_trip_and_score(tmp_path):
     with open(out / "v1_excerpts.csv", newline="") as f:  # each excerpt is its keyed person's own words only
         assert all(all(x.startswith(key["excerpts"][r["id"]] + " line") for x in r["excerpt"].split(" / "))
                    for r in csv.DictReader(f))
+
+
+def test_review_shows_every_layer_of_a_turn():
+    from experiments.virtual_family.review import review_text
+
+    first = {"thought": "FIRST-THOUGHT", "says": "FIRST-SAYS", "does": "stay", "aimed_at": "Ana"}
+    t2 = {"turn": 2, "person": "marta", "first": first, "decision": "change", "thought": "THOUGHT", "says": "SAYS",
+          "does": "stay", "aimed_at": "Ana", "held_back": "HELD", "failed": False, "fixed": False}
+    play = rec("v5a", 1, [("CONFLICT", 0.6, 2), ("PURSUE", 0.4, 4)], ("ana", "marta"), turns=[t2])
+    play.update(scene="S3", variant="gate", probe="anxiety.high", end="turns", judge={"ok": True, "turns": {"2": True}})
+    text = review_text([play], {"ana": "Ana", "marta": "Marta"})
+    for part in ("FIRST-THOUGHT", "FIRST-SAYS", "change", "THOUGHT", "SAYS", "HELD", "in character", "CONFLICT 0.6"):
+        assert part in text, part
+    assert "PURSUE" not in text  # a later turn's act is not shown under this turn

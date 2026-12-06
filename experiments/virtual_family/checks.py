@@ -327,6 +327,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--model", required=True)
     ap.add_argument("--sheets", action="store_true", help="write the V1 and V8 sheets into the round's folder")
     ap.add_argument("--score", action="store_true", help="score the sheets the owner has filled")
+    ap.add_argument("--review", action="store_true", help="write review.md: every layer of every turn, for reading")
     args = ap.parse_args(argv)
     bench, out = load_bench(), VF_RUNS / "bench" / f"{args.round}-{args.model}"
     record = json.loads((out / "plays.json").read_text(encoding="utf-8"))
@@ -337,6 +338,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         result["sheets"] = write_sheets(rounds(record), bench, {k: c.name for k, c in cards.items()}, out)
     if args.score:
         result["scored"] = score_sheets(out, bench)
+    if args.review:
+        from experiments.llm_agents import files
+        from experiments.virtual_family.review import review_text
+
+        text = review_text(rounds(record), {k: c.name for k, c in cards.items()})
+        files.write_text(out / "review.md", text, runs=out.parents[1], report=out.parents[1] / "report.md")
+        result["review"] = str(out / "review.md")
     print(json.dumps(result, indent=1, default=str))
     return 0
 

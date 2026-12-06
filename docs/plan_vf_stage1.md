@@ -20,6 +20,7 @@ Under `experiments/virtual_family/`, nothing under `src/bowen/` or `config/bowen
 | `mediator.py` | Coding call, schema check, failure record | VF.19, VF.20, VF.22 |
 | `bench.py` | Snapshot, probe setting, scene play (VF.47 turn and end rules), reflect draw, the round runner under the cap | VF.12, VF.47, VF.48 |
 | `checks.py` | V3, V4, V5a, V6, V10 from a round's records; the V1 excerpt sheet and the V8 hand-coding sheet | §10 |
+| `review.py` | `review.md`, the owner's reading view of a round: every turn's thought, first reaction, decision, words, codes and judge rating (`checks --review`); kept apart from the sheets | §10 |
 
 Reused, not copied: `experiments/llm_agents/client.py` (`Transport`, `AnthropicTransport`, `send_with_retries`,
 `NotReplayable`), `cache.py`, `budget.py` (`call_cost`, the worst-case rule), `prompts.banned_hits`. Where a reused

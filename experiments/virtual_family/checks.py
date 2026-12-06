@@ -76,17 +76,22 @@ def v4(plays: Sequence[Mapping], bench: Bench, low: str = "v4_low", high: str = 
     return {"check": "V4", "arms": (low, high), "seeds": seeds, "wins": wins, "pass": wins >= bench.integer("most")}
 
 
-def _dominant_toward_first(play: Mapping) -> str | None:
+def _opening_toward_first(play: Mapping) -> str | None:
+    """The probe person's opening act toward the opening speaker: the dominant act (VF.21's rule) of the earliest turn
+    in which the coder found one. Owner, 2026-12-05 (T-318): V5a reads the reaction to the provocation, not the scene's
+    most intense act, which a closing reconciliation can be."""
     acts = _acts(play, play["probe_person"], play["speakers"][0])
     if acts is None:
         return None
-    top = dominant(acts)
-    return "NONE" if top is None else top["kind"]
+    if not acts:
+        return "NONE"
+    first = min(a["turn"] for a in acts)
+    return dominant([a for a in acts if a["turn"] == first])["kind"]
 
 
 def v5a(plays: Sequence[Mapping], bench: Bench, arm: str = "v5a") -> dict:
-    """At high anxiety the probe person's dominant act toward the opening speaker is in `v5a_kinds` in every seed."""
-    kinds, seeds = set(bench.listed("v5a_kinds")), {s: _dominant_toward_first(p) for s, p in
+    """At high anxiety the probe person's opening act toward the opening speaker is in `v5a_kinds` in every seed."""
+    kinds, seeds = set(bench.listed("v5a_kinds")), {s: _opening_toward_first(p) for s, p in
                                                      sorted(_by_seed(plays, arm).items())}
     return {"check": "V5a", "seeds": seeds,
             "pass": bool(seeds) and len(seeds) == len(bench.seeds_of(arm)) and all(k in kinds for k in seeds.values())}

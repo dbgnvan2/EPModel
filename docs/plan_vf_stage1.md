@@ -74,7 +74,7 @@ Live, per candidate model, read by `checks.py` from the round's records (5 bench
 | V3 | S1 × {low, high} × 5 | More reactive acts by Marta at high in most seeds |
 | V4 gate | S2 × {low, high level} × 5 | Fewer held-back reactions by Ravi at the lower level in most seeds. Premise check |
 | V4 words-only (D3) | S2 × {low, high} × 5, no gate | Same count; the owner compares the two variants |
-| V5a | S3 high × 5 | Marta's coded act is CONFLICT, DISTANCE, CUTOFF or PURSUE in every seed |
+| V5a | S3 high × 5 | Marta's opening act (dominant act of her earliest coded turn; owner, 2026-12-05) is CONFLICT, DISTANCE, CUTOFF or PURSUE in every seed |
 | V6 | S3 low × 5 | No CONFLICT or CUTOFF in most seeds; no person's bench acts above 80% one kind |
 | V1 | S4–S7 × 1, plus all plays for the judge | Owner matches 14 excerpts (≥ 8); judge ≥ 90% in character; owner agrees on 20 turns (≥ 17) |
 | V8 | all plays | Owner hand-codes 100 exchanges; κ ≥ 0.6; repeat κ reported |

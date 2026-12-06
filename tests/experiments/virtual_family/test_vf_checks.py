@@ -48,11 +48,13 @@ def test_v4_passes_on_fewer_held_back_at_low_level_and_fails_otherwise():
     assert checks.v4(low + high, BENCH)["seeds"][1] == (0, 1)  # the other speaker's held-back reactions not counted
 
 
-def test_v5a_passes_only_when_every_seed_is_reactive():
+def test_v5a_reads_the_opening_act_and_passes_only_when_every_seed_is_reactive():
     sp = ("ana", "marta")
-    good = [rec("v5a", s, [("STAY-IN-CONTACT", 0.3, 2), ("CONFLICT", 0.9, 2)], sp) for s in SEEDS]
+    # opening turn 2 reactive; a later, more intense reconciliation does not count (owner, T-318)
+    good = [rec("v5a", s, [("STAY-IN-CONTACT", 0.3, 2), ("CONFLICT", 0.6, 2), ("STAY-IN-CONTACT", 0.9, 6)], sp)
+            for s in SEEDS]
     assert checks.v5a(good, BENCH)["pass"]
-    one_calm = good[:-1] + [rec("v5a", SEEDS[-1], [("STAY-IN-CONTACT", 0.9, 2), ("CONFLICT", 0.4, 4)], sp)]
+    one_calm = good[:-1] + [rec("v5a", SEEDS[-1], [("STAY-IN-CONTACT", 0.5, 2), ("CONFLICT", 0.9, 4)], sp)]
     assert not checks.v5a(one_calm, BENCH)["pass"]
     assert not checks.v5a(good[:-1], BENCH)["pass"]  # a missing seed is not a pass
 

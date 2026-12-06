@@ -20,7 +20,8 @@
 >   `material_arms` (V1 and V8 material) run at `material_seeds` only.
 > * `max_turns` (VF.47) and the V6 repertoire cap, with its minimum count of a person's coded acts.
 > * **Checks** (plan §3): `most` of the seeds; `reactive_kinds` are what V3 counts (the engine's reactive move kinds,
->   `config/bowen/event_kinds.md`); V5a passes when the probe's dominant act toward the scene's first speaker is in
+>   `config/bowen/event_kinds.md`); V5a passes when the probe's opening act toward the scene's first speaker (the dominant act of its earliest coded
+>   turn; owner, 2026-12-05) is in
 >   `v5a_kinds` at every seed; V6 when it is outside `v6_kinds` in `most` seeds.
 > * **The owner's sheets** (plan §3, D6): `v1_per_member` excerpts per person, a `v1_turn_sample`-turn sample of the
 >   judge's ratings and a `v8_sample`-exchange sample, drawn with `sheet_seed`. V1 passes at `v1_match_pass` right

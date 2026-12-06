@@ -141,3 +141,41 @@ def test_review_shows_every_layer_of_a_turn():
     for part in ("FIRST-THOUGHT", "FIRST-SAYS", "change", "THOUGHT", "SAYS", "HELD", "in character", "CONFLICT 0.6"):
         assert part in text, part
     assert "PURSUE" not in text  # a later turn's act is not shown under this turn
+
+
+def test_sheets_give_context_without_naming_the_speaker_and_keep_filled_cells(tmp_path):
+    import csv
+
+    names = {"bruno": "Bruno", "ana": "Ana", "marta": "Marta", "nadia": "Nadia"}
+    plays = []
+    for arm, scene, sp in (("m4", "S4", ("bruno", "ana")), ("m7", "S7", ("ana", "marta", "nadia"))):
+        turns = [{"turn": i + 1, "person": sp[i % len(sp)], "says": f"{sp[i % len(sp)]} line {i}",
+                  "does": "leave" if i == 3 else "stay", "aimed_at": "everyone", "fixed": False, "failed": False,
+                  "held_back": ""} for i in range(6)]
+        p = rec(arm, 1, [], sp, sp[0], turns)
+        p.update(scene=scene, judge={"ok": True, "turns": {str(t["turn"]): True for t in turns}})
+        plays.append(p)
+    out = tmp_path / "bench" / "r1-x"
+    checks.write_sheets(plays, BENCH, names, out)
+
+    def read(name):
+        with open(out / name, newline="") as f:
+            return list(csv.DictReader(f))
+
+    for r in read("v1_excerpts.csv"):
+        speaker = r["excerpt"].split(" line")[0]
+        assert names[speaker] not in r["scene"] + r["to"]
+    rows = {(r["play"], int(r["turn"])): r for r in read("v1_turns.csv")}
+    six = rows[("m7-1", 6)]  # Ana left at turn 4, so she is not present at turn 6
+    assert six["present"] == "Marta, Nadia" and six["before"] == 'Marta: "marta line 4"' and six["to"] == "everyone"
+    assert rows[("m7-1", 5)]["before"] == 'Ana: "ana line 3" (leave)'
+    assert rows[("m4-1", 1)]["before"] == "(the scene opens)"
+    assert (out / "README_sheets.md").exists()
+    filled = read("v1_turns.csv")
+    filled[0]["your_in_character"] = "Y"
+    with open(out / "v1_turns.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(filled[0]))
+        w.writeheader()
+        w.writerows(filled)
+    assert checks.write_sheets(plays, BENCH, names, out)["kept"] == 1
+    assert read("v1_turns.csv")[0]["your_in_character"] == "Y"

@@ -193,10 +193,14 @@ def _blocks(plays: Sequence[Mapping]) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {}
     for p in plays:
         for person in p["speakers"]:
-            lines = [t["says"] for t in p["turns"] if t["person"] == person and t["says"]
-                     and not t["fixed"] and not t["failed"]]
+            own = [t for t in p["turns"] if t["person"] == person and t["says"] and not t["fixed"] and not t["failed"]]
+            lines = [t["says"] for t in own]
             if lines:
-                out.setdefault(person, []).append({"arm": p["arm"], "seed": p["seed"], "lines": lines})
+                # In a two-person scene the addressee names the speaker, so the sheet says only "the other person".
+                to = ("the other person in the scene" if len(p["speakers"]) == 2 else
+                      ", ".join(sorted({t.get("aimed_at") or "not stated" for t in own})))
+                out.setdefault(person, []).append({"arm": p["arm"], "seed": p["seed"], "lines": lines,
+                                                   "scene": p.get("scene", ""), "speakers": p["speakers"], "to": to})
     return out
 
 
@@ -215,6 +219,62 @@ def v1_excerpts(plays: Sequence[Mapping], bench: Bench, rng) -> tuple[list[dict]
         items += [dict(b, person=person) for b in blocks[:want]]
     rng.shuffle(items)
     return items, short
+
+
+SHEETS_README = """# How to fill these sheets
+
+Fill the `your_…` column only; every other column is context. Keep `sheet_key.json` closed until all three are filled.
+
+- `v1_excerpts.csv`: each excerpt is one person's own lines from one scene (` / ` between turns). `scene` is where it
+  happens, with the people in the scene shown as A, B, C so it does not give the answer; `to` is whom the lines were
+  addressed to. Enter in `your_match` the family member you think spoke them.
+- `v1_turns.csv`: one turn each. `scene` is the situation; `present` is everyone in the room at that turn (all hear it);
+  `speaker` speaks; `to` is whom the line is addressed to (`everyone` for the room); `before` is the turn just before.
+  Enter `Y` or `N` in `your_in_character`: does it fit the speaker's card? Cards: {cards}.
+- `v8_exchanges.csv`: one actor toward one target in one scene; read the scene in `transcripts.md`. Enter in
+  `your_kind` the one act kind from `experiments/virtual_family/config/coding_guide.md` that best fits, or `NONE`.
+
+Cells you have filled are kept when the sheets are rebuilt.
+"""
+
+
+def _turn_context(play: Mapping, t: Mapping, names: Mapping[str, str], premise: str) -> dict:
+    """`v1_turns.csv`'s context columns: the scene, who is in the room, whom the line is to, and the turn before."""
+    left = {u["person"] for u in play["turns"] if u["turn"] < t["turn"] and u["does"] in ("leave", "contact_other")}
+    present = ", ".join(names.get(s, s) for s in play["speakers"] if s not in left)
+    prev = [u for u in play["turns"] if u["turn"] < t["turn"]]
+    if prev:
+        u = prev[-1]
+        before = f"{names.get(u['person'], u['person'])}: " + (f'"{u["says"]}"' if u["says"] else "(says nothing)") \
+            + ("" if u["does"] == "stay" else f" ({u['does'].replace('_', ' ')})")
+    else:
+        before = "(the scene opens)"
+    return {"scene": premise, "present": present, "to": t.get("aimed_at") or "not stated", "before": before}
+
+
+def _masked(premise: str, speakers: Sequence[str], names: Mapping[str, str]) -> str:
+    """The premise with each speaker's name replaced by a letter in turn order, so an excerpt's scene names nobody who
+    could have said it."""
+    import re
+
+    for i, s in enumerate(speakers):
+        premise = re.sub(rf"\b{re.escape(names.get(s, s))}\b", "ABCDEFG"[i], premise)
+    return premise
+
+
+def _keep_filled(path, rows: list[dict], col: str) -> int:
+    """Copy the owner's answers in ``col`` from an existing sheet onto ``rows`` by id; returns how many were kept."""
+    import csv
+
+    if not path.exists():
+        return 0
+    with open(path, encoding="utf-8", newline="") as f:
+        old = {r["id"]: r.get(col, "") for r in csv.DictReader(f)}
+    kept = 0
+    for r in rows:
+        if old.get(r["id"], "").strip():
+            r[col], kept = old[r["id"]], kept + 1
+    return kept
 
 
 def write_sheets(plays: Sequence[Mapping], bench: Bench, names: Mapping[str, str], out) -> dict:
@@ -249,22 +309,42 @@ def write_sheets(plays: Sequence[Mapping], bench: Bench, names: Mapping[str, str
     key = {"excerpts": {f"E{i + 1}": e["person"] for i, e in enumerate(excerpts)},
            "turns": {f"T{i + 1}": pl["judge"]["turns"][str(t["turn"])] for i, (pl, t) in enumerate(turns)},
            "exchanges": {f"X{i + 1}": r["codings"][0] for i, r in enumerate(rows)}, "short": short}
+
+    def premise(pl: Mapping) -> str:
+        return bench.values.get(f"scene.{pl.get('scene', '')}.premise", "")
+
+    old_key = out / "sheet_key.json"
+    if old_key.exists() and json.loads(old_key.read_text(encoding="utf-8")) != key:
+        raise ValueError(f"{old_key}: the rebuilt sample differs from the saved key; filled cells would be misplaced")
+    ex_rows = [{"id": f"E{i + 1}", "scene": _masked(bench.values.get(f"scene.{e['scene']}.premise", ""),
+                                                   e["speakers"], names), "to": e["to"],
+                "excerpt": " / ".join(e["lines"]), "your_match": ""} for i, e in enumerate(excerpts)]
+    turn_rows = []
+    for i, (pl, t) in enumerate(turns):
+        c = _turn_context(pl, t, names, premise(pl))
+        turn_rows.append({"id": f"T{i + 1}", "play": f"{pl['arm']}-{pl['seed']}", "turn": t["turn"],
+                          "scene": c["scene"], "present": c["present"], "before": c["before"],
+                          "speaker": names[t["person"]], "to": c["to"], "says": t["says"], "does": t["does"],
+                          "your_in_character": ""})
+    x_rows = [{"id": f"X{i + 1}", "play": f"{r['arm']}-{r['seed']}", "actor": names[r["pair"].split(">")[0]],
+               "target": names[r["pair"].split(">")[1]], "your_kind": ""} for i, r in enumerate(rows)]
+    kept = sum(_keep_filled(out / n, rs, c) for n, rs, c in (("v1_excerpts.csv", ex_rows, "your_match"),
+                                                            ("v1_turns.csv", turn_rows, "your_in_character"),
+                                                            ("v8_exchanges.csv", x_rows, "your_kind")))
+    cards = ", ".join(f"{names[pid]} `experiments/virtual_family/personas/{bench.values['family']}/{pid}.md`"
+                      for pid in sorted(names))
     sheets = {
-        "v1_excerpts.csv": table([{"id": f"E{i + 1}", "excerpt": " / ".join(e["lines"]), "your_match": ""}
-                                  for i, e in enumerate(excerpts)]),
-        "v1_turns.csv": table([{"id": f"T{i + 1}", "play": f"{pl['arm']}-{pl['seed']}", "turn": t["turn"],
-                                "speaker": names[t["person"]], "says": t["says"], "does": t["does"],
-                                "your_in_character": ""} for i, (pl, t) in enumerate(turns)]),
-        "v8_exchanges.csv": table([{"id": f"X{i + 1}", "play": f"{r['arm']}-{r['seed']}",
-                                    "actor": names[r["pair"].split(">")[0]], "target": names[r["pair"].split(">")[1]],
-                                    "your_kind": ""} for i, r in enumerate(rows)]),
+        "v1_excerpts.csv": table(ex_rows),
+        "v1_turns.csv": table(turn_rows),
+        "v8_exchanges.csv": table(x_rows),
+        "README_sheets.md": SHEETS_README.format(cards=cards),
         "transcripts.md": "\n\n".join(f"## {pl['arm']}-{pl['seed']}\n\n{transcript_text(pl['turns'], names, p, True)}"
                                       for pl in plays) + "\n",
         "sheet_key.json": json.dumps(key, indent=1) + "\n",
     }
     for name, text in sheets.items():
         files.write_text(out / name, text, runs=out.parents[1], report=out.parents[1] / "report.md")
-    return {"excerpts": len(excerpts), "turns": len(turns), "exchanges": len(rows), "short": short}
+    return {"excerpts": len(excerpts), "turns": len(turns), "exchanges": len(rows), "short": short, "kept": kept}
 
 
 def score_sheets(out, bench: Bench) -> dict:

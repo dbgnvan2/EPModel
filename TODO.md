@@ -11,7 +11,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 
 - T-314 · 2026-12-05 · V4: does "change" count as a held-back reaction? · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-315 · 2026-12-05 · V4 words-only and V5a/V6: the agents de-escalate · [record](docs/todo/2026-12-05_vf_bench_round1.md)
-- T-316 · 2026-12-05 · Fill the V1 and V8 sheets · [record](docs/todo/2026-12-05_vf_bench_round1.md)
+- T-316 · 2026-12-06 · Fill the V1 and V8 sheets · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-317 · 2026-12-05 · Which model goes forward · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-319 · 2026-12-05 · Round r3 (revision 2, Sonnet): V6 recovers part … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-320 · 2026-12-05 · V5a now reads the opening act (owner, 2026-12-05) … · [record](docs/todo/2026-12-05_vf_bench_round1.md)

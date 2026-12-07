@@ -16,7 +16,9 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   `python3 -m experiments.virtual_family.checks --round r1 --model claude-sonnet-5-5 --score`.
   2026-12-06: the owner filled r3's excerpts: 13 of 14 right reading "Sofi" as Sofia and "Pia??" as Pia (11 strict;
   pass is 8), so the match half of V1 passes. The turns sheet came back with the speaker's name in every row rather
-  than Y or N, so the judge-agreement half is not scored yet; V8 not started.
+  than Y or N.
+  The owner then said every turn is in character; recorded as Y in all 20 rows. The judge agrees on 20 of 20 (pass is
+  17), so V1 passes for r3. V8 not started.
 - [ ] T-317 ⟨now⟩ **Which model goes forward.** Sonnet passes V3 and the judge gate, Haiku neither; Sonnet cost
   $2.81 of the round's $4.02.
 - [x] T-318 ⟨now⟩ **Round r2 (revision 1, Sonnet) still fails V4, V4w, V5a and V6.** No "hold" in 46 reflect

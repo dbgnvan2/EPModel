@@ -8,7 +8,7 @@ Tests:   this file
 import pytest
 
 from experiments.virtual_family import checks
-from experiments.virtual_family.config import load_bench
+from experiments.virtual_family.config import load_bench, load_guide
 
 BENCH = load_bench()
 SEEDS = BENCH.seeds_of("v3_low")
@@ -170,7 +170,13 @@ def test_sheets_give_context_without_naming_the_speaker_and_keep_filled_cells(tm
     assert six["present"] == "Marta, Nadia" and six["before"] == 'Marta: "marta line 4"' and six["to"] == "everyone"
     assert rows[("m7-1", 5)]["before"] == 'Ana: "ana line 3" (leave)'
     assert rows[("m4-1", 1)]["before"] == "(the scene opens)"
-    assert (out / "README_sheets.md").exists()
+    readme = (out / "README_sheets.md").read_text()
+    assert all(f"`{g['kind']}`" in readme for g in load_guide())
+    x = {r["play"]: r for r in read("v8_exchanges.csv")}["m4-1"]  # Bruno toward Ana, the scene in the row
+    assert x["actor"] == "Bruno" and x["scene"] == BENCH.values["scene.S4.premise"]
+    lines = x["transcript"].split("\n")
+    assert len(lines) == 7 and lines[0].startswith(">> 1. Bruno") and lines[1].startswith("2. Ana")
+    assert lines[0].endswith("[to everyone]") and "Ana leaves." in lines[4]
     filled = read("v1_turns.csv")
     filled[0]["your_in_character"] = "Y"
     with open(out / "v1_turns.csv", "w", newline="") as f:

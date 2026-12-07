@@ -8,7 +8,26 @@ Fill the `your_…` column only; every other column is context. Keep `sheet_key.
 - `v1_turns.csv`: one turn each. `scene` is the situation; `present` is everyone in the room at that turn (all hear it);
   `speaker` speaks; `to` is whom the line is addressed to (`everyone` for the room); `before` is the turn just before.
   Enter `Y` or `N` in `your_in_character`: does it fit the speaker's card? Cards: Ana `experiments/virtual_family/personas/phase_c/ana.md`, Bruno `experiments/virtual_family/personas/phase_c/bruno.md`, Marta `experiments/virtual_family/personas/phase_c/marta.md`, Nadia `experiments/virtual_family/personas/phase_c/nadia.md`, Pia `experiments/virtual_family/personas/phase_c/pia.md`, Ravi `experiments/virtual_family/personas/phase_c/ravi.md`, Sofia `experiments/virtual_family/personas/phase_c/sofia.md`.
-- `v8_exchanges.csv`: one actor toward one target in one scene; read the scene in `transcripts.md`. Enter in
-  `your_kind` the one act kind from `experiments/virtual_family/config/coding_guide.md` that best fits, or `NONE`.
+- `v8_exchanges.csv`: one actor toward one target in one scene. `scene` is the situation; `transcript` is the whole
+  scene as said and done, with the actor's turns marked `>>` and whom each turn was aimed at in brackets. Enter in
+  `your_kind` the one kind below that best fits the main thing the actor did toward the target over the scene, or
+  `NONE`, spelled as below. Full definitions and examples: `experiments/virtual_family/config/coding_guide.md`.
+
+- `PURSUE`: Presses toward the other for more contact, attention or reassurance than the other is giving.
+- `DISTANCE`: Moves away from the other: withdraws, avoids, keeps it short, changes the subject to end the contact.
+- `CONFLICT`: Open friction with the other: blame, attack, argument, raised voice, insisting the other change.
+- `OVERFUNCTION`: Takes over the other's thinking, choices or tasks: advises, directs, rescues, does it for them.
+- `UNDERFUNCTION`: Gives up own responsibility toward the other: defers, acts helpless, lets the other decide or do it.
+- `TRIANGLE`: Brings a third person into the tension with the other: complains about someone to the other, recruits the other to a side.
+- `CUTOFF`: Ends contact with the other: refuses to speak, walks out for good, declares no further contact.
+- `STAY-IN-CONTACT`: Keeps ordinary contact with the other without pressing, withdrawing or attacking. A courtesy inside a turn that does press, withdraw or attack (an offer of coffee, a thank-you, "I was glad you came") is part of that turn's act, not a separate `STAY-IN-CONTACT` act. Set `position` true when the actor says plainly where they stand, without attack or demand.
+- `DETRIANGLE`: Declines to take a side when the other brings up a third person, while staying in contact with both.
+- `PREVENT_ALIGNMENT`: Refuses to join the other against a third person.
+- `REDUCE_CUTOFF`: Reopens contact with the other after a long silence or a break.
+- `PROVOKE`: Says or does something meant to stir the other to react.
+- `SPLIT`: Praises one person to the other and runs down another, setting them against each other.
+- `FRAME_AMBIGUITY`: Says something to the other that can be taken two opposite ways, leaving the other unable to tell what is meant.
+- `DISPLACE`: Takes tension from elsewhere out on the other, who had no part in it.
+- `NONE`: No act toward this target; code it as an empty list of acts. The target was present but not dealt with, or the exchange was only small talk that changes nothing.
 
 Cells you have filled are kept when the sheets are rebuilt.

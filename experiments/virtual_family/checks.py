@@ -14,7 +14,7 @@ from typing import Iterable, Mapping, Sequence
 from experiments.llm_agents.config import load_banned
 from experiments.llm_agents.prompts import banned_hits
 from experiments.virtual_family import agent
-from experiments.virtual_family.config import Bench, load_cards, load_prompts
+from experiments.virtual_family.config import Bench, load_cards, load_guide, load_prompts
 from experiments.virtual_family.mediator import dominant
 
 LINTED = ("theory", "act")
@@ -231,8 +231,12 @@ Fill the `your_…` column only; every other column is context. Keep `sheet_key.
 - `v1_turns.csv`: one turn each. `scene` is the situation; `present` is everyone in the room at that turn (all hear it);
   `speaker` speaks; `to` is whom the line is addressed to (`everyone` for the room); `before` is the turn just before.
   Enter `Y` or `N` in `your_in_character`: does it fit the speaker's card? Cards: {cards}.
-- `v8_exchanges.csv`: one actor toward one target in one scene; read the scene in `transcripts.md`. Enter in
-  `your_kind` the one act kind from `experiments/virtual_family/config/coding_guide.md` that best fits, or `NONE`.
+- `v8_exchanges.csv`: one actor toward one target in one scene. `scene` is the situation; `transcript` is the whole
+  scene as said and done, with the actor's turns marked `>>` and whom each turn was aimed at in brackets. Enter in
+  `your_kind` the one kind below that best fits the main thing the actor did toward the target over the scene, or
+  `NONE`, spelled as below. Full definitions and examples: `experiments/virtual_family/config/coding_guide.md`.
+
+{kinds}
 
 Cells you have filled are kept when the sheets are rebuilt.
 """
@@ -260,6 +264,16 @@ def _masked(premise: str, speakers: Sequence[str], names: Mapping[str, str]) -> 
     for i, s in enumerate(speakers):
         premise = re.sub(rf"\b{re.escape(names.get(s, s))}\b", "ABCDEFG"[i], premise)
     return premise
+
+
+def _exchange_text(play: Mapping, actor: str, names: Mapping[str, str], p: Mapping[str, str]) -> str:
+    """`v8_exchanges.csv`'s transcript: every turn as said and done (held-back lines left out, as they were not acts),
+    the actor's turns marked `>>`, each with whom it was aimed at."""
+    out = []
+    for t in play["turns"]:
+        mark, to = (">> " if t["person"] == actor else ""), t.get("aimed_at") or "not stated"
+        out += [f"{mark}{t['turn']}. {said} [to {to}]" for said in agent.line(t, names, p)]
+    return "\n".join(out)
 
 
 def _keep_filled(path, rows: list[dict], col: str) -> int:
@@ -326,8 +340,11 @@ def write_sheets(plays: Sequence[Mapping], bench: Bench, names: Mapping[str, str
                           "scene": c["scene"], "present": c["present"], "before": c["before"],
                           "speaker": names[t["person"]], "to": c["to"], "says": t["says"], "does": t["does"],
                           "your_in_character": ""})
+    by_play = {(pl["arm"], pl["seed"]): pl for pl in plays}
     x_rows = [{"id": f"X{i + 1}", "play": f"{r['arm']}-{r['seed']}", "actor": names[r["pair"].split(">")[0]],
-               "target": names[r["pair"].split(">")[1]], "your_kind": ""} for i, r in enumerate(rows)]
+               "target": names[r["pair"].split(">")[1]], "scene": premise(by_play[r["arm"], r["seed"]]),
+               "transcript": _exchange_text(by_play[r["arm"], r["seed"]], r["pair"].split(">")[0], names, p),
+               "your_kind": ""} for i, r in enumerate(rows)]
     kept = sum(_keep_filled(out / n, rs, c) for n, rs, c in (("v1_excerpts.csv", ex_rows, "your_match"),
                                                             ("v1_turns.csv", turn_rows, "your_in_character"),
                                                             ("v8_exchanges.csv", x_rows, "your_kind")))
@@ -337,7 +354,8 @@ def write_sheets(plays: Sequence[Mapping], bench: Bench, names: Mapping[str, str
         "v1_excerpts.csv": table(ex_rows),
         "v1_turns.csv": table(turn_rows),
         "v8_exchanges.csv": table(x_rows),
-        "README_sheets.md": SHEETS_README.format(cards=cards),
+        "README_sheets.md": SHEETS_README.format(cards=cards, kinds="\n".join(
+            f"- `{g['kind']}`: {g['definition']}" for g in load_guide())),
         "transcripts.md": "\n\n".join(f"## {pl['arm']}-{pl['seed']}\n\n{transcript_text(pl['turns'], names, p, True)}"
                                       for pl in plays) + "\n",
         "sheet_key.json": json.dumps(key, indent=1) + "\n",

@@ -34,10 +34,11 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   (r2 1, r1 5; pass is 4) and Ravi 94% one kind (cap 80%). V5a: scenes still end in a coded STAY-IN-CONTACT, the most
   intense act in all 5 seeds. No "hold" in 47 reflect calls. V3 4 of 5, judge 98.0%, repeat κ 0.98, V10 pass. One
   revision remains before the stop rule (VF.6); T-314 and T-318's check option are still the owner's.
-- [ ] T-320 ⟨now⟩ **V5a now reads the opening act (owner, 2026-12-05) and still fails.** Rescored from the saved
+- [x] T-320 ⟨now⟩ **V5a now reads the opening act (owner, 2026-12-05) and still fails.** Rescored from the saved
   records: r1 Haiku 2 of 5, r1 Sonnet 0, r2 3, r3 2 (pass is 5 of 5). In the failing seeds Marta's first turn is coded
   with a reactive act and a stronger STAY-IN-CONTACT in the same turn. Open for the owner: whether revision 3 aims
   at that opening, and T-314.
+  Closed 2026-12-07: the owner chose both for revision 3, which aimed at that opening; r4's result is T-321.
 - [ ] T-321 ⟨now⟩ **Round r4 (revision 3, Sonnet): V5a 4 of 5; the stop rule is reached.** Revision 3 (owner chose
   both): `agent.first_reaction` asks for the reaction before any weighing up; the coding guide does not code a courtesy
   inside a pressing, withdrawing or attacking turn as STAY-IN-CONTACT. V5a CONFLICT in seeds 1-4 (r3 2 of 5); seed 5's

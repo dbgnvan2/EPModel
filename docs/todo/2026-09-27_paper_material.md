@@ -337,6 +337,36 @@ without `M11.F`'s framing) was entered in the spec text directly, marked ⟦prop
   mechanism or reporting rule), none rejected on merit, two (CI3, CA4) carrying a scoping dependency before full
   adoption. Nothing built; nothing enters the spec until the owner assigns it to a revision.
 
+- [x] T-334 ⟨later⟩ **Method proposals from the 2026-12-07 batch.** Added 2026-12-07; held for a later revision
+  on the same terms as the earlier batches. Four papers read in full from the 2026-12-07 method-literature
+  digest: (unidentified authors) 2026, *Multi-Level Analysis of Communication in Multi-Agent LLM Games*
+  (2611.40554; CO, CO1–CO4), (unidentified authors) 2026, *Redundancy Is Not Independence: Measuring and
+  Delaying Opinion Homogenization in Multi-Agent LLM Systems* (2611.37216; RH, RH2–RH5 — RH1 already
+  covered), (unidentified authors) 2026, *PsyCogSim: Creating and Evaluating Psychiatry Interview Transcript
+  Generation using Cognitive Model based Synthetic Patient Simulation* (2612.04775; PC, PC1–PC2 — PC3/PC4
+  already covered), and (unidentified authors) 2026, *Steering Multistakeholder Negotiations Towards a
+  Balanced Solution with LLM Agents: A Food Safety Case Study* (2611.38305; SN, SN1–SN2). All four were the
+  digest's deep-review candidates. In `papers/SWEEP_READING_REPORTS_2026-12-07.md`; plain-language version in
+  `papers/SPEC_CANDIDATES_plain_language_2026-12-07.md`.
+  - **Scope note.** Twelve candidates, all reporting/mechanism additions to the method layer (not a theory
+    change in the Bowen-corpus sense): CO1 (log intended vs. delivered move as two fields), CO2 (per-tie
+    signal-fidelity readout), CO3 (diffuse/non-excludable-tie punishment-dynamics acceptance-test template),
+    CO4 (narrator trace must never substitute for engine state as an intent readout), RH2 (report the
+    collapse-onset tick and inter-arm delay, not only the endpoint), RH3 (classify final states into named
+    categories, not variance alone), RH4 (flag conclusions whose sign is inconsistent across seeds), RH5
+    (screen mitigation effects for regression-to-the-mean against the baseline's own prior movement), PC1
+    (bundled-manipulation disclosure rule for multi-mechanism counterfactual arms), PC2 (verbosity/length
+    confound check for derived readouts), SN1 (game-theoretic reference-point distance readout for
+    triangle/subgroup decisions, reported not gated), SN2 (run-log divergence attribution must name the
+    specific structural mechanism). None rejected on merit; none carry an explicit scoping dependency.
+  - **Narrator-line items (do not enter the v2 spec).** None this week.
+  - **Owner questions.** None about Bowen theory — all twelve are method/inference-validity or reporting-rule
+    mechanisms for M11/M16/M17. No blocking decisions identified.
+  *Done 2026-12-07:* reviewed for inclusion against the current spec revision; decomposed into T-322–T-333 in
+  `docs/todo/2026-12-07_paper_candidates.md` — twelve items from twelve candidates, none merged, none
+  rejected on merit, none carrying a scoping dependency. Nothing built; nothing enters the spec until the
+  owner assigns it to a revision.
+
 - [ ] T-312 ⟨later⟩ **Method proposals from the 2026-11-16 batch.** Added 2026-11-16 by owner request; held for the next
   revision. Written 2026-11-16 as T-247 but never committed; restored 2026-11-30 from a local stash under a new ID
   (T-247 was reused for another item). Five papers read in full from the 2026-11-16 digest (11 catalogued): Gu et al. 2026, *Same Contacts, Different

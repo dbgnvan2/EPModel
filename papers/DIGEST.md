@@ -5,6 +5,83 @@ Completely separate from the Bowen corpus in `docs/theory/`.
 
 ---
 
+## 2026-12-07 — 10 new papers
+
+Method note: sourced from the weekly "Agent Papers Digest" email (2026-12-07, the
+`agent-social-simulation-emotional-agents-papers` cron job — Theme A social simulation, Theme B emotional
+agents; arXiv submitted 2026-11-26 … 2026-12-04, continuing from the 2026-11-30 digest's window ending
+2026-11-30). Ten papers across two PDF-chunk emails (1/2, 2/2); no download gaps — all ten present under
+`~/Downloads/agent-papers/`. Versions: all ten are v1 (verified against the arXiv API `id_list`). Four
+deep-reviewed.
+
+1. **Guardrails Between Agents: Enforcing Rules in a Simulated Society of AI Agents** — 2611.35642 — (see
+   paper) — METHOD. Proposes interaction-level rule enforcement (a shared signed action record plus typed
+   admissibility rules) instead of relying on each agent's own, unverifiable internal guardrails; catches
+   violations agent-internal guardrails miss in a simulated multi-agent society.
+2. **PoliticalSim: Multi-Layer Political Dynamics Simulation by LLM Agents** — 2611.39340 — (see paper) —
+   ARCH. Layered LLM-agent simulation of voters, legislators, and institutional actors replacing
+   rational-choice baselines with language-grounded behaviour that propagates across institutional levels.
+3. **Multi-Level Analysis of Communication in Multi-Agent LLM Games** — 2611.40554 — (see paper) — METHOD.
+   Joint analysis of signaling, chain-of-thought, internal activations, and population dynamics in repeated
+   games (IPD, Public Goods), as a template for diagnosing *why* a social simulation converges to a given
+   outcome rather than only reporting it.
+4. **Redundancy Is Not Independence: Measuring and Delaying Opinion Homogenization in Multi-Agent LLM
+   Systems** — 2611.37216 — (see paper) — FIDELITY. Solo-controlled framework quantifying how much opinion
+   diversity a group of LLM agents loses specifically from interacting, beyond what the same agents lose
+   solo; tests network/prompt strategies to slow the homogenization.
+5. **Laal: An Architecture for Causally-Grounded Generative Agent Simulation** — 2612.06607 — (see paper) —
+   ARCH. Couples a validated system-dynamics model with LLM generative agents bidirectionally (SD state
+   constrains agent perception/action; aggregated agent behaviour drives SD flows) to counter
+   "system-blindness" in free-form generative agents.
+6. **RESPOND: Realistic Environment Simulation of Population and Natural Disasters with LLM-Driven Agents**
+   — 2612.06788 — (see paper) — DYNAMICS. Couples high-fidelity flood forecasting with an LLM-driven
+   population ABM (evacuate/shelter/assist decisions) so hazard and human response co-evolve for disaster
+   risk/resilience study.
+7. **PsyCogSim: Creating and Evaluating Psychiatry Interview Transcript Generation using Cognitive Model
+   based Synthetic Patient Simulation** — 2612.04775 — (see paper) — TRAIT. CBT-informed cognitive model
+   drives a simulated psychiatric patient's appraisal, disclosure, avoidance, defensiveness, coping, and
+   interpersonal sensitivity across interview turns; structured version is more psychologically stable than
+   turn-by-turn improvisation.
+8. **Steering Multistakeholder Negotiations Towards a Balanced Solution with LLM Agents: A Food Safety Case
+   Study** — 2611.38305 — (see paper) — METHOD. Derives stakeholder preference profiles from real
+   food-safety policy statements, runs an LLM multi-party negotiation, and checks the resulting agreement
+   against formal game-theoretic fairness/efficiency benchmarks.
+9. **Need-Aware Multi-Objective Reinforcement Learning for Emotionally Intelligent LLM Agents** — 2611.40462
+   — (see paper) — TRAIT. Formulates emotional-support dialogue as need-aware multi-objective RL so a
+   single support agent dynamically rebalances soothing vs. guidance against the user's currently inferred
+   need, rather than applying one fixed style.
+10. **Emotion-Disentangled Memory Management Framework for LLM Agents** — 2612.01725 — (see paper) — ARCH.
+    EMMA separates emotional signal from factual/contextual memory in a single conversational agent so each
+    can be stored/retrieved/weighted independently instead of being flattened together.
+
+Facets with nothing new this week: none skipped — all ten papers assigned to ARCH/METHOD/FIDELITY/DYNAMICS/TRAIT above.
+
+### Deep-review candidates
+
+- **candidate, deep-reviewed:** Multi-Level Analysis of Communication (2611.40554, prefix CO) — small-group
+  repeated-game interaction bearing on EPModel's move/signal mechanics. → CO1–CO4 (CO5 already covered).
+- **candidate, deep-reviewed:** Redundancy Is Not Independence (2611.37216, prefix RH) — direct inference-
+  validity threat for small-group multi-agent models. → RH2–RH5 (RH1 already covered).
+- **candidate, deep-reviewed:** PsyCogSim (2612.04775, prefix PC) — dyad-scale cognitive-model-driven
+  appraisal/disclosure/coping, maps onto EPModel's appraisal→state→move pipeline. → PC1–PC2.
+- **candidate, deep-reviewed:** Steering Multistakeholder Negotiations (2611.38305, prefix SN) —
+  small-stakeholder-group negotiation validated against a formal benchmark; validation-layer pattern
+  transfers even though the LLM-negotiation mechanism itself does not. → SN1–SN2.
+- **adjacent, not read:** Guardrails Between Agents (2611.35642) — interaction-level trust/enforcement layer;
+  transferable piece is the "verify at the interaction point, not the agent" principle, not directly an
+  EPModel concern since EPModel has no inter-agent trust-verification problem.
+- **adjacent, not read:** Laal (2612.06607) — causally-grounded SD+agent coupling; transferable piece is
+  grounding agent behaviour in external validated structure, but the paper's own scale (SD-model macro
+  dynamics) is above EPModel's single-family scope.
+- **adjacent, not read:** Need-Aware Emotional RL (2611.40462) — single human-facing support agent; out on
+  level grounds per the skill's own OUT criterion.
+- **adjacent, not read:** Emotion-Disentangled Memory (2612.01725) — single-agent memory architecture
+  building block; out on level grounds.
+- **out on level grounds:** PoliticalSim (2611.39340) — institutional/population-scale political simulation.
+- **out on level grounds:** RESPOND (2612.06788) — population-scale disaster-response simulation.
+
+---
+
 ## 2026-11-30 — 12 new papers
 
 Method note: sourced from the weekly "Agent Papers Digest" email (2026-11-30, the `agent-social-simulation-emotional-agents-papers` cron job — Theme A social simulation, Theme B emotional agents, and the bridging section; arXiv submitted 2026-11-20 … 2026-11-26, continuing from the 2026-11-23 digest's window ending 2026-11-20). Twelve papers across two PDF-chunk emails (1/2, 2/2); no download gaps (`2611.30365` was flagged "not attached" in the email body as over Gmail's 25MB limit but was present on disk from the cron's direct download). Versions: `2611.30365` is v2, `2611.29581` is v2, all others v1 (verified against the arXiv API `id_list`). Four deep-reviewed.

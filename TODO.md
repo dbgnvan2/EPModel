@@ -16,7 +16,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-319 · 2026-12-05 · Round r3 (revision 2, Sonnet): V6 recovers part … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-321 · 2026-12-05 · Round r4 (revision 3, Sonnet): V5a 4 of … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 
-## Later (41)
+## Later (53)
 
 ### paper-method proposals (2026-11-23) (23)
 
@@ -67,9 +67,21 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 
 - T-245 · 2026-11-14 · `M1.A.4c`: the estimator's sensitivity sweep (2026-11-14) · [record](docs/todo/2026-08-22_blocking_the_next_phase.md)
 
-### No batch yet (4)
+### No batch yet (16)
 
 - T-298 · 2026-11-25 · `M11.C.52`'s carriers and perceived-cue report (2026-11-25) · [record](docs/todo/2026-11-25_revision_70_t295_e2.md)
 - T-302 · 2026-11-28 · Revision 72's minor review items (2026-11-28) · [record](docs/todo/2026-11-25_revision_70_t295_e2.md)
 - T-312 · 2026-11-16 · Method proposals from the 2026-11-16 batch · [record](docs/todo/2026-09-27_paper_material.md)
 - T-313 · 2026-12-02 · Copy without the old file dates · [record](docs/todo/2026-12-02_sweep_temp_copies.md)
+- T-322 · 2026-12-07 · Log intended vs. delivered move as two separate … · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-323 · 2026-12-07 · Per-tie signal-fidelity readout in the run log · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-324 · 2026-12-07 · Acceptance-test template: diffuse vs. excludable-tie punishment dynamics · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-325 · 2026-12-07 · Narrator trace must never substitute for engine state … · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-326 · 2026-12-07 · Report collapse-onset tick and inter-arm delay, not only … · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-327 · 2026-12-07 · Classify final states into named categories, not variance … · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-328 · 2026-12-07 · Flag conclusions whose effect sign is inconsistent across … · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-329 · 2026-12-07 · Screen mitigation effects for regression-to-the-mean · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-330 · 2026-12-07 · Bundled-manipulation disclosure rule for counterfactual arms · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-331 · 2026-12-07 · Verbosity/length confound check for derived readouts · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-332 · 2026-12-07 · Game-theoretic reference-point distance readout for triangle decisions · [record](docs/todo/2026-12-07_paper_candidates.md)
+- T-333 · 2026-12-07 · Run-log divergence attribution must name the specific structural … · [record](docs/todo/2026-12-07_paper_candidates.md)

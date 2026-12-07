@@ -4,7 +4,9 @@
 > asks for no smoothing over, `agent.first_reaction` (gate variant) asks for the immediate reaction, `agent.reflect`
 > defines keep, change and hold, and `agent.output_held_back` says when to leave the field empty.
 > Revision 2, 2026-12-05, after round r2: `agent.role` no longer calls the scene a story, asks for neither
-> peace-making nor stirring for its own sake, and says nothing needs settling by the scene's end. Read by `experiments/virtual_family/agent.py` and `mediator.py`.
+> peace-making nor stirring for its own sake, and says nothing needs settling by the scene's end.
+> Revision 3, 2026-12-06, after round r3: `agent.first_reaction` asks for the reaction before any weighing up, and
+> says the thought is what flashes through the mind, not a plan; the coding guide's `STAY-IN-CONTACT` row changed too. Read by `experiments/virtual_family/agent.py` and `mediator.py`.
 > A `\n` in a value is a line break. `{…}` fields are filled in code with names, the scene and the transcript.
 >
 > * `agent.*` rows reach the family's agents. V10 holds on them: no theory term and no act name
@@ -31,7 +33,7 @@
 | `agent.reflect` | Before you act, you have a moment to yourself. This was your first reaction:\n{reaction}\nYou can keep it and do just that; change it, and act on the feeling in another way; or hold it back, keeping it to yourself for now and not acting on it, and say or do only what you choose to. Any of the three is open to you. Answer with one JSON object and nothing else. decision: keep, change or hold. Then thought, says, does and aimed_at, as before: what you actually do now. |
 | `agent.reaction_says` | You were about to say: "{says}" |
 | `agent.reaction_does` | You were about to: {does}. |
-| `agent.first_reaction` | Give your first reaction: what you feel like saying or doing right now, in the first moment, before you have weighed it up. |
+| `agent.first_reaction` | Give your first reaction: what comes out of you in the first moment, before you have had any time to weigh it up or choose your words. thought is what flashes through your mind, not a plan for what to say; says and does are what you would say and do on that first impulse. |
 | `agent.retry` | Your last answer could not be read. Answer again with exactly one JSON object of the fields asked for, and nothing else. |
 | `coder.role` | You code the transcript of one scene into acts, using the guide below. You record what each person did toward each other person; you do not judge, interpret motives or advise. Use only the transcript. |
 | `coder.task` | Code every pair listed, actor first: {pairs}. For each pair, list the acts the actor made toward the target: kind (from the guide), intensity from 0 to 1 (how strong the act was), the turn number, and position (true only for a STAY-IN-CONTACT act in which the actor said plainly where they stand, without attack or demand; otherwise false). A pair with no act gets an empty list. Lines marked [held back] were not said or done: code them under held_back, with the kind the reaction would have been and its turn, and never as acts. Answer with one JSON object and nothing else. |

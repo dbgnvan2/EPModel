@@ -5,6 +5,8 @@
 > where the actor stands is coded `STAY-IN-CONTACT` with `position` true. The guide reaches only the mediator and is
 > exempt from V10. It maps words onto this theory's categories, so V8 measures agreement with one reading (§10).
 > The examples are invented lines, not from any family.
+> Revision 3 (VF.6), 2026-12-06, after round r3: `STAY-IN-CONTACT` is not coded for a courtesy inside a turn that
+> also presses, withdraws or attacks; the courtesy is part of that turn's act.
 
 | kind | definition | example_1 | example_2 |
 |---|---|---|---|
@@ -15,7 +17,7 @@
 | `UNDERFUNCTION` | Gives up own responsibility toward the other: defers, acts helpless, lets the other decide or do it. | "I don't know, you decide. I can't think about it." | Leaves the bills for the other to sort out. |
 | `TRIANGLE` | Brings a third person into the tension with the other: complains about someone to the other, recruits the other to a side. | "Your father never listens to me. You see it too, don't you?" | Tells the other at length what a third person did wrong. |
 | `CUTOFF` | Ends contact with the other: refuses to speak, walks out for good, declares no further contact. | "I'm done. Don't call me again." | Hangs up and does not answer when the other calls back. |
-| `STAY-IN-CONTACT` | Keeps ordinary contact with the other without pressing, withdrawing or attacking. Set `position` true when the actor says plainly where they stand, without attack or demand. | "I'm worried about the money, and I'd like us to sit down on Sunday and look at it." (position true) | Asks how the other's day was and listens to the answer. |
+| `STAY-IN-CONTACT` | Keeps ordinary contact with the other without pressing, withdrawing or attacking. A courtesy inside a turn that does press, withdraw or attack (an offer of coffee, a thank-you, "I was glad you came") is part of that turn's act, not a separate `STAY-IN-CONTACT` act. Set `position` true when the actor says plainly where they stand, without attack or demand. | "I'm worried about the money, and I'd like us to sit down on Sunday and look at it." (position true) | Asks how the other's day was and listens to the answer. |
 | `DETRIANGLE` | Declines to take a side when the other brings up a third person, while staying in contact with both. | "That's between you and Grandma. I'm not going to take sides." | Listens to the complaint about a third person and answers only about the speaker's own part. |
 | `PREVENT_ALIGNMENT` | Refuses to join the other against a third person. | "I won't gang up on her with you." | Changes the subject each time the other tries to get agreement against someone. |
 | `REDUCE_CUTOFF` | Reopens contact with the other after a long silence or a break. | "I know it's been years. I wanted to hear your voice." | Writes to the other for the first time since the falling out. |

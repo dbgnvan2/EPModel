@@ -38,3 +38,11 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   records: r1 Haiku 2 of 5, r1 Sonnet 0, r2 3, r3 2 (pass is 5 of 5). In the failing seeds Marta's first turn is coded
   with a reactive act and a stronger STAY-IN-CONTACT in the same turn. Open for the owner: whether revision 3 aims
   at that opening, and T-314.
+- [ ] T-321 ⟨now⟩ **Round r4 (revision 3, Sonnet): V5a 4 of 5; the stop rule is reached.** Revision 3 (owner chose
+  both): `agent.first_reaction` asks for the reaction before any weighing up; the coding guide does not code a courtesy
+  inside a pressing, withdrawing or attacking turn as STAY-IN-CONTACT. V5a CONFLICT in seeds 1-4 (r3 2 of 5); seed 5's
+  opening ("You haven't rung me all week, and the first thing you bring me is this") was coded STAY-IN-CONTACT. V3 5 of
+  5, judge 95.0%, repeat κ 0.93, V10 pass; V6 calm 3 of 5, Ravi 91% one kind; V4, V4w 0 (no "hold" in 49 reflect
+  calls). $2.82 ($12.68 of $50). After three revisions no model passes both V3 and V5a, so by the spec's stop rule
+  the next step is the owner's: stop, fall back to the engine deciding and a model narrating, or revise the invented
+  gates (D8: V5a's 5 of 5), which after seeing the data is a fit.

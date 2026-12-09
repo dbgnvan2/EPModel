@@ -5,6 +5,14 @@
 Provenance: `papers/SWEEP_READING_REPORTS_2026-12-07.md`, `papers/SPEC_CANDIDATES_plain_language_2026-12-07.md`.
 Holding item: T-334 in `docs/todo/2026-09-27_paper_material.md`.
 
+Sort (2026-12-09), engine versus the virtual family arm. The engine is frozen until Stage 6, so its items wait.
+- Engine only, wait for Stage 6: T-323, T-324, T-326, T-327, T-332, T-333.
+- Already met in the arm: T-322 (the turn record keeps the first reaction beside the act taken, VF.12, and the
+  transcript beside the coding); T-325 (the coder sees no thought and no state, `mediator.py:39`; no check reads
+  the thought field).
+- Apply to the arm at Stage 2 or later, when coach styles are compared across seeds: T-328, T-329.
+- Apply to the bench now: T-330, T-331 (T-336 in `docs/todo/2026-12-09_vf_emotion_conviction.md`).
+
 Review method: each candidate was asked four questions — is the gap real (does the spec already cover it?),
 is it in scope (a mechanism / inference-validity / reporting-rule addition, not an imported scoring device the
 engine has no analogue for), is it blocked (an owner theory decision, another candidate, or an unbuilt module),

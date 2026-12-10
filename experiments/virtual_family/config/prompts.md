@@ -6,7 +6,9 @@
 > Revision 2, 2026-12-05, after round r2: `agent.role` no longer calls the scene a story, asks for neither
 > peace-making nor stirring for its own sake, and says nothing needs settling by the scene's end.
 > Revision 3, 2026-12-06, after round r3: `agent.first_reaction` asks for the reaction before any weighing up, and
-> says the thought is what flashes through the mind, not a plan; the coding guide's `STAY-IN-CONTACT` row changed too. Read by `experiments/virtual_family/agent.py` and `mediator.py`.
+> says the thought is what flashes through the mind, not a plan; the coding guide's `STAY-IN-CONTACT` row changed too.
+> Revision 4, DRAFT pending the owner's edit, 2026-12-09 (T-335): `coder.task` defines intensity as pressure on the
+> target, not loudness (FE Ch. 3 fn 15, Ch. 10 ¶255). Read by `experiments/virtual_family/agent.py` and `mediator.py`.
 > A `\n` in a value is a line break. `{…}` fields are filled in code with names, the scene and the transcript.
 >
 > * `agent.*` rows reach the family's agents. V10 holds on them: no theory term and no act name
@@ -36,7 +38,7 @@
 | `agent.first_reaction` | Give your first reaction: what comes out of you in the first moment, before you have had any time to weigh it up or choose your words. thought is what flashes through your mind, not a plan for what to say; says and does are what you would say and do on that first impulse. |
 | `agent.retry` | Your last answer could not be read. Answer again with exactly one JSON object of the fields asked for, and nothing else. |
 | `coder.role` | You code the transcript of one scene into acts, using the guide below. You record what each person did toward each other person; you do not judge, interpret motives or advise. Use only the transcript. |
-| `coder.task` | Code every pair listed, actor first: {pairs}. For each pair, list the acts the actor made toward the target: kind (from the guide), intensity from 0 to 1 (how strong the act was), the turn number, and position (true only for a STAY-IN-CONTACT act in which the actor said plainly where they stand, without attack or demand; otherwise false). A pair with no act gets an empty list. Lines marked [held back] were not said or done: code them under held_back, with the kind the reaction would have been and its turn, and never as acts. Answer with one JSON object and nothing else. |
+| `coder.task` | Code every pair listed, actor first: {pairs}. For each pair, list the acts the actor made toward the target: kind (from the guide), intensity from 0 to 1 (how hard the act presses on the target: demand, blame, insistence or pulling away; not how loud or upset it sounds, so a calm statement that the target is at fault can be high), the turn number, and position (true only for a STAY-IN-CONTACT act in which the actor said plainly where they stand, without attack or demand; otherwise false). A pair with no act gets an empty list. Lines marked [held back] were not said or done: code them under held_back, with the kind the reaction would have been and its turn, and never as acts. Answer with one JSON object and nothing else. |
 | `coder.turn` | Turn {turn}. {line} |
 | `coder.held_back` | [held back] {speaker} was about to say or do: {reaction} |
 | `coder.retry` | Your last answer could not be read. Answer again with exactly one JSON object as asked, and nothing else. |

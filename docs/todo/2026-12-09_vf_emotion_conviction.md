@@ -35,6 +35,8 @@ convey emotion and conviction. Each item is the owner's to decide; nothing here 
      or taken from someone named. Every one is invented, `[I]`.
   Recommendation: 1 and 2 together as the next prompt revision; 3 only if V1 shows personas sounding alike. 1 and
   2 change what rounds r1–r4 measured, so they start a new round rather than amend one.
+  *Drafted 2026-12-09 at the owner's request:* 1 and 2 are in `state_wording.md` and `prompts.md` as revision 4,
+  marked DRAFT; the owner edits them before any round. Option 1 reaches only the words-only variant and the level probes.
 
 - [ ] T-336 ⟨now⟩ **Two paper-method rules from 2026-12-07 apply to the bench now.** Sorted in
   `docs/todo/2026-12-07_paper_candidates.md`. T-330: a round that changes the prompt revision and the model at

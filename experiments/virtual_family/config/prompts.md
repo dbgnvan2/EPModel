@@ -7,7 +7,7 @@
 > peace-making nor stirring for its own sake, and says nothing needs settling by the scene's end.
 > Revision 3, 2026-12-06, after round r3: `agent.first_reaction` asks for the reaction before any weighing up, and
 > says the thought is what flashes through the mind, not a plan; the coding guide's `STAY-IN-CONTACT` row changed too.
-> Revision 4, DRAFT pending the owner's edit, 2026-12-09 (T-335): `coder.task` defines intensity as pressure on the
+> Revision 4 (VF.6), 2026-12-09 (T-335): `coder.task` defines intensity as pressure on the
 > target, not loudness (FE Ch. 3 fn 15, Ch. 10 ¶255). Read by `experiments/virtual_family/agent.py` and `mediator.py`.
 > A `\n` in a value is a line break. `{…}` fields are filled in code with names, the scene and the transcript.
 >

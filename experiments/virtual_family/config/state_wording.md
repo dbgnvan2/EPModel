@@ -1,7 +1,7 @@
 # Virtual family arm — engine state to plain words (VF.11)
 
 > Drafted 2026-12-04 for the owner's edit; every phrase and threshold here is invented, `[I]`, and under test (V3).
-> Revision 4, DRAFT pending the owner's edit, 2026-12-09 (T-335): each `level.*` row adds how the person holds what
+> Revision 4 (VF.6), 2026-12-09 (T-335): each `level.*` row adds how the person holds what
 > they believe, from FE Ch. 4 and FTCP Ch. 9, 16 (own and kept under pressure, or taken from others and held hard or
 > dropped). Reaches agents in the words-only variant only, and the bench's level probes.
 > Read by `experiments/virtual_family/agent.py`. No number reaches an agent: the brief is built only from these

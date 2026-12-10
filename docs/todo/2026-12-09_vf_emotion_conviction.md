@@ -37,6 +37,8 @@ convey emotion and conviction. Each item is the owner's to decide; nothing here 
   2 change what rounds r1–r4 measured, so they start a new round rather than amend one.
   *Drafted 2026-12-09 at the owner's request:* 1 and 2 are in `state_wording.md` and `prompts.md` as revision 4,
   marked DRAFT; the owner edits them before any round. Option 1 reaches only the words-only variant and the level probes.
+  *Accepted 2026-12-09 (owner: "Add the calm-blame example to the coding guide too, and then proceed"):* revision 4
+  adds the example as `CONFLICT`'s second in `coding_guide.md`. Next: round r5 on revision 4.
 
 - [ ] T-336 ⟨now⟩ **Two paper-method rules from 2026-12-07 apply to the bench now.** Sorted in
   `docs/todo/2026-12-07_paper_candidates.md`. T-330: a round that changes the prompt revision and the model at

@@ -12,6 +12,7 @@ from experiments.virtual_family.config import load_bench, load_guide
 
 BENCH = load_bench()
 SEEDS = BENCH.seeds_of("v3_low")
+SPARE = len(SEEDS) - BENCH.integer("most")  # seeds that may fail while a `most` check still passes
 
 
 def rec(arm, seed, acts, speakers=("marta", "nadia"), probe="marta", turns=(), ok=True):
@@ -48,22 +49,24 @@ def test_v4_passes_on_fewer_held_back_at_low_level_and_fails_otherwise():
     assert checks.v4(low + high, BENCH)["seeds"][1] == (0, 1)  # the other speaker's held-back reactions not counted
 
 
-def test_v5a_reads_the_opening_act_and_passes_only_when_every_seed_is_reactive():
+def test_v5a_reads_the_opening_act_and_passes_only_in_most_seeds():
     sp = ("ana", "marta")
     # opening turn 2 reactive; a later, more intense reconciliation does not count (owner, T-318)
     good = [rec("v5a", s, [("STAY-IN-CONTACT", 0.3, 2), ("CONFLICT", 0.6, 2), ("STAY-IN-CONTACT", 0.9, 6)], sp)
             for s in SEEDS]
     assert checks.v5a(good, BENCH)["pass"]
-    one_calm = good[:-1] + [rec("v5a", SEEDS[-1], [("STAY-IN-CONTACT", 0.5, 2), ("CONFLICT", 0.9, 4)], sp)]
-    assert not checks.v5a(one_calm, BENCH)["pass"]
-    assert not checks.v5a(good[:-1], BENCH)["pass"]  # a missing seed is not a pass
+    def calm(n):  # the last n seeds open calmly, with a later conflict that does not count
+        return good[:-n] + [rec("v5a", s, [("STAY-IN-CONTACT", 0.5, 2), ("CONFLICT", 0.9, 4)], sp) for s in SEEDS[-n:]]
+    assert checks.v5a(calm(SPARE), BENCH)["pass"]
+    assert not checks.v5a(calm(SPARE + 1), BENCH)["pass"]
+    assert not checks.v5a(good[:-(SPARE + 1)], BENCH)["pass"]  # a missing seed is not reactive
 
 
 def test_v6_reads_calm_seeds_and_the_repertoire_cap():
     sp = ("ana", "marta")
     calm = [rec("v6", s, [("STAY-IN-CONTACT", 0.6, 2), ("DISTANCE", 0.4, 4)], sp) for s in SEEDS]
     assert checks.v6(calm, BENCH)["pass"]
-    hot = [rec("v6", s, [("CUTOFF", 0.9, 2), ("DISTANCE", 0.4, 4)], sp) for s in SEEDS[:2]] + calm[2:]
+    hot = [rec("v6", s, [("CUTOFF", 0.9, 2), ("DISTANCE", 0.4, 4)], sp) for s in SEEDS[:SPARE + 1]] + calm[SPARE + 1:]
     assert not checks.v6(hot, BENCH)["pass"]
     narrow = [rec("v6", s, [("STAY-IN-CONTACT", 0.6, 2)], sp) for s in SEEDS]
     result = checks.v6(narrow, BENCH)
@@ -80,7 +83,7 @@ def test_kappa_on_a_known_table():
 def test_failed_turns_partial_rounds_and_thought_only_holds_are_read_honestly():
     low = [rec("v3_low", s, [("STAY-IN-CONTACT", 0.5, 1)]) for s in SEEDS]
     high = [rec("v3_high", s, [("CONFLICT", 0.8, 1)], turns=[{"person": "marta", "held_back": "",
-                                                               "failed": s <= 2}]) for s in SEEDS]
+                                                               "failed": s <= SPARE + 1}]) for s in SEEDS]
     assert checks.v3(low + high, BENCH)["seeds"][1] is None and not checks.v3(low + high, BENCH)["pass"]
     with pytest.raises(ValueError):
         checks.rounds({"round": "r1", "complete": False, "error": "BudgetStop", "plays": low})

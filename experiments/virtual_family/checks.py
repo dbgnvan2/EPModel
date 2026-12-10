@@ -90,11 +90,12 @@ def _opening_toward_first(play: Mapping) -> str | None:
 
 
 def v5a(plays: Sequence[Mapping], bench: Bench, arm: str = "v5a") -> dict:
-    """At high anxiety the probe person's opening act toward the opening speaker is in `v5a_kinds` in every seed."""
+    """At high anxiety the probe person's opening act toward the opening speaker is in `v5a_kinds` in `most` seeds
+    (every seed until the owner's change of 2026-12-10, T-338). A missing seed counts as not reactive."""
     kinds, seeds = set(bench.listed("v5a_kinds")), {s: _opening_toward_first(p) for s, p in
                                                      sorted(_by_seed(plays, arm).items())}
     return {"check": "V5a", "seeds": seeds,
-            "pass": bool(seeds) and len(seeds) == len(bench.seeds_of(arm)) and all(k in kinds for k in seeds.values())}
+            "pass": sum(1 for k in seeds.values() if k in kinds) >= bench.integer("most")}
 
 
 def v6(plays: Sequence[Mapping], bench: Bench, arm: str = "v6") -> dict:

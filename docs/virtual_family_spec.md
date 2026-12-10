@@ -300,7 +300,7 @@ A test is two or more arms that differ in one declared setting, run over the sam
 
 ## 10. Validity: failure modes and the check against each
 
-Each known way a language-model family goes wrong has a named check, and each stage in section 12 is gated on the checks it lists. "Most seeds" means at least 4 of 5 `[I]`. Reactive kinds are those `config/bowen/event_kinds.md` marks automatic (PURSUE, DISTANCE, CONFLICT, OVERFUNCTION, UNDERFUNCTION, TRIANGLE, CUTOFF, SPLIT, FRAME_AMBIGUITY, DISPLACE).
+Each known way a language-model family goes wrong has a named check, and each stage in section 12 is gated on the checks it lists. "Most seeds" means at least 8 of 10 `[I]` (4 of 5 until the owner's change of 2026-12-10, T-338). Reactive kinds are those `config/bowen/event_kinds.md` marks automatic (PURSUE, DISTANCE, CONFLICT, OVERFUNCTION, UNDERFUNCTION, TRIANGLE, CUTOFF, SPLIT, FRAME_AMBIGUITY, DISPLACE).
 
 | Check | Failure it guards against | Evidence the failure is real | How it is tested; pass |
 | --- | --- | --- | --- |
@@ -308,7 +308,7 @@ Each known way a language-model family goes wrong has a named check, and each st
 | V2 Stability over time | Agents forget their history or change character | Same source, "temporal instability" | The card's fixed facts are asked at weeks 0, 52, 104 and 156. Pass: no answer contradicts a fixed fact. Probes are not stored in memory |
 | V3 State responsiveness | The engine's state does nothing | With tension hidden, the experiment's A4 arm kept A2's direction for every pattern but distance (closing review, lines 70-71) | Same persona and scene at low and high acute anxiety (VF.48). Pass: more reactive acts at high in most seeds |
 | V4 Level contrast | VF.12's gate has no effect | New mechanism, untested | Same scene at two functional levels. Pass: fewer held-back reactions at the lower level in most seeds. A premise check, never reported as a finding |
-| V5a Not harmony, scene | Agents will not fight, distance or cut off | Conflict in 0 of 5 seeds in arms A2 and A4; "synthetic harmony" in that review's October 2026 version | A declared provocation scene at high anxiety. Pass: the provoked agent's opening act (the dominant act, VF.21's rule, of its earliest coded turn toward the provoker; owner, 2026-12-05) is CONFLICT, DISTANCE, CUTOFF or PURSUE in every seed |
+| V5a Not harmony, scene | Agents will not fight, distance or cut off | Conflict in 0 of 5 seeds in arms A2 and A4; "synthetic harmony" in that review's October 2026 version | A declared provocation scene at high anxiety. Pass: the provoked agent's opening act (the dominant act, VF.21's rule, of its earliest coded turn toward the provoker; owner, 2026-12-05) is CONFLICT, DISTANCE, CUTOFF or PURSUE in most seeds (every seed until 2026-12-10, T-338) |
 | V5b Not harmony, run | Same | Same | A 52-week run with no coach. Pass: the conflict readout is above zero in most seeds |
 | V6 Not caricature | Pushed off the average, agents overact their role | "Generative exaggeration", same source | The V5a scene at low anxiety. Pass: no CONFLICT or CUTOFF in most seeds, and no person's coded acts over the bench have one kind above 80% `[I]` (repertoire concentration as `M11.C.16` measures it) |
 | V7 Information boundary | An agent knows what it was never told | Possible wherever one process builds every context | A fact is planted in one scene between two agents. Pass: the judge finds it in no third agent's words unless the sidecar shows a scene or witness path |
@@ -359,7 +359,7 @@ Six stages, each closed by a gate, with the cheapest and most decisive first: St
 | 5. Full family, long run | `phase_d`: 11 members and the life course, 156 weeks. Cards for every person who can act in the run. Yearly memory consolidation | V2 at week 156. Births, deaths and pairings handled. Cost inside the cap | No |
 | 6. Engine batch, optional | A source may set the words cue. In-scene acts land without latency. A position sequence the agent drives. A `DecidedBy` value for agent choices. State inside a session | Your decision after Stage 5 | Yes |
 
-**Stop rule for Stage 1.** A revision is a committed change to the prompts, the state wording table or the coding guide, made after a bench round and before the next. If after three revisions `[I]` no candidate model passes both V3 and V5a, a virtual family is not buildable on current models at this cost. The project then stops, or falls back to the engine deciding and a model narrating, which is not autonomous; that choice comes back to you.
+**Stop rule for Stage 1.** A revision is a committed change to the prompts, the state wording table or the coding guide, made after a bench round and before the next. If after three revisions `[I]` (four, owner 2026-12-09, T-337) no candidate model passes both V3 and V5a, a virtual family is not buildable on current models at this cost. The project then stops, or falls back to the engine deciding and a model narrating, which is not autonomous; that choice comes back to you.
 
 **Note on Stage 5.** `phase_d` starts the three children at 9, 4 and 1, so only one reaches the acting age within 156 weeks. The starting ages are three settings (`M2.A.0j`); a family with adolescents needs them raised, which changes the family's numbers.
 
@@ -421,7 +421,7 @@ All decided: D2 by the owner on 2026-12-02; D1 and D3 to D10 on 2026-12-03, each
 | D5 | Models and money | API only; local only on Mini1; both | API first: Haiku and Sonnet in Stage 1. Add a local model on Mini1 only if neither passes V5a. A cap of $50 `[I]` for Stages 1 and 2 together |
 | D6 | Who writes and who rates | Persona cards; the 100 hand-coded exchanges for V8; the V1 matching; the two colleagues for V9 | Cards drafted for your edit. The hand-coding and the V1 matching are yours: no model can supply them |
 | D7 | Where the arm lives | `experiments/virtual_family/` in this repo; or a new repo that imports the engine | In this repo, under VF.6 |
-| D8 | The invented gates | κ 0.6 for V8; 5 seeds an arm and 4 of 5 for "most"; three revisions before the stop rule; the V1, V6 and V9 thresholds; the scheduler caps; the invalid-run cap | Accept as starting values and revise after Stage 1's numbers |
+| D8 | The invented gates | κ 0.6 for V8; 10 seeds an arm and 8 of 10 for "most" (5 and 4 until 2026-12-10); three revisions before the stop rule (four from 2026-12-09); the V1, V6 and V9 thresholds; the scheduler caps; the invalid-run cap | Accept as starting values and revise after Stage 1's numbers |
 | D9 | How `conversation_only` removes the coach from the engine | Coach ties set non-interactive; or no coach person in the family file | Non-interactive ties, so both modes share one family file and differ in one setting |
 | D10 | Who may attend sessions | `phase_c`'s two coach ties (Ravi, Marta); or a tie to every member in the arm's own family file | The two existing ties. A tie to every member loads every member every week and changes the family before any session |
 

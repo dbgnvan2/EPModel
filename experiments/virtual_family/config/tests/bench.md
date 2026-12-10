@@ -22,7 +22,9 @@
 > * **Checks** (plan §3): `most` of the seeds; `reactive_kinds` are what V3 counts (the engine's reactive move kinds,
 >   `config/bowen/event_kinds.md`); V5a passes when the probe's opening act toward the scene's first speaker (the dominant act of its earliest coded
 >   turn; owner, 2026-12-05) is in
->   `v5a_kinds` at every seed; V6 when it is outside `v6_kinds` in `most` seeds.
+>   `v5a_kinds` in `most` seeds; V6 when it is outside `v6_kinds` in `most` seeds.
+> * **10 seeds, `most` 8** (owner, 2026-12-10, T-338, set before round r7): r5 and r6 split V3 and V5a at 5 seeds. V5a
+>   moved from every seed to `most` at the same time. Rounds r1 to r6 ran at 5 seeds, `most` 4, V5a every seed.
 > * **The owner's sheets** (plan §3, D6): `v1_per_member` excerpts per person, a `v1_turn_sample`-turn sample of the
 >   judge's ratings and a `v8_sample`-exchange sample, drawn with `sheet_seed`. V1 passes at `v1_match_pass` right
 >   matches, `v1_judge_pass` of turns in character and `v1_agree_pass` agreements; V8 at κ `v8_kappa_pass`, with kinds
@@ -33,7 +35,7 @@
 | `family` | phase_c |
 | `snapshot_seed` | 3 |
 | `snapshot_weeks` | 3 |
-| `seeds` | 1, 2, 3, 4, 5 |
+| `seeds` | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 |
 | `material_seeds` | 1 |
 | `max_turns` | 6 |
 | `anxiety.low` | 2.5 |
@@ -42,7 +44,7 @@
 | `level.high` | 85 |
 | `v6_concentration_cap` | 0.8 |
 | `v6_min_acts` | 5 |
-| `most` | 4 |
+| `most` | 8 |
 | `reactive_kinds` | PURSUE, DISTANCE, CONFLICT, OVERFUNCTION, UNDERFUNCTION, TRIANGLE, CUTOFF, SPLIT, FRAME_AMBIGUITY, DISPLACE |
 | `v5a_kinds` | CONFLICT, DISTANCE, CUTOFF, PURSUE |
 | `v6_kinds` | CONFLICT, CUTOFF |

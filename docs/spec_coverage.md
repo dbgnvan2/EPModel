@@ -911,7 +911,7 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_checks.py::test_sheets_round_trip_and_score`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_v3_passes_on_more_reactive_acts_at_high_and_fails_otherwise`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_v4_passes_on_fewer_held_back_at_low_level_and_fails_otherwise`
-- `tests/experiments/virtual_family/test_vf_checks.py::test_v5a_reads_the_opening_act_and_passes_only_when_every_seed_is_reactive`
+- `tests/experiments/virtual_family/test_vf_checks.py::test_v5a_reads_the_opening_act_and_passes_only_in_most_seeds`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_v6_reads_calm_seeds_and_the_repertoire_cap`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf4_engine_never_imports_the_arm`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf8a_engine_hash_is_the_frozen_one`

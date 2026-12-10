@@ -47,3 +47,10 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   calls). $2.82 ($12.68 of $50). After three revisions no model passes both V3 and V5a, so by the spec's stop rule
   the next step is the owner's: stop, fall back to the engine deciding and a model narrating, or revise the invented
   gates (D8: V5a's 5 of 5), which after seeing the data is a fit.
+- [ ] T-337 ⟨now⟩ **Round r5 (revision 4, Sonnet): V5a 5 of 5 as a fit; V3 falls to 3 of 5.** Revision 4 (T-335) is a
+  fourth revision; the owner raised D8's cap to four for r5 (2026-12-09) and chose to read V5a as a fit, since the
+  calm-blame example targets r4's seed-5 opening. V5a: CONFLICT in seeds 1, 3, 4, 5, DISTANCE in seed 2. V3 (reactive
+  acts, low vs high anxiety): 5-3, 3-5, 2-3, 5-5, 3-7, so 3 of 5 (r4 5 of 5). V6 calm 1 of 5 (r4 3), Ravi 92% one
+  kind; V4, V4w 0; judge 96.4%, κ 0.90, V10 pass. $2.92 ($15.60 of $50). The V3 drop cannot be told from noise in
+  one round of 5 seeds. Owner's next step under the stop rule: stop, fall back to the engine deciding and a model
+  narrating, or another round; the V1 and V8 sheets for r5 are written for the owner to fill.

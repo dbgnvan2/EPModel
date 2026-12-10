@@ -3,7 +3,7 @@
 From the owner's note in `docs/virtual_family_spec.md` VF.1 (uncommitted, 2026-12-09): the agents need a way to
 convey emotion and conviction. Each item is the owner's to decide; nothing here is built.
 
-- [ ] T-335 ⟨now⟩ **Emotion and conviction: what the corpus says and three ways the arm could carry them.**
+- [x] T-335 ⟨now⟩ **Emotion and conviction: what the corpus says and three ways the arm could carry them.**
   *What the corpus says.* Emotion and conviction are not two independent dials.
   - Intensity is not loudness. Kerr and Bowen say a person who turns obsessive, indecisive or inactive under
     pressure is as intense a responder as one who shows feeling openly (FE Ch. 3, footnote 15, ¶150–152 `[K,T]`).
@@ -38,7 +38,7 @@ convey emotion and conviction. Each item is the owner's to decide; nothing here 
   *Drafted 2026-12-09 at the owner's request:* 1 and 2 are in `state_wording.md` and `prompts.md` as revision 4,
   marked DRAFT; the owner edits them before any round. Option 1 reaches only the words-only variant and the level probes.
   *Accepted 2026-12-09 (owner: "Add the calm-blame example to the coding guide too, and then proceed"):* revision 4
-  adds the example as `CONFLICT`'s second in `coding_guide.md`. Next: round r5 on revision 4.
+  adds the example as `CONFLICT`'s second in `coding_guide.md`. *Done 2026-12-09:* round r5 ran on it (T-337).
 
 - [ ] T-336 ⟨now⟩ **Two paper-method rules from 2026-12-07 apply to the bench now.** Sorted in
   `docs/todo/2026-12-07_paper_candidates.md`. T-330: a round that changes the prompt revision and the model at

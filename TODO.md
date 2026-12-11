@@ -7,7 +7,7 @@ Open items, one line each: ID, date raised, title, record. **Now** blocks the cu
 `docs/todo/` (grep its ID). To close one, tick it in its record and run `python3 tools/todo_index.py`: its line
 moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's text; that form is in git history.
 
-## Now (8)
+## Now (9)
 
 - T-314 · 2026-12-05 · V4: does "change" count as a held-back reaction? · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-315 · 2026-12-05 · V4 words-only and V5a/V6: the agents de-escalate · [record](docs/todo/2026-12-05_vf_bench_round1.md)
@@ -17,6 +17,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-321 · 2026-12-05 · Round r4 (revision 3, Sonnet): V5a 4 of … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-336 · 2026-12-07 · Two paper-method rules from 2026-12-07 apply to the … · [record](docs/todo/2026-12-09_vf_emotion_conviction.md)
 - T-339 · 2026-12-05 · Round r7 (revision 4, Sonnet, 10 seeds): V3 … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
+- T-340 · 2026-12-11 · V4w cannot pass as measured: the held-back field … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 
 ## Later (53)
 

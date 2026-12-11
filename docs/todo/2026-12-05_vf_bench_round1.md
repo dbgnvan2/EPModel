@@ -70,3 +70,14 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   V4 and V4w (0 of 10: no agent holds back more at the higher level, the long-standing T-314 question); V6 (calm 7
   of 10, short of 8, and Ravi's acts 94% one kind against the 80% cap); and the owner's V1 and V8 sheets for r7.
   $5.30 ($23.81 of $50). Owner's next step: fill the r7 sheets, and decide T-314 and how to treat V6.
+- [ ] T-340 ⟨now⟩ **V4w cannot pass as measured: the held-back field is always filled.** Checked 2026-12-11, no call.
+  No counting bug: `checks.held_back` counts turns with a non-empty `held_back`, and the probe (Ravi) fills it on every
+  turn at both levels, in every round since r1 on both models (r7: 30 of 30 low, 30 of 30 high). So V4w reads 3-3 in
+  every seed and has never had room to pass. The coder's reading of the held-back lines does differ by level: low,
+  CONFLICT 15, PURSUE 3, STAY-IN-CONTACT 7 (self-defence, money); high, STAY-IN-CONTACT 12, CONFLICT 6, PURSUE 4,
+  TRIANGLE 2, DISTANCE 1 (wishes for time together). Counting reactive kinds only, low < high in 2 of 10 seeds, the
+  wrong way for V4. That count was built after seeing r7, so it is a description, not a test. The measure mixes how
+  much a person feels with how much they hold back. Options, the owner's: (1) a prompt revision so `held_back` is
+  left empty unless a reaction was strong and kept in; (2) a new V4w measure fixed before the next round and read
+  only on it, e.g. the share of reactive impulses held back; (3) drop V4w, since D3 chose the gate and V4 (T-314)
+  is the check that decides it.

@@ -23,6 +23,8 @@
 >   `config/bowen/event_kinds.md`); V5a passes when the probe's opening act toward the scene's first speaker (the dominant act of its earliest coded
 >   turn; owner, 2026-12-05) is in
 >   `v5a_kinds` in `most` seeds; V6 when it is outside `v6_kinds` in `most` seeds.
+>   V4w (owner, 2026-12-11, T-340, from round r8) passes when the probe holds back a smaller share of their
+>   `reactive_kinds` impulses (coded acts plus coded held-back reactions) at `level.low` than at `level.high`.
 > * **10 seeds, `most` 8** (owner, 2026-12-10, T-338, set before round r7): r5 and r6 split V3 and V5a at 5 seeds. V5a
 >   moved from every seed to `most` at the same time. Rounds r1 to r6 ran at 5 seeds, `most` 4, V5a every seed.
 > * **The owner's sheets** (plan §3, D6): `v1_per_member` excerpts per person, a `v1_turn_sample`-turn sample of the

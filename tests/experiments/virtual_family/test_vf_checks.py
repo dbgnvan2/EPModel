@@ -15,12 +15,15 @@ SEEDS = BENCH.seeds_of("v3_low")
 SPARE = len(SEEDS) - BENCH.integer("most")  # seeds that may fail while a `most` check still passes
 
 
-def rec(arm, seed, acts, speakers=("marta", "nadia"), probe="marta", turns=(), ok=True):
-    """A play whose first coding gives the probe person ``acts`` (kind, intensity, turn) toward the first other."""
+def rec(arm, seed, acts, speakers=("marta", "nadia"), probe="marta", turns=(), ok=True, held=()):
+    """A play whose first coding gives the probe person ``acts`` and ``held`` back reactions (kind, intensity, turn)
+    toward the first other."""
     target = next(s for s in speakers if s != probe) if speakers[0] == probe else speakers[0]
     coding = {"ok": ok, "pairs": {f"{probe}>{target}": {"acts": [{"kind": k, "intensity": i, "turn": t,
                                                                   "position": False} for k, i, t in acts],
-                                                        "held_back": []}} if ok else {}}
+                                                        "held_back": [{"kind": k, "intensity": i, "turn": t,
+                                                                       "position": False} for k, i, t in held]}}
+              if ok else {}}
     return {"arm": arm, "seed": seed, "probe_person": probe, "speakers": list(speakers), "turns": list(turns),
             "codings": [coding, coding], "judge": {"ok": True, "turns": {}}}
 
@@ -47,6 +50,19 @@ def test_v4_passes_on_fewer_held_back_at_low_level_and_fails_otherwise():
     assert checks.v4(low + high, BENCH)["pass"]
     assert not checks.v4([dict(p, arm="v4_high") for p in low] + [dict(p, arm="v4_low") for p in high], BENCH)["pass"]
     assert checks.v4(low + high, BENCH)["seeds"][1] == (0, 1)  # the other speaker's held-back reactions not counted
+
+
+def test_v4w_compares_the_share_of_reactive_impulses_held_back():
+    sp, c, s_ = ("ravi", "marta"), ("CONFLICT", 0.7, 2), ("STAY-IN-CONTACT", 0.5, 2)
+    # low: 1 of 3 reactive impulses held back; high: 1 of 2. Held-back STAY-IN-CONTACT is not an impulse counted.
+    low = [rec("v4w_low", s, [c, c], sp, "ravi", held=[c, s_, s_]) for s in SEEDS]
+    high = [rec("v4w_high", s, [c], sp, "ravi", held=[c]) for s in SEEDS]
+    assert checks.v4w(low + high, BENCH)["pass"]
+    assert checks.v4w(low + high, BENCH)["seeds"][1] == ((1, 3), (1, 2))
+    swapped = [dict(p, arm="v4w_high") for p in low] + [dict(p, arm="v4w_low") for p in high]
+    assert not checks.v4w(swapped, BENCH)["pass"]
+    none = [rec("v4w_high", s, [], sp, "ravi") for s in SEEDS[:SPARE + 1]] + high[SPARE + 1:]
+    assert not checks.v4w(low + none, BENCH)["pass"]  # no reactive impulse: no share, the seed does not pass
 
 
 def test_v5a_reads_the_opening_act_and_passes_only_in_most_seeds():

@@ -16,7 +16,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-319 · 2026-12-05 · Round r3 (revision 2, Sonnet): V6 recovers part … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-321 · 2026-12-05 · Round r4 (revision 3, Sonnet): V5a 4 of … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-336 · 2026-12-07 · Two paper-method rules from 2026-12-07 apply to the … · [record](docs/todo/2026-12-09_vf_emotion_conviction.md)
-- T-338 · 2026-12-05 · Round r6 (revision 4 repeated, Sonnet): V3 and … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
+- T-339 · 2026-12-05 · Round r7 (revision 4, Sonnet, 10 seeds): V3 … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 
 ## Later (53)
 

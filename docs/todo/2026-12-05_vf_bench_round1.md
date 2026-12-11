@@ -55,10 +55,18 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   one round of 5 seeds. Owner's next step under the stop rule: stop, fall back to the engine deciding and a model
   narrating, or another round; the V1 and V8 sheets for r5 are written for the owner to fill.
   *Closed 2026-12-10:* the owner chose another round; r6 repeated revision 4 (T-338).
-- [ ] T-338 ⟨now⟩ **Round r6 (revision 4 repeated, Sonnet): V3 and V5a swap.** No prompt change, so not a revision.
+- [x] T-338 ⟨now⟩ **Round r6 (revision 4 repeated, Sonnet): V3 and V5a swap.** No prompt change, so not a revision.
   V3 (low vs high anxiety): 3-4, 3-5, 2-7, 2-5, 4-3, so 4 of 5, a pass (r5 3 of 5). V5a: CONFLICT in seeds 1, 3, 4, 5,
   STAY-IN-CONTACT in seed 2, so 4 of 5, a fail (r5 5 of 5 as a fit; seed 2 was DISTANCE). V6 calm 3 of 5; V4, V4w 0;
   judge 96.8%, κ 0.92, V10 pass. $2.91 ($18.51 of $50). Each check passes in one repeat and fails in the other; over
   the two, V3 7 of 10, V5a 9 of 10. With 5 seeds and a 4-of-5 or 5-of-5 line, a single round cannot separate the
   model from noise. Owner's choice: more seeds per round (a D8 change, decided before seeing them), stop, or fall
   back to the engine deciding and a model narrating. The r6 V1 and V8 sheets are written for the owner to fill.
+  *Closed 2026-12-10:* the owner chose 10 seeds and `most` 8, set before r7 (`b0e54ff`); r7 is T-339.
+- [ ] T-339 ⟨now⟩ **Round r7 (revision 4, Sonnet, 10 seeds): V3 and V5a pass; V4 and V6 do not.** V3 (low vs high
+  anxiety): 3-6, 8-6, 1-1, 3-4, 1-7, 4-6, 4-5, 3-6, 1-5, 2-3, so 8 of 10, exactly at the line. V5a: reactive in 9 of
+  10 (seed 2 STAY-IN-CONTACT, as in r6). Seed 5 is the opening revision 4 was aimed at; on seeds 6 to 10, new to
+  every round, V3 and V5a are 5 of 5. So the stop rule's condition is met on Sonnet. Stage 1's exit also needs:
+  V4 and V4w (0 of 10: no agent holds back more at the higher level, the long-standing T-314 question); V6 (calm 7
+  of 10, short of 8, and Ravi's acts 94% one kind against the 80% cap); and the owner's V1 and V8 sheets for r7.
+  $5.30 ($23.81 of $50). Owner's next step: fill the r7 sheets, and decide T-314 and how to treat V6.

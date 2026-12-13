@@ -214,7 +214,8 @@ class Seat:
 
 
 def turn(caller: Caller, seat: Seat, n: int, user: str, room: bool) -> dict:
-    """Purpose: one turn (VF.12, VF.13): the first reaction; with room, the reflect call, whose answer is what is done;
+    """Purpose: one turn (VF.12, VF.13): the first reaction; with room, the reflect call, whose answer is what is done,
+             and a first reaction changed or held is kept as held back for the coder (owner, 2026-12-12, T-314);
              a failure after the schema asks is "go quiet" (VF.47), logged, with the first reaction kept.
     Spec:    docs/virtual_family_spec.md#VF.12, #VF.13, #VF.47
     Tests:   tests/experiments/virtual_family/test_vf_bench.py::test_vf47_failed_turn_is_go_quiet
@@ -242,7 +243,7 @@ def turn(caller: Caller, seat: Seat, n: int, user: str, room: bool) -> dict:
             rec["failed"] = True
             return rec
         rec["decision"] = second["decision"]
-        if second["decision"] == "hold":
+        if second["decision"] in ("hold", "change"):  # the first reaction was not acted on as it came (T-314)
             rec["held_back"] = reaction_text(first, p)
         final = second
     rec.update({k: final[k] for k in ("thought", "says", "does", "aimed_at")})

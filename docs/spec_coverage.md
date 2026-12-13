@@ -642,7 +642,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M17.G.2 | not done | — | no test named for it; Phase E builds it and is not built yet |
 | M17.G.3 | not done | — | no test named for it; Phase E builds it and is not built yet |
 
-## Tests named for no spec ID (413)
+## Tests named for no spec ID (412)
 
 Their names embed no requirement ID, so they count only where an override cites them (marked *cited*). The rest check spec documents, tooling or helpers.
 
@@ -904,14 +904,13 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf47_failed_turn_is_go_quiet`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf47_scene_end_rules`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf48_snapshot_is_never_ticked`
-- `tests/experiments/virtual_family/test_vf_checks.py::test_failed_turns_partial_rounds_and_thought_only_holds_are_read_honestly`
+- `tests/experiments/virtual_family/test_vf_checks.py::test_failed_turns_and_partial_rounds_are_read_honestly`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_kappa_on_a_known_table`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_review_shows_every_layer_of_a_turn`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_sheets_give_context_without_naming_the_speaker_and_keep_filled_cells`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_sheets_round_trip_and_score`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_v3_passes_on_more_reactive_acts_at_high_and_fails_otherwise`
-- `tests/experiments/virtual_family/test_vf_checks.py::test_v4_passes_on_fewer_held_back_at_low_level_and_fails_otherwise`
-- `tests/experiments/virtual_family/test_vf_checks.py::test_v4w_compares_the_share_of_reactive_impulses_held_back`
+- `tests/experiments/virtual_family/test_vf_checks.py::test_v4_compares_the_share_of_reactive_impulses_held_back`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_v5a_reads_the_opening_act_and_passes_only_in_most_seeds`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_v6_reads_calm_seeds_and_the_repertoire_cap`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf4_engine_never_imports_the_arm`

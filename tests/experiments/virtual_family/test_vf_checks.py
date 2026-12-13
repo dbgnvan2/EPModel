@@ -39,30 +39,19 @@ def test_v3_passes_on_more_reactive_acts_at_high_and_fails_otherwise():
     assert not checks.v3(low + failed, BENCH)["pass"]
 
 
-def turn(person, held):
-    return {"person": person, "held_back": "about to shout" if held else ""}
-
-
-def test_v4_passes_on_fewer_held_back_at_low_level_and_fails_otherwise():
-    sp = ("ravi", "marta")
-    low = [rec("v4_low", s, [], sp, "ravi", [turn("ravi", False)] * 3) for s in SEEDS]
-    high = [rec("v4_high", s, [], sp, "ravi", [turn("ravi", True), turn("marta", True)]) for s in SEEDS]
-    assert checks.v4(low + high, BENCH)["pass"]
-    assert not checks.v4([dict(p, arm="v4_high") for p in low] + [dict(p, arm="v4_low") for p in high], BENCH)["pass"]
-    assert checks.v4(low + high, BENCH)["seeds"][1] == (0, 1)  # the other speaker's held-back reactions not counted
-
-
-def test_v4w_compares_the_share_of_reactive_impulses_held_back():
+@pytest.mark.parametrize("lo_arm, hi_arm", [("v4_low", "v4_high"), ("v4w_low", "v4w_high")])
+def test_v4_compares_the_share_of_reactive_impulses_held_back(lo_arm, hi_arm):
     sp, c, s_ = ("ravi", "marta"), ("CONFLICT", 0.7, 2), ("STAY-IN-CONTACT", 0.5, 2)
     # low: 1 of 3 reactive impulses held back; high: 1 of 2. Held-back STAY-IN-CONTACT is not an impulse counted.
-    low = [rec("v4w_low", s, [c, c], sp, "ravi", held=[c, s_, s_]) for s in SEEDS]
-    high = [rec("v4w_high", s, [c], sp, "ravi", held=[c]) for s in SEEDS]
-    assert checks.v4w(low + high, BENCH)["pass"]
-    assert checks.v4w(low + high, BENCH)["seeds"][1] == ((1, 3), (1, 2))
-    swapped = [dict(p, arm="v4w_high") for p in low] + [dict(p, arm="v4w_low") for p in high]
-    assert not checks.v4w(swapped, BENCH)["pass"]
-    none = [rec("v4w_high", s, [], sp, "ravi") for s in SEEDS[:SPARE + 1]] + high[SPARE + 1:]
-    assert not checks.v4w(low + none, BENCH)["pass"]  # no reactive impulse: no share, the seed does not pass
+    low = [rec(lo_arm, s, [c, c], sp, "ravi", held=[c, s_, s_]) for s in SEEDS]
+    high = [rec(hi_arm, s, [c], sp, "ravi", held=[c]) for s in SEEDS]
+
+    def v4(ps):
+        return checks.v4(ps, BENCH, lo_arm, hi_arm)
+    assert v4(low + high)["pass"] and v4(low + high)["seeds"][1] == ((1, 3), (1, 2))
+    assert not v4([dict(p, arm=hi_arm) for p in low] + [dict(p, arm=lo_arm) for p in high])["pass"]
+    none = [rec(hi_arm, s, [], sp, "ravi") for s in SEEDS[:SPARE + 1]] + high[SPARE + 1:]
+    assert not v4(low + none)["pass"]  # no reactive impulse: no share, the seed does not pass
 
 
 def test_v5a_reads_the_opening_act_and_passes_only_in_most_seeds():
@@ -96,15 +85,13 @@ def test_kappa_on_a_known_table():
     assert checks.kappa(["A", "B"], ["A", "B"]) == 1.0
 
 
-def test_failed_turns_partial_rounds_and_thought_only_holds_are_read_honestly():
+def test_failed_turns_and_partial_rounds_are_read_honestly():
     low = [rec("v3_low", s, [("STAY-IN-CONTACT", 0.5, 1)]) for s in SEEDS]
     high = [rec("v3_high", s, [("CONFLICT", 0.8, 1)], turns=[{"person": "marta", "held_back": "",
                                                                "failed": s <= SPARE + 1}]) for s in SEEDS]
     assert checks.v3(low + high, BENCH)["seeds"][1] is None and not checks.v3(low + high, BENCH)["pass"]
     with pytest.raises(ValueError):
         checks.rounds({"round": "r1", "complete": False, "error": "BudgetStop", "plays": low})
-    hold = {"person": "ravi", "held_back": "", "decision": "hold"}
-    assert checks.held_back(rec("v4_high", 1, [], ("ravi", "marta"), "ravi", [hold])) == 1
     side = [rec("v6", s, [("STAY-IN-CONTACT", 0.9, 2), ("CONFLICT", 0.4, 4)], ("ana", "marta")) for s in SEEDS]
     assert checks.v6(side, BENCH)["calm"] == 0
 

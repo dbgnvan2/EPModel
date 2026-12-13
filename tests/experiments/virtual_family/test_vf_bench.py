@@ -191,6 +191,10 @@ def test_vf47_failed_turn_is_go_quiet(snap, stub):
                                              "aimed_at": ""}))
     rec = agent.turn(held, seat, 1, "u", True)
     assert rec["first"]["says"] and rec["first"]["says"] in rec["held_back"] and rec["says"] == ""
+    changed = caller(stub(reflect=lambda body: {"decision": "change", "thought": "", "says": "calmer", "does": "stay",
+                                                "aimed_at": ""}))
+    rec = agent.turn(changed, seat, 1, "u", True)  # a changed first reaction is held back too (T-314)
+    assert rec["first"]["says"] in rec["held_back"] and rec["says"] == "calmer"
 
 
 def test_vf12_first_reaction_asked_only_in_the_gate_variant(snap, stub):

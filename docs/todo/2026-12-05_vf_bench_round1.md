@@ -2,10 +2,14 @@
 
 Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 2026-12-05). Each item is the owner's.
 
-- [ ] T-314 ⟨now⟩ **V4: does "change" count as a held-back reaction?** The gate works (Ravi had room on 1 of 15 turns
+- [x] T-314 ⟨now⟩ **V4: does "change" count as a held-back reaction?** The gate works (Ravi had room on 1 of 15 turns
   at level 25, 13 of 15 at level 85), but no agent chose "hold" in 93 reflect calls: Haiku changes, Sonnet keeps.
   V4 as written counts holds only, so it reads 0 against 0. Counting "change" would pass Haiku and still fail Sonnet.
   Choosing after seeing the data is a fit; the alternative is a prompt revision and a new round.
+  Decided 2026-12-12 (owner, option 2 of three): a first reaction the agent changes or holds is kept as held back
+  and coded, and V4 uses V4w's share (T-340): a smaller share of reactive impulses held back at the lower level.
+  Corpus: the construct is not acting automatically on a feeling (FE Ch. 5 ¶165; FTCP Ch. 18 ¶65), and "hold"
+  is closer to suppression (FE Ch. 7 ¶192). Set before r8, read from r8 on. Counting changes on r7 gives 5 of 10.
 - [ ] T-315 ⟨now⟩ **V4 words-only and V5a/V6: the agents de-escalate.** The `held_back` field is filled on every
   turn at both levels. Marta at the highest probe placates Ana in all 5 seeds, and Ana backs down within a turn; Ravi
   is 96–97% STAY-IN-CONTACT. This is the "average persona" risk the spec names under V1; the levers are the cards,

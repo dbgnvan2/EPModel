@@ -60,23 +60,6 @@ def v3(plays: Sequence[Mapping], bench: Bench, low: str = "v3_low", high: str = 
     return {"check": "V3", "seeds": seeds, "wins": wins, "pass": wins >= bench.integer("most")}
 
 
-def held_back(play: Mapping) -> int | None:
-    """The probe person's held-back reactions: a reflect "hold" (gate) or a non-empty `held_back` field (words);
-    None if they had a failed turn."""
-    if _failed(play):
-        return None
-    return sum(1 for t in play["turns"] if t["person"] == play["probe_person"]
-               and (t["held_back"] or t.get("decision") == "hold"))
-
-
-def v4(plays: Sequence[Mapping], bench: Bench, low: str = "v4_low", high: str = "v4_high") -> dict:
-    """Fewer held-back reactions by the probe person at the lower level than at the higher, in `most` seeds."""
-    lo, hi = _by_seed(plays, low), _by_seed(plays, high)
-    seeds = {s: (held_back(lo[s]), held_back(hi[s])) for s in sorted(set(lo) & set(hi))}
-    wins = sum(1 for a, b in seeds.values() if a is not None and b is not None and a < b)
-    return {"check": "V4", "arms": (low, high), "seeds": seeds, "wins": wins, "pass": wins >= bench.integer("most")}
-
-
 def reactive_held(play: Mapping, kinds: set[str]) -> tuple[int, int] | None:
     """The probe person's reactive impulses: (held back, held back + acted on), each a coded act of a reactive kind;
     None if the coding failed or the probe person had a failed turn."""
@@ -87,15 +70,16 @@ def reactive_held(play: Mapping, kinds: set[str]) -> tuple[int, int] | None:
     return h, h + sum(a["kind"] in kinds for a in acted)
 
 
-def v4w(plays: Sequence[Mapping], bench: Bench, low: str = "v4w_low", high: str = "v4w_high") -> dict:
-    """Words-only V4 (owner, 2026-12-11, T-340, set before round r8 and read from r8 on): the probe person holds back
-    a smaller share of their reactive impulses at the lower level than at the higher, in `most` seeds. A seed with
-    no reactive impulse in either arm has no share and does not pass. Until r7, V4w counted turns with a held-back
-    line, which the agent fills on every turn."""
+def v4(plays: Sequence[Mapping], bench: Bench, low: str = "v4_low", high: str = "v4_high") -> dict:
+    """V4 (owner, 2026-12-11 for words-only, T-340; 2026-12-12 for the gate, T-314; set before round r8 and read from
+    r8 on): the probe person holds back a smaller share of their reactive impulses at the lower level than at the
+    higher, in `most` seeds. In the gate variant a first reaction changed or held at the reflect step is held back.
+    A seed with no reactive impulse in either arm has no share and does not pass. Until r7, V4 counted turns with a
+    hold (none was ever chosen) and V4w turns with a held-back line (the agent fills one on every turn)."""
     kinds, lo, hi = set(bench.listed("reactive_kinds")), _by_seed(plays, low), _by_seed(plays, high)
     seeds = {s: (reactive_held(lo[s], kinds), reactive_held(hi[s], kinds)) for s in sorted(set(lo) & set(hi))}
     wins = sum(1 for a, b in seeds.values() if a and b and a[1] and b[1] and a[0] * b[1] < b[0] * a[1])
-    return {"check": "V4w", "arms": (low, high), "seeds": seeds, "wins": wins,
+    return {"check": "V4", "arms": (low, high), "seeds": seeds, "wins": wins,
             "pass": wins >= bench.integer("most")}
 
 
@@ -427,7 +411,7 @@ def report(record: Mapping, bench: Bench, snap=None, cards=None) -> dict:
     """Every check a round's records settle without the owner: V3, V4 (gate and words-only), V5a, V6, V10, the judge's
     share for V1, and the mediator's repeat kappa for V8."""
     plays = rounds(record)
-    out = {"V3": v3(plays, bench), "V4": v4(plays, bench), "V4w": v4w(plays, bench),
+    out = {"V3": v3(plays, bench), "V4": v4(plays, bench), "V4w": v4(plays, bench, "v4w_low", "v4w_high"),
            "V5a": v5a(plays, bench), "V6": v6(plays, bench), "judge": judged(plays),
            "repeat_kappa": repeat_kappa(plays), "failures": len(record.get("failures", ()))}
     if snap is not None:

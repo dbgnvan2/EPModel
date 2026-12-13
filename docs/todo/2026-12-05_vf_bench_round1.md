@@ -74,6 +74,18 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   V4 and V4w (0 of 10: no agent holds back more at the higher level, the long-standing T-314 question); V6 (calm 7
   of 10, short of 8, and Ravi's acts 94% one kind against the 80% cap); and the owner's V1 and V8 sheets for r7.
   $5.30 ($23.81 of $50). Owner's next step: fill the r7 sheets, and decide T-314 and how to treat V6.
+- [ ] T-341 ⟨now⟩ **Round r8 (revision 4, Sonnet, 10 seeds, the new V4 and V4w): V5a passes; V3, V4, V4w and V6
+  do not.** No prompt revision since r7; the T-314 change is in the code, not the prompts, so it is not a revision
+  under the stop rule. V3: 5-7, 5-5, 1-3, 4-6, 4-6, 3-3, 4-7, 5-4, 4-3, 2-3, so 6 of 10 (r7 8 of 10 on the same
+  seeds and prompts: V3 sits at the line and moves with sampling). V5a 9 of 10 (seed 10 STAY-IN-CONTACT). V4 (gate)
+  1 of 10: at the low level Ravi has room on 1 of 30 turns and no reactive impulse in 9 of 10 seeds, at the high
+  level he changes 3 first reactions and keeps 21, so 7 seeds have no share either way. V4w 3 of 10, the wrong way:
+  at the low level he holds back every reactive impulse in 7 seeds (2 of 2, 3 of 3), at the high level fewer. V6
+  calm 2 of 10, Ravi 92% one kind. Judge 95.4%, repeat κ 0.86, V10 pass, no failed turns. $5.49 ($29.30 of $50).
+  Read: scene S2 rarely provokes Ravi into a reactive act at the low level, which T-314 named as the risk; and the
+  words-only low-level agent writes its reactions into `held_back` and acts calmly. Both point at the agents'
+  de-escalation (T-315), not the checks. Owner's next step: whether to revise S2 or the level wording (revision 5,
+  past the cap of four), how to read V3 at the line, and the r8 sheets.
 - [x] T-340 ⟨now⟩ **V4w cannot pass as measured: the held-back field is always filled.** Checked 2026-12-11, no call.
   No counting bug: `checks.held_back` counts turns with a non-empty `held_back`, and the probe (Ravi) fills it on every
   turn at both levels, in every round since r1 on both models (r7: 30 of 30 low, 30 of 30 high). So V4w reads 3-3 in

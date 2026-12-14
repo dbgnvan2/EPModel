@@ -100,6 +100,8 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   Ravi acts the same at every level. Revision 5 was the last under the cap. Owner's options: edit Ravi's card; a
   coding-guide row for justifying oneself under blame (revision 6); move the V4 probe to a person whose card is not
   written calm; or accept V3 and V5a and set V4 and V6 aside for Stage 1. And the r8 and r9 sheets.
+  2026-12-13: the owner chose the card. "When pressed he goes very calm and very literal" removed from `ravi.md`;
+  not a revision under the stop rule, but made after seeing r9, so the next round is read as a fit for V4 and V6.
 - [x] T-340 ⟨now⟩ **V4w cannot pass as measured: the held-back field is always filled.** Checked 2026-12-11, no call.
   No counting bug: `checks.held_back` counts turns with a non-empty `held_back`, and the probe (Ravi) fills it on every
   turn at both levels, in every round since r1 on both models (r7: 30 of 30 low, 30 of 30 high). So V4w reads 3-3 in

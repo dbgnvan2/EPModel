@@ -89,6 +89,17 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   2026-12-13: the owner allowed revision 5 (cap five). Drafted: S2 opens with Marta's fixed line on Ravi's sore point
   (a money mistake) instead of Ravi speaking first unprovoked; `level.low` adds that what the person feels decides
   what they say and do. Ravi's card ("when pressed he goes very calm and very literal") is left as the owner's.
+- [ ] T-342 ⟨now⟩ **Round r9 (revision 5, Sonnet, 10 seeds): V3 and V5a pass; V4, V4w and V6 do not.** V3: 5-7,
+  3-6, 3-4, 4-6, 3-3, 4-5, 5-6, 3-5, 2-3, 2-3, so 9 of 10. V5a 9 of 10 (seed 2 STAY-IN-CONTACT). V4 1 of 10, V4w 1 of
+  10, V6 calm 1 of 10 with Ravi 89% one kind. Judge 95.8% (one judge call failed its schema, seed 4 of `v4w_low`),
+  repeat κ 0.87, V10 pass. $5.21 ($34.51 of $50). Marta's new opening reaches Ravi, but he answers it by explaining
+  and defending himself calmly ("I didn't just say yes, Mar. I rang him twice."), as his card writes him ("when
+  pressed he goes very calm and very literal"), and the coder codes that STAY-IN-CONTACT: his coded acts in S2 are
+  30 STAY-IN-CONTACT and 4 OVERFUNCTION at the low level, 29 and 1 at the high, in the gate arms. The words-only
+  low-level agent still holds back its reactions (16 CONFLICT held, 0 acted). So V4 and V6 do not fail on level:
+  Ravi acts the same at every level. Revision 5 was the last under the cap. Owner's options: edit Ravi's card; a
+  coding-guide row for justifying oneself under blame (revision 6); move the V4 probe to a person whose card is not
+  written calm; or accept V3 and V5a and set V4 and V6 aside for Stage 1. And the r8 and r9 sheets.
 - [x] T-340 ⟨now⟩ **V4w cannot pass as measured: the held-back field is always filled.** Checked 2026-12-11, no call.
   No counting bug: `checks.held_back` counts turns with a non-empty `held_back`, and the probe (Ravi) fills it on every
   turn at both levels, in every round since r1 on both models (r7: 30 of 30 low, 30 of 30 high). So V4w reads 3-3 in

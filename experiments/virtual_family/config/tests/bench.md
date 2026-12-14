@@ -26,6 +26,9 @@
 >   V4 and V4w (owner, 2026-12-11 and 2026-12-12, T-340 and T-314, from round r8) pass when the probe holds back a
 >   smaller share of their `reactive_kinds` impulses (coded acts plus coded held-back reactions) at `level.low` than
 >   at `level.high`; in the gate arms a first reaction changed or held at the reflect step counts as held back.
+> * **Revision 5** (owner, 2026-12-13, T-341, the cap of four raised to five): scene S2 (the V4 probe) now opens
+>   with Marta's fixed line on Ravi's sore point, a money mistake (his card), instead of Ravi speaking first with
+>   nothing said to him. Rounds r1 to r8 ran S2 with Ravi first and no opening.
 > * **10 seeds, `most` 8** (owner, 2026-12-10, T-338, set before round r7): r5 and r6 split V3 and V5a at 5 seeds. V5a
 >   moved from every seed to `most` at the same time. Rounds r1 to r6 ran at 5 seeds, `most` 4, V5a every seed.
 > * **The owner's sheets** (plan §3, D6): `v1_per_member` excerpts per person, a `v1_turn_sample`-turn sample of the
@@ -63,9 +66,10 @@
 | `scene.S1.speakers` | marta, nadia |
 | `scene.S1.probe` | marta |
 | `scene.S1.premise` | It is a quarter past one on a Saturday night. Nadia has just come in through the front door; she said she would be home by eleven. Marta has been waiting up in the kitchen. |
-| `scene.S2.speakers` | ravi, marta |
+| `scene.S2.speakers` | marta, ravi |
 | `scene.S2.probe` | ravi |
-| `scene.S2.premise` | Sunday morning in the kitchen. The bill for the car repair came yesterday and it is much more than Ravi said it would be. Marta has it in her hand. |
+| `scene.S2.premise` | Sunday morning in the kitchen. The bill for the car repair came yesterday and it is much more than Ravi said it would be. Marta has it in her hand when Ravi comes down. |
+| `scene.S2.opening` | Four hundred and twelve pounds, Ravi. You told me a hundred and fifty at the most. Did you even get a second quote, or did you just say yes to the first man you asked? |
 | `scene.S3.speakers` | ana, marta |
 | `scene.S3.probe` | marta |
 | `scene.S3.premise` | Ana has come for lunch at Marta's. The girls are out. Over coffee Ana brings up the girls. |

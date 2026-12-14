@@ -86,6 +86,9 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   words-only low-level agent writes its reactions into `held_back` and acts calmly. Both point at the agents'
   de-escalation (T-315), not the checks. Owner's next step: whether to revise S2 or the level wording (revision 5,
   past the cap of four), how to read V3 at the line, and the r8 sheets.
+  2026-12-13: the owner allowed revision 5 (cap five). Drafted: S2 opens with Marta's fixed line on Ravi's sore point
+  (a money mistake) instead of Ravi speaking first unprovoked; `level.low` adds that what the person feels decides
+  what they say and do. Ravi's card ("when pressed he goes very calm and very literal") is left as the owner's.
 - [x] T-340 ⟨now⟩ **V4w cannot pass as measured: the held-back field is always filled.** Checked 2026-12-11, no call.
   No counting bug: `checks.held_back` counts turns with a non-empty `held_back`, and the probe (Ravi) fills it on every
   turn at both levels, in every round since r1 on both models (r7: 30 of 30 low, 30 of 30 high). So V4w reads 3-3 in

@@ -102,6 +102,15 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   written calm; or accept V3 and V5a and set V4 and V6 aside for Stage 1. And the r8 and r9 sheets.
   2026-12-13: the owner chose the card. "When pressed he goes very calm and very literal" removed from `ravi.md`;
   not a revision under the stop rule, but made after seeing r9, so the next round is read as a fit for V4 and V6.
+- [ ] T-343 ⟨now⟩ **Round r10 (revision 5, Ravi's card edited, Sonnet, 10 seeds): V3 and V5a pass; V4, V4w and V6
+  do not.** A fit for V4 and V6 (the card was edited after r9). V3 8 of 10, V5a 9 of 10. V4 2 of 10, V4w 3 of 10, V6
+  calm 3 of 10 with Ravi 86% one kind. Judge 95.2%, repeat κ 0.91, V10 pass, no failures. $5.19 ($39.70 of $50).
+  Ravi now acts on some reactions at the low level in the gate arms (CONFLICT 2, DISTANCE 3, OVERFUNCTION 2 of 35
+  acts) and on none at the high (OVERFUNCTION 1 of 31). But V4 reads shares, and at the high level he has no reactive
+  impulse in 6 of 10 seeds, so those seeds have no share and cannot pass: the measure set in T-314 fails a seed in
+  which the higher level shows no reactive impulse at all, the outcome the theory predicts. Changing it now would be
+  a change after seeing the data. The worktree lost 502 tracked files to the macOS temp cleaner before the run; they
+  were restored from git and the run started after.
 - [x] T-340 ⟨now⟩ **V4w cannot pass as measured: the held-back field is always filled.** Checked 2026-12-11, no call.
   No counting bug: `checks.held_back` counts turns with a non-empty `held_back`, and the probe (Ravi) fills it on every
   turn at both levels, in every round since r1 on both models (r7: 30 of 30 low, 30 of 30 high). So V4w reads 3-3 in

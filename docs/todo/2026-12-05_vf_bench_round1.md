@@ -102,6 +102,16 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   written calm; or accept V3 and V5a and set V4 and V6 aside for Stage 1. And the r8 and r9 sheets.
   2026-12-13: the owner chose the card. "When pressed he goes very calm and very literal" removed from `ravi.md`;
   not a revision under the stop rule, but made after seeing r9, so the next round is read as a fit for V4 and V6.
+- [ ] T-344 ⟨now⟩ **Round r11 (revision 5, Ravi's card edited, V4 as of T-343, Sonnet, 10 seeds): V3 and V5a pass;
+  V4, V4w and V6 do not.** A fit for V4, V4w and V6. V3 8 of 10, V5a 9 of 10. V4 5 of 10, V4w 3 of 10, V6 calm 5 of
+  10 with Ravi 84% one kind. Judge 95.3%, repeat κ 0.95, V10 pass, no failures. $5.16 ($44.86 of $50).
+  The T-343 rule now passes the seeds where only the low level reacts, but in 5 of 10 seeds Ravi's low level shows no
+  reactive impulse at all, so those seeds still fail. In the gate arms his low level acted on 4 reactive reactions of
+  31 acts (r10: 7 of 35) and held back 2; his high level acted on 1 of 30 and held back 4. In the words-only arms
+  both levels hold back many reactions (CONFLICT: low 17, high 14) and both act on 7 reactive reactions (low mostly
+  CONFLICT, high OVERFUNCTION, PURSUE and UNDERFUNCTION), so the high level holds back the larger share in only 3
+  seeds. About $5.14 of the cap is left, just under
+  one round at r11's cost.
 - [ ] T-343 ⟨now⟩ **Round r10 (revision 5, Ravi's card edited, Sonnet, 10 seeds): V3 and V5a pass; V4, V4w and V6
   do not.** A fit for V4 and V6 (the card was edited after r9). V3 8 of 10, V5a 9 of 10. V4 2 of 10, V4w 3 of 10, V6
   calm 3 of 10 with Ravi 86% one kind. Judge 95.2%, repeat κ 0.91, V10 pass, no failures. $5.19 ($39.70 of $50).

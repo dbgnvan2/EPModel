@@ -51,7 +51,9 @@ def test_v4_compares_the_share_of_reactive_impulses_held_back(lo_arm, hi_arm):
     assert v4(low + high)["pass"] and v4(low + high)["seeds"][1] == ((1, 3), (1, 2))
     assert not v4([dict(p, arm=hi_arm) for p in low] + [dict(p, arm=lo_arm) for p in high])["pass"]
     none = [rec(hi_arm, s, [], sp, "ravi") for s in SEEDS[:SPARE + 1]] + high[SPARE + 1:]
-    assert not v4(low + none)["pass"]  # no reactive impulse: no share, the seed does not pass
+    assert v4(low + none)["pass"]  # none at the higher level, some at the lower: a pass (T-343)
+    calm = [rec(lo_arm, s, [], sp, "ravi") for s in SEEDS] + [rec(hi_arm, s, [], sp, "ravi") for s in SEEDS]
+    assert not v4(calm)["pass"]  # none at the lower level: nothing to compare, the seed does not pass
 
 
 def test_v5a_reads_the_opening_act_and_passes_only_in_most_seeds():

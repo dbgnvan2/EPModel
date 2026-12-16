@@ -111,6 +111,9 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   which the higher level shows no reactive impulse at all, the outcome the theory predicts. Changing it now would be
   a change after seeing the data. The worktree lost 502 tracked files to the macOS temp cleaner before the run; they
   were restored from git and the run started after.
+  2026-12-16 (owner): V4 now passes a seed whose higher level has no reactive impulse when the lower level has one;
+  a seed with none at the lower level still does not pass (`checks._v4_win`). Set before r11, after seeing r10, so
+  r11's V4 and V4w are read as a fit.
 - [x] T-340 ⟨now⟩ **V4w cannot pass as measured: the held-back field is always filled.** Checked 2026-12-11, no call.
   No counting bug: `checks.held_back` counts turns with a non-empty `held_back`, and the probe (Ravi) fills it on every
   turn at both levels, in every round since r1 on both models (r7: 30 of 30 low, 30 of 30 high). So V4w reads 3-3 in

@@ -26,6 +26,7 @@
 >   V4 and V4w (owner, 2026-12-11 and 2026-12-12, T-340 and T-314, from round r8) pass when the probe holds back a
 >   smaller share of their `reactive_kinds` impulses (coded acts plus coded held-back reactions) at `level.low` than
 >   at `level.high`; in the gate arms a first reaction changed or held at the reflect step counts as held back.
+>   From r11 (owner, 2026-12-16, T-343) a seed with no reactive impulse at `level.high` passes if `level.low` has one.
 > * **Revision 5** (owner, 2026-12-13, T-341, the cap of four raised to five): scene S2 (the V4 probe) now opens
 >   with Marta's fixed line on Ravi's sore point, a money mistake (his card), instead of Ravi speaking first with
 >   nothing said to him. Rounds r1 to r8 ran S2 with Ravi first and no opening.

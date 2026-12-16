@@ -18,7 +18,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-339 · 2026-12-05 · Round r7 (revision 4, Sonnet, 10 seeds): V3 … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-341 · 2026-12-13 · Round r8 (revision 4, Sonnet, 10 seeds, the … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-342 · 2026-12-13 · Round r9 (revision 5, Sonnet, 10 seeds): V3 … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
-- T-343 · 2026-12-05 · Round r10 (revision 5, Ravi's card edited, Sonnet, … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
+- T-343 · 2026-12-16 · Round r10 (revision 5, Ravi's card edited, Sonnet, … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 
 ## Later (53)
 

@@ -70,15 +70,23 @@ def reactive_held(play: Mapping, kinds: set[str]) -> tuple[int, int] | None:
     return h, h + sum(a["kind"] in kinds for a in acted)
 
 
+def _v4_win(lo: tuple[int, int] | None, hi: tuple[int, int] | None) -> bool:
+    """A smaller share held back at the lower level; a higher level with no reactive impulse wins if the lower has one."""
+    if not lo or not hi or not lo[1]:
+        return False
+    return not hi[1] or lo[0] * hi[1] < hi[0] * lo[1]
+
+
 def v4(plays: Sequence[Mapping], bench: Bench, low: str = "v4_low", high: str = "v4_high") -> dict:
     """V4 (owner, 2026-12-11 for words-only, T-340; 2026-12-12 for the gate, T-314; set before round r8 and read from
     r8 on): the probe person holds back a smaller share of their reactive impulses at the lower level than at the
     higher, in `most` seeds. In the gate variant a first reaction changed or held at the reflect step is held back.
-    A seed with no reactive impulse in either arm has no share and does not pass. Until r7, V4 counted turns with a
-    hold (none was ever chosen) and V4w turns with a held-back line (the agent fills one on every turn)."""
+    A seed whose higher level shows no reactive impulse passes if the lower level shows one (owner, 2026-12-16,
+    T-343, set before r11); a seed with none at the lower level does not. Until r7, V4 counted turns with a hold
+    (none was ever chosen) and V4w turns with a held-back line (the agent fills one on every turn)."""
     kinds, lo, hi = set(bench.listed("reactive_kinds")), _by_seed(plays, low), _by_seed(plays, high)
     seeds = {s: (reactive_held(lo[s], kinds), reactive_held(hi[s], kinds)) for s in sorted(set(lo) & set(hi))}
-    wins = sum(1 for a, b in seeds.values() if a and b and a[1] and b[1] and a[0] * b[1] < b[0] * a[1])
+    wins = sum(1 for a, b in seeds.values() if _v4_win(a, b))
     return {"check": "V4", "arms": (low, high), "seeds": seeds, "wins": wins,
             "pass": wins >= bench.integer("most")}
 

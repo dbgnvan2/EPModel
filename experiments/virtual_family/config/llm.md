@@ -11,7 +11,7 @@
 >   2026-11-03).
 > * **Cap** (D5): `cap_stage12_usd` holds every live call of Stages 1 and 2 together, counted from the arm's response
 >   caches. Before each play the worst case (prompt characters ÷ `worst_case_chars_per_token`, `max_tokens` out,
->   every call twice) is checked against what is left.
+>   every call twice) is checked against what is left. $50 until 2026-12-16, then $70 (owner, T-344).
 > * **Estimates** per call, by role, for the round estimate before a round starts: `[I]`, from the plan's §4.
 > * `schema_attempts`: how many times a call whose output fails its schema is asked; after the last, a turn is
 >   "go quiet" (VF.47) and a coding is a failure (VF.22).
@@ -43,7 +43,7 @@
 | `estimate_output.coding` | 300 |
 | `estimate_output.judge` | 300 |
 | `worst_case_chars_per_token` | 2 |
-| `cap_stage12_usd` | 50 |
+| `cap_stage12_usd` | 70 |
 | `schema_attempts` | 2 |
 | `timeout_seconds` | 60 |
 | `max_attempts` | 5 |

@@ -112,6 +112,8 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   CONFLICT, high OVERFUNCTION, PURSUE and UNDERFUNCTION), so the high level holds back the larger share in only 3
   seeds. About $5.14 of the cap is left, just under
   one round at r11's cost.
+  2026-12-16 (owner): the cap for Stages 1 and 2 is raised to $70 (`cap_stage12_usd`). The bench's pre-round
+  estimate for Sonnet is $9.67, so about two more rounds fit.
 - [ ] T-343 ⟨now⟩ **Round r10 (revision 5, Ravi's card edited, Sonnet, 10 seeds): V3 and V5a pass; V4, V4w and V6
   do not.** A fit for V4 and V6 (the card was edited after r9). V3 8 of 10, V5a 9 of 10. V4 2 of 10, V4w 3 of 10, V6
   calm 3 of 10 with Ravi 86% one kind. Judge 95.2%, repeat κ 0.91, V10 pass, no failures. $5.19 ($39.70 of $50).

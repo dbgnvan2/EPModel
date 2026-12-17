@@ -102,6 +102,13 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   written calm; or accept V3 and V5a and set V4 and V6 aside for Stage 1. And the r8 and r9 sheets.
   2026-12-13: the owner chose the card. "When pressed he goes very calm and very literal" removed from `ravi.md`;
   not a revision under the stop rule, but made after seeing r9, so the next round is read as a fit for V4 and V6.
+- [ ] T-345 ⟨now⟩ **Round r12 (r11 repeated, Sonnet, 10 seeds): V5a passes; V3, V4, V4w and V6 do not.** A fit for
+  V4, V4w and V6. V3 7 of 10 (r11 8), V5a 8 of 10. V4 2 of 10, V4w 4 of 10, V6 calm 4 of 10 with Ravi 86% one kind.
+  Judge 95.8%, repeat κ 0.83, V10 pass, no failures. $5.09 ($49.96 of $70).
+  The level difference in Ravi did not repeat. In the gate arms his low level acted on 3 reactive reactions of 33
+  acts and held back none; his high level acted on 2 of 32 and held back 4 CONFLICT, so the low level had a reactive
+  impulse in only 2 of 10 seeds. Across r10, r11 and r12 the low level's reactive acts were 7, 4 and 3: at both
+  levels Sonnet's Ravi answers Marta's blame by staying in contact in most turns.
 - [ ] T-344 ⟨now⟩ **Round r11 (revision 5, Ravi's card edited, V4 as of T-343, Sonnet, 10 seeds): V3 and V5a pass;
   V4, V4w and V6 do not.** A fit for V4, V4w and V6. V3 8 of 10, V5a 9 of 10. V4 5 of 10, V4w 3 of 10, V6 calm 5 of
   10 with Ravi 84% one kind. Judge 95.3%, repeat κ 0.95, V10 pass, no failures. $5.16 ($44.86 of $50).

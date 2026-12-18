@@ -43,6 +43,8 @@ class StubTransport:
             out = self.turn(body, sum(1 for b in self.bodies if _is_turn(b)))
             if isinstance(out, dict) and "held_back" in props and "held_back" not in out:
                 out = {**out, "held_back": ""}
+        if isinstance(out, dict) and "manner" in props:  # revision 6's fields, when a test does not set them
+            out = {"manner": "", "conviction": "none", **out}
         text = out if isinstance(out, str) else json.dumps(out)
         return Response(text, {"input_tokens": 100, "output_tokens": 20}, "end_turn", None, body["model"], "req")
 

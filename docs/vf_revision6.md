@@ -1,6 +1,6 @@
 # The language-model family arm: revision 6, emotion and conviction — draft
 
-Dec 17, 2026 · **draft for the owner's review; nothing built, no live call**. Contract: `docs/virtual_family_spec.md`.
+Dec 17, 2026 · **§1–§7 (Part A) accepted by the owner and built 2026-12-17, folded into the spec (VF.11–VF.13, VF.20, VF.50); §8 (Part B) a draft for the owner's review, not built**. Contract: `docs/virtual_family_spec.md`.
 Tracker: T-346. Answers the owner's note "need ability to convey emotion and conviction" (VF.1, item 1).
 Part B (§8, added the same day by a second session) covers what the agent carries between turns and weeks; it is
 not part of §5's probe.

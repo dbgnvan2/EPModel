@@ -122,7 +122,7 @@ def test_vf11_every_band_has_words(snap):
     assert len(phrases) == 4
     assert agent._anxiety(BENCH.number("anxiety.low"), snap.params, w) == w["anxiety.low"]
     assert agent._anxiety(BENCH.number("anxiety.high"), snap.params, w) == w["anxiety.very_high"]
-    assert len({agent._level(x, w) for x in (10, 45, 90)}) == 3
+    assert len({tuple(agent._levels(x, w, "words")) for x in (10, 45, 90)}) == 3
     assert all(f"{r}.{k}" in w for k in load_event_kinds().mechanisms for r in ("got", "saw"))
     text = agent.brief(snap.state, PersonId("marta"), snap.params, _names(snap), frozenset(CARDS), "gate")
     assert w["tie.too_little"].format(other="Ana") in text and w["tie.too_much"].format(other="Nadia") in text

@@ -642,7 +642,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M17.G.2 | not done | — | no test named for it; Phase E builds it and is not built yet |
 | M17.G.3 | not done | — | no test named for it; Phase E builds it and is not built yet |
 
-## Tests named for no spec ID (412)
+## Tests named for no spec ID (419)
 
 Their names embed no requirement ID, so they count only where an override cites them (marked *cited*). The rest check spec documents, tooling or helpers.
 
@@ -915,6 +915,13 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_checks.py::test_v6_reads_calm_seeds_and_the_repertoire_cap`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf4_engine_never_imports_the_arm`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf8a_engine_hash_is_the_frozen_one`
+- `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_conditions_readout_and_rule`
+- `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_over_cap_refused`
+- `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_texts_pass_v10`
+- `tests/experiments/virtual_family/test_vf_revision6.py::test_r6_1_gate_tells_feeling_and_belief_words_adds_pause`
+- `tests/experiments/virtual_family/test_vf_revision6.py::test_r6_2_and_5_manner_reaches_hearer_coder_and_judge_conviction_only_the_judge`
+- `tests/experiments/virtual_family/test_vf_revision6.py::test_r6_3_v4_arms_probe_level_under_strain`
+- `tests/experiments/virtual_family/test_vf_revision6.py::test_r6_4_a_changed_first_reaction_keeps_its_manner`
 - `tests/test_asr_quotations.py::test_sp1_2_every_citation_form_is_read`
 - `tests/test_asr_quotations.py::test_sp1_2_mutant_new_quotation_fails`
 - `tests/test_asr_quotations.py::test_sp1_2_mutant_unlisted_quotation_in_an_allowlisted_file_fails`

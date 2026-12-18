@@ -66,10 +66,11 @@ def probed(snap: Snapshot, person: str | None, probe: str | None, bench: Bench) 
     if probe is None:
         return snap.state
     me = copy.copy(snap.state.people[PersonId(person)])
-    if probe.startswith("anxiety."):
-        me.acute_anxiety = me.chronic_anxiety + bench.number(probe)
-    else:
-        me.functional_level = bench.number(probe)
+    for part in probe.split("+"):  # revision 6: a level probe may also set anxiety
+        if part.startswith("anxiety."):
+            me.acute_anxiety = me.chronic_anxiety + bench.number(part)
+        else:
+            me.functional_level = bench.number(part)
     for value in (me.acute_anxiety, me.functional_level):
         if not SCALE_MIN <= value <= SCALE_MAX:
             raise ValueError(f"probe {probe} puts {person} at {value:.1f}, outside the engine's 0-100 scale")
@@ -114,7 +115,7 @@ def play(caller: agent.Caller, snap: Snapshot, cards: Mapping[str, Card], bench:
             if n == 1 and scene.opening:
                 rec = {"turn": 1, "person": person, "room": False, "first": None, "decision": None, "held_back": "",
                        "failed": False, "fixed": True, "thought": "", "says": scene.opening, "does": "stay",
-                       "aimed_at": ""}
+                       "aimed_at": "", "manner": "", "conviction": ""}
             else:
                 me = state.people[PersonId(person)]
                 weight = self_channel_weight(me.functional_level, snap.params, me.systems_perspective)

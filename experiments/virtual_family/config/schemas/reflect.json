@@ -26,6 +26,18 @@
     },
     "aimed_at": {
       "type": "string"
+    },
+    "manner": {
+      "type": "string"
+    },
+    "conviction": {
+      "type": "string",
+      "enum": [
+        "none",
+        "unsure",
+        "settled",
+        "pressing"
+      ]
     }
   },
   "required": [
@@ -33,7 +45,9 @@
     "thought",
     "says",
     "does",
-    "aimed_at"
+    "aimed_at",
+    "manner",
+    "conviction"
   ],
   "additionalProperties": false
 }

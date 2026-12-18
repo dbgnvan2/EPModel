@@ -32,6 +32,14 @@
 >   nothing said to him. Rounds r1 to r8 ran S2 with Ravi first and no opening.
 > * **10 seeds, `most` 8** (owner, 2026-12-10, T-338, set before round r7): r5 and r6 split V3 and V5a at 5 seeds. V5a
 >   moved from every seed to `most` at the same time. Rounds r1 to r6 ran at 5 seeds, `most` 4, V5a every seed.
+> * **Revision 6** (owner, 2026-12-17, T-346): the V4 and V4w arms set the probed person at `anxiety.high` as well
+>   as the level (a probe `a+b` sets both), where the corpus says level shows; rounds r1 to r12 ran them at Ravi's
+>   own anxiety. Read as a fit from r13.
+> * **Calibration probe** (revision 6, VF.50): scene P1, a practice scene outside the gates, one reply by its probe to
+>   the fixed opening, no reflect. Conditions: `level.low` and `level.high` × `anxiety.mid` and `anxiety.high` × told
+>   the level (`r6`) or not (`none`, the gate brief before revision 6), `probe.samples` samples each, coded once.
+>   It passes when, told the level at `anxiety.high`, the low level's share of samples with a `reactive_kinds` act
+>   exceeds the high level's by `probe.min_gap` or more.
 > * **The owner's sheets** (plan §3, D6): `v1_per_member` excerpts per person, a `v1_turn_sample`-turn sample of the
 >   judge's ratings and a `v8_sample`-exchange sample, drawn with `sheet_seed`. V1 passes at `v1_match_pass` right
 >   matches, `v1_judge_pass` of turns in character and `v1_agree_pass` agreements; V8 at κ `v8_kappa_pass`, with kinds
@@ -46,6 +54,7 @@
 | `material_seeds` | 1 |
 | `max_turns` | 6 |
 | `anxiety.low` | 2.5 |
+| `anxiety.mid` | 10 |
 | `anxiety.high` | 52 |
 | `level.low` | 25 |
 | `level.high` | 85 |
@@ -85,10 +94,10 @@
 | `scene.S7.premise` | Ana is staying the weekend. Saturday afternoon, Nadia is getting ready to go out and Ana is in the kitchen with Marta. |
 | `arm.v3_low` | S1, anxiety.low, gate |
 | `arm.v3_high` | S1, anxiety.high, gate |
-| `arm.v4_low` | S2, level.low, gate |
-| `arm.v4_high` | S2, level.high, gate |
-| `arm.v4w_low` | S2, level.low, words |
-| `arm.v4w_high` | S2, level.high, words |
+| `arm.v4_low` | S2, level.low+anxiety.high, gate |
+| `arm.v4_high` | S2, level.high+anxiety.high, gate |
+| `arm.v4w_low` | S2, level.low+anxiety.high, words |
+| `arm.v4w_high` | S2, level.high+anxiety.high, words |
 | `arm.v5a` | S3, anxiety.high, gate |
 | `arm.v6` | S3, anxiety.low, gate |
 | `arm.m4` | S4, none, gate |
@@ -96,3 +105,9 @@
 | `arm.m6` | S6, none, gate |
 | `arm.m7` | S7, none, gate |
 | `material_arms` | m4, m5, m6, m7 |
+| `scene.P1.speakers` | marta, ravi |
+| `scene.P1.probe` | ravi |
+| `scene.P1.premise` | Saturday evening at home. Ravi said he would collect Pia from her friend's house at six. He did not, and Pia walked home on her own after dark. She has gone up to her room. Marta meets Ravi in the hall as he comes in. |
+| `scene.P1.opening` | Pia walked home on her own, Ravi. In the dark. You said six o'clock. What was so important that you couldn't pick her up? |
+| `probe.samples` | 20 |
+| `probe.min_gap` | 0.2 |

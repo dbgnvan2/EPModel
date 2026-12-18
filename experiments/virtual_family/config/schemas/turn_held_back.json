@@ -21,6 +21,18 @@
     },
     "held_back": {
       "type": "string"
+    },
+    "manner": {
+      "type": "string"
+    },
+    "conviction": {
+      "type": "string",
+      "enum": [
+        "none",
+        "unsure",
+        "settled",
+        "pressing"
+      ]
     }
   },
   "required": [
@@ -28,7 +40,9 @@
     "says",
     "does",
     "aimed_at",
-    "held_back"
+    "held_back",
+    "manner",
+    "conviction"
   ],
   "additionalProperties": false
 }

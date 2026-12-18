@@ -48,13 +48,16 @@ def _turn(play: Mapping, t: Mapping, names: Mapping[str, str]) -> str:
     first = t.get("first")
     if first and t.get("decision"):  # without a reflect call the first reaction is the turn itself
         out.append(f"- *first reaction, thought:* {first.get('thought', '')}")
-        out.append(f"- *first reaction, says:* \"{first.get('says', '')}\" ({first.get('does', '')})")
+        out.append(f"- *first reaction, says:* \"{first.get('says', '')}\" ({first.get('does', '')})"
+                   + (f", {first['manner']}" if first.get("manner") else ""))
     if t.get("decision"):
         out.append(f"- *decision:* {t['decision']}")
     if t.get("thought"):
         out.append(f"- *thought:* {t['thought']}")
     out.append(f"- *says:* \"{t.get('says', '')}\" ({t.get('does', '')}"
                + (f", to {t['aimed_at']}" if t.get("aimed_at") else "") + ")")
+    if t.get("manner") or t.get("conviction"):  # revision 6
+        out.append(f"- *manner:* {t.get('manner', '')}; *conviction:* {t.get('conviction', '')}")
     if t.get("held_back"):
         out.append(f"- *held back:* {t['held_back']}")
     rating = play.get("judge", {}).get("turns", {}).get(str(t["turn"]))

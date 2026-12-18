@@ -136,7 +136,7 @@ class Scene:
 class Arm:
     name: str
     scene: str
-    probe: str | None      # a bench key: anxiety.low, anxiety.high, level.low, level.high; None for no probe
+    probe: str | None      # bench keys from PROBES, joined by + to set several (revision 6); None for no probe
     variant: str           # gate (VF.12) or words (D3)
 
 
@@ -160,7 +160,7 @@ class Bench:
         return tuple(int(s) for s in self.listed(key))
 
 
-PROBES = ("anxiety.low", "anxiety.high", "level.low", "level.high")
+PROBES = ("anxiety.low", "anxiety.mid", "anxiety.high", "level.low", "level.high")
 VARIANTS = ("gate", "words")
 
 
@@ -178,7 +178,7 @@ def load_bench(path: Path = CONFIG / "tests" / "bench.md") -> Bench:
             scene, probe, variant = _listed(values[key])
             probe = None if probe == "none" else probe
             if scene not in {k.split(".")[1] for k in values if k.startswith("scene.")} or \
-                    (probe is not None and probe not in PROBES) or variant not in VARIANTS:
+                    (probe is not None and not set(probe.split("+")) <= set(PROBES)) or variant not in VARIANTS:
                 raise ConfigError(f"{path}: arm {m.group(1)!r} is malformed: {values[key]!r}")
             arms[m.group(1)] = Arm(m.group(1), scene, probe, variant)
     for arm in arms.values():

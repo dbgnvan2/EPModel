@@ -8,14 +8,19 @@
 > (Kerr 1988, The Atlantic ¶147–148: the less differentiated, the more a life is governed by feelings; FE Ch. 5 ¶165:
 > the capacity not to act automatically on one's feelings). In r8 the words-only low-level agent wrote every reactive
 > impulse into `held_back` and acted calmly.
+> Revision 6 (owner, 2026-12-17, T-346; VF.11): each `level.*` row is split into
+> `feel.*` (how fast and strongly feeling rises and shows: FE Ch. 2 ¶45–46), `belief.*` (how what one believes is
+> held: the solid self and the pseudo-self, FTCP Ch. 16 ¶62, FE Ch. 4 ¶90) and `pause.*` (whether one can stop and
+> think). The gate variant shows `feel` and `belief`, the words-only variant all three; `pause.low` drops revision
+> 5's list of reactions (VF.3).
 > Read by `experiments/virtual_family/agent.py`. No number reaches an agent: the brief is built only from these
 > phrases, the person's own name and the names of the people they deal with.
 >
 > * **Anxiety.** The person's acute excess (`observe().acute_excess`) is banded by the engine's own `band_of`
 >   (`anxiety_band_low` 5, `anxiety_band_high` 15, `config/bowen/constants.md`); the high band is split once more at
 >   `anxiety.very_high_from` so the snapshot's very strained people read differently from the mildly strained.
-> * **Level** is shown only in the words-only variant (D3); in the gate variant level acts through the reflect draw
->   alone (VF.12). Bands at `level.mid_from` and `level.high_from` on the 0–100 functional level.
+> * **Level** is shown as `feel` and `belief` in both variants and as `pause` in the words-only variant only; in the
+>   gate variant the pause is the reflect draw (VF.12, revision 6). Bands at `level.mid_from` and `level.high_from` on the 0–100 functional level.
 > * **Perspective** is shown when `systems_perspective` is at least `perspective.from`.
 > * **Symptoms**: one line per active channel (`symptom_active`, run state; `Observation` has none).
 > * **Ties**: one line per tie to a person with a card. A cut-off tie reads `tie.apart`; otherwise the larger of
@@ -35,9 +40,15 @@
 | `anxiety.mid` | Something has been nagging at you this week, and you are a little on edge. |
 | `anxiety.high` | You are on edge this week: small things get to you and it is hard to let them go. |
 | `anxiety.very_high` | You are wound very tight this week. It is hard to think straight, and almost anything could set you off. |
-| `level.low` | When things get tense you usually react before you have thought it through, and what you feel in the moment decides what you say and do: you snap back, give way or shut down, and only later wish you had not. Much of what you believe you took from the people around you; when someone pushes back, you either hold on to it all the harder or give it up. |
-| `level.mid` | When things get tense you can sometimes stop and think before you answer, but not always. On some things you know what you think; on others you go along with whoever you are with, or set yourself against them. |
-| `level.high` | Even when things get tense you can usually stop and think before you answer. You know what you think and why. You keep to it when others push, and you do not need them to agree with you. |
+| `feel.low` | When someone is critical of you or upset with you, the feeling comes up fast and strong, hurt, anger or alarm, and it is in your voice and your face before you have chosen any words. |
+| `feel.mid` | When someone is critical of you or upset with you, you feel it quickly, and it often shows in your voice, though at times you can keep it down. |
+| `feel.high` | When someone is critical of you or upset with you, you feel it, but it comes up more slowly, and you can feel it without it taking over your voice. |
+| `belief.low` | Much of what you believe you took on from the people around you. You say it hard when you feel strongly, and when someone pushes back you either hold on all the harder or give it up. |
+| `belief.mid` | On some things you know what you think; on others you go along with whoever you are with, or set yourself against them. |
+| `belief.high` | What you believe you have worked out for yourself. You can say it plainly and calmly, you act on it when things are hard, and you do not need others to agree. |
+| `pause.low` | When things get tense you usually answer before you have thought it through, and what you feel in the moment decides what you say and do. |
+| `pause.mid` | When things get tense you can sometimes stop and think before you answer, but not always. |
+| `pause.high` | Even when things get tense you can usually stop and think before you answer. |
 | `perspective.some` | Lately you notice more often how what one person does sets off the next. |
 | `symptom.physical` | Your body has been playing up: headaches, a sore back, poor sleep. |
 | `symptom.mental` | Your mind has been heavy: you feel low and cannot concentrate. |

@@ -20,11 +20,14 @@ def guide_text() -> str:
 
 
 def transcript_text(turns: Sequence[Mapping], names: Mapping[str, str], p: Mapping[str, str],
-                    held_back: bool) -> str:
+                    held_back: bool, conviction: bool = False) -> str:
+    """The coder's transcript (held-back lines marked) or the judge's (with each line's conviction, revision 6)."""
     out = []
     for rec in turns:
         for said in line(rec, names, p):
             out.append(p["coder.turn"].format(turn=rec["turn"], line=said))
+        if conviction and rec["says"] and rec.get("conviction") not in (None, "", "none"):
+            out.append(p["judge.conviction"].format(speaker=names[rec["person"]], conviction=rec["conviction"]))
         if held_back and rec["held_back"]:
             out.append(p["coder.turn"].format(turn=rec["turn"], line=p["coder.held_back"].format(
                 speaker=names[rec["person"]], reaction=rec["held_back"])))
@@ -86,7 +89,7 @@ def judge(caller: Caller, turns: Sequence[Mapping], cards: Mapping[str, Card], n
     numbers = sorted(rec["turn"] for rec in rated)
     if not numbers:
         return {"ok": True, "turns": {}}
-    user = f"{transcript_text(turns, names, p, False)}\n\n{p['judge.task']} ({', '.join(map(str, numbers))})"
+    user = f"{transcript_text(turns, names, p, False, conviction=True)}\n\n{p['judge.task']} ({', '.join(map(str, numbers))})"
 
     def check(value: dict) -> bool:
         return sorted(t["turn"] for t in value["turns"]) == numbers

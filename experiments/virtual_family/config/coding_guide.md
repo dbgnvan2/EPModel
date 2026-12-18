@@ -3,7 +3,8 @@
 > Drafted 2026-12-04 for the owner's edit, `[I]`. One definition and two examples per kind: the 16 move kinds of
 > `config/bowen/event_kinds.md` less `I-POSITION`, which the arm never codes (§7), plus `NONE`. A plain statement of
 > where the actor stands is coded `STAY-IN-CONTACT` with `position` true. The guide reaches only the mediator and is
-> exempt from V10. It maps words onto this theory's categories, so V8 measures agreement with one reading (§10).
+> exempt from V10. Revision 6 (owner, 2026-12-17, T-346): a line may carry its manner; `CONFLICT` reads it with the
+> words. It maps words onto this theory's categories, so V8 measures agreement with one reading (§10).
 > The examples are invented lines, not from any family.
 > Revision 3 (VF.6), 2026-12-06, after round r3: `STAY-IN-CONTACT` is not coded for a courtesy inside a turn that
 > also presses, withdraws or attacks; the courtesy is part of that turn's act.
@@ -14,7 +15,7 @@
 |---|---|---|---|
 | `PURSUE` | Presses toward the other for more contact, attention or reassurance than the other is giving. | "Why won't you talk to me? I just want to know what's going on with you." | Follows the other out of the room, still asking. |
 | `DISTANCE` | Moves away from the other: withdraws, avoids, keeps it short, changes the subject to end the contact. | "I'm tired. Can we not do this now?" and turns back to the phone. | Gives one-word answers and leaves for the garden. |
-| `CONFLICT` | Open friction with the other, calm or loud: blame, attack, argument, raised voice, insisting the other change. Intensity is how hard it presses, not how loud it is. | "You always do this. You never think about anyone but yourself." | Quietly, without looking up: "I'm not upset. I just think we both know whose fault this is." Intensity high: calm, but it puts all the fault on the other. |
+| `CONFLICT` | Open friction with the other, calm or loud: blame, attack, argument, raised voice, insisting the other change. Intensity is how hard it presses, not how loud it is. Read the manner with the words: "Not exactly a luxury" said lightly, with a laugh, is not CONFLICT; said with a cutting edge, it is. | "You always do this. You never think about anyone but yourself." | Quietly, without looking up: "I'm not upset. I just think we both know whose fault this is." Intensity high: calm, but it puts all the fault on the other. |
 | `OVERFUNCTION` | Takes over the other's thinking, choices or tasks: advises, directs, rescues, does it for them. | "Give me the form, I'll fill it in. You'll only get it wrong." | Lists exactly what the other must do this week. |
 | `UNDERFUNCTION` | Gives up own responsibility toward the other: defers, acts helpless, lets the other decide or do it. | "I don't know, you decide. I can't think about it." | Leaves the bills for the other to sort out. |
 | `TRIANGLE` | Brings a third person into the tension with the other: complains about someone to the other, recruits the other to a side. | "Your father never listens to me. You see it too, don't you?" | Tells the other at length what a third person did wrong. |

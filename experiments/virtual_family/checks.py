@@ -354,8 +354,9 @@ def write_sheets(plays: Sequence[Mapping], bench: Bench, names: Mapping[str, str
         c = _turn_context(pl, t, names, premise(pl))
         turn_rows.append({"id": f"T{i + 1}", "play": f"{pl['arm']}-{pl['seed']}", "turn": t["turn"],
                           "scene": c["scene"], "present": c["present"], "before": c["before"],
-                          "speaker": names[t["person"]], "to": c["to"], "says": t["says"], "does": t["does"],
-                          "your_in_character": ""})
+                          "speaker": names[t["person"]], "to": c["to"], "says": t["says"],
+                          "manner": t.get("manner", ""), "conviction": t.get("conviction", ""), "does": t["does"],
+                          "your_in_character": ""})  # manner and conviction from revision 6, as the judge reads them
     by_play = {(pl["arm"], pl["seed"]): pl for pl in plays}
     x_rows = [{"id": f"X{i + 1}", "play": f"{r['arm']}-{r['seed']}", "actor": names[r["pair"].split(">")[0]],
                "target": names[r["pair"].split(">")[1]], "scene": premise(by_play[r["arm"], r["seed"]]),

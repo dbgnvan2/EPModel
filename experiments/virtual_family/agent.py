@@ -2,7 +2,7 @@
 
 Purpose: build the agent's whole context from its own card, its state brief and the scene so far (VF.16, VF.18),
          and play one turn: a first reaction, then, when the keyed draw gives room (VF.12), the reflect call.
-Spec:    docs/virtual_family_spec.md#VF.11, #VF.12, #VF.13, #VF.16, #VF.18, #VF.47
+Spec:    docs/virtual_family_spec.md#VF.11, #VF.12, #VF.13, #VF.16, #VF.18, #VF.47 (revision 6: manner, conviction)
 Tests:   tests/experiments/virtual_family/test_vf_bench.py
 
 Words come only from `config/state_wording.md` and `config/prompts.md`; no number reaches an agent. `Caller` is the
@@ -99,10 +99,17 @@ def _anxiety(excess: float, params: EngineParams, w: Mapping[str, str]) -> str:
     return w[f"anxiety.{band}"]
 
 
-def _level(level: float, w: Mapping[str, str]) -> str:
+def _band(level: float, w: Mapping[str, str]) -> str:
     if level < float(w["level.mid_from"]):
-        return w["level.low"]
-    return w["level.mid"] if level < float(w["level.high_from"]) else w["level.high"]
+        return "low"
+    return "mid" if level < float(w["level.high_from"]) else "high"
+
+
+def _levels(level: float, w: Mapping[str, str], variant: str) -> list[str]:
+    """Revision 6: feeling and belief in both variants; the pause in the words-only one, since in the gate variant
+    the reflect draw is the pause (VF.12)."""
+    parts = ("feel", "belief") + (("pause",) if variant == "words" else ())
+    return [w[f"{part}.{_band(level, w)}"] for part in parts]
 
 
 def _name(names: Mapping[PersonId, str], pid: PersonId | None, w: Mapping[str, str]) -> str:
@@ -110,8 +117,9 @@ def _name(names: Mapping[PersonId, str], pid: PersonId | None, w: Mapping[str, s
 
 
 def brief(state: RunState, pid: PersonId, params: EngineParams, names: Mapping[PersonId, str],
-          carded: frozenset[str], variant: str, w: Mapping[str, str] | None = None) -> str:
-    """Purpose: the person's state this week in words (VF.11): anxiety band, level (words-only variant, D3),
+          carded: frozenset[str], variant: str, w: Mapping[str, str] | None = None, show_level: bool = True) -> str:
+    """Purpose: the person's state this week in words (VF.11): anxiety band, level as feeling, belief and (words-only
+             variant) pause (revision 6; `show_level` False gives the gate brief before it, the probe's control),
              perspective, symptoms, each carded tie's side, and what reached them in the week just run.
     Spec:    docs/virtual_family_spec.md#VF.11
     Tests:   tests/experiments/virtual_family/test_vf_bench.py::test_vf11_brief_shows_no_number
@@ -119,8 +127,8 @@ def brief(state: RunState, pid: PersonId, params: EngineParams, names: Mapping[P
     w = load_wording() if w is None else w
     me, obs = state.people[pid], observe(state, pid, params)
     lines = [w["heading.state"], _anxiety(obs.acute_excess, params, w)]
-    if variant == "words":
-        lines.append(_level(obs.functional_level, w))
+    if show_level:
+        lines += _levels(obs.functional_level, w, variant)
     if obs.systems_perspective >= float(w["perspective.from"]):
         lines.append(w["perspective.some"])
     lines += [w[f"symptom.{ch.name.lower()}"] for ch, on in sorted(me.symptom_active.items(), key=lambda x: x[0].name)
@@ -162,10 +170,13 @@ def system_text(card: Card, state_brief: str, variant: str, p: Mapping[str, str]
 
 
 def line(rec: Mapping, names: Mapping[str, str], p: Mapping[str, str]) -> list[str]:
-    """What others saw of a turn: the words and the action, never the thought or a held-back reaction (VF.16)."""
+    """What others saw of a turn: the words with their manner (revision 6) and the action, never the thought, the
+    conviction or a held-back reaction (VF.16)."""
     who, out = names[rec["person"]], []
     if rec["says"]:
-        out.append(p["agent.line_says"].format(speaker=who, says=rec["says"]))
+        manner = rec.get("manner", "")  # records before revision 6 have none
+        out.append(p["agent.line_says_manner"].format(speaker=who, manner=manner, says=rec["says"]) if manner
+                   else p["agent.line_says"].format(speaker=who, says=rec["says"]))
     if rec["does"] == QUIET:
         out.append(p["agent.line_quiet"].format(speaker=who))
     elif rec["does"] in LEAVING:
@@ -188,7 +199,9 @@ def user_text(person: str, premise: str, present: list[str], transcript: list[Ma
 def reaction_text(first: Mapping, p: Mapping[str, str]) -> str:
     out = []
     if first["says"]:
-        out.append(p["agent.reaction_says"].format(says=first["says"]))
+        manner = first.get("manner", "")
+        out.append(p["agent.reaction_says_manner"].format(manner=manner, says=first["says"]) if manner
+                   else p["agent.reaction_says"].format(says=first["says"]))
     if first["does"] != "stay":
         out.append(p["agent.reaction_does"].format(does=first["does"].replace("_", " ")))
     return "\n".join(out)
@@ -222,7 +235,8 @@ def turn(caller: Caller, seat: Seat, n: int, user: str, room: bool) -> dict:
     """
     p = load_prompts()
     rec = {"turn": n, "person": seat.person, "room": room, "first": None, "decision": None, "held_back": "",
-           "failed": False, "fixed": False, "thought": "", "says": "", "does": QUIET, "aimed_at": ""}
+           "failed": False, "fixed": False, "thought": "", "says": "", "does": QUIET, "aimed_at": "",
+           "manner": "", "conviction": ""}
     token = f"{seat.scene}:{n}:{seat.person}"
     common = dict(model=seat.model, system=seat.system, arm=seat.arm, seed=seat.seed, week=seat.week)
     if seat.variant != "words":  # the gate's first call asks for the immediate reaction the reflect call weighs
@@ -246,5 +260,5 @@ def turn(caller: Caller, seat: Seat, n: int, user: str, room: bool) -> dict:
         if second["decision"] in ("hold", "change"):  # the first reaction was not acted on as it came (T-314)
             rec["held_back"] = reaction_text(first, p)
         final = second
-    rec.update({k: final[k] for k in ("thought", "says", "does", "aimed_at")})
+    rec.update({k: final[k] for k in ("thought", "says", "does", "aimed_at", "manner", "conviction")})
     return rec

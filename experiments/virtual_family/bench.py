@@ -120,7 +120,7 @@ def play(caller: agent.Caller, snap: Snapshot, cards: Mapping[str, Card], bench:
                 me = state.people[PersonId(person)]
                 weight = self_channel_weight(me.functional_level, snap.params, me.systems_perspective)
                 room = arm.variant == "gate" and reflect_open(seed, snap.week, person, scene.name, n, weight)
-                user = agent.user_text(person, scene.premise, present, turns, snap.names)
+                user = agent.user_text(person, scene.premise, present, turns, snap.names, own=arm.own)
                 rec = agent.turn(caller, table[person], n, user, room)
             turns.append(rec)
             round_quiet = round_quiet and rec["does"] == agent.QUIET
@@ -168,10 +168,11 @@ def play_worst(settings: Settings, bench: Bench, arm: Arm, model: str, cards: Ma
     # Every fixed word a prompt can hold, bounded by all of prompts.md and state_wording.md together.
     fixed = sum(len(v) for v in load_prompts().values()) + sum(len(v) for v in load_wording().values())
     # What the transcript can hold: every turn's output at its ceiling, plus the longest line template each time
-    # (an agent line and a coder line, twice for a held-back line), and the largest output schema.
+    # (an agent line and a coder line, twice for a held-back line; two more for an `own` arm's own lines), and the
+    # largest output schema.
     template = max(len(v) for v in load_prompts().values())
     schema = max(len(json.dumps(load_schema(n))) for n in ("turn_held_back", "reflect", "coding", "judge"))
-    words = t * (mt["turn"] + mt["reflect"]) + (t * 4 * template + schema) / cpt
+    words = t * (mt["turn"] + mt["reflect"]) + (t * (6 if arm.own else 4) * template + schema) / cpt
     agent_in = (fixed + len(scene.premise) + max(len(cards[s].text) for s in scene.speakers)) / cpt + words
     cost = t * _cost(settings, model, "turn", agent_in, mt["turn"])
     if arm.variant == "gate":

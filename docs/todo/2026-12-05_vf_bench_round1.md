@@ -119,6 +119,9 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   *Probe r6b* (owner: that sentence removed; $2.07, $54.10 of $70, 160 of 160 coded): **passes**, gap 0.85 (told,
   anxiety high: low 1.00, high 0.15; untold 0.85 and 0.95). Told, anxiety mid: low 1.00, high 0.00; untold 0.00
   and 0.15. `pressing` at the low level fell from 40 of 40 to 34 of 40; the reactive shares did not move.
+  *B1* (owner, 2026-12-17: a pair of arms): built, no live call. Arms `b1_high` (against `v3_high`) and `b1w_low`
+  (against `v4w_low`) run in the next full round; the report's `B1` entry is a readout, not a gate. B2 and B3
+  (questions 7 and 8) wait for the owner.
 - [ ] T-345 ⟨now⟩ **Round r12 (r11 repeated, Sonnet, 10 seeds): V5a passes; V3, V4, V4w and V6 do not.** A fit for
   V4, V4w and V6. V3 7 of 10 (r11 8), V5a 8 of 10. V4 2 of 10, V4w 4 of 10, V6 calm 4 of 10 with Ravi 86% one kind.
   Judge 95.8%, repeat κ 0.83, V10 pass, no failures. $5.09 ($49.96 of $70).

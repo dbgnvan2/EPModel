@@ -35,6 +35,11 @@
 > * **Revision 6** (owner, 2026-12-17, T-346): the V4 and V4w arms set the probed person at `anxiety.high` as well
 >   as the level (a probe `a+b` sets both), where the corpus says level shows; rounds r1 to r12 ran them at Ravi's
 >   own anxiety. Read as a fit from r13.
+> * **B1, own thoughts** (owner, 2026-12-17, T-346, `docs/vf_revision6.md` §8): an arm whose row ends in `own` shows
+>   each speaker their own earlier thought and held-back reaction; it must differ from one other arm in that
+>   setting alone (VF.32). `b1_high` pairs with `v3_high` and `b1w_low` with `v4w_low`. The round reports, per
+>   pair, the seeds in which the probe acted on more, fewer or the same number of `reactive_kinds` impulses with
+>   `own`. No direction was predicted, so it is a readout and gates nothing. Added after probe r6a.
 > * **Calibration probe** (revision 6, VF.50): scene P1, a practice scene outside the gates, one reply by its probe to
 >   the fixed opening, no reflect. Conditions: `level.low` and `level.high` × `anxiety.mid` and `anxiety.high` × told
 >   the level (`r6`) or not (`none`, the gate brief before revision 6), `probe.samples` samples each, coded once.
@@ -99,6 +104,8 @@
 | `arm.v4_high` | S2, level.high+anxiety.high, gate |
 | `arm.v4w_low` | S2, level.low+anxiety.high, words |
 | `arm.v4w_high` | S2, level.high+anxiety.high, words |
+| `arm.b1_high` | S1, anxiety.high, gate, own |
+| `arm.b1w_low` | S2, level.low+anxiety.high, words, own |
 | `arm.v5a` | S3, anxiety.high, gate |
 | `arm.v6` | S3, anxiety.low, gate |
 | `arm.m4` | S4, none, gate |

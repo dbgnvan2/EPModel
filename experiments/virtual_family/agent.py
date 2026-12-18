@@ -184,12 +184,24 @@ def line(rec: Mapping, names: Mapping[str, str], p: Mapping[str, str]) -> list[s
     return out
 
 
+def own_lines(rec: Mapping, p: Mapping[str, str]) -> list[str]:
+    """B1 (T-346): what a person reads back of their own earlier turn, and no one else does (VF.16): the thought, and
+    what they held back. In the gate variant that is the first reaction, worded as the reflect step showed it."""
+    out = [p["agent.own_thought"].format(thought=rec["thought"])] if rec["thought"] else []
+    if rec["held_back"]:
+        out.append(rec["held_back"] if rec["decision"] else p["agent.own_held_back"].format(held_back=rec["held_back"]))
+    return out
+
+
 def user_text(person: str, premise: str, present: list[str], transcript: list[Mapping], names: Mapping[str, str],
-              p: Mapping[str, str] | None = None) -> str:
+              p: Mapping[str, str] | None = None, own: bool = False) -> str:
+    """The scene so far as one speaker reads it; with ``own``, their own earlier turns carry `own_lines` first."""
     p = load_prompts() if p is None else p
     parts = [p["agent.scene"].format(premise=premise), p["agent.present"].format(names=", ".join(names[x] for x in present))]
     if transcript:
-        parts.append(p["agent.so_far"] + "\n" + "\n".join(x for rec in transcript for x in line(rec, names, p)))
+        parts.append(p["agent.so_far"] + "\n" + "\n".join(
+            x for rec in transcript
+            for x in (own_lines(rec, p) if own and rec["person"] == person else []) + line(rec, names, p)))
     else:
         parts.append(p["agent.nothing_yet"])
     parts.append(p["agent.your_turn"].format(name=names[person]))

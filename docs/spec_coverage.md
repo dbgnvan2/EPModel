@@ -642,7 +642,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M17.G.2 | not done | — | no test named for it; Phase E builds it and is not built yet |
 | M17.G.3 | not done | — | no test named for it; Phase E builds it and is not built yet |
 
-## Tests named for no spec ID (420)
+## Tests named for no spec ID (424)
 
 Their names embed no requirement ID, so they count only where an override cites them (marked *cited*). The rest check spec documents, tooling or helpers.
 
@@ -915,6 +915,10 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_checks.py::test_v6_reads_calm_seeds_and_the_repertoire_cap`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf4_engine_never_imports_the_arm`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf8a_engine_hash_is_the_frozen_one`
+- `tests/experiments/virtual_family/test_vf_own_thought.py::test_b1_a_thought_reaches_its_owner_and_no_one_else`
+- `tests/experiments/virtual_family/test_vf_own_thought.py::test_b1_gate_shows_the_first_reaction_it_held_once`
+- `tests/experiments/virtual_family/test_vf_own_thought.py::test_b1_own_arms_differ_from_their_pair_in_one_setting`
+- `tests/experiments/virtual_family/test_vf_own_thought.py::test_b1_readout_counts_each_direction_and_gives_no_verdict`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_conditions_readout_and_rule`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_inconclusive_when_too_few_coded`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_over_cap_refused`

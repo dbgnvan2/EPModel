@@ -1,6 +1,6 @@
 # The language-model family arm: revision 6, emotion and conviction — draft
 
-Dec 17, 2026 · **§1–§7 (Part A) accepted by the owner and built 2026-12-17, folded into the spec (VF.11–VF.13, VF.20, VF.50); §8 (Part B) a draft for the owner's review, not built**. Contract: `docs/virtual_family_spec.md`.
+Dec 17, 2026 · **§1–§7 (Part A) accepted by the owner and built 2026-12-17, folded into the spec (VF.11–VF.13, VF.20, VF.50); §8 (Part B): B1 built as a pair of arms (owner, 2026-12-17), B2 and B3 a draft for the owner's review, not built**. Contract: `docs/virtual_family_spec.md`.
 Tracker: T-346. Answers the owner's note "need ability to convey emotion and conviction" (VF.1, item 1).
 Part B (§8, added the same day by a second session) covers what the agent carries between turns and weeks; it is
 not part of §5's probe.
@@ -133,9 +133,10 @@ the engine and the words, in three places. None is in §5's probe, which is one 
 and action only (`agent.py:164`, used by `user_text`, `agent.py:176`). So an agent never reads its own earlier
 thought or held-back reaction: each turn starts again from the card, the brief and what was said aloud.
 
-- *Change.* In an agent's own context, each of its own earlier turns is followed by two lines, each `[I]`:
+- *Change.* In an agent's own context, each of its own earlier turns is preceded by two lines, each `[I]`:
   `agent.own_thought` "You thought: {thought}" and, when not empty, `agent.own_held_back` "You held back:
-  {held_back}". No other agent sees them, so VF.16 holds. No new call and no schema change.
+  {held_back}". In the gate variant the held-back line is the first reaction in the wording the reflect step
+  used ("You were about to say…"). No other agent sees them, so VF.16 holds. No new call and no schema change.
 - *Corpus.* Feelings and thoughts set each other off in both directions (FE Ch. 2 ¶41–44, `[K]`; ledger FE02.7).
 - *Effect unknown.* In r8 the low-level words-only agent wrote every impulse into `held_back` and acted calmly
   (T-341). Reading the unsaid back may raise the next reaction or settle it. So B1 runs as a pair of arms that
@@ -180,9 +181,14 @@ it, so it makes one up in each scene, and V2 asks only the fixed facts.
 **For the owner, Part B**
 
 6. B1: run it as a pair of arms at the next full round (recommended), or adopt it without a comparison?
+   **Owner, 2026-12-17: a pair of arms.** Built the same day, no live call: `b1_high` against `v3_high` (S1,
+   gate) and `b1w_low` against `v4w_low` (S2, words-only), 10 seeds each. The round reports, per pair, the
+   seeds in which the probe acted on more, fewer or the same number of reactive impulses with their own
+   thoughts in context (`checks.own_pair`). It gates nothing. The two arms add about $2 to a Sonnet round's
+   estimate.
 7. B2: accept the five rows as Stage 2 wording, for your edit then?
 8. B3: add "What they hold to" to the seven cards at Stage 2, or leave the cards as they are?
 
-**What changes when approved, Part B.** B1: `config/prompts.md` (two rows), `agent.py` (`user_text`),
-`config/tests/bench.md` (the pair of arms), one test that a thought reaches its owner and no one else; VF.14 and
-VF.16 in the spec. B2: `config/state_wording.md`, `agent.py` (`brief`); VF.11. B3: the seven cards; VF.10 and V2.
+**What changes when approved, Part B.** B1 (built): `config/prompts.md` (two rows), `agent.py` (`user_text`),
+`config.py` (an arm's `own` setting), `config/tests/bench.md` (the two arms), `checks.py` (the readout),
+`tests/experiments/virtual_family/test_vf_own_thought.py`; VF.16 in the spec. VF.14 waits for Stage 2. B2: `config/state_wording.md`, `agent.py` (`brief`); VF.11. B3: the seven cards; VF.10 and V2.

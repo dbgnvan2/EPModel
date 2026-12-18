@@ -12,6 +12,9 @@
 > a line and a first reaction carry the manner (`agent.line_says_manner`, `agent.reaction_says_manner`);
 > `coder.task` reads the manner with the words; the judge also reads conviction (`judge.conviction`). Read by
 > `experiments/virtual_family/agent.py` and `mediator.py`.
+> B1 (owner, 2026-12-17, T-346): in an `own` arm a person's own earlier turns carry `agent.own_thought` and
+> `agent.own_held_back` (in the gate variant the first reaction, in the `agent.reaction_*` wording); no other arm
+> and no other reader sees them.
 > A `\n` in a value is a line break. `{…}` fields are filled in code with names, the scene and the transcript.
 >
 > * `agent.*` rows reach the family's agents. V10 holds on them: no theory term and no act name
@@ -40,6 +43,8 @@
 | `agent.reaction_says` | You were about to say: "{says}" |
 | `agent.reaction_says_manner` | You were about to say, {manner}: "{says}" |
 | `agent.reaction_does` | You were about to: {does}. |
+| `agent.own_thought` | You thought: {thought} |
+| `agent.own_held_back` | You held back: {held_back} |
 | `agent.first_reaction` | Give your first reaction: what comes out of you in the first moment, before you have had any time to weigh it up or choose your words. thought is what flashes through your mind, not a plan for what to say; says and does are what you would say and do on that first impulse. |
 | `agent.retry` | Your last answer could not be read. Answer again with exactly one JSON object of the fields asked for, and nothing else. |
 | `coder.role` | You code the transcript of one scene into acts, using the guide below. You record what each person did toward each other person; you do not judge, interpret motives or advise. Use only the transcript. |

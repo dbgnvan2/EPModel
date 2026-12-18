@@ -175,7 +175,7 @@ An agent is a persona card, a memory and a decision cycle around a language mode
 
 **VF.15 Learning from relief.** The engine's value table is idle for agent-decided acts, as it was in the experiment (`experiments/llm_agents/source.py:9-11`; scripted acts never enter learning, `learner.py:88`). The loop it carried, anxiety then behaviour then relief then repetition, moves into memory: every episode records how the agent felt afterwards, and the agent reads that before it acts again.
 
-**VF.16 Information boundary.** An agent's context MUST be built only from its own card, state brief, memory, beliefs (`M9.8`) and the scene so far. Who witnesses a scene is the engine's visibility rule (`visibility.resolve`). No agent sees another's state or private thought.
+**VF.16 Information boundary.** An agent's context MUST be built only from its own card, state brief, memory, beliefs (`M9.8`) and the scene so far. Who witnesses a scene is the engine's visibility rule (`visibility.resolve`). No agent sees another's state or private thought. An agent's own earlier thoughts and held-back reactions in a scene are not in its context, except in a bench arm that declares it (`own`, B1, owner 2026-12-17, T-346: run as a pair of arms under VF.32, not adopted); no other agent sees them in any arm.
 
 **VF.17 Age.** A person acts as an agent from the engine's acting age (`acting_age_years` 10, `config/bowen/constants.md:169`, `M7.C.1f`). Younger children appear in scenes as facts the mediator states, not as speakers.
 

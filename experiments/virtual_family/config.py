@@ -13,7 +13,7 @@ from __future__ import annotations
 import functools
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from types import MappingProxyType
 from typing import Mapping
@@ -138,6 +138,7 @@ class Arm:
     scene: str
     probe: str | None      # bench keys from PROBES, joined by + to set several (revision 6); None for no probe
     variant: str           # gate (VF.12) or words (D3)
+    own: bool = False      # B1 (T-346): each agent reads its own earlier thoughts and held-back reactions
 
 
 @dataclass(frozen=True)
@@ -159,6 +160,12 @@ class Bench:
         key = "material_seeds" if arm in self.listed("material_arms") else "seeds"
         return tuple(int(s) for s in self.listed(key))
 
+    def own_pairs(self) -> list[tuple[str, str]]:
+        """B1 (T-346): each `own` arm with the arm that differs from it in that setting alone (VF.32), as
+        (base, own) names."""
+        return [(b.name, a.name) for a in self.arms.values() if a.own for b in self.arms.values()
+                if replace(a, name=b.name, own=False) == b]
+
 
 PROBES = ("anxiety.low", "anxiety.mid", "anxiety.high", "level.low", "level.high")
 VARIANTS = ("gate", "words")
@@ -175,16 +182,21 @@ def load_bench(path: Path = CONFIG / "tests" / "bench.md") -> Bench:
                                  values.get(f"scene.{name}.probe"), values.get(f"scene.{name}.opening"))
         m = re.fullmatch(r"arm\.(\w+)", key)
         if m:
-            scene, probe, variant = _listed(values[key])
+            scene, probe, variant, *more = _listed(values[key])
             probe = None if probe == "none" else probe
             if scene not in {k.split(".")[1] for k in values if k.startswith("scene.")} or \
-                    (probe is not None and not set(probe.split("+")) <= set(PROBES)) or variant not in VARIANTS:
+                    (probe is not None and not set(probe.split("+")) <= set(PROBES)) or variant not in VARIANTS \
+                    or more not in ([], ["own"]):
                 raise ConfigError(f"{path}: arm {m.group(1)!r} is malformed: {values[key]!r}")
-            arms[m.group(1)] = Arm(m.group(1), scene, probe, variant)
+            arms[m.group(1)] = Arm(m.group(1), scene, probe, variant, bool(more))
     for arm in arms.values():
         if arm.probe is not None and scenes[arm.scene].probe is None:
             raise ConfigError(f"{path}: arm {arm.name!r} probes scene {arm.scene}, which names no probe person")
-    return Bench(MappingProxyType(values), MappingProxyType(scenes), MappingProxyType(arms))
+    bench = Bench(MappingProxyType(values), MappingProxyType(scenes), MappingProxyType(arms))
+    lone = {a.name for a in arms.values() if a.own} - {own for _, own in bench.own_pairs()}
+    if lone:
+        raise ConfigError(f"{path}: no arm differs from {sorted(lone)} in `own` alone (VF.32)")
+    return bench
 
 
 @dataclass(frozen=True)

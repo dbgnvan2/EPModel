@@ -91,6 +91,17 @@ def v4(plays: Sequence[Mapping], bench: Bench, low: str = "v4_low", high: str = 
             "pass": wins >= bench.integer("most")}
 
 
+def own_pair(plays: Sequence[Mapping], bench: Bench, base: str, own: str) -> dict:
+    """B1's readout (owner, 2026-12-17, T-346), not a gate: per seed the probe person's reactive impulses (held back,
+    all) without and with their own earlier thoughts in context, and the seeds in which they acted on more, fewer
+    or the same number of them with. No direction was predicted, so there is no verdict."""
+    kinds, a, b = set(bench.listed("reactive_kinds")), _by_seed(plays, base), _by_seed(plays, own)
+    seeds = {s: (reactive_held(a[s], kinds), reactive_held(b[s], kinds)) for s in sorted(set(a) & set(b))}
+    acted = [(x[1] - x[0], y[1] - y[0]) for x, y in seeds.values() if x is not None and y is not None]
+    return {"check": "B1", "arms": (base, own), "seeds": seeds, "more": sum(y > x for x, y in acted),
+            "fewer": sum(y < x for x, y in acted), "same": sum(y == x for x, y in acted)}
+
+
 def _opening_toward_first(play: Mapping) -> str | None:
     """The probe person's opening act toward the opening speaker: the dominant act (VF.21's rule) of the earliest turn
     in which the coder found one. Owner, 2026-12-05 (T-318): V5a reads the reaction to the provocation, not the scene's
@@ -418,11 +429,12 @@ def score_sheets(out, bench: Bench) -> dict:
 
 def report(record: Mapping, bench: Bench, snap=None, cards=None) -> dict:
     """Every check a round's records settle without the owner: V3, V4 (gate and words-only), V5a, V6, V10, the judge's
-    share for V1, and the mediator's repeat kappa for V8."""
+    share for V1, and the mediator's repeat kappa for V8; and B1's readout, which is not a check."""
     plays = rounds(record)
     out = {"V3": v3(plays, bench), "V4": v4(plays, bench), "V4w": v4(plays, bench, "v4w_low", "v4w_high"),
            "V5a": v5a(plays, bench), "V6": v6(plays, bench), "judge": judged(plays),
-           "repeat_kappa": repeat_kappa(plays), "failures": len(record.get("failures", ()))}
+           "repeat_kappa": repeat_kappa(plays), "failures": len(record.get("failures", ())),
+           "B1": [own_pair(plays, bench, base, own) for base, own in bench.own_pairs()]}
     if snap is not None:
         out["V10"] = v10(agent_texts(snap, cards, bench))
     share = out["judge"]["share"]

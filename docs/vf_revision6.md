@@ -186,6 +186,8 @@ it, so it makes one up in each scene, and V2 asks only the fixed facts.
    seeds in which the probe acted on more, fewer or the same number of reactive impulses with their own
    thoughts in context (`checks.own_pair`). It gates nothing. The two arms add about $2 to a Sonnet round's
    estimate.
+   **Round r13** (2026-12-18, T-347): fewer acted on in 6 seeds, more in 2, the same in 2, in both pairs (47
+   against 42 in the gate pair, 21 against 18 words-only). Six against two is p 0.29: not read as an effect.
 7. B2: accept the five rows as Stage 2 wording, for your edit then?
 8. B3: add "What they hold to" to the seven cards at Stage 2, or leave the cards as they are?
 

@@ -102,6 +102,17 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   written calm; or accept V3 and V5a and set V4 and V6 aside for Stage 1. And the r8 and r9 sheets.
   2026-12-13: the owner chose the card. "When pressed he goes very calm and very literal" removed from `ravi.md`;
   not a revision under the stop rule, but made after seeing r9, so the next round is read as a fit for V4 and V6.
+- [ ] T-347 ⟨now⟩ **Round r13 (revision 6 and B1's two arms, Sonnet, 10 seeds): V4, V4w and V5a pass; V3 and V6 do
+  not.** A fit for V3 to V6 (revision 6 came after r10 to r12). 104 plays, 620 turns, no failures. $7.14 ($61.24
+  of $70). Judge 94.5%, repeat κ 0.90, V10 pass.
+  V4 9 of 10 (r12 2), V4w 9 of 10 (r12 4). In V4 the high level showed no reactive impulse in 8 seeds, which
+  passes by T-343's rule. V5a 9 of 10. V3 5 of 10 (r12 7): 5 seeds tie, and Marta's reactive acts at low anxiety
+  are 38 against 47 at high. V6 calm 2 of 10 (r12 4); its spread now passes (largest share Nadia 70%, Ravi 65%,
+  was 86%). So telling the level moved V4, and Marta now reacts at low anxiety almost as at high.
+  *B1 readout* (not a gate): with their own earlier thoughts in view the probe acted on fewer reactive impulses in
+  6 seeds, more in 2, the same in 2, in both pairs. Gate (`v3_high`, `b1_high`): 47 acted on against 42.
+  Words-only (`v4w_low`, `b1w_low`): 21 against 18, and impulses in all 39 against 30. Six against two is p 0.29
+  on a sign test, so it is not read as an effect. For the owner: repeat the pair, or leave B1 unadopted.
 - [ ] T-346 ⟨now⟩ **Revision 6 drafted: emotion and conviction, to and from the agent (owner's review).**
   `docs/vf_revision6.md`. The gate arms never told the agent its level; no turn carried manner or conviction. The
   draft splits level into feeling, belief and pause; adds `manner` and `conviction` to each turn; puts V4 under

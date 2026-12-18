@@ -87,6 +87,8 @@ All notable changes to this project are recorded here. Dates are ISO.
   at high anxiety. A calibration probe (VF.50, `probe.py`) runs before the next round.
 - **Probe r6a** (Sonnet, $2.07, $52.03 of $70): passes, gap 0.80 (told, anxiety high: low 1.00, high 0.20; untold
   0.75 and 0.55). The low level is as reactive at mid anxiety as at high, and 20 of 20 `pressing`.
+- **Probe r6b** (`belief.low` without "You say it hard when you feel strongly"; $2.07, $54.10 of $70): passes, gap
+  0.85. Low level still 1.00 reactive at both anxieties; `pressing` 34 of 40 (was 40).
 
 ### Virtual family arm: revision 6 drafted (2026-12-17)
 

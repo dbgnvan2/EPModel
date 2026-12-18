@@ -109,3 +109,13 @@ def test_probe_over_cap_refused(tmp_path):
     low = type(low)({**low.values, "cap_stage12_usd": "0.0001"})
     with pytest.raises(OverCap):
         P.run_probe("t", MODEL, transport=StubTransport(), settings=low, runs=tmp_path)
+
+
+def test_probe_inconclusive_when_too_few_coded():
+    bench = BENCH
+    def s(cond, ok): return {"condition": cond, "turn": {"failed": not ok, "conviction": "none"},
+                             "coding": {"ok": ok, "pairs": {}}}
+    samples = [s("r6.anxiety.high.level.low", i < 2) for i in range(10)] + \
+        [s("r6.anxiety.high.level.high", True) for _ in range(10)]
+    r = P.readout(samples, bench)
+    assert r["pass"] is None and r["status"] == "inconclusive"

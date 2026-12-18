@@ -642,7 +642,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M17.G.2 | not done | — | no test named for it; Phase E builds it and is not built yet |
 | M17.G.3 | not done | — | no test named for it; Phase E builds it and is not built yet |
 
-## Tests named for no spec ID (419)
+## Tests named for no spec ID (420)
 
 Their names embed no requirement ID, so they count only where an override cites them (marked *cited*). The rest check spec documents, tooling or helpers.
 
@@ -916,6 +916,7 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf4_engine_never_imports_the_arm`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf8a_engine_hash_is_the_frozen_one`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_conditions_readout_and_rule`
+- `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_inconclusive_when_too_few_coded`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_over_cap_refused`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_texts_pass_v10`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_r6_1_gate_tells_feeling_and_belief_words_adds_pause`

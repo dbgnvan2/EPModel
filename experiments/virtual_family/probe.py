@@ -79,9 +79,13 @@ def readout(samples: Sequence[dict], bench: Bench) -> dict:
                            "reactive": round(sum(1 for h in hot if h) / len(coded), 3) if coded else None,
                            "intensity": round(sum(a["intensity"] for a in acts) / len(acts), 3) if acts else None,
                            "conviction": dict(Counter(s["turn"]["conviction"] for s in coded))}
-    lo, hi = by["r6.anxiety.high.level.low"]["reactive"], by["r6.anxiety.high.level.high"]["reactive"]
-    gap = None if lo is None or hi is None else round(lo - hi, 3)
-    return {"conditions": by, "gap": gap, "pass": gap is not None and gap >= bench.number("probe.min_gap")}
+    low, high = by["r6.anxiety.high.level.low"], by["r6.anxiety.high.level.high"]
+    if any(c["n"] == 0 or c["coded"] / c["n"] < bench.number("probe.min_coded") for c in (low, high)):
+        # Too few coded samples to read: not a pass and not a fail (the survivors of failures may be biased).
+        return {"conditions": by, "gap": None, "pass": None, "status": "inconclusive"}
+    gap = round(low["reactive"] - high["reactive"], 3)
+    ok = gap >= bench.number("probe.min_gap")
+    return {"conditions": by, "gap": gap, "pass": ok, "status": "pass" if ok else "fail"}
 
 
 def run_probe(probe_id: str, model: str, *, transport=None, settings: Settings | None = None,
@@ -111,7 +115,7 @@ def run_probe(probe_id: str, model: str, *, transport=None, settings: Settings |
         # A play's worst case bounds one sample's (one turn and one coding against six turns, two codings, a judge).
         worst = B.play_worst(settings, bench, Arm("probe", SCENE, None, "gate"), model, cards)
     caller = agent.Caller(settings, cache, f"vf-probe-{probe_id}", transport, budget)
-    samples = []
+    samples, error = [], None
     try:
         for cond in conditions():
             for seed in range(1, n + 1):
@@ -125,14 +129,18 @@ def run_probe(probe_id: str, model: str, *, transport=None, settings: Settings |
                 samples.append({"condition": _name(cond), "seed": seed, "turn": rec, "coding": coding})
                 if transport is not None:
                     cache.save()
+    except Exception as e:  # recorded below, then raised: a stopped probe leaves an honest record, not an old one
+        error = f"{type(e).__name__}: {e}"
+        raise
     finally:
         if transport is not None:
             cache.save()
-    result = {"probe": probe_id, "model": model, **readout(samples, bench), "samples": samples,
-              "failures": caller.failures}
-    if transport is not None or samples:
-        files.write_text(out / "probe.json", json.dumps(result, indent=1, ensure_ascii=False) + "\n", runs=runs,
-                         report=runs / "report.md")
+        result = {"probe": probe_id, "model": model, "complete": error is None, "error": error,
+                  **(readout(samples, bench) if error is None else {"status": "incomplete", "pass": None}),
+                  "samples": samples, "failures": caller.failures}
+        if transport is not None or samples:
+            files.write_text(out / "probe.json", json.dumps(result, indent=1, ensure_ascii=False) + "\n",
+                             runs=runs, report=runs / "report.md")
     return result
 
 
@@ -148,7 +156,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         transport = AnthropicTransport(settings)
         transport.check_models(settings.models())
     r = run_probe(args.probe, args.model, transport=transport, settings=settings)
-    print(json.dumps({k: r[k] for k in ("conditions", "gap", "pass")}, indent=1))
+    print(json.dumps({k: r.get(k) for k in ("status", "conditions", "gap", "pass")}, indent=1))
     return 0
 
 

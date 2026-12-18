@@ -39,7 +39,8 @@
 >   the fixed opening, no reflect. Conditions: `level.low` and `level.high` × `anxiety.mid` and `anxiety.high` × told
 >   the level (`r6`) or not (`none`, the gate brief before revision 6), `probe.samples` samples each, coded once.
 >   It passes when, told the level at `anxiety.high`, the low level's share of samples with a `reactive_kinds` act
->   exceeds the high level's by `probe.min_gap` or more.
+>   exceeds the high level's by `probe.min_gap` or more. Below `probe.min_coded` coded samples in either of those two
+>   conditions the probe is inconclusive, neither pass nor fail; a stopped probe is recorded as incomplete.
 > * **The owner's sheets** (plan §3, D6): `v1_per_member` excerpts per person, a `v1_turn_sample`-turn sample of the
 >   judge's ratings and a `v8_sample`-exchange sample, drawn with `sheet_seed`. V1 passes at `v1_match_pass` right
 >   matches, `v1_judge_pass` of turns in character and `v1_agree_pass` agreements; V8 at κ `v8_kappa_pass`, with kinds
@@ -111,3 +112,4 @@
 | `scene.P1.opening` | Pia walked home on her own, Ravi. In the dark. You said six o'clock. What was so important that you couldn't pick her up? |
 | `probe.samples` | 20 |
 | `probe.min_gap` | 0.2 |
+| `probe.min_coded` | 0.8 |

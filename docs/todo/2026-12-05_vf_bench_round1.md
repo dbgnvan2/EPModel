@@ -106,6 +106,8 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   `docs/vf_revision6.md`. The gate arms never told the agent its level; no turn carried manner or conviction. The
   draft splits level into feeling, belief and pause; adds `manner` and `conviction` to each turn; puts V4 under
   strain; and runs a one-turn calibration probe (about $3) before any round. Five questions for the owner in its §6.
+  *Part B added 2026-12-17* (§8, three more questions): the agent reads its own earlier thoughts (a pair of arms);
+  five more brief rows from the person's own engine state and "What they hold to" on the cards (both Stage 2).
 - [ ] T-345 ⟨now⟩ **Round r12 (r11 repeated, Sonnet, 10 seeds): V5a passes; V3, V4, V4w and V6 do not.** A fit for
   V4, V4w and V6. V3 7 of 10 (r11 8), V5a 8 of 10. V4 2 of 10, V4w 4 of 10, V6 calm 4 of 10 with Ravi 86% one kind.
   Judge 95.8%, repeat κ 0.83, V10 pass, no failures. $5.09 ($49.96 of $70).

@@ -83,6 +83,8 @@ All notable changes to this project are recorded here. Dates are ISO.
 - **Draft** (`docs/vf_revision6.md`, T-346), for the owner's review: emotion and conviction to and from the agent.
   Level split into feeling, belief and pause; `manner` and `conviction` in each turn; a one-turn probe before any
   round. Nothing built; no live call.
+- **Part B** (§8, same day): what the agent carries inside. It reads its own earlier thoughts; five more brief rows
+  from the person's own engine state (measured at weeks 3 and 52, seed 3); "What they hold to" on the cards.
 
 ### Virtual family arm: round r12, r11 repeated (2026-12-16)
 

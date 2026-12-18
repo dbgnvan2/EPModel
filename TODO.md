@@ -21,7 +21,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-343 · 2026-12-16 · Round r10 (revision 5, Ravi's card edited, Sonnet, … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-344 · 2026-12-16 · Round r11 (revision 5, Ravi's card edited, V4 … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-345 · 2026-12-05 · Round r12 (r11 repeated, Sonnet, 10 seeds): V5a … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
-- T-346 · 2026-12-05 · Revision 6 drafted: emotion and conviction, to and … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
+- T-346 · 2026-12-17 · Revision 6 drafted: emotion and conviction, to and … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 
 ## Later (53)
 

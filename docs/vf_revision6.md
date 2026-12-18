@@ -2,6 +2,8 @@
 
 Dec 17, 2026 · **draft for the owner's review; nothing built, no live call**. Contract: `docs/virtual_family_spec.md`.
 Tracker: T-346. Answers the owner's note "need ability to convey emotion and conviction" (VF.1, item 1).
+Part B (§8, added the same day by a second session) covers what the agent carries between turns and weeks; it is
+not part of §5's probe.
 
 ## 1. Why
 
@@ -119,3 +121,68 @@ A one-turn probe, to learn whether the new wording moves the level before a $5 r
 the reaction text), `mediator.py` (manner in the coder's line), `bench.py` (the probe); tests for each. In the spec:
 VF.11, VF.12 and D3, VF.13, VF.19 and VF.20, and the V4 row. This draft is folded into the spec and removed once
 built.
+
+## 8. Part B: what the agent carries inside
+
+Sections 2 to 5 cover how level reaches the agent and how manner and conviction leave it. Part B answers the
+owner's question of 2026-12-17: does each agent need its own engine for its inner state? It does not. The engine
+already keeps that state for each person (`src/bowen/engine/objects.py`, `Person`). What is missing sits between
+the engine and the words, in three places. None is in §5's probe, which is one turn and reads R6.1 alone.
+
+**B1 The agent reads its own earlier thoughts.** Every agent's context is built from `line()`, which gives words
+and action only (`agent.py:164`, used by `user_text`, `agent.py:176`). So an agent never reads its own earlier
+thought or held-back reaction: each turn starts again from the card, the brief and what was said aloud.
+
+- *Change.* In an agent's own context, each of its own earlier turns is followed by two lines, each `[I]`:
+  `agent.own_thought` "You thought: {thought}" and, when not empty, `agent.own_held_back` "You held back:
+  {held_back}". No other agent sees them, so VF.16 holds. No new call and no schema change.
+- *Corpus.* Feelings and thoughts set each other off in both directions (FE Ch. 2 ¶41–44, `[K]`; ledger FE02.7).
+- *Effect unknown.* In r8 the low-level words-only agent wrote every impulse into `held_back` and acted calmly
+  (T-341). Reading the unsaid back may raise the next reaction or settle it. So B1 runs as a pair of arms that
+  differ in this one setting (VF.32), not as part of a revision.
+- *Stage 2.* The episode gist of VF.14 is written from the agent's own record, not from the spoken lines alone.
+
+**B2 More of the person's own state in the brief (Stage 2).** The brief shows the anxiety band, level, symptoms and
+each tie's too little or too much. The engine holds more that is the person's own (`M4.B.2`). Measured on the
+bench family, engine seed 3, reference policy, in memory, no model call:
+
+| Engine field | Week 3 (the bench snapshot) | Week 52 | Proposed row, `[I]` |
+|---|---|---|---|
+| `attribution` (`M9.6`), top weight | 0.12 at most | 0.30 to 0.62 | `blame.other`: Lately it seems to you that most of the trouble in the family comes from {other}. |
+| `critical_urge` (`M1.A.19`) | Marta 0.39, Nadia 0.18, others 0.03 at most | 0 to 1.34 | `urge.critical`: You keep noticing what the people around you are doing wrong. |
+| `inside_other_problem` (`M1.A.19`) | 0.03 at most | 0.93 to 1.53 | `mind.other`: {other}'s troubles are on your mind much of the time. |
+| own `rejection` on a tie (`M1.B.3c`) | 2 of 16 tie sides (Ana and Bruno) | 16 of 16 | `tie.shut_out`: You have shut {other} out and do not want to hear from them. |
+| own `felt_danger` on a tie (`M1.B.3e`) | 0 of 16 | 4 of 16 | `tie.dread`: You have come to dread dealing with {other}. |
+
+- The bench snapshot holds almost none of this, so B2 cannot be tested in Stage 1. It belongs in Stage 2, where the
+  state-blind control (VF.37) shows whether the brief does any work.
+- Week 52 is one seed of the reference policy with excess anxiety of 42 to 302. It shows the fields fill; it does
+  not show what a language-model family would hold.
+- At week 52 every one of the 16 tie sides is cut off, so today's brief would read `tie.apart` ("not in touch") for
+  people in one house. `tie.shut_out` replaces it on the side that holds the rejection.
+- `blame.other` states the person's own belief, not a role (VF.3), but it will produce blaming; V6 is read with it.
+- Not proposed: `evaluating` (0 at both weeks) and chronic anxiety (temperament is on the card).
+
+**B3 What a person holds to (the cards).** T-335's option 3 proposed this and held it until V1 showed personas
+sounding alike. R6.4 changes the case: an agent would report `settled` or `pressing` about a belief no card gave
+it, so it makes one up in each scene, and V2 asks only the fixed facts.
+
+- *Change.* VF.10 gains a field, "What they hold to": two or three statements per person of what they will and
+  will not do, `[I]`, for the owner's edit. The solid self is what a person stands for and will or will not do
+  (FTCP Ch. 16 ¶62, `[B]`). The cards' "What matters" lists cares and sore points, not positions.
+- *Unlike T-335.* No mark of "own" or "taken from someone". How a belief is held comes from the engine's level
+  through `belief.*` (R6.1), so a card cannot contradict the level and a level probe needs no second card.
+- *No second gate.* `belief.*` already carries level into how a belief is held; a draw on conviction would be a
+  second way to do the same thing.
+- *Check.* V2 also asks what the person holds to, at the weeks it asks the fixed facts.
+- *When.* Stage 2, and only if §5's probe shows the `conviction` mix differing by level.
+
+**For the owner, Part B**
+
+6. B1: run it as a pair of arms at the next full round (recommended), or adopt it without a comparison?
+7. B2: accept the five rows as Stage 2 wording, for your edit then?
+8. B3: add "What they hold to" to the seven cards at Stage 2, or leave the cards as they are?
+
+**What changes when approved, Part B.** B1: `config/prompts.md` (two rows), `agent.py` (`user_text`),
+`config/tests/bench.md` (the pair of arms), one test that a thought reaches its owner and no one else; VF.14 and
+VF.16 in the spec. B2: `config/state_wording.md`, `agent.py` (`brief`); VF.11. B3: the seven cards; VF.10 and V2.

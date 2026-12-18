@@ -427,14 +427,22 @@ def score_sheets(out, bench: Bench) -> dict:
                    and k >= bench.number("v8_kappa_pass")}}
 
 
+def gated(plays: Sequence[Mapping], bench: Bench) -> list[Mapping]:
+    """The plays the checks and the owner's sheets read: every arm but the `own` arms, which are run for B1's
+    readout alone, so no verdict moves because they were added (T-346)."""
+    own = {o for _, o in bench.own_pairs()}
+    return [p for p in plays if p["arm"] not in own]
+
+
 def report(record: Mapping, bench: Bench, snap=None, cards=None) -> dict:
     """Every check a round's records settle without the owner: V3, V4 (gate and words-only), V5a, V6, V10, the judge's
     share for V1, and the mediator's repeat kappa for V8; and B1's readout, which is not a check."""
-    plays = rounds(record)
+    every = rounds(record)
+    plays = gated(every, bench)
     out = {"V3": v3(plays, bench), "V4": v4(plays, bench), "V4w": v4(plays, bench, "v4w_low", "v4w_high"),
            "V5a": v5a(plays, bench), "V6": v6(plays, bench), "judge": judged(plays),
            "repeat_kappa": repeat_kappa(plays), "failures": len(record.get("failures", ())),
-           "B1": [own_pair(plays, bench, base, own) for base, own in bench.own_pairs()]}
+           "B1": [own_pair(every, bench, base, own) for base, own in bench.own_pairs()]}
     if snap is not None:
         out["V10"] = v10(agent_texts(snap, cards, bench))
     share = out["judge"]["share"]
@@ -462,7 +470,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     snap = snapshot(bench.integer("snapshot_seed"), bench.integer("snapshot_weeks"))
     result = report(record, bench, snap, cards)
     if args.sheets:
-        result["sheets"] = write_sheets(rounds(record), bench, {k: c.name for k, c in cards.items()}, out)
+        result["sheets"] = write_sheets(gated(rounds(record), bench), bench, {k: c.name for k, c in cards.items()}, out)
     if args.score:
         result["scored"] = score_sheets(out, bench)
     if args.review:

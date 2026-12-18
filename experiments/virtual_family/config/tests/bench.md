@@ -39,7 +39,8 @@
 >   each speaker their own earlier thought and held-back reaction; it must differ from one other arm in that
 >   setting alone (VF.32). `b1_high` pairs with `v3_high` and `b1w_low` with `v4w_low`. The round reports, per
 >   pair, the seeds in which the probe acted on more, fewer or the same number of `reactive_kinds` impulses with
->   `own`. No direction was predicted, so it is a readout and gates nothing. Added after probe r6a.
+>   `own`. No direction was predicted, so it is a readout and gates nothing; the checks and the owner's sheets leave
+>   the `own` arms' plays out. Added after probe r6a.
 > * **Calibration probe** (revision 6, VF.50): scene P1, a practice scene outside the gates, one reply by its probe to
 >   the fixed opening, no reflect. Conditions: `level.low` and `level.high` × `anxiety.mid` and `anxiety.high` × told
 >   the level (`r6`) or not (`none`, the gate brief before revision 6), `probe.samples` samples each, coded once.

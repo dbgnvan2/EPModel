@@ -75,3 +75,14 @@ def test_b1_readout_counts_each_direction_and_gives_no_verdict():
     out = checks.own_pair(plays, BENCH, base, own)
     assert (out["more"], out["fewer"], out["same"]) == (2, 1, 1) and "pass" not in out
     assert out["seeds"][2] == ((0, 2), (2, 2)) and out["seeds"][4][1] is None
+
+
+def test_b1_own_plays_move_no_check():
+    base, own = BENCH.own_pairs()[0]
+    probe, speakers = BENCH.scenes[BENCH.arms[base].scene].probe, BENCH.scenes[BENCH.arms[base].scene].speakers
+    good = rec(base, 1, [("CONFLICT", 0.8, 2)], speakers=speakers, probe=probe)
+    good["judge"] = {"ok": True, "turns": {"2": True}}
+    off = rec(own, 1, [("CONFLICT", 0.8, 2)], speakers=speakers, probe=probe)
+    off["judge"] = {"ok": True, "turns": {"2": False, "4": False}}
+    out = checks.report({"complete": True, "plays": [good, off]}, BENCH)
+    assert out["judge"]["share"] == 1.0 and out["judge"]["rated"] == 1 and out["B1"][0]["same"] == 1

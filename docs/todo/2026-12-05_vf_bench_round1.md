@@ -102,6 +102,11 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   written calm; or accept V3 and V5a and set V4 and V6 aside for Stage 1. And the r8 and r9 sheets.
   2026-12-13: the owner chose the card. "When pressed he goes very calm and very literal" removed from `ravi.md`;
   not a revision under the stop rule, but made after seeing r9, so the next round is read as a fit for V4 and V6.
+- [ ] T-348 ⟨now⟩ **Revision 7 drafted: level shown through the week's anxiety (owner's review).** The cap on
+  revisions raised to seven (owner, 2026-12-19). `docs/vf_revision7.md`: V3 ties because S1 forces PURSUE in both
+  arms (about 25 each, r11 to r13); anxiety shows in CONFLICT and intensity (by summed intensity r11 9, r12 7, r13 9
+  of 10). Revision 6's `feel.*` rows ignore the week, against FE Ch. 9 ¶42. Six questions in its §5; r14 needs the
+  cap raised ($8.76 left, estimate $9.67).
 - [ ] T-347 ⟨now⟩ **Round r13 (revision 6 and B1's two arms, Sonnet, 10 seeds): V4, V4w and V5a pass; V3 and V6 do
   not.** A fit for V3 to V6 (revision 6 came after r10 to r12). 104 plays, 620 turns, no failures. $7.14 ($61.24
   of $70). Judge 94.5%, repeat κ 0.90, V10 pass.

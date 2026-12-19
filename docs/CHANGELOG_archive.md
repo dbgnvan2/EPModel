@@ -3,9 +3,82 @@
 The entries of `CHANGELOG.md` dated before 2026-10-19, the day version 2 began at the tag `version-1`, moved
 here verbatim on 2026-10-22, the entries of 2026-10-19 and 2026-10-20 on 2026-10-23, and the entries of
 2026-10-21 later on 2026-10-23, the earliest entry of 2026-10-22 (the SP-1 proposal's eight questions) on 2026-10-24, and the next (SP-1 built, with spec revision 34) later on 2026-10-24, and the next (Model ergonomics, Parts A–C) on 2026-10-25, and the next (Model ergonomics, Part D) later on 2026-10-25, and the next (Model ergonomics, Part E) later on 2026-10-25, and the next (Model ergonomics follow-ups) later on 2026-10-25, and the next (the closed and old parts of `TODO.md` and `CHANGELOG.md` archived) on 2026-10-26, and the next (`TODO.md` an index over records; a changelog index) later on 2026-10-26, and the next (Revision 35's dispositions approved by the owner) later on 2026-10-26, and the next two (Spec revision 36, of 2026-10-22, and Revision 36's records regenerated, of 2026-10-23) later on 2026-10-26, and the next five (from the cloud sessions' SessionStart hook to Stage 2: Phase C's directional criteria swept, all of 2026-10-23) later on 2026-10-26, and the next three (from the night's decisions listed for the owner to Stage 2: Phase D part I's directional criteria swept, all of 2026-10-23) on 2026-10-27, and the next (Stage 2: the sweep can run on two Macs, of 2026-10-23) later on 2026-10-27, and the next (The two-Mac cross-check run live, of 2026-10-23) on 2026-10-28, and the next four (from Stage 2: Phase D part II's sweep ranges declared to When the full sweep runs, the last of 2026-10-23) on 2026-10-29, and the next three (from Stage 2: Phase D part II's seven criteria swept across two Macs to The stage 2 milestone review triaged, spec revision 38, the earliest of 2026-10-24) later on 2026-10-29, and the next five (from Version 2 stage 3's implementation plan drafted to Rule: a finished session writes the next session's brief, the last of 2026-10-24) on 2026-10-30, and the next (Stage 3 step 3: P2 (displaced coping) drafted with F1, probed, for the owner's approval, the earliest of 2026-10-25) on 2026-10-31, and the next three (from The two-Mac driver reaches Mac Mini1 through the `macmini1` alias to Stage 3 step 3: P2 and F1 probed together on Mac Mini1, all of 2026-10-25) later on 2026-10-31, and the next (Stage 3 step 4: spec revision 39, part 1 drafted (group C), for the owner's approval, of 2026-10-25) on 2026-11-01, and the next (Stage 3 step 4: spec revision 39, parts 2 and 3 drafted; revision 39 approved by the owner, of 2026-10-25) later on 2026-11-01, and the next (Stage 3 step 5: the tests first, red, of 2026-10-25) later on 2026-11-01, and the next (Stage 3 step 6: the batch's first commit, T-130's wording, T-014 and T-129, of 2026-10-25) later on 2026-11-01, and the next (Stage 3 step 7: group C, displaced coping, the floor-held ledger and lent functioning returned, of 2026-10-26) on 2026-11-03, and the next (Stage 3 step 8: group F, the I-position as a mixture of self-statement and demand, of 2026-10-26) on 2026-11-04, and the next (Stage 3 step 9: group A, contact returned by a relieved receiver and TRIANGLE with distance, of 2026-10-26) later on 2026-11-04, and the next (Stage 3 step 10: the sweep's named ratio, one regeneration, the open batch closed, of 2026-10-26) on 2026-11-05, and the next (Stage 3 step 11: the stage-end sweep with the named ratio, of 2026-10-27) later on 2026-11-05, and the next (Stage 3 step 12: the reviews of stage 3's whole diff, of 2026-10-27) later on 2026-11-05, and the next (Stage 3 milestone review triage: spec revision 40, wording only, of 2026-10-28) later on 2026-11-05, and the next (Stage 3 milestone review triage batch: spec revision 41, one regeneration, of 2026-10-28) on 2026-11-06, and the next (Stage 3's stage-end sweep on revision 41's engine; spec revision 42, wording only, of 2026-10-29) later on 2026-11-06, and the next (Version 2's definition: the plan, and version 2's dispositions, of 2026-10-29) later on 2026-11-06, and the next (The version 2 definition batch: spec revision 43, one regeneration, of 2026-10-30) later on 2026-11-06, and the next (The stage-end sweep on revision 43's engine, of 2026-10-30) later on 2026-11-06, and the next (Version 2's definition, step 7: Claude's recommendations for the owner's review; T-166, of 2026-10-30) later on 2026-11-06, and the next (Version 2's definition, step 7: the owner's decisions D1–D6, of 2026-10-31) later on 2026-11-06, and the next (Spec revision 44: the owner's D4 and D5, one regeneration, of 2026-10-31) later on 2026-11-06, and the next (The stage-end sweep on revision 44's engine; the owner's decisions on `M11.C.21` and `M11.C.17`, of 2026-11-01) on 2026-11-07, and the next (Version 2's W5 to W8: the owner's sign-offs; T-151, of 2026-11-01) later on 2026-11-07, and the next three (Version 2 tagged, T-173's learned limb under two mutants, both of 2026-11-01, and T-176: why `M11.C.48`'s direction is reversed, a trace (2026-11-02)) on 2026-11-09, and the next two (T-179: the owner's decision on `M11.C.48`'s readout, and the plan, of 2026-11-02, and Spec revision 47: `M11.C.48` reads both arms under one contact condition, of 2026-11-03) later on 2026-11-09, and the next two (The full sweep on revision 47's engine, of 2026-11-04, and The emergence audit, built, and its pilot; spec revision 48 adds `M11.1g`, of 2026-11-03) on 2026-11-10, and the next (The emergence audit's step 4: L0 on every in-scope row, of 2026-11-04) later on 2026-11-10 and the next (The emergence audit's carriers of the 10 L0 survivors, after T-184's fixes, of 2026-11-04) later on 2026-11-10, and the next four (from T-192 built: `M11.C.41`'s level-cell premise limbs declared to The emergence audit's nine survivor T-items, the last of 2026-11-04) on 2026-11-11, and the next (Spec revision 49: the emergence audit's survivors in `M11.5`, and `M11.1g`'s scope (T-186 to T-192), of 2026-11-05) later on 2026-11-11, and the next (Spec revision 50: what carries `M11.C.48[phase_d]` (T-180, T-185), of 2026-11-05) later on 2026-11-11, and the next (T-182 closed: the emergence audit; T-194 made, of 2026-11-05) on 2026-11-12, and the next two (T-194 closed: within-run criteria whose arms differ in a condition, and Spec revision 51: the within-run rows whose arms differ (T-195), both of 2026-11-05) later on 2026-11-12, and the next two (T-196 closed: `M11.C.48`'s carrier probe on the Phase B family, and T-197 closed: `M11.C.2[twelve-person family]` with its arms matched, both of 2026-11-05) later on 2026-11-12, and the next (Spec revision 52: the matched probes of the within-run rows (T-198), of 2026-11-06) on 2026-11-14, and the next (Spec revision 53: version 2 notes for five stale version 1 disposition texts (T-171), of 2026-11-06) on 2026-11-15, and the next (Spec revision 54: `M11.5`'s note for `M11.C.42` names the relieved receiver (T-199), of 2026-11-06) on 2026-11-17, and the next (T-183: the owner's decisions on the LLM-agent experiment's plan, of 2026-11-06) later on 2026-11-17, and the next two (T-183's Q2 decisions and step 7's smoke call LX.L1, of 2026-11-06) on 2026-11-19, and the next (T-183 step 7's pilot LX.L2, of 2026-11-06) on 2026-11-21, and the next (T-183's option-order proposal, of 2026-11-06) on 2026-11-22, and the next (T-183 step 7's option-order fix built, of 2026-11-06) on 2026-11-24, and the next (T-183 step 7's second pilot, in the shuffled order, of 2026-11-06) on 2026-11-25, and the next (T-183: the owner proceeds past the top-of-list lean, of 2026-11-06) later on 2026-11-25, and the next (T-183 step 7's main phase, of 2026-11-07) on 2026-11-26, and the next (T-206 and T-208, of 2026-11-09) on 2026-12-04, and the next (Spec revision 56: the owner's decisions on the cue probes, of 2026-11-09) on 2026-12-05, and the next (T-207 closed, of 2026-11-09) later on 2026-12-05, so that the live file stays short enough to read (`tests/test_doc_size.py` bounds its size). The heading below is the section they
-were under, and on 2026-12-09 the 2 oldest then in `CHANGELOG.md` (The two prose tests retired (D5a, D5b); T-001: the plan to meet version 2's definition again on the current engine), and on 2026-12-12 the oldest then (Spec revision 57: `M11.C.55`'s predictor and `M11.C.48`'s matched baseline); nothing in this file is reworded. Later entries are in `CHANGELOG.md`.
+were under, and on 2026-12-09 the 2 oldest then in `CHANGELOG.md` (The two prose tests retired (D5a, D5b); T-001: the plan to meet version 2's definition again on the current engine), and on 2026-12-12 the oldest then (Spec revision 57: `M11.C.55`'s predictor and `M11.C.48`'s matched baseline), and on 2026-12-19 the 2 oldest then (Spec revision 58: the owner's decisions on revisions 51–55 written in; The one regeneration on `d3779684dd53`: every record current, no verdict moved); nothing in this file is reworded. Later entries are in `CHANGELOG.md`.
 
 ## [Unreleased] — 2026-10-11
+
+### Spec revision 58: the owner's decisions on revisions 51–55 written in (2026-11-11)
+
+- **Wording only.** The owner's decisions of 2026-11-10 on the parts of spec revisions 51–55 that were pending review
+  (`docs/review/2026-11-10_revisions_51_55_review_prep.md` §10) are written into the spec, the revision log and the
+  documents that restate the spec's status: `README.md`, `CLAUDE.md`, `docs/theory/_STATUS.md`,
+  `docs/REVIEWER_READING_LIST.md` and `docs/SPEC_REVIEW_CHECKLIST.md`.
+- **R53-1, R53-2:** `M11.C.2`'s row and its version 2 note now give the two mutants' numbers from
+  `docs/phase_d_mutation_record.md` and say the record does not show which path carries the twelve-person pass. The
+  revision 31 mutation sentence moved to the revision log. The five version 2 `note` rows are decided by the owner,
+  2026-11-10; `docs/version_2_status.md` regenerated.
+- **F-1:** `M4.C.1e`'s cue table and paragraph and `M4.C.14`'s bullets and paragraph are back under their own rules;
+  no word changed. `docs/spec_index.jsonl` and `docs/spec_rules/` regenerated.
+- **R55-14** approved as built, to be decided again with T-209 before `social_cues_enabled` is turned on. F-2, F-3 and
+  F-4 not acted on.
+- No rule a run reads, class or verdict changed. The engine hash did not move (`d3779684dd53`).
+
+### The one regeneration on `d3779684dd53`: every record current, no verdict moved (T-001 step 4, T-185, T-206) (2026-11-11)
+
+- **Built**, the version 2 definition plan's step 4 (`docs/implementation_plan_version_2_definition.md` §4.1): the one
+  regeneration of every record in scope on spec revision 57's engine hash `d3779684dd53`, run 2026-11-10 to 11 and
+  split across both Macs (the owner's Q8 (a) of 2026-11-09). This Mac ran the level-occupancy, Phase C ensemble,
+  Phase C mutation, Phase C sweep, diagnostic, Phase D ensemble part I, group G "after", T-176 trace, seed-7 trace,
+  chart and fam-diag records at six workers; Mac Mini1 ran the Phase D ensemble part II and the Phase D mutation
+  record at ten. Mini1's two caches were merged here and the two records re-rendered from the merged cache; the
+  rendered files are byte-identical to the ones Mini1 rendered, which is the cross-check that the split changed
+  nothing. Nothing was committed or pushed from Mini1 (`docs/two_mac_sweep.md`).
+- **No criterion's verdict moved**, on either reading. `M11.C.48` on the Phase B family still fails, so the owner's
+  acceptance of that finding (2026-11-03) continues to apply; `M11.C.48[phase_d]` still passes and `M11.C.55` still
+  passes. The Phase C ensemble record (30 rows), Phase D part I (25 rows), the Phase C mutation record (117 rows),
+  the Phase C sweep record (84 rows) and the level-occupancy record (4 rows) are field-for-field revision 55's.
+- **Two mutants moved**, both in the Phase D mutation record: `cutoff-blind-to-learned-value` on
+  `M11.C.48[phase_d]` from **survived to red**, which retires that criterion's surviving-mutant status and meets W3
+  of version 2's definition; and `supply-by-birth-order` on `M11.C.55` from **reversed to red**, which is still a
+  proof. `docs/version_2_status.md` now reports W3 met and W1 four rows short rather than five, and
+  `M11.C.48[phase_d]` moves from "pass, named mutant survived" to "pass".
+- **Effects moved under the new readings**, with the verdicts held: `M11.C.48[phase_d]`'s `negative_run` from
+  +0.344 ± 0.0776 to +0.0977 ± 0.0823 (p 2.14e-15 to 0.00591) and `M11.C.48`'s from +0.0286 ± 0.136 to
+  +0.0567 ± 0.152; `M11.C.55`'s `predicted_main_supplier` from +0.76 ± 0.146 against birth order to +0.38 ± 0.157
+  against the supply before the window, with the new `predicted_over_chance` at +0.38 ± 0.111 against the run's own
+  chance. The new report-only readouts (`unsided_cutoffs`, `unmatched_left_out_run`, `unsided_left_out_run`,
+  `birth_order_hits`) appear for the first time. **No disposition is drafted**: what the numbers mean is the owner's
+  at the plan's step 6, one criterion at a time.
+- **The eleven revision-57 `xfail(strict=True)` marks are off**, each in the batch that made its record current:
+  five in `tests/bowen/test_ensemble_record.py`, three in `tests/bowen/test_phase_d_record.py`, one in
+  `tests/bowen/test_phase_d_mutation_record.py`, one in `tests/experiments/llm_agents/test_cache.py` and one in
+  `tests/experiments/llm_agents/test_report.py`, with the three `import pytest` lines revision 57 added and nothing
+  else now uses. **Five marks remain** and are the suite's expected failures: `M5.B.3`'s third-party cost,
+  `test_m5d3_abort_is_the_usual_first_outcome`, and the three record-current tests whose records are not rerun here
+  by decision — the version 2 sweep record (step 7) and the emergence audit record and its scope test (step 5, the
+  owner's Q7 (a)).
+- **The LLM experiment replayed on the moved engine with no live call**: all 25 cached runs came back `complete`, and
+  the only change in the 31 committed summaries is the engine stamp and its hash;
+  `docs/llm_agent_experiment_report.md` regenerated byte-identical. That is T-207's rule working as intended — the
+  replay reads behavior, and the engine hash is provenance.
+- **Not regenerated, by decision:** the version 2 sweep record (`tools/version_2_sweep.py`, the plan's step 7) and
+  the emergence audit record (`tools/emergence_audit.py`, step 5, the owner's Q7 (a)); both still stand on earlier
+  hashes (the sweep record on `0b363cb3186c`). `docs/phase_b_mutation_record.md` stays frozen at Phase B's close, and `docs/version_1_status.md`
+  at the tag.
+- **T-206 closed**: `M11.C.55`'s verdict was read at this regeneration, as found and with no tuning. T-212, whether
+  its two compared readouts should be read to the same week, stays open.
+- The four oldest live entries (T-192's premise limbs, version 3 part 1's decisions, T-185's trace and probe, and the emergence audit's nine survivor T-items) moved to `docs/CHANGELOG_archive.md` verbatim, for `tests/test_doc_size.py`'s limit.
+- **Suite:** 1473 tests: 1468 pass and 5 are strict expected failures (2026-11-11, this Mac).
+- **Documents:** `docs/version_3_revision_57_changes.md` (new, generated by `tools/record_changes.py revision-57`;
+  revision 55's page is now frozen, reading its later side at `3d84065`), `CLAUDE.md`'s suite sentence, the plan's
+  status line, `docs/REVIEWER_READING_LIST.md`, `docs/SPEC_REVIEW_CHECKLIST.md`, T-206's item and the generated
+  `TODO.md` and `docs/TODO_archive.md`, and the generated `docs/spec_coverage.md` (three IDs — `M11.1a`, `M13.4`,
+  `M17.A.1` — move from partial to done, because their covering tests are no longer expected failures) and
+  `docs/version_2_status.md`. `tools/record_changes.py` gained the revision 57 page and froze revision 55's
+  (`tests/test_record_changes.py`); `tests/test_emergence_audit.py`'s two mark reasons now name the plan's step 5.
+  `docs/phase_c_completion_report.md` and the spec's `M11.5` row for `M11.C.16` regenerated unchanged, and
+  `config/bowen/constants_changes.md` needed no entry: no constant moved. The spec itself did not change — this
+  batch rereads records, it changes no rule.
 
 ### Spec revision 57: `M11.C.55`'s predictor and `M11.C.48`'s matched baseline (T-001 step 2, T-185, T-206) (2026-11-10)
 

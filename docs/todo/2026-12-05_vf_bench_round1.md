@@ -102,6 +102,13 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   written calm; or accept V3 and V5a and set V4 and V6 aside for Stage 1. And the r8 and r9 sheets.
   2026-12-13: the owner chose the card. "When pressed he goes very calm and very literal" removed from `ravi.md`;
   not a revision under the stop rule, but made after seeing r9, so the next round is read as a fit for V4 and V6.
+- [ ] T-349 ⟨now⟩ **Round r14 (revision 7, Sonnet, 10 seeds, no B1 arms): V3, V4, V4w, V5a and V10 pass; V6 does
+  not.** A fit for V3 to V6. 84 plays, 502 turns, no failures. $5.80 ($68.60 of $80). Judge 94.1%, repeat κ 0.88.
+  Probe r7a before it ($1.56): level gap 0.95, week gap 1.00, calm-week gap 0.10. V3 9 of 10 by summed intensity
+  (6 by count). V4 9 of 10, V4w 10 of 10, V5a 10 of 10. V6 calm 5 of 10 (r13 2); spread passes, Sofia at 0.80, the
+  cap. Marta's 5 CONFLICT seeds are each one or two acts at 0.25 to 0.55, her first answer to Ana's attack, said
+  "quick, bright and a little too polite". V3 and V5a both pass, so the stop rule is not met; seven revisions are
+  used. V1 and V8 await the owner's sheets in `runs/bench/r14-claude-sonnet-5-5/`.
 - [ ] T-348 ⟨now⟩ **Revision 7 drafted: level shown through the week's anxiety (owner's review).** The cap on
   revisions raised to seven (owner, 2026-12-19). `docs/vf_revision7.md`: V3 ties because S1 forces PURSUE in both
   arms (about 25 each, r11 to r13); anxiety shows in CONFLICT and intensity (by summed intensity r11 9, r12 7, r13 9

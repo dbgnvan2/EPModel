@@ -7,7 +7,7 @@ Open items, one line each: ID, date raised, title, record. **Now** blocks the cu
 `docs/todo/` (grep its ID). To close one, tick it in its record and run `python3 tools/todo_index.py`: its line
 moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's text; that form is in git history.
 
-## Now (15)
+## Now (16)
 
 - T-315 · 2026-12-05 · V4 words-only and V5a/V6: the agents de-escalate · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-316 · 2026-12-06 · Fill the V1 and V8 sheets · [record](docs/todo/2026-12-05_vf_bench_round1.md)
@@ -24,6 +24,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-346 · 2026-12-17 · Revision 6 drafted: emotion and conviction, to and … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-347 · 2026-12-05 · Round r13 (revision 6 and B1's two arms, … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-348 · 2026-12-19 · Revision 7 drafted: level shown through the week's … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
+- T-349 · 2026-12-05 · Round r14 (revision 7, Sonnet, 10 seeds, no … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 
 ## Later (53)
 

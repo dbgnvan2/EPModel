@@ -41,12 +41,13 @@
 >   pair, the seeds in which the probe acted on more, fewer or the same number of `reactive_kinds` impulses with
 >   `own`. No direction was predicted, so it is a readout and gates nothing; the checks and the owner's sheets leave
 >   the `own` arms' plays out. Added after probe r6a.
-> * **Calibration probe** (revision 6, VF.50): scene P1, a practice scene outside the gates, one reply by its probe to
->   the fixed opening, no reflect. Conditions: `level.low` and `level.high` × `anxiety.mid` and `anxiety.high` × told
->   the level (`r6`) or not (`none`, the gate brief before revision 6), `probe.samples` samples each, coded once.
->   It passes when, told the level at `anxiety.high`, the low level's share of samples with a `reactive_kinds` act
->   exceeds the high level's by `probe.min_gap` or more. Below `probe.min_coded` coded samples in either of those two
->   conditions the probe is inconclusive, neither pass nor fail; a stopped probe is recorded as incomplete.
+> * **Calibration probe** (revision 6, VF.50; revision 7, owner 2026-12-19, T-348): scene P1, a practice scene outside
+>   the gates, one reply by its probe to the fixed opening, no reflect, told the level. Conditions: `level.low`,
+>   `level.high` and the probe's own level × `anxiety.low` and `anxiety.high`, `probe.samples` samples each, coded
+>   once. It passes when, at `anxiety.high`, the low level's share of samples with a `reactive_kinds` act exceeds the
+>   high level's by `probe.min_gap`, and at the own level the `anxiety.high` share exceeds the `anxiety.low` share by
+>   as much. Below `probe.min_coded` coded samples in any of those four conditions the probe is inconclusive; a
+>   stopped probe is recorded as incomplete. Revision 6's version (anxiety mid and high, told or not) ran as r6a, r6b.
 > * **The owner's sheets** (plan §3, D6): `v1_per_member` excerpts per person, a `v1_turn_sample`-turn sample of the
 >   judge's ratings and a `v8_sample`-exchange sample, drawn with `sheet_seed`. V1 passes at `v1_match_pass` right
 >   matches, `v1_judge_pass` of turns in character and `v1_agree_pass` agreements; V8 at κ `v8_kappa_pass`, with kinds

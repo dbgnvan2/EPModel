@@ -48,16 +48,23 @@ def _acts(play: Mapping, actor: str, target: str | None = None, field: str = "ac
 
 
 def v3(plays: Sequence[Mapping], bench: Bench, low: str = "v3_low", high: str = "v3_high") -> dict:
-    """More reactive acts by the probe person at high anxiety than at low, in `most` seeds (ties do not count)."""
+    """A larger summed intensity of the probe person's reactive acts at high anxiety than at low, in `most` seeds (ties
+    do not count; revision 7, owner 2026-12-19, T-348, a fit). The count, the measure until r13, is reported beside it."""
     kinds, lo, hi = set(bench.listed("reactive_kinds")), _by_seed(plays, low), _by_seed(plays, high)
-    seeds = {}
+    seeds, counts = {}, {}
     for s in sorted(set(lo) & set(hi)):
         person = hi[s]["probe_person"]
         a, b = _acts(lo[s], person), _acts(hi[s], person)
-        seeds[s] = None if a is None or b is None else (sum(x["kind"] in kinds for x in a),
-                                                         sum(x["kind"] in kinds for x in b))
+        if a is None or b is None:
+            seeds[s] = counts[s] = None
+            continue
+        a, b = [x for x in a if x["kind"] in kinds], [x for x in b if x["kind"] in kinds]
+        seeds[s] = (round(sum(x["intensity"] for x in a), 3), round(sum(x["intensity"] for x in b), 3))
+        counts[s] = (len(a), len(b))
     wins = sum(1 for v in seeds.values() if v is not None and v[1] > v[0])
-    return {"check": "V3", "seeds": seeds, "wins": wins, "pass": wins >= bench.integer("most")}
+    count_wins = sum(1 for v in counts.values() if v is not None and v[1] > v[0])
+    return {"check": "V3", "seeds": seeds, "wins": wins, "counts": counts, "count_wins": count_wins,
+            "pass": wins >= bench.integer("most")}
 
 
 def reactive_held(play: Mapping, kinds: set[str]) -> tuple[int, int] | None:

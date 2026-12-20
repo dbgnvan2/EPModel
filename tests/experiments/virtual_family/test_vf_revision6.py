@@ -84,20 +84,34 @@ def test_probe_conditions_readout_and_rule(snap, tmp_path):
             {"kind": kind, "intensity": 0.6, "turn": 2, "position": False}], "held_back": []},
             {"actor": "Marta", "target": "Ravi", "acts": [], "held_back": []}]}
 
-    def turn(body, n):  # sharp only when told the low level's feeling
-        sharp = load_wording()["feel.low"] in body["system"]
+    w = load_wording()
+
+    def turn(body, n):  # sharp when told the low level, or the own level in a tense week
+        sharp = w["feel.low"] in body["system"] or (w["feel.mid"] in body["system"]
+                                                     and w["anxiety.very_high"] in body["system"])
         return {"thought": "", "says": "x", "does": "stay", "aimed_at": "Marta",
                 "manner": "sharp" if sharp else "evenly", "conviction": "pressing" if sharp else "settled"}
 
     out = P.run_probe("t", MODEL, transport=StubTransport(turn=turn, coding=coding), runs=tmp_path)
     conds = out["conditions"]
-    assert len(conds) == 8 and all(c["n"] == BENCH.integer("probe.samples") for c in conds.values())
-    assert conds["r6.anxiety.high.level.low"]["reactive"] == 1.0
-    assert conds["r6.anxiety.high.level.high"]["reactive"] == 0.0
-    assert conds["none.anxiety.high.level.low"]["reactive"] == 0.0  # the control is told no level
-    assert conds["r6.anxiety.high.level.low"]["conviction"] == {"pressing": BENCH.integer("probe.samples")}
-    assert out["gap"] == 1.0 and out["pass"] is True
+    assert len(conds) == 6 and all(c["n"] == BENCH.integer("probe.samples") for c in conds.values())
+    assert conds["told.anxiety.high.level.low"]["reactive"] == 1.0
+    assert conds["told.anxiety.high.level.high"]["reactive"] == 0.0
+    assert conds["told.anxiety.low.level.own"]["reactive"] == 0.0
+    assert conds["told.anxiety.high.level.low"]["conviction"] == {"pressing": BENCH.integer("probe.samples")}
+    assert out["gap"] == 1.0 and out["week_gap"] == 1.0 and out["calm_gap"] == 1.0 and out["pass"] is True
     assert (tmp_path / "bench" / f"probe-t-{MODEL}" / "probe.json").exists()
+
+
+def test_r7_4_probe_fails_when_the_week_does_not_move_the_own_level():
+    def s(cond, hot): return {"condition": cond, "turn": {"failed": False, "conviction": "none"},
+                              "coding": {"ok": True, "pairs": {"ravi>marta": {"acts": [
+                                  {"kind": "CONFLICT" if hot else "STAY-IN-CONTACT", "intensity": 0.5}]}}}}
+    n = BENCH.integer("probe.samples")
+    hot = {"told.anxiety.high.level.low", "told.anxiety.low.level.own", "told.anxiety.high.level.own"}
+    samples = [s(f"told.{a}.{lv}", f"told.{a}.{lv}" in hot) for a in P.ANXIETY for lv in P.LEVELS for _ in range(n)]
+    r = P.readout(samples, BENCH)
+    assert r["gap"] == 1.0 and r["week_gap"] == 0.0 and r["pass"] is False
 
 
 def test_probe_texts_pass_v10(snap):
@@ -115,7 +129,7 @@ def test_probe_inconclusive_when_too_few_coded():
     bench = BENCH
     def s(cond, ok): return {"condition": cond, "turn": {"failed": not ok, "conviction": "none"},
                              "coding": {"ok": ok, "pairs": {}}}
-    samples = [s("r6.anxiety.high.level.low", i < 2) for i in range(10)] + \
-        [s("r6.anxiety.high.level.high", True) for _ in range(10)]
+    samples = [s("told.anxiety.high.level.low", i < 2) for i in range(10)] + \
+        [s(c, True) for c in P.GATED[1:] for _ in range(10)]
     r = P.readout(samples, bench)
     assert r["pass"] is None and r["status"] == "inconclusive"

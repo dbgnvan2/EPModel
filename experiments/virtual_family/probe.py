@@ -1,11 +1,12 @@
-"""The calibration probe (revision 6, VF.50): does telling an agent its level move its first reaction?
+"""The calibration probe (revision 6, VF.50; revision 7): do the told level and the week's anxiety move a first reaction?
 
 Purpose: on scene P1, a practice scene outside the gates, the probe person gives one first reaction (gate variant,
-         no reflect) to the fixed opening under every condition: level low or high, anxiety mid or high, told the
-         level (`r6`) or not (`none`, the gate brief before revision 6). Each reply is coded once. The readout is the
-         share of samples with a reactive act toward the opener, their mean intensity and the conviction mix; the
-         probe passes when, told the level at high anxiety, the low level's share exceeds the high level's by
-         `probe.min_gap`. Run before any round, so the gates are not tuned on the scenes they test.
+         no reflect, told the level) to the fixed opening under every condition: level low, high or the person's
+         own, anxiety low or high. Each reply is coded once. The readout is the share of samples with a reactive act
+         toward the opener, their mean intensity and the conviction mix. The probe passes when, at high anxiety, the
+         low level's share exceeds the high level's by `probe.min_gap`, and at the person's own level the high-anxiety
+         share exceeds the low-anxiety share by as much. Revision 6's version (anxiety mid and high, told or not) ran
+         as r6a and r6b. Run before any round, so the gates are not tuned on the scenes they test.
 Spec:    docs/virtual_family_spec.md#VF.50, #VF.40
 Tests:   tests/experiments/virtual_family/test_vf_revision6.py
 """
@@ -27,7 +28,11 @@ from experiments.virtual_family.config import VF_RUNS, Arm, Bench, Settings, loa
 from src.bowen.engine.identifiers import PersonId
 
 SCENE = "P1"
-BRIEFS, ANXIETY, LEVELS = ("none", "r6"), ("anxiety.mid", "anxiety.high"), ("level.low", "level.high")
+# Revision 7 (owner, 2026-12-19, T-348): told the level only (the untold control ran in r6a and r6b), anxiety low and
+# high, and the person's own level beside the two probed ones.
+BRIEFS, ANXIETY, LEVELS = ("told",), ("anxiety.low", "anxiety.high"), ("level.low", "level.high", "level.own")
+GATED = ("told.anxiety.high.level.low", "told.anxiety.high.level.high", "told.anxiety.low.level.own",
+         "told.anxiety.high.level.own")
 
 
 def conditions() -> list[tuple[str, str, str]]:
@@ -42,11 +47,11 @@ def _setup(snap, cards, bench: Bench, cond: tuple[str, str, str], model: str, se
     """The probe person's seat under one condition, and the scene's user text after the fixed opening."""
     scene = bench.scenes[SCENE]
     brief_kind, anxiety, level = cond
-    state = B.probed(snap, scene.probe, f"{level}+{anxiety}", bench)
+    state = B.probed(snap, scene.probe, anxiety if level == "level.own" else f"{level}+{anxiety}", bench)
     names = {PersonId(k): v for k, v in snap.names.items()}
     person = scene.probe
     text = agent.brief(state, PersonId(person), snap.params, names, frozenset(cards), "gate",
-                       show_level=brief_kind == "r6")
+                       show_level=brief_kind == "told")
     seat = agent.Seat(person, agent.system_text(cards[person], text, "gate"), model, _name(cond), seed, snap.week,
                       SCENE, "gate")
     opening = {"turn": 1, "person": scene.speakers[0], "says": scene.opening, "does": "stay", "manner": "",
@@ -79,13 +84,18 @@ def readout(samples: Sequence[dict], bench: Bench) -> dict:
                            "reactive": round(sum(1 for h in hot if h) / len(coded), 3) if coded else None,
                            "intensity": round(sum(a["intensity"] for a in acts) / len(acts), 3) if acts else None,
                            "conviction": dict(Counter(s["turn"]["conviction"] for s in coded))}
-    low, high = by["r6.anxiety.high.level.low"], by["r6.anxiety.high.level.high"]
-    if any(c["n"] == 0 or c["coded"] / c["n"] < bench.number("probe.min_coded") for c in (low, high)):
+    if any(by[c]["n"] == 0 or by[c]["coded"] / by[c]["n"] < bench.number("probe.min_coded") for c in GATED):
         # Too few coded samples to read: not a pass and not a fail (the survivors of failures may be biased).
-        return {"conditions": by, "gap": None, "pass": None, "status": "inconclusive"}
-    gap = round(low["reactive"] - high["reactive"], 3)
-    ok = gap >= bench.number("probe.min_gap")
-    return {"conditions": by, "gap": gap, "pass": ok, "status": "pass" if ok else "fail"}
+        return {"conditions": by, "gap": None, "week_gap": None, "pass": None, "status": "inconclusive"}
+    r = lambda c: by[c]["reactive"]
+    gap = round(r("told.anxiety.high.level.low") - r("told.anxiety.high.level.high"), 3)
+    week_gap = round(r("told.anxiety.high.level.own") - r("told.anxiety.low.level.own"), 3)
+    # The corpus direction (FE Ch. 9 ¶42): levels differ less in a calm week. Reported, no verdict.
+    calm_gap = None if None in (r("told.anxiety.low.level.low"), r("told.anxiety.low.level.high")) else \
+        round(r("told.anxiety.low.level.low") - r("told.anxiety.low.level.high"), 3)
+    ok = gap >= bench.number("probe.min_gap") and week_gap >= bench.number("probe.min_gap")
+    return {"conditions": by, "gap": gap, "week_gap": week_gap, "calm_gap": calm_gap, "pass": ok,
+            "status": "pass" if ok else "fail"}
 
 
 def run_probe(probe_id: str, model: str, *, transport=None, settings: Settings | None = None,
@@ -156,7 +166,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         transport = AnthropicTransport(settings)
         transport.check_models(settings.models())
     r = run_probe(args.probe, args.model, transport=transport, settings=settings)
-    print(json.dumps({k: r.get(k) for k in ("status", "conditions", "gap", "pass")}, indent=1))
+    print(json.dumps({k: r.get(k) for k in ("status", "conditions", "gap", "week_gap", "calm_gap", "pass")}, indent=1))
     return 0
 
 

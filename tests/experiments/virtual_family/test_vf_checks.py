@@ -39,6 +39,13 @@ def test_v3_passes_on_more_reactive_acts_at_high_and_fails_otherwise():
     assert not checks.v3(low + failed, BENCH)["pass"]
 
 
+def test_r7_3_v3_reads_summed_intensity_not_the_count():
+    low = [rec("v3_low", s, [("PURSUE", 0.4, 1), ("PURSUE", 0.4, 3)]) for s in SEEDS]
+    high = [rec("v3_high", s, [("PURSUE", 0.7, 1), ("CONFLICT", 0.6, 3)]) for s in SEEDS]
+    out = checks.v3(low + high, BENCH)
+    assert out["pass"] and out["count_wins"] == 0
+
+
 @pytest.mark.parametrize("lo_arm, hi_arm", [("v4_low", "v4_high"), ("v4w_low", "v4w_high")])
 def test_v4_compares_the_share_of_reactive_impulses_held_back(lo_arm, hi_arm):
     sp, c, s_ = ("ravi", "marta"), ("CONFLICT", 0.7, 2), ("STAY-IN-CONTACT", 0.5, 2)

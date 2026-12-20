@@ -107,6 +107,8 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   arms (about 25 each, r11 to r13); anxiety shows in CONFLICT and intensity (by summed intensity r11 9, r12 7, r13 9
   of 10). Revision 6's `feel.*` rows ignore the week, against FE Ch. 9 ¶42. Six questions in its §5; r14 needs the
   cap raised ($8.76 left, estimate $9.67).
+  2026-12-19 (owner): all six accepted. Built the same day and folded into the spec (VF.11, the V3 row, VF.50) and
+  `bench.md`; the draft removed. r14 runs without B1's arms, and the cap goes to $80 only once the probe passes.
 - [ ] T-347 ⟨now⟩ **Round r13 (revision 6 and B1's two arms, Sonnet, 10 seeds): V4, V4w and V5a pass; V3 and V6 do
   not.** A fit for V3 to V6 (revision 6 came after r10 to r12). 104 plays, 620 turns, no failures. $7.14 ($61.24
   of $70). Judge 94.5%, repeat κ 0.90, V10 pass.

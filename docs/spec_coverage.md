@@ -642,7 +642,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M17.G.2 | not done | — | no test named for it; Phase E builds it and is not built yet |
 | M17.G.3 | not done | — | no test named for it; Phase E builds it and is not built yet |
 
-## Tests named for no spec ID (425)
+## Tests named for no spec ID (427)
 
 Their names embed no requirement ID, so they count only where an override cites them (marked *cited*). The rest check spec documents, tooling or helpers.
 
@@ -906,6 +906,7 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf48_snapshot_is_never_ticked`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_failed_turns_and_partial_rounds_are_read_honestly`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_kappa_on_a_known_table`
+- `tests/experiments/virtual_family/test_vf_checks.py::test_r7_3_v3_reads_summed_intensity_not_the_count`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_review_shows_every_layer_of_a_turn`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_sheets_give_context_without_naming_the_speaker_and_keep_filled_cells`
 - `tests/experiments/virtual_family/test_vf_checks.py::test_sheets_round_trip_and_score`
@@ -928,6 +929,7 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_r6_2_and_5_manner_reaches_hearer_coder_and_judge_conviction_only_the_judge`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_r6_3_v4_arms_probe_level_under_strain`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_r6_4_a_changed_first_reaction_keeps_its_manner`
+- `tests/experiments/virtual_family/test_vf_revision6.py::test_r7_4_probe_fails_when_the_week_does_not_move_the_own_level`
 - `tests/test_asr_quotations.py::test_sp1_2_every_citation_form_is_read`
 - `tests/test_asr_quotations.py::test_sp1_2_mutant_new_quotation_fails`
 - `tests/test_asr_quotations.py::test_sp1_2_mutant_unlisted_quotation_in_an_allowlisted_file_fails`

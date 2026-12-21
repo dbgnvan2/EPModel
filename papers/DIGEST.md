@@ -5,6 +5,94 @@ Completely separate from the Bowen corpus in `docs/theory/`.
 
 ---
 
+## 2026-12-21 — 11 new papers
+
+Method note: sourced from the weekly "Agent Papers Digest" email (2026-12-21, the
+`agent-social-simulation-emotional-agents-papers` cron job — Theme A social simulation, Theme B emotional
+agents, and the bridging section; arXiv submitted 2026-12-08 … 2026-12-18, continuing from the 2026-12-07
+digest's window ending 2026-12-04). Eleven papers across three PDF-chunk emails (1/3, 2/3, 3/3); no download
+gaps — all eleven present under `~/Downloads/agent-papers/`. Versions: all eleven are v1 (verified against
+the arXiv API `id_list`). Three deep-reviewed (one candidate, two surfaced adjacent).
+
+1. **S2Bench: Evaluating Large Language Models for Survey-Grounded Social Simulation** — 2612.30427 — (see
+   paper) — FIDELITY. Crosses seen/unseen respondents with seen/unseen questions into four generalization
+   settings over ~0.4 billion survey triples from 15 programmes; 13 LLMs evaluated, and supervised training
+   on survey data helps on seen questions but degrades on unseen ones where prompted models overtake it.
+2. **Explicit Interaction Does Not Automatically Provide Predictive Value in LLM-Agent Social Simulation** —
+   2612.12613 — (see paper) — FIDELITY. Four-person three-round DEBATE benchmark comparing six prediction
+   conditions: interaction rollout adds predictive value only when the model can tell evidence that warrants
+   revision from evidence that should leave the prediction unchanged.
+3. **Guiding Social Norm Formation among LLM Agents through Agent-Based Modeling** — 2612.24593 — (see
+   paper) — DYNAMICS. Theory-driven pipeline pairing a cultural-evolution ABM with LLM agents in a
+   common-pool resource game (and a job-market signaling game); social learning, sanctioning and collective
+   norm formation sustain cooperation beyond default model tendencies.
+4. **CulturalSynth: Bridging the WEIRD Gap for More Equitable Cross-Cultural Opinion Predictions** — 2612.31127
+   — (see paper) — FIDELITY. Distils cultural knowledge into eight perspectives and preference-filtered
+   rationales; releases 15,040 country-question pairs across 65 countries and reports +0.092 1-JSD with a
+   32% reduction in worst-case cross-cluster dispersion.
+5. **Adaptive Digital Twins of Social Media Users: A Reflective LLM Framework for Long-Horizon Behavior
+   Modeling** — 2612.16747 — (see paper) — ARCH. Treats a user profile as an editable natural-language
+   structure updated in a reflect loop (predict → compare with observed → diagnose discrepancy → targeted
+   edits) over SocialTwin, a six-month corpus from 256 users (520,807 posts).
+6. **When What to Model Is Unclear: Developing Social Simulations for Wicked Policy Problems** — 2612.30558 —
+   (see paper) — METHOD. 28-month collaboration with five emergency-preparedness professionals; "recursive
+   modeling" treats provisional simulations as probes whose inspectable assumptions expose consequential
+   context and grounding needs.
+7. **ReflexiveMarket: Counterfactual Analysis of Adaptive Dynamics in Endogenous LLM-Agent Markets** — 2612.19908
+   — (see paper) — DYNAMICS. LLM trading agents whose orders move prices, with matched contrasts across
+   three scenarios to separate adaptation from static heterogeneity and report scenario-conditional effects
+   with confidence intervals.
+8. **AffectLedger: Preserving Affective Evidence and Reconstructing Longitudinal Context for LLM Agents** —
+   2612.30089 — (see paper) — ARCH. Append-only source-grounded ledger of local affective observations so
+   longitudinal context is reconstructed from revisitable evidence; improves accuracy in all ten comparisons
+   (+3.10–13.98 percentage points).
+9. **Parametric Humans: A Psychologically Grounded Model of Human Personalities for Large Language Models** —
+   2612.19303 — (see paper) — TRAIT. Persona = stable trait vector (HEXACO, Dark Tetrad, cognitive ability,
+   disintegration, psychosis proneness) + evolving state (homeostatic drives, core affect, memory, state
+   disintegration) updated by explicit psychological equations and compiled to LLM conditioning.
+10. **Dormant Agent: Stealthy Cross-Agent Attacks in VLM-Based Multi-Agent Systems via Emotion Steering** —
+    2612.30602 — (see paper) — DYNAMICS. Cross-agent attack that edits only an upstream image to steer the
+    VLM's emotion-bearing signal toward attacker-specified outputs; shows that affect-steering transfers
+    across multimodal agent pipelines.
+11. **Omni-PsyBench: Benchmarking Counseling Competence of Text and Speech Language Models over Multi-Session
+    Counseling** — 2612.28948 — (see paper) — FIDELITY. Chinese-language multi-session counseling benchmark
+    with a stateful profile-grounded client simulator (250 clinical profiles, up to ten sessions), an
+    automated clinical judge, and text-and-speech evaluation of therapeutic continuity.
+
+Facets with nothing new this week: ADAPT, MECH, TIES — none skipped in assignment; no paper this week was primarily about agent adaptation/continual learning, mechanistic RL/TDRL models, or tie/network structure.
+
+### Deep-review candidates
+
+- **candidate, deep-reviewed:** Explicit Interaction Does Not Automatically Provide Predictive Value (2612.12613,
+  prefix EI) — four-person small-group simulation and a direct inference-validity threat (interaction rollout
+  may add nothing over matched non-contingent controls). → EI1–EI2.
+- *Adjacent, surfaced and read:* **Parametric Humans** (2612.19303) — single-agent architecture, but the
+  trait-vector + homeostatic-drive/core-affect state equations bear on EPModel's appraisal→state→move
+  pipeline, chronic anxiety and person-state design. → PH1–PH3 (PH2, PH3 exploratory line only).
+- *Adjacent, surfaced and read:* **Adaptive Digital Twins of Social Media Users** (2612.16747) — single-user
+  twin, but the discrepancy→diagnosis→targeted-update reflect loop maps onto the persona→behaviour gap and
+  belief-update hysteresis. → DT1.
+- **adjacent, not read:** S2Bench (2612.30427) — population survey benchmark; transferable piece is the
+  seen/unseen generalization framing, but survey accuracy at population scale is above EPModel's level.
+- **adjacent, not read:** Guiding Social Norm Formation among LLM Agents (2612.24593) — population-scale
+  common-pool resource and market-signaling games; sanctioning/social learning is the transferable piece,
+  but the CPR game is non-relational and above family scale.
+- **adjacent, not read:** CulturalSynth (2612.31127) — cross-cultural opinion dataset and fine-tuning; out
+  on level grounds.
+- **adjacent, not read:** When What to Model Is Unclear (2612.30558) — practitioner method for requirements
+  elicitation (recursive modeling); transferable piece is the inspectable-assumptions review loop, not an
+  EPModel mechanism.
+- **adjacent, not read:** AffectLedger (2612.30089) — single-agent long-horizon memory architecture; out on
+  level grounds (memory building block).
+- **adjacent, not read:** Omni-PsyBench (2612.28948) — benchmark for human-facing counseling models; out on
+  level grounds (single support-agent evaluation).
+- **out on level grounds:** ReflexiveMarket (2612.19908) — LLM-agent financial market scale, non-relational
+  economic exchange.
+- **out on level grounds:** Dormant Agent (2612.30602) — security attack on VLM multi-agent pipelines;
+  affect-steering as an attack vector, not a model of human emotional process.
+
+---
+
 ## 2026-12-07 — 10 new papers
 
 Method note: sourced from the weekly "Agent Papers Digest" email (2026-12-07, the

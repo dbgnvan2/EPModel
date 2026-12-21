@@ -337,6 +337,34 @@ without `M11.F`'s framing) was entered in the spec text directly, marked ⟦prop
   mechanism or reporting rule), none rejected on merit, two (CI3, CA4) carrying a scoping dependency before full
   adoption. Nothing built; nothing enters the spec until the owner assigns it to a revision.
 
+- [ ] T-350 ⟨later⟩ **Method proposals from the 2026-12-21 batch.** Added 2026-12-21; held for a later revision
+  on the same terms as the earlier batches. Three papers read in full from the 2026-12-21 method-literature
+  digest: He et al. 2026, *Explicit Interaction Does Not Automatically Provide Predictive Value in LLM-Agent
+  Social Simulation* (2612.12613; EI, EI1–EI2), León & Wachter 2026, *Parametric Humans: A Psychologically
+  Grounded Model of Human Personalities for Large Language Models* (2612.19303; PH, PH1–PH3 — PH2 and PH3
+  apply to the exploratory virtual-family line only), and Sun et al. 2026, *Adaptive Digital Twins of Social
+  Media Users: A Reflective LLM Framework for Long-Horizon Behavior Modeling* (2612.16747; DT, DT1). One was
+  the digest's deep-review candidate (EI); the other two were surfaced adjacent reads. In
+  `papers/SWEEP_READING_REPORTS_2026-12-21.md`; plain-language version in
+  `papers/SPEC_CANDIDATES_plain_language_2026-12-21.md`.
+  - **Scope note.** Six candidates. EI1 (non-contingent donor-stream control arm, `M17.D.1(f)`), EI2
+    (activity-volume reporting beside any mechanism-contrast readout, extends `M11.1e`), PH1 (report
+    `functional_level` range and estimated `basic_level` movement separately; two-level failure flag)
+    and DT1 (belief writes on `M9.8`/`M9.9` gated on a departure from the held value via `belief_dead_band`)
+    are for the v2 engine; PH2 (band occupancy of the `state_wording.md` brief, quantile bands) and PH3
+    (state-weighted `VF.14` memory retrieval) are for the exploratory virtual-family line only. Four are
+    inference-validity / reporting or test additions; DT1 is a mechanism addition.
+  - **Narrator-line items (do not enter the v2 spec).** None this week.
+  - **Owner questions.** One: DT1 changes `M9.8`/`M9.9` from an every-delivery smoothing rule to a
+    surprise-gated write with an invented dead-band constant (a parameter-count tension against `M10.A.2`),
+    and the paper never ablated its gate; if declined as a mechanism its reporting half (write count and step
+    size beside the discrepancy readout) needs no new constant. PH2's quantile-threshold option would
+    re-baseline the wording bench and any wording probe already recorded.
+  *Done 2026-12-21:* reviewed for inclusion against the current spec revision; decomposed into T-351–T-356 in
+  `docs/todo/2026-12-21_paper_candidates.md` — six items from six candidates, none merged, none rejected on
+  merit, one (T-356, DT1) carrying an owner decision if adopted as a mechanism. Nothing built; nothing enters
+  the spec until the owner assigns it to a revision.
+
 - [x] T-334 ⟨later⟩ **Method proposals from the 2026-12-07 batch.** Added 2026-12-07; held for a later revision
   on the same terms as the earlier batches. Four papers read in full from the 2026-12-07 method-literature
   digest: (unidentified authors) 2026, *Multi-Level Analysis of Communication in Multi-Agent LLM Games*

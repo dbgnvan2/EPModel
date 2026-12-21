@@ -24,7 +24,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-346 · 2026-12-17 · Revision 6 drafted: emotion and conviction, to and … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-347 · 2026-12-05 · Round r13 (revision 6 and B1's two arms, … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-348 · 2026-12-19 · Revision 7 drafted: level shown through the week's … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
-- T-349 · 2026-12-05 · Round r14 (revision 7, Sonnet, 10 seeds, no … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
+- T-349 · 2026-12-21 · Round r14 (revision 7, Sonnet, 10 seeds, no … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 
 ## Later (53)
 

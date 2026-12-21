@@ -108,7 +108,9 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   (6 by count). V4 9 of 10, V4w 10 of 10, V5a 10 of 10. V6 calm 5 of 10 (r13 2); spread passes, Sofia at 0.80, the
   cap. Marta's 5 CONFLICT seeds are each one or two acts at 0.25 to 0.55, her first answer to Ana's attack, said
   "quick, bright and a little too polite". V3 and V5a both pass, so the stop rule is not met; seven revisions are
-  used. V1 and V8 await the owner's sheets in `runs/bench/r14-claude-sonnet-5-5/`.
+  used. Owner's sheets (2026-12-21): V1 passes (excerpts 12 of 14, gate 8; turns agree 18 of 20, gate 17). V8 is
+  provisional at 11 of 100 coded, κ 0.28 (gate 0.6); 4 of the 7 disagreements are Marta toward Nadia, which the
+  owner codes CONFLICT or TRIANGLE and the coder PURSUE.
 - [ ] T-348 ⟨now⟩ **Revision 7 drafted: level shown through the week's anxiety (owner's review).** The cap on
   revisions raised to seven (owner, 2026-12-19). `docs/vf_revision7.md`: V3 ties because S1 forces PURSUE in both
   arms (about 25 each, r11 to r13); anxiety shows in CONFLICT and intensity (by summed intensity r11 9, r12 7, r13 9

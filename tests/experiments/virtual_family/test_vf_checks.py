@@ -135,13 +135,64 @@ def test_sheets_round_trip_and_score(tmp_path):
 
     fill("v1_excerpts.csv", "your_match", lambda r: names[key["excerpts"][r["id"]]])
     fill("v1_turns.csv", "your_in_character", lambda r: "yes" if key["turns"][r["id"]] else "no")
-    fill("v8_exchanges.csv", "your_kind", lambda r: key["exchanges"][r["id"]])
+    fill("v8_turns.csv", "your_kind", lambda r: key["v8_turns"][r["id"]]["main"])
     scored = checks.score_sheets(out, BENCH)
     assert scored["V1"]["right"] == 6 and scored["V1"]["agree"] == scored["V1"]["rated"] == got["turns"]
-    assert scored["V8"]["kappa"] == 1.0 and scored["V8"]["coded"] == got["exchanges"]
+    assert scored["V8"]["kappa"] == 1.0 and scored["V8"]["coded"] == got["v8_turns"] == 4
     with open(out / "v1_excerpts.csv", newline="") as f:  # each excerpt is its keyed person's own words only
         assert all(all(x.startswith(key["excerpts"][r["id"]] + " line") for x in r["excerpt"].split(" / "))
                    for r in csv.DictReader(f))
+
+
+def test_v8_items_are_turns_with_the_turns_own_kinds(tmp_path):
+    """Owner, 2026-12-21: V8 codes one turn toward one target; the mediator's kind is that turn's strongest act, not
+    the scene's, and the owner's second kind counts toward the reported overlap."""
+    import csv
+    import json
+
+    names = {"ana": "Ana", "marta": "Marta", "nadia": "Nadia"}
+    aimed = ["Marta", "Ana", "everyone", "Marta", "", "Ana"]
+    who = ["ana", "marta", "ana", "nadia", "marta", "nadia"]
+    turns = [{"turn": i + 1, "person": who[i], "says": f"{who[i]} line {i + 1}" if i < 5 else "", "does": "stay",
+              "aimed_at": aimed[i], "fixed": False, "failed": False, "held_back": ""} for i in range(6)]
+    act = [{"kind": k, "intensity": x, "turn": t, "position": False} for k, x, t in
+           (("CONFLICT", 0.3, 1), ("PURSUE", 0.7, 1), ("CONFLICT", 0.9, 3))]
+    coding = {"ok": True, "pairs": {"ana>marta": {"acts": act, "held_back": []},
+                                    "marta>ana": {"acts": [{"kind": "STAY-IN-CONTACT", "intensity": 0.4, "turn": 2,
+                                                            "position": False}], "held_back": []}}}
+    play = {"arm": "m7", "seed": 1, "scene": "S7", "probe_person": "ana", "speakers": ["ana", "marta", "nadia"],
+            "turns": turns, "codings": [coding, coding], "judge": {"ok": True, "turns": {}}}
+    items, skipped = checks.turn_items([play], names)
+    got = {(r["turn"]["turn"], r["target"]): r["codings"][0] for r in items}
+    assert skipped == 2  # turn 5 has no act and no one person it was aimed at; turn 6 shows others nothing
+    assert got == {(1, "marta"): {"main": "PURSUE", "kinds": ["PURSUE", "CONFLICT"]},
+                   (2, "ana"): {"main": "STAY-IN-CONTACT", "kinds": ["STAY-IN-CONTACT"]},
+                   (3, "marta"): {"main": "CONFLICT", "kinds": ["CONFLICT"]},
+                   (4, "marta"): {"main": "NONE", "kinds": []}}
+    out = tmp_path / "bench" / "r1-x"
+    checks.write_sheets([play], BENCH, names, out)
+    whole = json.loads((out / "sheet_key.json").read_text())
+    key = whole["v8_turns"]
+    assert {(k["play"], k["turn"], k["target"]) for k in key.values()} == {("m7-1", t, x) for t, x in got}
+    moved = dict(whole, v8_turns={i: dict(k, turn=k["turn"] + 1) for i, k in key.items()})
+    (out / "sheet_key.json").write_text(json.dumps(moved))  # a key whose turns no longer line up is refused
+    with pytest.raises(ValueError, match="differs from the saved key"):
+        checks.write_sheets([play], BENCH, names, out)
+    (out / "sheet_key.json").write_text(json.dumps(whole))
+    with open(out / "v8_turns.csv", newline="") as f:
+        rows = list(csv.DictReader(f))
+    first = next(r for r in rows if r["turn"] == "1")
+    assert first["before"] == "(the scene opens)" and "ana line 1" in first["said"] and first["target"] == "Marta"
+    assert "ana line 1" in next(r for r in rows if r["turn"] == "2")["before"]
+    for r in rows:  # the owner reads turn 1 the other way round: an edge first, the pursuit second
+        r["your_kind"], r["your_also"] = (("CONFLICT", "PURSUE") if r["turn"] == "1"
+                                          else (key[r["id"]]["main"], ""))
+    with open(out / "v8_turns.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    v8 = checks.score_sheets(out, BENCH)["V8"]
+    assert v8["kappa"] < 1.0 and v8["theirs_in_yours"] == v8["yours_in_theirs"] == v8["coded"] == 4
 
 
 def test_review_shows_every_layer_of_a_turn():
@@ -187,11 +238,6 @@ def test_sheets_give_context_without_naming_the_speaker_and_keep_filled_cells(tm
     assert rows[("m4-1", 1)]["before"] == "(the scene opens)"
     readme = (out / "README_sheets.md").read_text()
     assert all(f"`{g['kind']}`" in readme for g in load_guide())
-    x = {r["play"]: r for r in read("v8_exchanges.csv")}["m4-1"]  # Bruno toward Ana, the scene in the row
-    assert x["actor"] == "Bruno" and x["scene"] == BENCH.values["scene.S4.premise"]
-    lines = x["transcript"].split("\n")
-    assert len(lines) == 7 and lines[0].startswith(">> 1. Bruno") and lines[1].startswith("2. Ana")
-    assert lines[0].endswith("[to everyone]") and "Ana leaves." in lines[4]
     filled = read("v1_turns.csv")
     filled[0]["your_in_character"] = "Y"
     with open(out / "v1_turns.csv", "w", newline="") as f:

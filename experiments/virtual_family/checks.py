@@ -204,8 +204,48 @@ def exchanges(plays: Sequence[Mapping]) -> list[dict]:
     return rows
 
 
+def turn_items(plays: Sequence[Mapping], names: Mapping[str, str]) -> tuple[list[dict], int]:
+    """V8's items (owner, 2026-12-21): one per turn and target. The targets are those the mediator's first coding gives
+    the speaker an act toward at that turn; a turn with none is an item toward whom it was aimed at, coded "NONE", when
+    that is one other person in the scene, and is skipped otherwise. A turn others saw nothing of, and every turn of a
+    play whose first coding failed, are skipped too; skips are counted, not hidden. Per coding: the turn's dominant
+    kind toward the target (VF.21) and every kind it gave, strongest first. Returns the items and the skip count."""
+    pid, prompts = {n: k for k, n in names.items()}, load_prompts()
+    items, skipped = [], 0
+    for p in plays:
+        first = p["codings"][0]
+        if not first["ok"]:
+            skipped += len(p["turns"])
+            continue
+        for t in p["turns"]:
+            who = t["person"]
+            if not agent.line(t, names, prompts):
+                skipped += 1
+                continue
+            targets = sorted(k.split(">")[1] for k, v in first["pairs"].items()
+                             if k.split(">")[0] == who and any(a["turn"] == t["turn"] for a in v["acts"]))
+            if not targets:
+                aimed = pid.get(t.get("aimed_at") or "")
+                if aimed is None or aimed == who or aimed not in p["speakers"]:
+                    skipped += 1
+                    continue
+                targets = [aimed]
+            for target in targets:
+                kinds = []
+                for c in p["codings"]:
+                    if not c["ok"]:
+                        kinds.append(None)
+                        continue
+                    acts = [a for a in c["pairs"].get(f"{who}>{target}", {}).get("acts", []) if a["turn"] == t["turn"]]
+                    kinds.append({"main": dominant(acts)["kind"] if acts else "NONE",
+                                  "kinds": list(dict.fromkeys(a["kind"] for a in sorted(acts, key=lambda a: -a["intensity"])))})
+                items.append({"play": p, "turn": t, "actor": who, "target": target, "codings": kinds})
+    return items, skipped
+
+
 def repeat_kappa(plays: Sequence[Mapping]) -> float | None:
-    """V8's repeat kappa: the mediator's first coding against its second, over exchanges both coded."""
+    """V8's repeat kappa: the mediator's first coding against its second, over scene-level exchanges both coded (as
+    reported since round r1; the owner's sheet is per turn from 2026-12-21)."""
     both = [r["codings"] for r in exchanges(plays) if None not in r["codings"][:2]]
     return kappa([c[0] for c in both], [c[1] for c in both]) if both else None
 
@@ -265,10 +305,12 @@ Fill the `your_…` column only; every other column is context. Keep `sheet_key.
 - `v1_turns.csv`: one turn each. `scene` is the situation; `present` is everyone in the room at that turn (all hear it);
   `speaker` speaks; `to` is whom the line is addressed to (`everyone` for the room); `before` is the turn just before.
   Enter `Y` or `N` in `your_in_character`: does it fit the speaker's card? Cards: {cards}.
-- `v8_exchanges.csv`: one actor toward one target in one scene. `scene` is the situation; `transcript` is the whole
-  scene as said and done, with the actor's turns marked `>>` and whom each turn was aimed at in brackets. Enter in
-  `your_kind` the one kind below that best fits the main thing the actor did toward the target over the scene, or
-  `NONE`, spelled as below. Full definitions and examples: `experiments/virtual_family/config/coding_guide.md`.
+- `v8_turns.csv`: one turn by one actor toward one target. `scene` is the situation; `before` is the turn just
+  before; `turn` is this turn as said and done; `to` is whom it was aimed at. Enter in `your_kind` the one kind below
+  that best fits the main thing this turn does toward the target, or `NONE`, spelled as below. If the turn plainly does
+  a second thing too (polite on top, an edge underneath), enter that kind in `your_also`; leave it blank otherwise. The
+  whole scene is in `transcripts.md` under the `play` name. Full definitions and examples:
+  `experiments/virtual_family/config/coding_guide.md`.
 
 {kinds}
 
@@ -300,14 +342,12 @@ def _masked(premise: str, speakers: Sequence[str], names: Mapping[str, str]) -> 
     return premise
 
 
-def _exchange_text(play: Mapping, actor: str, names: Mapping[str, str], p: Mapping[str, str]) -> str:
-    """`v8_exchanges.csv`'s transcript: every turn as said and done (held-back lines left out, as they were not acts),
-    the actor's turns marked `>>`, each with whom it was aimed at."""
-    out = []
-    for t in play["turns"]:
-        mark, to = (">> " if t["person"] == actor else ""), t.get("aimed_at") or "not stated"
-        out += [f"{mark}{t['turn']}. {said} [to {to}]" for said in agent.line(t, names, p)]
-    return "\n".join(out)
+def _said(play: Mapping, t: Mapping, names: Mapping[str, str], p: Mapping[str, str]) -> tuple[str, str]:
+    """`v8_turns.csv`'s `before` and `turn`: the turn before and this turn as others saw them, with manner and action
+    (held-back lines left out, as they were not acts)."""
+    prev = [u for u in play["turns"] if u["turn"] < t["turn"]]
+    before = " ".join(agent.line(prev[-1], names, p)) if prev else "(the scene opens)"
+    return before, " ".join(agent.line(t, names, p))
 
 
 def _keep_filled(path, rows: list[dict], col: str) -> int:
@@ -329,7 +369,8 @@ def write_sheets(plays: Sequence[Mapping], bench: Bench, names: Mapping[str, str
     """Purpose: the V1 excerpt and turn sheets and the V8 exchange sheet, with their keys and the transcripts they
              point to, in the round's folder. Samples are drawn with `sheet_seed`; a shortfall is reported, not hidden.
     Spec:    docs/virtual_family_spec.md#10 (V1, V8); docs/plan_vf_stage1.md#3
-    Tests:   tests/experiments/virtual_family/test_vf_checks.py::test_sheets_round_trip_and_score
+    Tests:   tests/experiments/virtual_family/test_vf_checks.py::test_sheets_round_trip_and_score,
+             ::test_v8_items_are_turns_with_the_turns_own_kinds
     """
     import csv
     import io
@@ -352,17 +393,22 @@ def write_sheets(plays: Sequence[Mapping], bench: Bench, names: Mapping[str, str
     turns = [(pl, t) for pl in plays if pl["judge"]["ok"] for t in pl["turns"]
              if str(t["turn"]) in pl["judge"]["turns"]]
     turns = rng.sample(turns, min(bench.integer("v1_turn_sample"), len(turns)))
-    rows = [r for r in exchanges(plays) if r["codings"][0] is not None]
+    rows, skipped = turn_items(plays, names)
     rows = rng.sample(rows, min(bench.integer("v8_sample"), len(rows)))
     key = {"excerpts": {f"E{i + 1}": e["person"] for i, e in enumerate(excerpts)},
            "turns": {f"T{i + 1}": pl["judge"]["turns"][str(t["turn"])] for i, (pl, t) in enumerate(turns)},
-           "exchanges": {f"X{i + 1}": r["codings"][0] for i, r in enumerate(rows)}, "short": short}
+           "v8_turns": {f"U{i + 1}": {"play": f"{r['play']['arm']}-{r['play']['seed']}", "turn": r["turn"]["turn"],
+                                      "actor": r["actor"], "target": r["target"], **r["codings"][0]}
+                        for i, r in enumerate(rows)}, "short": short}
 
     def premise(pl: Mapping) -> str:
         return bench.values.get(f"scene.{pl.get('scene', '')}.premise", "")
 
     old_key = out / "sheet_key.json"
-    if old_key.exists() and json.loads(old_key.read_text(encoding="utf-8")) != key:
+    old = json.loads(old_key.read_text(encoding="utf-8")) if old_key.exists() else key
+    if "exchanges" in old:  # the scene-level V8 sample before 2026-12-21: kept, so a filled old sheet can be scored
+        key["exchanges"] = old["exchanges"]
+    if any(old[k] != key.get(k) for k in old):  # a part the old key lacks has no filled cells to misplace
         raise ValueError(f"{old_key}: the rebuilt sample differs from the saved key; filled cells would be misplaced")
     ex_rows = [{"id": f"E{i + 1}", "scene": _masked(bench.values.get(f"scene.{e['scene']}.premise", ""),
                                                    e["speakers"], names), "to": e["to"],
@@ -375,20 +421,24 @@ def write_sheets(plays: Sequence[Mapping], bench: Bench, names: Mapping[str, str
                           "speaker": names[t["person"]], "to": c["to"], "says": t["says"],
                           "manner": t.get("manner", ""), "conviction": t.get("conviction", ""), "does": t["does"],
                           "your_in_character": ""})  # manner and conviction from revision 6, as the judge reads them
-    by_play = {(pl["arm"], pl["seed"]): pl for pl in plays}
-    x_rows = [{"id": f"X{i + 1}", "play": f"{r['arm']}-{r['seed']}", "actor": names[r["pair"].split(">")[0]],
-               "target": names[r["pair"].split(">")[1]], "scene": premise(by_play[r["arm"], r["seed"]]),
-               "transcript": _exchange_text(by_play[r["arm"], r["seed"]], r["pair"].split(">")[0], names, p),
-               "your_kind": ""} for i, r in enumerate(rows)]
+    u_rows = []
+    for i, r in enumerate(rows):
+        pl, t = r["play"], r["turn"]
+        before, said = _said(pl, t, names, p)
+        u_rows.append({"id": f"U{i + 1}", "play": f"{pl['arm']}-{pl['seed']}", "turn": t["turn"],
+                       "scene": premise(pl), "before": before, "actor": names[r["actor"]],
+                       "target": names[r["target"]], "to": t.get("aimed_at") or "not stated", "said": said,
+                       "your_kind": "", "your_also": ""})
     kept = sum(_keep_filled(out / n, rs, c) for n, rs, c in (("v1_excerpts.csv", ex_rows, "your_match"),
                                                             ("v1_turns.csv", turn_rows, "your_in_character"),
-                                                            ("v8_exchanges.csv", x_rows, "your_kind")))
+                                                            ("v8_turns.csv", u_rows, "your_kind"),
+                                                            ("v8_turns.csv", u_rows, "your_also")))
     cards = ", ".join(f"{names[pid]} `experiments/virtual_family/personas/{bench.values['family']}/{pid}.md`"
                       for pid in sorted(names))
     sheets = {
         "v1_excerpts.csv": table(ex_rows),
         "v1_turns.csv": table(turn_rows),
-        "v8_exchanges.csv": table(x_rows),
+        "v8_turns.csv": table(u_rows),
         "README_sheets.md": SHEETS_README.format(cards=cards, kinds="\n".join(
             f"- `{g['kind']}`: {g['definition']}" for g in load_guide())),
         "transcripts.md": "\n\n".join(f"## {pl['arm']}-{pl['seed']}\n\n{transcript_text(pl['turns'], names, p, True)}"
@@ -397,12 +447,15 @@ def write_sheets(plays: Sequence[Mapping], bench: Bench, names: Mapping[str, str
     }
     for name, text in sheets.items():
         files.write_text(out / name, text, runs=out.parents[1], report=out.parents[1] / "report.md")
-    return {"excerpts": len(excerpts), "turns": len(turns), "exchanges": len(rows), "short": short, "kept": kept}
+    return {"excerpts": len(excerpts), "turns": len(turns), "v8_turns": len(rows), "v8_skipped": skipped,
+            "short": short, "kept": kept}
 
 
 def score_sheets(out, bench: Bench) -> dict:
-    """V1 and V8 once the owner has filled the sheets: matches, agreement with the judge, kappa against the mediator
-    over all kinds and per kind (kinds under `v8_min_kind` instances reported, not gated). Blank rows are not scored."""
+    """V1 and V8 once the owner has filled the sheets: matches, agreement with the judge, and V8's kappa between the
+    owner's main kind and the mediator's per turn, over all kinds and per kind (kinds under `v8_min_kind` instances
+    reported, not gated). Also reported, not gated: how often the mediator's main kind is among the owner's two, and
+    the owner's main kind among the mediator's kinds on that turn. Blank rows are not scored."""
     import csv
     import json
 
@@ -419,8 +472,11 @@ def score_sheets(out, bench: Bench) -> dict:
     rated = filled("v1_turns.csv", "your_in_character")
     agree = sum((r["your_in_character"].strip().lower() in ("yes", "y", "1", "true")) == key["turns"][r["id"]]
                 for r in rated)
-    coded = filled("v8_exchanges.csv", "your_kind")
-    yours, theirs = [r["your_kind"].strip().upper() for r in coded], [key["exchanges"][r["id"]] for r in coded]
+    coded = filled("v8_turns.csv", "your_kind")
+    yours = [r["your_kind"].strip().upper() for r in coded]
+    also = [r.get("your_also", "").strip().upper() for r in coded]
+    theirs = [key["v8_turns"][r["id"]]["main"] for r in coded]
+    their_kinds = [key["v8_turns"][r["id"]]["kinds"] or ["NONE"] for r in coded]
     k = kappa(yours, theirs) if coded else None
     per_kind = {}
     for kind in sorted(set(yours) | set(theirs)):
@@ -430,7 +486,9 @@ def score_sheets(out, bench: Bench) -> dict:
     return {"V1": {"matched": len(matched), "right": right, "rated": len(rated), "agree": agree,
                    "pass": right >= bench.integer("v1_match_pass") and agree >= bench.integer("v1_agree_pass")},
             "V8": {"coded": len(coded), "kappa": k, "per_kind": per_kind,
-                   "pass": k is not None and len(coded) == len(key["exchanges"])
+                   "theirs_in_yours": sum(b in (a, x) for a, x, b in zip(yours, also, theirs)),
+                   "yours_in_theirs": sum(a in ks for a, ks in zip(yours, their_kinds)),
+                   "pass": k is not None and len(coded) == len(key["v8_turns"])
                    and k >= bench.number("v8_kappa_pass")}}
 
 

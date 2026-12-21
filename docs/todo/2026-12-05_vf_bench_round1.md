@@ -110,7 +110,8 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   "quick, bright and a little too polite". V3 and V5a both pass, so the stop rule is not met; seven revisions are
   used. Owner's sheets (2026-12-21): V1 passes (excerpts 12 of 14, gate 8; turns agree 18 of 20, gate 17). V8 is
   provisional at 11 of 100 coded, κ 0.28 (gate 0.6); 4 of the 7 disagreements are Marta toward Nadia, which the
-  owner codes CONFLICT or TRIANGLE and the coder PURSUE.
+  owner codes CONFLICT or TRIANGLE and the coder PURSUE. Owner (2026-12-21): V8 rebuilt per turn, main kind and an
+  optional second; r14's sheet rewritten as `v8_turns.csv` and those 11 scene codes left in git history.
 - [ ] T-348 ⟨now⟩ **Revision 7 drafted: level shown through the week's anxiety (owner's review).** The cap on
   revisions raised to seven (owner, 2026-12-19). `docs/vf_revision7.md`: V3 ties because S1 forces PURSUE in both
   arms (about 25 each, r11 to r13); anxiety shows in CONFLICT and intensity (by summed intensity r11 9, r12 7, r13 9

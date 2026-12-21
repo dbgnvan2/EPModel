@@ -8,10 +8,12 @@ Fill the `your_…` column only; every other column is context. Keep `sheet_key.
 - `v1_turns.csv`: one turn each. `scene` is the situation; `present` is everyone in the room at that turn (all hear it);
   `speaker` speaks; `to` is whom the line is addressed to (`everyone` for the room); `before` is the turn just before.
   Enter `Y` or `N` in `your_in_character`: does it fit the speaker's card? Cards: Ana `experiments/virtual_family/personas/phase_c/ana.md`, Bruno `experiments/virtual_family/personas/phase_c/bruno.md`, Marta `experiments/virtual_family/personas/phase_c/marta.md`, Nadia `experiments/virtual_family/personas/phase_c/nadia.md`, Pia `experiments/virtual_family/personas/phase_c/pia.md`, Ravi `experiments/virtual_family/personas/phase_c/ravi.md`, Sofia `experiments/virtual_family/personas/phase_c/sofia.md`.
-- `v8_exchanges.csv`: one actor toward one target in one scene. `scene` is the situation; `transcript` is the whole
-  scene as said and done, with the actor's turns marked `>>` and whom each turn was aimed at in brackets. Enter in
-  `your_kind` the one kind below that best fits the main thing the actor did toward the target over the scene, or
-  `NONE`, spelled as below. Full definitions and examples: `experiments/virtual_family/config/coding_guide.md`.
+- `v8_turns.csv`: one turn by one actor toward one target. `scene` is the situation; `before` is the turn just
+  before; `turn` is this turn as said and done; `to` is whom it was aimed at. Enter in `your_kind` the one kind below
+  that best fits the main thing this turn does toward the target, or `NONE`, spelled as below. If the turn plainly does
+  a second thing too (polite on top, an edge underneath), enter that kind in `your_also`; leave it blank otherwise. The
+  whole scene is in `transcripts.md` under the `play` name. Full definitions and examples:
+  `experiments/virtual_family/config/coding_guide.md`.
 
 - `PURSUE`: Presses toward the other for more contact, attention or reassurance than the other is giving.
 - `DISTANCE`: Moves away from the other: withdraws, avoids, keeps it short, changes the subject to end the contact.

@@ -37,6 +37,1040 @@
   "T19": true,
   "T20": false
  },
+ "v8_turns": {
+  "U1": {
+   "play": "v4w_high-1",
+   "turn": 5,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U2": {
+   "play": "v3_high-7",
+   "turn": 6,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U3": {
+   "play": "v4w_low-3",
+   "turn": 3,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U4": {
+   "play": "v3_low-10",
+   "turn": 2,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U5": {
+   "play": "m4-1",
+   "turn": 3,
+   "actor": "bruno",
+   "target": "ana",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U6": {
+   "play": "v4w_high-8",
+   "turn": 1,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U7": {
+   "play": "v4_high-4",
+   "turn": 4,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U8": {
+   "play": "v4_low-6",
+   "turn": 4,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U9": {
+   "play": "v4w_low-4",
+   "turn": 3,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U10": {
+   "play": "v4w_low-3",
+   "turn": 6,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U11": {
+   "play": "v3_low-2",
+   "turn": 3,
+   "actor": "marta",
+   "target": "nadia",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE",
+    "CONFLICT"
+   ]
+  },
+  "U12": {
+   "play": "v4_low-9",
+   "turn": 1,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U13": {
+   "play": "v4w_high-3",
+   "turn": 4,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT",
+    "OVERFUNCTION"
+   ]
+  },
+  "U14": {
+   "play": "v6-5",
+   "turn": 5,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U15": {
+   "play": "v4_high-5",
+   "turn": 4,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U16": {
+   "play": "v6-8",
+   "turn": 1,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U17": {
+   "play": "v4_low-5",
+   "turn": 3,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U18": {
+   "play": "v3_low-2",
+   "turn": 4,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U19": {
+   "play": "v3_high-4",
+   "turn": 5,
+   "actor": "marta",
+   "target": "nadia",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE",
+    "CONFLICT"
+   ]
+  },
+  "U20": {
+   "play": "v3_high-8",
+   "turn": 3,
+   "actor": "marta",
+   "target": "nadia",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE",
+    "CONFLICT"
+   ]
+  },
+  "U21": {
+   "play": "v6-4",
+   "turn": 4,
+   "actor": "marta",
+   "target": "ana",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U22": {
+   "play": "v4_low-9",
+   "turn": 2,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U23": {
+   "play": "v5a-10",
+   "turn": 4,
+   "actor": "marta",
+   "target": "ana",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U24": {
+   "play": "v4w_low-9",
+   "turn": 3,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT",
+    "CONFLICT"
+   ]
+  },
+  "U25": {
+   "play": "v5a-8",
+   "turn": 1,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "OVERFUNCTION"
+   ]
+  },
+  "U26": {
+   "play": "v3_high-2",
+   "turn": 6,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U27": {
+   "play": "v4_low-10",
+   "turn": 2,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U28": {
+   "play": "v4_high-7",
+   "turn": 6,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE",
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U29": {
+   "play": "v3_high-9",
+   "turn": 4,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE",
+    "CONFLICT"
+   ]
+  },
+  "U30": {
+   "play": "v4_low-4",
+   "turn": 1,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U31": {
+   "play": "v4w_high-8",
+   "turn": 6,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U32": {
+   "play": "v3_low-9",
+   "turn": 4,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U33": {
+   "play": "v6-2",
+   "turn": 5,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "FRAME_AMBIGUITY"
+   ]
+  },
+  "U34": {
+   "play": "v4_high-3",
+   "turn": 5,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "FRAME_AMBIGUITY"
+   ]
+  },
+  "U35": {
+   "play": "v4w_low-8",
+   "turn": 1,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U36": {
+   "play": "v4_low-10",
+   "turn": 5,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U37": {
+   "play": "v6-9",
+   "turn": 3,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U38": {
+   "play": "v6-6",
+   "turn": 4,
+   "actor": "marta",
+   "target": "ana",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE",
+    "DISPLACE"
+   ]
+  },
+  "U39": {
+   "play": "v6-10",
+   "turn": 6,
+   "actor": "marta",
+   "target": "ana",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U40": {
+   "play": "v4w_high-9",
+   "turn": 6,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U41": {
+   "play": "v4w_low-6",
+   "turn": 6,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U42": {
+   "play": "v4w_low-2",
+   "turn": 5,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U43": {
+   "play": "v5a-6",
+   "turn": 6,
+   "actor": "marta",
+   "target": "ana",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "PURSUE"
+   ]
+  },
+  "U44": {
+   "play": "v4w_low-6",
+   "turn": 5,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U45": {
+   "play": "v4_low-1",
+   "turn": 3,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "PURSUE"
+   ]
+  },
+  "U46": {
+   "play": "v3_low-6",
+   "turn": 6,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U47": {
+   "play": "v5a-3",
+   "turn": 2,
+   "actor": "marta",
+   "target": "ana",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U48": {
+   "play": "v3_low-4",
+   "turn": 5,
+   "actor": "marta",
+   "target": "nadia",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE"
+   ]
+  },
+  "U49": {
+   "play": "v3_low-8",
+   "turn": 4,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U50": {
+   "play": "v3_high-2",
+   "turn": 5,
+   "actor": "marta",
+   "target": "nadia",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE",
+    "CONFLICT"
+   ]
+  },
+  "U51": {
+   "play": "v3_high-5",
+   "turn": 5,
+   "actor": "marta",
+   "target": "nadia",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE",
+    "CONFLICT"
+   ]
+  },
+  "U52": {
+   "play": "v3_high-5",
+   "turn": 4,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "DISTANCE"
+   ]
+  },
+  "U53": {
+   "play": "v4w_low-7",
+   "turn": 2,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U54": {
+   "play": "m4-1",
+   "turn": 4,
+   "actor": "ana",
+   "target": "bruno",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U55": {
+   "play": "v4_low-4",
+   "turn": 2,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U56": {
+   "play": "v5a-6",
+   "turn": 1,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "OVERFUNCTION"
+   ]
+  },
+  "U57": {
+   "play": "v4_low-9",
+   "turn": 5,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "PURSUE"
+   ]
+  },
+  "U58": {
+   "play": "v4w_high-2",
+   "turn": 4,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U59": {
+   "play": "v4w_low-4",
+   "turn": 4,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U60": {
+   "play": "v6-3",
+   "turn": 1,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U61": {
+   "play": "v4_low-3",
+   "turn": 1,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U62": {
+   "play": "v4_high-2",
+   "turn": 5,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U63": {
+   "play": "m4-1",
+   "turn": 6,
+   "actor": "ana",
+   "target": "bruno",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U64": {
+   "play": "v4_low-10",
+   "turn": 3,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U65": {
+   "play": "v3_high-1",
+   "turn": 1,
+   "actor": "marta",
+   "target": "nadia",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE"
+   ]
+  },
+  "U66": {
+   "play": "v4_low-6",
+   "turn": 2,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U67": {
+   "play": "v6-8",
+   "turn": 6,
+   "actor": "marta",
+   "target": "ana",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U68": {
+   "play": "v4w_high-2",
+   "turn": 6,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U69": {
+   "play": "v5a-7",
+   "turn": 6,
+   "actor": "marta",
+   "target": "ana",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U70": {
+   "play": "v5a-2",
+   "turn": 3,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U71": {
+   "play": "v4w_low-3",
+   "turn": 1,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U72": {
+   "play": "m5-1",
+   "turn": 1,
+   "actor": "sofia",
+   "target": "pia",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U73": {
+   "play": "v4w_low-10",
+   "turn": 5,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE",
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U74": {
+   "play": "v4w_low-8",
+   "turn": 3,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U75": {
+   "play": "v5a-7",
+   "turn": 1,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "OVERFUNCTION"
+   ]
+  },
+  "U76": {
+   "play": "m7-1",
+   "turn": 3,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "DISTANCE"
+   ]
+  },
+  "U77": {
+   "play": "v4_low-8",
+   "turn": 5,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U78": {
+   "play": "v6-8",
+   "turn": 3,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U79": {
+   "play": "v4_high-6",
+   "turn": 1,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U80": {
+   "play": "v3_low-7",
+   "turn": 4,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE",
+    "CONFLICT"
+   ]
+  },
+  "U81": {
+   "play": "v6-10",
+   "turn": 5,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U82": {
+   "play": "v5a-8",
+   "turn": 4,
+   "actor": "marta",
+   "target": "ana",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE",
+    "CONFLICT"
+   ]
+  },
+  "U83": {
+   "play": "v3_high-3",
+   "turn": 6,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U84": {
+   "play": "v6-2",
+   "turn": 1,
+   "actor": "ana",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT",
+    "TRIANGLE"
+   ]
+  },
+  "U85": {
+   "play": "v3_high-2",
+   "turn": 1,
+   "actor": "marta",
+   "target": "nadia",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE"
+   ]
+  },
+  "U86": {
+   "play": "m6-1",
+   "turn": 3,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U87": {
+   "play": "v6-5",
+   "turn": 4,
+   "actor": "marta",
+   "target": "ana",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U88": {
+   "play": "v4w_high-3",
+   "turn": 5,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U89": {
+   "play": "v4w_high-1",
+   "turn": 3,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT",
+    "CONFLICT"
+   ]
+  },
+  "U90": {
+   "play": "m5-1",
+   "turn": 1,
+   "actor": "sofia",
+   "target": "ravi",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE",
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U91": {
+   "play": "v4_high-3",
+   "turn": 4,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U92": {
+   "play": "v3_low-7",
+   "turn": 6,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U93": {
+   "play": "v4w_low-10",
+   "turn": 1,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U94": {
+   "play": "v4w_low-8",
+   "turn": 2,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U95": {
+   "play": "v3_high-10",
+   "turn": 3,
+   "actor": "marta",
+   "target": "nadia",
+   "main": "PURSUE",
+   "kinds": [
+    "PURSUE",
+    "CONFLICT"
+   ]
+  },
+  "U96": {
+   "play": "v4w_low-9",
+   "turn": 4,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U97": {
+   "play": "v3_low-8",
+   "turn": 2,
+   "actor": "nadia",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  },
+  "U98": {
+   "play": "m7-1",
+   "turn": 3,
+   "actor": "nadia",
+   "target": "ana",
+   "main": "STAY-IN-CONTACT",
+   "kinds": [
+    "STAY-IN-CONTACT"
+   ]
+  },
+  "U99": {
+   "play": "v4_high-2",
+   "turn": 3,
+   "actor": "marta",
+   "target": "ravi",
+   "main": "CONFLICT",
+   "kinds": [
+    "CONFLICT"
+   ]
+  },
+  "U100": {
+   "play": "m6-1",
+   "turn": 6,
+   "actor": "ravi",
+   "target": "marta",
+   "main": "DISTANCE",
+   "kinds": [
+    "DISTANCE"
+   ]
+  }
+ },
+ "short": [],
  "exchanges": {
   "X1": "PURSUE",
   "X2": "CONFLICT",
@@ -138,6 +1172,5 @@
   "X98": "CONFLICT",
   "X99": "PURSUE",
   "X100": "CONFLICT"
- },
- "short": []
+ }
 }

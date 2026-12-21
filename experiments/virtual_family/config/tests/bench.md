@@ -49,7 +49,8 @@
 >   as much. Below `probe.min_coded` coded samples in any of those four conditions the probe is inconclusive; a
 >   stopped probe is recorded as incomplete. Revision 6's version (anxiety mid and high, told or not) ran as r6a, r6b.
 > * **The owner's sheets** (plan §3, D6): `v1_per_member` excerpts per person, a `v1_turn_sample`-turn sample of the
->   judge's ratings and a `v8_sample`-exchange sample, drawn with `sheet_seed`. V1 passes at `v1_match_pass` right
+>   judge's ratings and a `v8_sample`-turn sample (one actor's turn toward one target; per turn from 2026-12-21), drawn
+>   with `sheet_seed`. V1 passes at `v1_match_pass` right
 >   matches, `v1_judge_pass` of turns in character and `v1_agree_pass` agreements; V8 at κ `v8_kappa_pass`, with kinds
 >   under `v8_min_kind` instances reported but not gated.
 

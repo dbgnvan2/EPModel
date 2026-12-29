@@ -5,6 +5,93 @@ Completely separate from the Bowen corpus in `docs/theory/`.
 
 ---
 
+## 2026-12-28 — 9 new papers
+
+Method note: sourced from the weekly "Agent Papers Digest" email (2026-12-28, the
+`agent-social-simulation-emotional-agents-papers` cron job — Theme A social simulation, Theme B emotional
+agents, and the bridging section; arXiv submitted 2026-12-15 … 2026-12-24, continuing from the 2026-12-21
+digest's window ending 2026-12-18). Nine papers across two PDF-chunk emails (1/2, 2/2); no download gaps —
+all nine present under `~/Downloads/agent-papers/`. Versions: 2612.36246 and 2612.27167 are v2; the rest are
+v1 (verified against the arXiv API `id_list` and the PDF stamps). Three deep-reviewed (one candidate, two
+surfaced adjacent). Both emails of this date had been archived out of the INBOX before the run, so it was
+processed on the owner's mention only.
+
+1. **SocietyFold: Adaptive Multi-Scale Simulation with a Social World Model** — 2612.41259 — (see paper) —
+   FIDELITY. Unified social world model (TRACE-TREE: 10,000 information cascades over a 22.1 million-account
+   network) that aggregates individual actions into group and population counts with top-down collective
+   forecasts guiding selective per-agent reasoning; SocietyFold-4B cuts next-generation share-count MAE by
+   29.4% vs the best zero-shot result among nine LLMs and adaptive inference cuts final-cascade-size MAE 61%
+   with 93.4% fewer tokens.
+2. **Simulating Democratic Deliberation: Representing Pluralistic Preferences through Electoral Systems in
+   Multi-Agent LLMs** — 2612.37618 — (see paper) — DYNAMICS. VoteSim simulates electoral systems over
+   sociopolitical topics with personalized voter agents who deliberate and rank policies; finds proportional
+   representation best satisfies pluralistic group preferences, so aggregation rule shapes the simulated
+   society.
+3. **PPlug with Behavioral Vectors: Time-Aware Individual Simulation Beyond Static Personas** — 2612.32516 —
+   (see paper) — TRAIT. Proves four information-theoretic limits showing static persona descriptors cannot
+   separate behaviourally distinct segments with matching profiles, and adds a time-aware behavioural vector
+   to a frozen LM with bounded recursive posteriors; beats frozen, persona and in-context simulators in 10 of
+   12 comparisons across three logs (top-tenth coupon redemption 49.9% vs 31.1% for persona prompting).
+4. **Multi-Agent Negotiation: Disentangling Role-Based Social Biases from Incentives in LLMs** — 2612.35473 —
+   (see paper) — TRAIT. Holds game structure and incentives fixed while varying role framing; stronger-
+   reasoning models change interactive strategy in response to role names without losing negotiation
+   performance, smaller models are more sensitive to role construction, and private scratchpads show negative
+   sentiment toward other agents that outcome metrics conceal.
+5. **How Communication Resource Disparities Hinder Cooperation and Coordination among Autonomous LLM
+   Agents** — 2612.24761 — (see paper) — DYNAMICS. Latency-asymmetry iterated-game framework across several
+   games (Prisoner's Dilemma among them): low-latency agents increasingly exploit high-latency partners, so
+   unequal communication access alone produces exploitation without intent.
+6. **From Semblions to Language in the Motivated Emotional Mind Model** — 2612.37634 — (see paper) — ARCH.
+   Extends the Motivated Emotional Mind model with "semblions", hierarchical associative memory structures
+   linking sign forms to sensory content, context, needs and actions; in three simulated learning phases (two
+   independent sets of 30 histories) comprehension reaches ~80% and request selection 96%, and resetting state
+   or weakening feedback while strengthening the corrective cue raises correction accuracy from ~13% to 77%.
+7. **EmoSafe: Specification-Driven Automated Testing of Socio-Emotional Safety in Embodied Agents** — 2612.33970
+   — (see paper) — METHOD. Turns literature-grounded human-confirmed safety requirements (autonomy, consent,
+   comfort, boundaries) into formal specifications with applicability, temporal-constraint and
+   evidence-sufficiency conditions; closed-loop interaction tests with phase-triggered stimuli, temporal
+   safety oracles and counterexamples — agents show no violations in normal execution but violate active
+   requirements under boundary changes and history-dependent conflicts.
+8. **Feeling Better Is Not Relating Better: Dynamic Working-Alliance Evaluation for Multi-Turn Emotional
+   Support** — 2612.36246 — (see paper) — TIES. RelTrajEval scores the working alliance (emotional bond,
+   task collaboration) as a trajectory over multi-turn dialogues — five metric sets (baseline, velocity,
+   centroid, recovery deficit, survival recovery) plus a jump-ODE latent model and an early-trajectory
+   forecaster — over 11 models, 112 scenarios and 1,232 dialogues; valence metrics miss failures the alliance
+   trajectories reveal and drift across clients.
+9. **Object-side Representation Engineering: Social Representations and their Function in Large Language
+   Models** — 2612.27167 — (see paper) — TRAIT. Extracts linear directions encoding a model's social
+   impressions of a given entity (170 traits, three open models up to 70B): representations track human
+   impressions, organize around valence and dominance, are entity-bound, and steering them changes whom a
+   model turns to, code-review leniency, and tacit collusion in games.
+
+Facets with nothing new this week: ADAPT, MECH — no paper this week was primarily about continual learning of agent policy or a mechanistic RL/TDRL model (MEM is an agent architecture).
+
+### Deep-review candidates
+
+- **candidate, deep-reviewed:** Feeling Better Is Not Relating Better: RelTrajEval (2612.36246, prefix RT) —
+  dyadic relationship trajectory (bond + collaboration, rupture and repair) at human–supporter-dyad scale,
+  bearing on tie dynamics and on inference validity (valence readout vs relationship readout). → RT1–RT3.
+- *Adjacent, surfaced and read:* **PPlug with Behavioral Vectors** (2612.32516) — single-user consumer
+  prediction, but its static-descriptor fidelity ceiling and time-varying behavioural state bear on the
+  persona→behaviour gap and the virtual-family line's static persona briefs. → PB1–PB2 (virtual-family line only).
+- *Adjacent, surfaced and read:* **EmoSafe** (2612.33970) — embodied robot safety, but the
+  specification→test→oracle→counterexample method and the "normal execution passes; boundary change /
+  history-dependent conflict fails" finding bear on M11 acceptance-test design. → ES1–ES3.
+- **adjacent, not read:** SocietyFold (2612.41259) — population-scale social world model; adaptive multi-scale
+  inference is a forecasting technique, above EPModel's level.
+- **out on level grounds:** Simulating Democratic Deliberation / VoteSim (2612.37618) — population-level
+  electoral aggregation.
+- **adjacent, not read:** Multi-Agent Negotiation Role Bias (2612.35473) — negotiation game with fixed
+  incentives; role framing matters, but non-relational game setting.
+- **adjacent, not read:** Communication Resource Disparities (2612.24761) — iterated game (PD et al.);
+  latency asymmetry is infrastructure, not a family mechanism.
+- **adjacent, not read:** From Semblions to Language / MEM (2612.37634) — single embodied developing agent;
+  the persistence-vs-correction trade-off is the transferable piece (exploratory line only).
+- **out on level grounds:** Object-side Representation Engineering (2612.27167) — mechanistic
+  interpretability of single models' internal impressions; no multi-agent or family process.
+
+---
+
 ## 2026-12-21 — 11 new papers
 
 Method note: sourced from the weekly "Agent Papers Digest" email (2026-12-21, the

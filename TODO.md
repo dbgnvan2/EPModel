@@ -26,7 +26,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-348 · 2026-12-19 · Revision 7 drafted: level shown through the week's … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-349 · 2026-12-21 · Round r14 (revision 7, Sonnet, 10 seeds, no … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 
-## Later (60)
+## Later (69)
 
 ### paper-method proposals (2026-11-23) (23)
 
@@ -77,7 +77,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 
 - T-245 · 2026-11-14 · `M1.A.4c`: the estimator's sensitivity sweep (2026-11-14) · [record](docs/todo/2026-08-22_blocking_the_next_phase.md)
 
-### No batch yet (23)
+### No batch yet (32)
 
 - T-298 · 2026-11-25 · `M11.C.52`'s carriers and perceived-cue report (2026-11-25) · [record](docs/todo/2026-11-25_revision_70_t295_e2.md)
 - T-302 · 2026-11-28 · Revision 72's minor review items (2026-11-28) · [record](docs/todo/2026-11-25_revision_70_t295_e2.md)
@@ -102,3 +102,12 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-354 · 2026-12-21 · Report band occupancy of the state-wording brief, quantiled … · [record](docs/todo/2026-12-21_paper_candidates.md)
 - T-355 · 2026-12-21 · Weight `VF.14` memory retrieval by the agent's strain … · [record](docs/todo/2026-12-21_paper_candidates.md)
 - T-356 · 2026-12-21 · Bind belief writes to a departure from the … · [record](docs/todo/2026-12-21_paper_candidates.md)
+- T-357 · 2026-12-28 · Method proposals from the 2026-12-28 batch · [record](docs/todo/2026-09-27_paper_material.md)
+- T-358 · 2026-12-28 · Credit recovery and repair against an absolute level … · [record](docs/todo/2026-12-28_paper_candidates.md)
+- T-359 · 2026-12-28 · A shock's burden on a tie as a … · [record](docs/todo/2026-12-28_paper_candidates.md)
+- T-360 · 2026-12-28 · Report both tie coordinates together; flag sign divergence; … · [record](docs/todo/2026-12-28_paper_candidates.md)
+- T-361 · 2026-12-28 · Give the `VF.11` state brief decaying counts over … · [record](docs/todo/2026-12-28_paper_candidates.md)
+- T-362 · 2026-12-28 · Add a no-memory control arm beside `VF.37`'s state-blind … · [record](docs/todo/2026-12-28_paper_candidates.md)
+- T-363 · 2026-12-28 · Applicability confirmed on what the policy read, with … · [record](docs/todo/2026-12-28_paper_candidates.md)
+- T-364 · 2026-12-28 · A failing criterion names its earliest divergent tick … · [record](docs/todo/2026-12-28_paper_candidates.md)
+- T-365 · 2026-12-28 · A trigger-withheld mirror arm, and "not discriminating" when … · [record](docs/todo/2026-12-28_paper_candidates.md)

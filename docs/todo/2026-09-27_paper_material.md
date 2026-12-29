@@ -337,6 +337,35 @@ without `M11.F`'s framing) was entered in the spec text directly, marked ⟦prop
   mechanism or reporting rule), none rejected on merit, two (CI3, CA4) carrying a scoping dependency before full
   adoption. Nothing built; nothing enters the spec until the owner assigns it to a revision.
 
+- [ ] T-357 ⟨later⟩ **Method proposals from the 2026-12-28 batch.** Added 2026-12-28; held for a later revision
+  on the same terms as the earlier batches. Three papers read in full from the 2026-12-28 method-literature
+  digest: Liang et al. 2026, *Feeling Better Is Not Relating Better: Dynamic Working-Alliance Evaluation for
+  Multi-Turn Emotional Support* (2612.36246; RT, RT1–RT3), Dhruv & Das 2026, *PPlug with Behavioral Vectors:
+  Time-Aware Individual Simulation Beyond Static Personas* (2612.32516; PB, PB1–PB2 — virtual-family line
+  only), and Li et al. 2026, *EmoSafe: Specification-Driven Automated Testing of Socio-Emotional Safety in
+  Embodied Agents* (2612.33970; ES, ES1–ES3). RT was the digest's deep-review candidate; PB and ES were
+  surfaced adjacent reads. In `papers/SWEEP_READING_REPORTS_2026-12-28.md`; plain-language version in
+  `papers/SPEC_CANDIDATES_plain_language_2026-12-28.md`. The digest's two emails had been archived out of the
+  INBOX before this run and were processed on the owner's mention.
+  - **Scope note.** Eight candidates. Six for the v2 engine / Phase E: RT1 (recovery and repair credited
+    against absolute anchors and a confirmation window; `M11`/`M17.B`, `M1.D.2c`), RT2 (shock burden on a tie
+    as a baseline-anchored window integral; `M17.B`/`M17.F.1`), RT3 (report both tie coordinates together, flag
+    sign divergence, no composite index; `M17.B`/`M11`), ES1 (applicability confirmed on what the policy read,
+    "unconfirmed" as a third state; `M11.1h` + a new `M16.A` record), ES2 (a failing criterion names its
+    earliest divergent tick and path class; `M11` verdict record), ES3 (a trigger-withheld mirror arm;
+    `M17.D.1(f)`). Two for the virtual-family line only: PB1 (`VF.11` state brief carries decaying counts over
+    two windows plus weeks since last event, banded), PB2 (a no-memory control arm beside `VF.37`'s
+    state-blind arm).
+  - **Narrator-line items (do not enter the v2 spec).** None this week.
+  - **Owner questions.** None about Bowen theory. One scoping decision: ES3 adds one declared mirror fixture
+    per `M11.C` criterion (medium cost, arm count grows); RT1 introduces two `[I]` anchors whose names must
+    not collide with `M17.D.4`'s "floor" and a confirmation window that makes "repaired" later than
+    `M1.D.2c`'s third-by-third return; PB1 would conflict with `M1.B.2` if read into the engine and is held to
+    the VF brief.
+  *Done 2026-12-28:* reviewed for inclusion against the current spec revision; decomposed into T-358–T-365 in
+  `docs/todo/2026-12-28_paper_candidates.md` — eight items from eight candidates, none merged, none rejected on
+  merit. Nothing built; nothing enters the spec until the owner assigns it to a revision.
+
 - [ ] T-350 ⟨later⟩ **Method proposals from the 2026-12-21 batch.** Added 2026-12-21; held for a later revision
   on the same terms as the earlier batches. Three papers read in full from the 2026-12-21 method-literature
   digest: He et al. 2026, *Explicit Interaction Does Not Automatically Provide Predictive Value in LLM-Agent

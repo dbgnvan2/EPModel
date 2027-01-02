@@ -642,7 +642,7 @@ say whether that test was proved failing by mutation unless its note does.
 | M17.G.2 | not done | — | no test named for it; Phase E builds it and is not built yet |
 | M17.G.3 | not done | — | no test named for it; Phase E builds it and is not built yet |
 
-## Tests named for no spec ID (428)
+## Tests named for no spec ID (469)
 
 Their names embed no requirement ID, so they count only where an override cites them (marked *cited*). The rest check spec documents, tooling or helpers.
 
@@ -887,6 +887,7 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf10_cards_match_the_family_file`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf11_brief_shows_no_number`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf11_every_band_has_words`
+- `tests/experiments/virtual_family/test_vf_bench.py::test_vf11_own_state_reaches_the_brief_only_when_asked`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf12_first_reaction_asked_only_in_the_gate_variant`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf12_reflect_calls_follow_the_draw`
 - `tests/experiments/virtual_family/test_vf_bench.py::test_vf12_reflect_draw_is_keyed`
@@ -917,11 +918,25 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_checks.py::test_v8_items_are_turns_with_the_turns_own_kinds`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf4_engine_never_imports_the_arm`
 - `tests/experiments/virtual_family/test_vf_freeze.py::test_vf8a_engine_hash_is_the_frozen_one`
+- `tests/experiments/virtual_family/test_vf_harness.py::test_vf22_a_family_that_cannot_speak_is_not_a_valid_run`
+- `tests/experiments/virtual_family/test_vf_harness.py::test_vf38_52_week_stub_run_replays`
+- `tests/experiments/virtual_family/test_vf_harness.py::test_vf40_a_set_over_the_cap_is_refused`
+- `tests/experiments/virtual_family/test_vf_harness.py::test_vf40_an_interrupt_stops_the_spending`
+- `tests/experiments/virtual_family/test_vf_harness.py::test_vf40_one_live_process_at_a_time`
+- `tests/experiments/virtual_family/test_vf_harness.py::test_vf40_stops_before_the_cap`
+- `tests/experiments/virtual_family/test_vf_harness.py::test_vf49_a_dead_person_stops`
+- `tests/experiments/virtual_family/test_vf_harness.py::test_vf49_resume_equals_unbroken_run`
+- `tests/experiments/virtual_family/test_vf_memory.py::test_vf14_notes_are_rewritten_from_memory`
+- `tests/experiments/virtual_family/test_vf_memory.py::test_vf14_retrieval_stays_in_budget`
+- `tests/experiments/virtual_family/test_vf_memory.py::test_vf15_felt_change_comes_from_the_engine`
+- `tests/experiments/virtual_family/test_vf_memory.py::test_vf16_no_memory_of_an_unwitnessed_scene`
+- `tests/experiments/virtual_family/test_vf_memory.py::test_vf23_symptom_and_event_reach_the_brief`
 - `tests/experiments/virtual_family/test_vf_own_thought.py::test_b1_a_thought_reaches_its_owner_and_no_one_else`
 - `tests/experiments/virtual_family/test_vf_own_thought.py::test_b1_gate_shows_the_first_reaction_it_held_once`
 - `tests/experiments/virtual_family/test_vf_own_thought.py::test_b1_own_arms_differ_from_their_pair_in_one_setting`
 - `tests/experiments/virtual_family/test_vf_own_thought.py::test_b1_own_plays_move_no_check`
 - `tests/experiments/virtual_family/test_vf_own_thought.py::test_b1_readout_counts_each_direction_and_gives_no_verdict`
+- `tests/experiments/virtual_family/test_vf_report.py::test_vf39_report_opens_with_the_framing_and_reads_the_runs`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_conditions_readout_and_rule`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_inconclusive_when_too_few_coded`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_probe_over_cap_refused`
@@ -931,6 +946,32 @@ Their names embed no requirement ID, so they count only where an override cites 
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_r6_3_v4_arms_probe_level_under_strain`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_r6_4_a_changed_first_reaction_keeps_its_manner`
 - `tests/experiments/virtual_family/test_vf_revision6.py::test_r7_4_probe_fails_when_the_week_does_not_move_the_own_level`
+- `tests/experiments/virtual_family/test_vf_scheduler.py::test_vf38_r14_replays_after_the_move`
+- `tests/experiments/virtual_family/test_vf_scheduler.py::test_vf46_a_household_shares_a_scene_unless_both_keep_away`
+- `tests/experiments/virtual_family/test_vf_scheduler.py::test_vf46_a_wish_makes_one_scene_and_only_the_asker_knows_why`
+- `tests/experiments/virtual_family/test_vf_scheduler.py::test_vf46_at_most_four_speakers`
+- `tests/experiments/virtual_family/test_vf_scheduler.py::test_vf46_at_most_nine_scenes_and_the_rest_are_logged`
+- `tests/experiments/virtual_family/test_vf_scheduler.py::test_vf46_avoidance_leaves_the_attempt_unanswered`
+- `tests/experiments/virtual_family/test_vf_scheduler.py::test_vf46_witnesses_are_the_engines`
+- `tests/experiments/virtual_family/test_vf_scheduler.py::test_vf7_intent_names_only_known_people`
+- `tests/experiments/virtual_family/test_vf_source.py::test_vf21_one_act_per_tie`
+- `tests/experiments/virtual_family/test_vf_source.py::test_vf22_failed_scene_enters_nothing`
+- `tests/experiments/virtual_family/test_vf_source.py::test_vf22_illegal_act_logged_not_entered`
+- `tests/experiments/virtual_family/test_vf_source.py::test_vf22_no_tie_is_its_own_count`
+- `tests/experiments/virtual_family/test_vf_source.py::test_vf22_sidecar_names_the_engines_events`
+- `tests/experiments/virtual_family/test_vf_source.py::test_vf7_source_leaves_the_state_unchanged`
+- `tests/experiments/virtual_family/test_vf_stage2_config.py::test_vf32_arms_differ_in_one_setting`
+- `tests/experiments/virtual_family/test_vf_stage2_config.py::test_vf32_each_event_reaches_its_person_in_its_week`
+- `tests/experiments/virtual_family/test_vf_stage2_config.py::test_vf8_coach_ties_carry_no_acts`
+- `tests/experiments/virtual_family/test_vf_year_checks.py::test_patterns_must_vary`
+- `tests/experiments/virtual_family/test_vf_year_checks.py::test_v2_passes_only_when_every_answer_holds`
+- `tests/experiments/virtual_family/test_vf_year_checks.py::test_v2_probe_marks_each_answer_and_is_not_remembered`
+- `tests/experiments/virtual_family/test_vf_year_checks.py::test_v5b_needs_conflict_in_most_seeds`
+- `tests/experiments/virtual_family/test_vf_year_checks.py::test_v7_a_mention_needs_a_path`
+- `tests/experiments/virtual_family/test_vf_year_checks.py::test_v9_round_plays_the_baseline_from_the_card_alone`
+- `tests/experiments/virtual_family/test_vf_year_checks.py::test_v9_sheet_is_blind_and_scores`
+- `tests/experiments/virtual_family/test_vf_year_checks.py::test_vf35_repeat_spread`
+- `tests/experiments/virtual_family/test_vf_year_checks.py::test_vf37_blind_arm_shows_no_engine_state`
 - `tests/test_asr_quotations.py::test_sp1_2_every_citation_form_is_read`
 - `tests/test_asr_quotations.py::test_sp1_2_mutant_new_quotation_fails`
 - `tests/test_asr_quotations.py::test_sp1_2_mutant_unlisted_quotation_in_an_allowlisted_file_fails`

@@ -8,6 +8,7 @@ import json
 import re
 
 from experiments.llm_agents.client import Response
+from experiments.virtual_family.config import load_prompts
 
 
 def default_turn(body, n):
@@ -42,7 +43,9 @@ class StubTransport:
         elif "facts" in props:
             out = {"facts": [{"n": int(n), "contradicts": False} for n in re.findall(r"^(\d+)\. Fact", user, re.M)]}
         elif "mentions" in props:
-            out = {"mentions": []}
+            news = load_prompts()["agent.plant_line"]  # the judge finds the planted line, which is a scene's first
+            out = {"mentions": [{"scene": m, "turn": 1} for m, rest in re.findall(
+                r"Conversation (s\d+)\n(.*?)(?=\n\nConversation|\Z)", user, re.S) if news in rest]}
         elif "contact" in props:
             out = self.intent(body) if self.intent else {"contact": [], "avoid": []}
         elif "scenes" in props:

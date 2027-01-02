@@ -51,6 +51,7 @@ class Caller:
     sleep: Callable[[float], None] = time.sleep
     jitter: random.Random = field(default_factory=lambda: random.Random(0))
     failures: list = field(default_factory=list)
+    asked: Counter = field(default_factory=Counter)  # role -> calls made, each once however often it is asked again
 
     def body(self, role: str, model: str, system: str, user: str, schema: dict) -> dict:
         return {
@@ -68,6 +69,7 @@ class Caller:
         """The parsed output, or None once `schema_attempts` asks have all failed the schema or `check` (logged)."""
         schema = load_schema(schema_name)
         attempts = self.settings.integer("schema_attempts")
+        self.asked[role] += 1
         for attempt in range(attempts):
             body = self.body(role, model, system, user if attempt == 0 else f"{user}\n\n{retry_text}", schema)
             key = cache_key(self.run_id, model, arm, seed, token, week, attempt, body)

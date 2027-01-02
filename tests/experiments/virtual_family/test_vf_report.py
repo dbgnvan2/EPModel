@@ -8,6 +8,8 @@ Tests:   this file
 import copy
 import json
 
+import pytest
+
 from experiments.virtual_family import harness as H, report as R
 from experiments.virtual_family.config import load_prompts, load_test
 from test_vf_harness import lively
@@ -31,4 +33,10 @@ def test_vf39_report_opens_with_the_framing_and_reads_the_runs(tmp_path):
     drawn = json.loads((one / "diagram.json").read_text())
     assert drawn["pageNotes"][0]["text"].startswith(framing) and drawn["emotionalLines"]
     (tmp_path / "stage2" / "blind-s1-r1" / "run.json").unlink()
-    assert rows(R.report(test, tmp_path))["| Every run completes, is valid and replays"] == "fail"
+    (one.parent / "base-s1-r2" / "run.json").unlink()
+    got = rows(R.report(test, tmp_path))
+    assert got["| Every run completes, is valid and replays"] == "fail" and got["| V2"] == "not complete (1 of 2 runs)"
+    test.values["model"] = "claude-sonnet-5-5"  # a run by another model is not read as one of this series (VF.44)
+    assert rows(R.report(test, tmp_path))["| V2"] == "not complete (0 of 2 runs)"
+    with pytest.raises(ValueError, match="another series"):
+        H.run_set(test, [("base", 1, 1)], transport=lively(), runs=tmp_path, sleep=lambda s: None)

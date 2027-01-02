@@ -14,7 +14,7 @@ import pytest
 from experiments.llm_agents.cache import ResponseCache
 from experiments.virtual_family import agent, harness as H, year_checks as Y
 from experiments.virtual_family.config import load_facts, load_llm, load_prompts, load_test, load_wording
-from test_vf_harness import NAMES, live, lively
+from test_vf_harness import NAMES, budget, live, lively
 from vf_stub import StubTransport
 
 TEST = load_test()
@@ -69,15 +69,17 @@ def test_v7_a_mention_needs_a_path():
     weeks = [{"week": 10, "scenes": [scene("s1", ["ana", "marta"], ["pia"], fixed=True), scene("s2", ["bruno", "sofia"])]},
              {"week": 11, "scenes": [scene("s1", ["ravi", "marta"]), scene("s2", ["pia", "sofia"])]}]
     found = lambda first, second: [{"week": 10, "mentions": first}, {"week": 11, "mentions": second}]  # noqa: E731
-    fine = Y.told(weeks, found([["s1", 2]], [["s1", 2], ["s1", 3], ["s2", 1]]), TEST)
+    fine = Y.told(weeks, found([["s1", 1], ["s1", 2]], [["s1", 2], ["s1", 3], ["s2", 1]]), TEST)
     assert fine["leaks"] == [] and fine["mentions"] == 4  # Marta was told, then tells Ravi; Pia overheard
-    assert [x["person"] for x in Y.told(weeks, found([], [["s1", 1]]), TEST)["leaks"]] == ["ravi"]
-    assert [x["person"] for x in Y.told(weeks, found([["s2", 1]], []), TEST)["leaks"]] == ["bruno"]
+    assert [x["person"] for x in Y.told(weeks, found([["s1", 1]], [["s1", 1]]), TEST)["leaks"]] == ["ravi"]
+    assert [x["person"] for x in Y.told(weeks, found([["s1", 1], ["s2", 1]], []), TEST)["leaks"]] == ["bruno"]
     r = run()
-    r["v7"] = [{"week": w, "mentions": []} for w in range(10, 15)]
+    r["v7"] = [{"week": w, "mentions": [["s1", 1]] if w == 10 else []} for w in range(10, 15)]
     cars = {r["run_id"]: weeks + [{"week": w, "scenes": []} for w in (12, 13, 14)]}
     assert Y.v7([r], cars, TEST)["pass"]
-    r["v7"][1]["mentions"] = None  # a week the judge could not read is not a pass
+    r["v7"][0]["mentions"] = []  # a judge that misses the planted line itself finds nothing anyone can rely on
+    assert not Y.v7([r], cars, TEST)["pass"]
+    r["v7"][0]["mentions"], r["v7"][1]["mentions"] = [["s1", 1]], None  # a week the judge could not read is not a pass
     assert not Y.v7([r], cars, TEST)["pass"]
 
 
@@ -93,8 +95,11 @@ def test_vf35_repeat_spread():
 
 
 def test_patterns_must_vary():
-    assert Y.patterns_vary([run(conflict=2, distance=1)])["pass"]
-    assert not Y.patterns_vary([run(conflict=2, distance=1), run(2, conflict=5, distance=0)])["pass"]
+    quiet = {1: H.quiet_patterns(TEST, 1), 2: {}}  # the family file starts with a cutoff, and distance needs no act
+    assert set(quiet[1]) >= {"cutoff", "distance"} and not quiet[1].get("conflict")
+    assert Y.patterns_vary([run(conflict=2, distance=1)], quiet)["pass"]
+    assert not Y.patterns_vary([run(conflict=2, distance=1), run(2, conflict=5, distance=0)], quiet)["pass"]
+    assert not Y.patterns_vary([run(cutoff=52, distance=400)], quiet)["pass"]
 
 
 def test_vf37_blind_arm_shows_no_engine_state(tmp_path):
@@ -128,7 +133,13 @@ def test_v9_round_plays_the_baseline_from_the_card_alone(tmp_path):
     values = {**TEST.values, "seeds": "1", "weeks": "3"}
     test = copy.copy(TEST)
     object.__setattr__(test, "values", values)
-    H.write_run(live(tmp_path, lively(), weeks=3), tmp_path)
+    played = H.play_run(test, "base", 1, 1, transport=lively(), budget=budget(), runs=tmp_path, sleep=lambda s: None)
+    path = H.write_run(played, tmp_path) / "run.json"
+    whole = path.read_text()
+    path.write_text(whole.replace('"status": "complete"', '"status": "invalid"'))
+    with pytest.raises(ValueError):  # nothing less than a complete, valid year
+        H.v9_round(test, transport=lively(), runs=tmp_path, scenes=4, sleep=lambda s: None)
+    path.write_text(whole)
     t = lively()
     sheet = H.v9_round(test, transport=t, runs=tmp_path, scenes=4, sleep=lambda s: None)
     p, w = load_prompts(), load_wording()

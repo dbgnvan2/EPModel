@@ -42,6 +42,7 @@
 | `gate_arms` | base, blind |
 | `most` | 4 |
 | `invalid_share` | 0.1 |
+| `failed_share` | 0.1 |
 | `tie_note_weeks` | 4 |
 | `recent_scenes` | 4 |
 | `memory_chars` | 4000 |

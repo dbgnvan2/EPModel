@@ -11,16 +11,19 @@ Resuming is replaying: a rerun of an unfinished run takes every answer it has fr
 from __future__ import annotations
 
 import argparse
+import contextlib
 import dataclasses
+import fcntl
 import gzip
 import json
 import logging
+import os
 import sys
 import threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Mapping, Sequence
+from typing import Iterator, Mapping, Sequence
 
 from experiments.llm_agents import files, summary as run_summary
 from experiments.llm_agents.budget import Budget, BudgetStop, OverCap
@@ -43,8 +46,9 @@ from src.bowen.engine.objects import Role
 from src.bowen.engine.state import RunState
 
 log = logging.getLogger("experiments.virtual_family.harness")
-COMPLETE, INVALID, AT_BUDGET, TRANSIENT, PERMANENT, NOT_REPLAYABLE = (
-    "complete", "invalid", "stopped_at_budget", "incomplete_transient", "stopped_permanent", "not_replayable")
+COMPLETE, INVALID, AT_BUDGET, INTERRUPTED, TRANSIENT, PERMANENT, NOT_REPLAYABLE = (
+    "complete", "invalid", "stopped_at_budget", "interrupted", "incomplete_transient", "stopped_permanent", "not_replayable")
+PLAYED_ROLES = ("turn", "reflect", "intent", "gist", "tie_note")  # a lost coding is counted by `invalid_share`
 
 
 def run_id(arm: str, seed: int, repeat: int) -> str:
@@ -179,6 +183,37 @@ def run_estimate(settings: Settings, model: str, weeks: int) -> float:
     return weeks * (sum(n * each(model, r) for r, n in week.items()) + 6 * each(settings.get("mediator"), "coding"))
 
 
+class Interrupted(RuntimeError):
+    """The person running the set stopped it: nothing more is sent, and what was paid for is kept."""
+
+
+def stale(record: Mapping, test: FamilyTest, settings: Settings, model: str | None = None) -> str | None:
+    """Why a written run is not a run of this test, or None: runs by another model or of another test are never pooled
+    (VF.44)."""
+    now = {"model": model or test.values["model"], "mediator": settings.get("mediator"), "test_hash": test_hash(test)}
+    other = [k for k, v in now.items() if record[k] != v]
+    return f"{record['run_id']} is a run of another series: its {', '.join(other)} differ (VF.44)" if other else None
+
+
+def test_hash(test: FamilyTest) -> str:
+    return text_hash(canonical_json(dict(test.values)))
+
+
+@contextlib.contextmanager
+def alone(runs: Path) -> Iterator[None]:
+    """One live Stage 2 process at a time: two would each count the cap from their own start, and buy the same calls."""
+    (runs / "stage2").mkdir(parents=True, exist_ok=True)
+    fd = os.open(runs / "stage2", os.O_RDONLY)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("another live Stage 2 process is running; let it finish or stop it first") from None
+        yield
+    finally:
+        os.close(fd)
+
+
 class WeekGate:
     """Purpose: the live transport of one run, which checks the cap before the first call it sends in a week, and so stops
              before a week it may not be able to pay for; a week answered from the cache is never stopped.
@@ -187,8 +222,8 @@ class WeekGate:
     Tests:   tests/experiments/virtual_family/test_vf_harness.py::test_vf40_stops_before_the_cap
     """
 
-    def __init__(self, transport, budget: Budget, worst: float, together: int = 1):
-        self.transport, self.budget, self.worst = transport, budget, worst * together
+    def __init__(self, transport, budget: Budget, worst: float, together: int = 1, stop: threading.Event | None = None):
+        self.transport, self.budget, self.worst, self.stop = transport, budget, worst * together, stop or threading.Event()
         self.week, self.checked, self.lock = 0, False, threading.Lock()
 
     def start(self, week: int) -> None:
@@ -199,6 +234,8 @@ class WeekGate:
             if not self.checked:
                 self.budget.check(self.week, self.worst)
                 self.checked = True
+        if self.stop.is_set():
+            raise Interrupted("stopped by the person running it; the same command goes on from here")
         return self.transport.send(body)
 
 
@@ -223,7 +260,7 @@ def _levels(run: Run) -> dict:
 
 def play_run(test: FamilyTest, arm: str, seed: int, repeat: int, *, settings: Settings | None = None, transport=None,
              budget: Budget | None = None, together: int = 1, weeks: int | None = None, runs: Path = VF_RUNS,
-             model: str | None = None, sleep=None) -> Played:
+             model: str | None = None, sleep=None, stop: threading.Event | None = None) -> Played:
     """Purpose: one run to an honest status, from its cache and, with a transport, live. ``weeks`` under the test's own
              plays the first weeks only; a later call without it goes on from there. The cache is saved after every week.
     Spec:    docs/virtual_family_spec.md#VF.38, #VF.40, #VF.49
@@ -237,7 +274,7 @@ def play_run(test: FamilyTest, arm: str, seed: int, repeat: int, *, settings: Se
     if transport is not None:
         if budget is None:
             raise ValueError("a live run needs a budget (VF.40)")
-        transport = gate = WeekGate(transport, budget, week_worst(settings, test, model), together)
+        transport = gate = WeekGate(transport, budget, week_worst(settings, test, model), together, stop)
     caller = agent.Caller(settings, cache, f"vf-stage2-{rid}", transport, budget, **({"sleep": sleep} if sleep else {}))
     run = build_family(test, arm, seed)
     player = WeekPlayer(test, test.arms[arm], seed, caller, run, model, settings)
@@ -273,6 +310,8 @@ def play_run(test: FamilyTest, arm: str, seed: int, repeat: int, *, settings: Se
                 done += 1
     except BudgetStop as e:
         status, detail = AT_BUDGET, str(e)
+    except Interrupted as e:
+        status, detail = INTERRUPTED, str(e)
     except TransientExhausted as e:
         status, detail = TRANSIENT, str(e)
     except NotReplayable as e:
@@ -282,6 +321,10 @@ def play_run(test: FamilyTest, arm: str, seed: int, repeat: int, *, settings: Se
     share = invalid_share(source.rows())
     if status == COMPLETE and share > test.number("invalid_share"):
         status, detail = INVALID, f"{share:.1%} of exchanges were illegal or uncoded (VF.22)"
+    lost = Counter(f["role"] for f in caller.failures)  # a failed turn is a silence: without this it would pass as one
+    worst = max(((lost[r] / caller.asked[r], r) for r in PLAYED_ROLES if caller.asked[r]), default=(0.0, ""))
+    if status == COMPLETE and worst[0] > test.number("failed_share"):
+        status, detail = INVALID, f"{worst[0]:.1%} of {worst[1]} calls gave no usable answer"
     summary = run_summary.summarize(run, watch, load_first_arm()) if status in (COMPLETE, INVALID) else None
     if summary is not None:
         levels["end"] = _levels(run)
@@ -292,9 +335,9 @@ def play_run(test: FamilyTest, arm: str, seed: int, repeat: int, *, settings: Se
     record = {
         "run_id": rid, "arm": arm, "seed": seed, "repeat": repeat, "model": model, "mediator": player.coder,
         "settings": {"brief": test.arms[arm].brief, "memory": test.arms[arm].memory, "variant": test.values["variant"]},
-        "test_hash": text_hash(canonical_json(dict(test.values))), "weeks_planned": planned, "weeks_completed": done,
+        "test_hash": test_hash(test), "weeks_planned": planned, "weeks_completed": done,
         "status": status, "status_detail": detail, "outcomes": dict(sorted(counts(source.rows()).items())),
-        "invalid_share": round(share, 6), "failed_calls": dict(sorted(Counter(f["role"] for f in caller.failures).items())),
+        "invalid_share": round(share, 6), "failed_calls": dict(sorted(lost.items())),
         "calls": dict(sorted(used.items())),
         "usd": round(sum(_usd(settings, e["model"], e["usage"].get("input_tokens", 0), e["usage"].get("output_tokens", 0))
                          for e in cache.entries.values()), 6)}
@@ -354,6 +397,8 @@ def run_set(test: FamilyTest, wanted: Sequence[tuple[str, int, int]], *, transpo
     for w in wanted:
         path = runs / "stage2" / run_id(*w) / "run.json"
         was = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        if was and (why := stale(was, test, settings, model)):
+            raise ValueError(f"{why}; move it out of {path.parent.parent} to start again")
         if was.get("status") in (COMPLETE, INVALID) and was["weeks_planned"] >= length:
             log.info("%s is done; left as it is", run_id(*w))
         else:
@@ -362,14 +407,33 @@ def run_set(test: FamilyTest, wanted: Sequence[tuple[str, int, int]], *, transpo
 
     def one(w):
         played = play_run(test, *w, settings=settings, transport=transport, budget=budget, together=together,
-                          weeks=weeks, runs=runs, model=model, sleep=sleep)
+                          weeks=weeks, runs=runs, model=model, sleep=sleep, stop=stop)
         write_run(played, runs)
         log.info("%s: %s, %d weeks, $%.2f", played.record["run_id"], played.record["status"],
                  played.record["weeks_completed"], played.record["usd"])
         return played.record
 
+    stop = threading.Event()
     with ThreadPoolExecutor(together) as pool:
-        return list(pool.map(one, left))
+        try:
+            return list(pool.map(one, left))
+        except BaseException:  # Ctrl-C, or a run that broke: the others send nothing more, and are written as they stand
+            stop.set()
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
+
+
+def quiet_patterns(test: FamilyTest, seed: int) -> dict[str, int]:
+    """Weeks in each pattern when nobody does anything for the whole year: what the starting state and lack of contact
+    alone show, and so no finding about the family."""
+    run = build_family(test, test.base.name, seed)
+    run.source = FamilySource(run.source, run.params, frozenset(load_cards(test.values["family"])),
+                              lambda week, agents, state: {"week": week, "scenes": []})
+    watch = run_summary.PatternWatch(run)
+    for _ in range(test.integer("weeks")):
+        step(run)
+        watch.after_week(run)
+    return dict(run_summary.summarize(run, watch, load_first_arm())["patterns"]["subject_weeks"])
 
 
 def v9_round(test: FamilyTest, *, transport=None, budget: Budget | None = None, settings: Settings | None = None,
@@ -381,6 +445,11 @@ def v9_round(test: FamilyTest, *, transport=None, budget: Budget | None = None, 
     """
     settings, arm, out = settings or load_llm(), test.base.name, runs / "stage2" / "v9"
     ids = [run_id(arm, int(s), 1) for s in test.listed("seeds")]
+    for rid in ids:
+        was = json.loads((runs / "stage2" / rid / "run.json").read_text(encoding="utf-8"))
+        why = stale(was, test, settings)
+        if why or was["status"] != COMPLETE or was["weeks_planned"] != test.integer("weeks"):
+            raise ValueError(why or f"{rid} is not a complete, valid run of the whole year; V9 draws from nothing less")
     cars = {rid: sidecar.read(runs / "stage2" / rid / "sidecar.jsonl.gz") for rid in ids}
     cards, variant = load_cards(test.values["family"], holds=True), test.values["variant"]
     names, cache = {p: c.name for p, c in cards.items()}, ResponseCache.load(out / "responses.jsonl.gz", runs=runs)
@@ -437,10 +506,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     from experiments.llm_agents.client import AnthropicTransport
     transport = AnthropicTransport(settings)
     transport.check_models({test.values["model"], settings.get("mediator"), settings.get("judge")})
-    if args.v9:
-        print(v9_round(test, transport=transport, budget=budget_for(settings, VF_RUNS, 1.0), settings=settings))
-        return 0
-    records = run_set(test, wanted, transport=transport, settings=settings, weeks=args.weeks, together=args.together)
+    with alone(VF_RUNS):
+        if args.v9:
+            print(v9_round(test, transport=transport, budget=budget_for(settings, VF_RUNS, 1.0), settings=settings))
+            return 0
+        records = run_set(test, wanted, transport=transport, settings=settings, weeks=args.weeks, together=args.together)
     for r in records:
         print(r["run_id"], r["status"], r["weeks_completed"], f"${r['usd']:.2f}", r["status_detail"] or "")
     return 0 if all(r["status"] == COMPLETE for r in records) else 1

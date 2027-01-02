@@ -122,3 +122,35 @@ def test_vf40_a_set_over_the_cap_is_refused(tmp_path):
     with pytest.raises(OverCap):
         H.run_set(TEST, H.gate_set(TEST), transport=t, settings=dataclasses.replace(SETTINGS, values=values), runs=tmp_path)
     assert t.bodies == [] and len(H.gate_set(TEST)) == 15
+
+
+def test_vf22_a_family_that_cannot_speak_is_not_a_valid_run(tmp_path):
+    t = lively()
+    t.turn = lambda body, n: "not json"
+    record = live(tmp_path, t, weeks=2).record
+    assert record["status"] == H.INVALID and "turn" in record["status_detail"] and record["invalid_share"] == 0
+
+
+def test_vf40_an_interrupt_stops_the_spending(tmp_path, monkeypatch):
+    """Ctrl-C while two runs play: both stop sending at once, and keep what was paid for."""
+    t, real, seen = lively(), H.play_run, []
+
+    def interrupted(test, arm, seed, repeat, **kw):
+        if seed == 1:
+            raise KeyboardInterrupt
+        kw["stop"].wait(10)
+        seen.append(real(test, arm, seed, repeat, **kw).record)
+        raise AssertionError("seen")
+    monkeypatch.setattr(H, "play_run", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        H.run_set(TEST, [("base", 1, 1), ("base", 2, 1), ("base", 3, 1)], transport=t, together=2, runs=tmp_path)
+    # a worker may take the third run just before the stop: it too sends nothing
+    assert {r["status"] for r in seen} == {H.INTERRUPTED} and t.bodies == []
+
+
+def test_vf40_one_live_process_at_a_time(tmp_path):
+    with H.alone(tmp_path), pytest.raises(RuntimeError, match="another live"):
+        with H.alone(tmp_path):
+            pass
+    with H.alone(tmp_path):
+        pass

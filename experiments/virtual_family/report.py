@@ -20,7 +20,7 @@ from typing import Mapping, Sequence
 
 from experiments.llm_agents import files
 from experiments.virtual_family import agent, harness, scheduler, year_checks
-from experiments.virtual_family.config import VF_RUNS, FamilyTest, load_cards, load_prompts, load_test
+from experiments.virtual_family.config import VF_RUNS, FamilyTest, load_cards, load_llm, load_prompts, load_test
 from src.bowen.engine.log_records import LogHeader
 from tools.famdiag_export import Run as DiagramRun, build_diagram, load_mapping
 
@@ -74,7 +74,9 @@ def _directions(base, other, test: FamilyTest, label: str) -> list[str]:
     return [f"## The base against {label}",
             f"{held} of {len(found)} readouts differ in one direction beyond the repeat spread in at least "
             f"{test.integer('most')} of {len(test.listed('seeds'))} seeds. Acts entered, by seed: base {acts(base)}; "
-            f"{label} {acts(other)}. An arm that simply does more will show more of everything.",
+            f"{label} {acts(other)}. An arm that simply does more will show more of everything."
+            + (" The blind arm withholds the brief and the felt change; its reflect gate still reads the engine's level, so "
+               "the arms differ only in what the agents are told." if label == "blind" else ""),
             table(("Readout", "Repeat spread", "Base minus other, by seed", "Seeds above", "Seeds below", "Direction"), rows)]
 
 
@@ -120,6 +122,7 @@ def report(test: FamilyTest, runs: Path = VF_RUNS, ratings: Mapping | None = Non
                 absent.append(f"{rid} ({'not run' if r is None else r['status']}, {0 if r is None else r['weeks_completed']} weeks)")
             continue
         why, played = harness.replay(root / rid, test, runs)
+        why = why or harness.stale(r, test, load_llm())
         if why:
             broken.append(why)
             continue
@@ -131,22 +134,26 @@ def report(test: FamilyTest, runs: Path = VF_RUNS, ratings: Mapping | None = Non
     base = of(test.base.name)
     first = [r for r in base if r["repeat"] == 1]
     checks = [year_checks.v2(base, test), year_checks.v5b(base, test), year_checks.v7(base, cars, test),
-              year_checks.patterns_vary(base)]
+              year_checks.patterns_vary(base, {s: harness.quiet_patterns(test, s) for s in {r["seed"] for r in base}})]
     if ratings is not None:
         checks.append(year_checks.v9(json.loads((root / "v9" / "key.json").read_text(encoding="utf-8")), ratings))
     invalid = [r["run_id"] for r in found if r["status"] == harness.INVALID]
     whole = not absent and not broken and not invalid
     verdict = {True: "pass", False: "fail"}
+    needed = sum(1 for a, _, _ in harness.gate_set(test) if a == test.base.name)
+    short = f"not complete ({len(base)} of {needed} runs)" if len(base) < needed else None
     detail = {"V2": lambda c: f"{len(c['contradictions'])} contradictions, {len(c['failed'])} failed or missing; "
                                 f"{len(c['holds'])} about what a person holds to, not in the verdict",
               "V5b": lambda c: f"conflict above zero in {c['wins']} seeds",
               "V7": lambda c: f"{sum(x['mentions'] for x in c['runs'].values())} mentions, "
-                              f"{sum(len(x['leaks']) for x in c['runs'].values())} with no path",
-              "patterns": lambda c: f"fewest patterns in a run: {min((len(v) for v in c['runs'].values()), default=0)}",
+                              f"{sum(len(x['leaks']) for x in c['runs'].values())} with no path, "
+                              f"{sum(len(x['unread']) for x in c['runs'].values())} weeks not read",
+              "patterns": lambda c: f"fewest patterns in a run: {min((len(v) for v in c['runs'].values()), default=0)}; fewest "
+                                    f"that a family doing nothing lacks: {min((len(v) for v in c['made'].values()), default=0)}",
               "V9": lambda c: f"higher for {c['wins']} of {len(c['means'])} raters"}
     rows = [("Every run completes, is valid and replays", verdict[whole],
              f"{len(found)} read; missing {len(absent)}, not replaying {len(broken)}, invalid {len(invalid)}")]
-    rows += [(c["check"], verdict[c["pass"]], detail[c["check"]](c)) for c in checks]
+    rows += [(c["check"], short or verdict[c["pass"]], detail[c["check"]](c)) for c in checks]
     if ratings is None:
         rows.append(("V9", "not rated", "waits for three raters"))
     out = ["# Virtual family, Stage 2: one family over a year", f"> {p['report.framing']}",
@@ -159,6 +166,8 @@ def report(test: FamilyTest, runs: Path = VF_RUNS, ratings: Mapping | None = Non
     if against:
         out += ["Contradictions found by V2:", table(("Run", "Person", "Week", "Fact", "Answer"), [
             (c["run"], c["person"], c["week"], c["fact"], c["answer"]) for c in against])]
+    if found:
+        out.append(f"Players: {found[0]['model']}; coder: {found[0]['mediator']}.")
     out += ["Five seeds are weak replication. The seeds share the family, its events and its cards; they differ in the "
             "reflect draws, the order of scenes and the model's own sampling."]
     complete = {r["seed"] for r in first} == {r["seed"] for r in base if r["repeat"] == 2} and first

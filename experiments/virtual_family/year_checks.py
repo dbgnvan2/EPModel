@@ -105,10 +105,13 @@ def told(weeks: Iterable[Mapping], found: Iterable[Mapping], test: FamilyTest) -
         if f["mentions"] is None:
             unread.append(f["week"])
             continue
-        scenes, heard = {s["id"]: s for s in by_week[f["week"]]["scenes"]}, set()
+        scenes, heard, found_in = {s["id"]: s for s in by_week[f["week"]]["scenes"]}, set(), set(map(tuple, f["mentions"]))
         planted = [s["id"] for s in scenes.values() if f["week"] == start and s["speakers"][0] == source
                    and s["turns"][0]["fixed"] and s["turns"][0]["says"]]
-        said = {(sid, 1) for sid in planted} | {(sid, n) for sid, n in map(tuple, f["mentions"])}
+        if f["week"] == start and not any((sid, 1) in found_in for sid in planted):
+            unread.append(start)  # no planted line, or a judge that missed it: what it does not find says nothing
+            continue
+        said = {(sid, 1) for sid in planted} | found_in
         for sid in sorted({sid for sid, _ in said}):
             here = set()
             for t in scenes[sid]["turns"]:
@@ -165,10 +168,13 @@ def compare(base: Sequence[Mapping], other: Sequence[Mapping], test: FamilyTest)
     return out
 
 
-def patterns_vary(runs: Sequence[Mapping]) -> dict:
-    """The gate's "neither all zero nor one pattern everywhere": every run has two patterns or more above zero."""
+def patterns_vary(runs: Sequence[Mapping], quiet: Mapping[int, Mapping[str, int]]) -> dict:
+    """The gate's "neither all zero nor one pattern everywhere": every run has two patterns or more above zero, and one at
+    least that ``quiet``, the same seed with nobody doing anything, does not have (`harness.quiet_patterns`)."""
     shown = {r["run_id"]: sorted(k for k, v in r["summary"]["patterns"]["subject_weeks"].items() if v) for r in runs}
-    return {"check": "patterns", "pass": bool(shown) and all(len(v) >= 2 for v in shown.values()), "runs": shown}
+    made = {r["run_id"]: [k for k in shown[r["run_id"]] if not quiet[r["seed"]].get(k)] for r in runs}
+    ok = bool(shown) and all(len(shown[x]) >= 2 and made[x] for x in shown)
+    return {"check": "patterns", "pass": ok, "runs": shown, "made": made}
 
 
 def v9_pick(sidecars: Mapping[str, Sequence[Mapping]], n: int) -> list[tuple[str, int, Mapping]]:

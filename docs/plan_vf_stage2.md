@@ -1,6 +1,6 @@
 # The language-model family arm, Stage 2: family over time — plan
 
-Dec 30, 2026 · **approved by the owner 2027-01-01: every recommendation in §8 and §9 is taken, and the work runs to the end of Stage 2. Offline steps being built; no money spent**. Contract: `docs/virtual_family_spec.md` §12 Stage 2.
+Dec 30, 2026 · **approved by the owner 2027-01-01: every recommendation in §8 and §9 is taken, and the work runs to the end of Stage 2. Steps 1–9 are built; the live steps (§3) depend on Stage 1's result**. Contract: `docs/virtual_family_spec.md` §12 Stage 2.
 Exit gate: V2 at week 52, V5b, V7 and V9; every run completes and replays; the noise floor (VF.35) and the state-blind
 control (VF.37) run; pattern readouts neither all zero nor one pattern everywhere; cost measured.
 
@@ -177,5 +177,9 @@ with a Stage 2 cap of **$120** (the owner's figure) in place of $100, apart from
 felt change in memory, or the engine's state leaks back in. VF.40: the cap is checked before each week, so a run can stop and resume. VF.14: one gist call per person
 per week. VF.10, VF.11 and V2: B2 and B3 if accepted. §11: the cost table replaced by §5. D5: the cap reads $70 and is $80. The owner's open note asks for
 emotion and conviction: each turn has returned both since revision 6 (VF.13), and step 5 carries them into memory.
+From step 9's review: VF.22, a run is also invalid when over 10% of any kind of player call gives no usable answer `[I]`, since a failed turn
+is a silence and would pass. V7: the judge must find the planted line itself, or the run's V7 is not read. §12's pattern gate: a run must show a
+pattern that the same seed does not show when nobody acts, since the family file starts with a cutoff and distance grows without contact. VF.37:
+the blind arm's reflect gate still reads the engine's level, and the report says so.
 
 Adjacent issues, not fixed: `phase_c`'s missing sister tie is an engine matter, for Stage 6.

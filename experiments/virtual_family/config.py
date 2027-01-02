@@ -245,7 +245,7 @@ class FamilyTest:
         return {(p, int(n)) for p, n in (x.split(":") for x in self.listed("v2_skip"))}
 
 
-TEST_KEYS = frozenset({"family", "weeks", "seeds", "model", "variant", "coach_ties", "gate_arms", "most", "invalid_share",
+TEST_KEYS = frozenset({"family", "weeks", "seeds", "model", "variant", "coach_ties", "gate_arms", "most", "invalid_share", "failed_share",
                        "tie_note_weeks", "recent_scenes", "memory_chars", "v2_weeks", "v2_skip", "v2_skip_event",
                        "plant_week", "plant_from", "plant_to", "plant_read_weeks", "max_concurrency"})
 MAX_WEEKS = 52  # VF.14's yearly note, for runs longer than this, is not built

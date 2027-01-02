@@ -12,6 +12,8 @@
 > * **Cap** (D5): `cap_stage12_usd` holds every live call of Stages 1 and 2 together, counted from the arm's response
 >   caches. Before each play the worst case (prompt characters ÷ `worst_case_chars_per_token`, `max_tokens` out,
 >   every call twice) is checked against what is left. $50 until 2026-12-16, then $70 (owner, T-344), then $80 from 2026-12-19 for r14 (owner, T-348).
+> * **Stage 2's cap** (owner, 2027-01-01): `cap_stage2_usd` holds the 52-week runs (`runs/stage2/`), apart from the $80; the
+>   bench rounds stay under `cap_stage12_usd`. It is checked before each week of a run, so a run stops whole and resumes.
 > * **Estimates** per call, by role, for the round estimate before a round starts: `[I]`, from the plan's §4.
 > * `schema_attempts`: how many times a call whose output fails its schema is asked; after the last, a turn is
 >   "go quiet" (VF.47) and a coding is a failure (VF.22).
@@ -34,16 +36,32 @@
 | `max_tokens.reflect` | 600 |
 | `max_tokens.coding` | 1500 |
 | `max_tokens.judge` | 800 |
+| `max_tokens.intent` | 400 |
+| `max_tokens.gist` | 1200 |
+| `max_tokens.tie_note` | 1000 |
+| `max_tokens.facts` | 800 |
+| `max_tokens.check` | 800 |
 | `estimate_input.turn` | 2500 |
 | `estimate_input.reflect` | 2700 |
 | `estimate_input.coding` | 4500 |
 | `estimate_input.judge` | 3500 |
+| `estimate_input.intent` | 3000 |
+| `estimate_input.gist` | 3500 |
+| `estimate_input.tie_note` | 3000 |
+| `estimate_input.facts` | 3000 |
+| `estimate_input.check` | 3000 |
 | `estimate_output.turn` | 250 |
 | `estimate_output.reflect` | 250 |
 | `estimate_output.coding` | 300 |
 | `estimate_output.judge` | 300 |
+| `estimate_output.intent` | 100 |
+| `estimate_output.gist` | 250 |
+| `estimate_output.tie_note` | 250 |
+| `estimate_output.facts` | 200 |
+| `estimate_output.check` | 200 |
 | `worst_case_chars_per_token` | 2 |
 | `cap_stage12_usd` | 80 |
+| `cap_stage2_usd` | 120 |
 | `schema_attempts` | 2 |
 | `timeout_seconds` | 60 |
 | `max_attempts` | 5 |

@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "config"
 PERSONAS = HERE / "personas"
 VF_RUNS = HERE / "runs"
-ROLES = ("turn", "reflect", "coding", "judge")
+ROLES = ("turn", "reflect", "coding", "judge", "intent", "gist", "tie_note", "facts", "check")
 
 
 def _plain(cell: str) -> str:
@@ -86,7 +86,7 @@ class Settings:
 
 def _llm_keys(values: Mapping[str, str]) -> set[str]:
     models = set(_listed(values.get("candidates", ""))) | {values.get("mediator", ""), values.get("judge", "")}
-    keys = {"candidates", "mediator", "judge", "prices_read", "worst_case_chars_per_token", "cap_stage12_usd",
+    keys = {"candidates", "mediator", "judge", "prices_read", "worst_case_chars_per_token", "cap_stage12_usd", "cap_stage2_usd",
             "schema_attempts", "timeout_seconds", "max_attempts", "backoff_base_seconds", "backoff_cap_seconds",
             "retry_after_max_seconds"}
     keys |= {f"{p}.{m}" for m in models for p in ("thinking", "effort", "price_input", "price_output")}
@@ -118,7 +118,18 @@ def load_guide(path: Path = CONFIG / "coding_guide.md") -> tuple[dict[str, str],
     return _table(path, ("kind", "definition", "example_1", "example_2"))
 
 
-@functools.lru_cache(maxsize=8)
+RULES = ("max_contacts", "max_speakers", "max_scenes", "max_turns", "home_premises")
+
+
+@functools.lru_cache(maxsize=4)
+def load_rules(path: Path = CONFIG / "scheduler.md") -> Mapping[str, int]:
+    values = _pairs(path, ("key", "value"))
+    if set(values) != set(RULES):
+        raise ConfigError(f"{path}: holds {sorted(values)}, wants {sorted(RULES)}")
+    return MappingProxyType({k: int(v) for k, v in values.items()})
+
+
+@functools.lru_cache(maxsize=16)
 def load_schema(name: str) -> dict:
     return json.loads((CONFIG / "schemas" / f"{name}.json").read_text(encoding="utf-8"))
 

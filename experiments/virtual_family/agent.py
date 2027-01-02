@@ -34,7 +34,7 @@ from src.bowen.engine.state import RunState
 
 log = logging.getLogger("experiments.virtual_family")
 
-QUIET, LEAVING = "go_quiet", ("leave", "contact_other")
+QUIET, LEAVING, NO_ANSWER = "go_quiet", ("leave", "contact_other"), "no_answer"  # the last: no model wrote it
 
 
 @dataclass
@@ -163,12 +163,16 @@ def brief(state: RunState, pid: PersonId, params: EngineParams, names: Mapping[P
     return "\n".join(lines)
 
 
-def system_text(card: Card, state_brief: str, variant: str, p: Mapping[str, str] | None = None) -> str:
-    """The card and the brief in full, on every call (VF.18)."""
+def system_text(card: Card, state_brief: str, variant: str | None, p: Mapping[str, str] | None = None) -> str:
+    """The card and the brief in full, on every call (VF.18). No ``state_brief`` in the state-blind arm (VF.37); no
+    ``variant`` in a call that is not a turn, whose own text says what to answer with."""
     p = load_prompts() if p is None else p
-    out = p["agent.output"] + ("\n" + p["agent.output_held_back"] if variant == "words" else "")
-    return "\n\n".join([p["agent.role"].format(name=card.name), f"## {p['agent.card_heading']}\n\n{card.text}",
-                        state_brief, out])
+    parts = [p["agent.role"].format(name=card.name), f"## {p['agent.card_heading']}\n\n{card.text}"]
+    if state_brief:
+        parts.append(state_brief)
+    if variant is not None:
+        parts.append(p["agent.output"] + ("\n" + p["agent.output_held_back"] if variant == "words" else ""))
+    return "\n\n".join(parts)
 
 
 def line(rec: Mapping, names: Mapping[str, str], p: Mapping[str, str]) -> list[str]:
@@ -181,6 +185,8 @@ def line(rec: Mapping, names: Mapping[str, str], p: Mapping[str, str]) -> list[s
                    else p["agent.line_says"].format(speaker=who, says=rec["says"]))
     if rec["does"] == QUIET:
         out.append(p["agent.line_quiet"].format(speaker=who))
+    elif rec["does"] == NO_ANSWER:
+        out.append(p["agent.line_no_answer"].format(speaker=who))
     elif rec["does"] in LEAVING:
         out.append(p[f"agent.line_{rec['does']}"].format(speaker=who))
     return out
@@ -276,3 +282,29 @@ def turn(caller: Caller, seat: Seat, n: int, user: str, room: bool) -> dict:
         final = second
     rec.update({k: final[k] for k in ("thought", "says", "does", "aimed_at", "manner", "conviction")})
     return rec
+
+
+def intent(caller: Caller, card: Card, system: str, memory: str, others: Mapping[str, str], most: int, *, model: str,
+           arm: str, seed: int, week: int) -> dict:
+    """Purpose: whom the person wants to contact (and about what) or keep away from this week (VF.7, step 2). ``others``
+             is id -> name of everyone they may name. An answer that fails after its asks is no wish at all, and is
+             marked failed.
+    Spec:    docs/virtual_family_spec.md#VF.7, #VF.46
+    Tests:   tests/experiments/virtual_family/test_vf_scheduler.py::test_vf7_intent_names_only_known_people
+    """
+    p, by_name = load_prompts(), {name: pid for pid, name in others.items()}
+    people = ", ".join(p["agent.person_to_me"].format(name=n, relation=card.relatives[pid]) for pid, n in others.items())
+    ask = p["agent.intent"].format(most=most, people=people)
+
+    def check(value: dict) -> bool:
+        named = [c["person"] for c in value["contact"]]
+        return len(named) <= most and len(set(named)) == len(named) and set(named) | set(value["avoid"]) <= set(by_name)
+
+    value = caller.call(role="intent", model=model, system=system, user=f"{memory}\n\n{ask}" if memory else ask,
+                        schema_name="intent", retry_text=p["agent.retry"], arm=arm, seed=seed, week=week,
+                        token=f"intent:{card.id}", check=check)
+    if value is None:
+        return {"person": card.id, "failed": True, "contact": [], "avoid": []}
+    return {"person": card.id, "failed": False, "contact": [{"person": by_name[c["person"]], "about": c["about"]}
+                                                            for c in value["contact"]],
+            "avoid": sorted({by_name[a] for a in value["avoid"]})}

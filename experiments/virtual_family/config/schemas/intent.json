@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "contact": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "person": {"type": "string"},
+          "about": {"type": "string"}
+        },
+        "required": ["person", "about"],
+        "additionalProperties": false
+      }
+    },
+    "avoid": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "required": ["contact", "avoid"],
+  "additionalProperties": false
+}

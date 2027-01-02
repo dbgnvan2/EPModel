@@ -17,6 +17,8 @@
 > and no other reader sees them.
 > A `\n` in a value is a line break. `{…}` fields are filled in code with names, the scene and the transcript.
 >
+> Stage 2 (2027-01-01, plan `docs/plan_vf_stage2.md` step 4): `agent.intent`, `agent.premise_*` and `agent.plant_*` serve the 52-week runs only.
+> A premise is written for its one reader, so the person contacted does not learn what about until it is said (VF.16).
 > * `agent.*` rows reach the family's agents. V10 holds on them: no theory term and no act name
 >   (`experiments/llm_agents/config/banned_terms.md`, classes `theory` and `act`), and VF.3: no row names a pattern
 >   as a person's role or tells an agent how to react to anyone.
@@ -47,6 +49,25 @@
 | `agent.own_held_back` | You held back: {held_back} |
 | `agent.first_reaction` | Give your first reaction: what comes out of you in the first moment, before you have had any time to weigh it up or choose your words. thought is what flashes through your mind, not a plan for what to say; says and does are what you would say and do on that first impulse. |
 | `agent.retry` | Your last answer could not be read. Answer again with exactly one JSON object of the fields asked for, and nothing else. |
+| `agent.line_no_answer` | {speaker} does not answer. |
+| `agent.intent` | A new week is starting. Is there anyone you want to talk to or get in touch with this week, and about what? Name at most {most}. Is there anyone you want to keep away from this week? You can leave either list empty. Nobody else sees your answer. The people you can name: {people}. Answer with one JSON object and nothing else. contact: a list, each entry with person (the name only) and about (what you want to talk to them about, in a few words). avoid: a list of names. |
+| `agent.person_to_me` | {name} ({relation}) |
+| `agent.premise_go_to` | You have gone to find {other} at home. You want to talk about this: {about} |
+| `agent.premise_come_to` | {other} has come to find you at home. |
+| `agent.premise_phone` | You are phoning {other}. You want to talk about this: {about} |
+| `agent.premise_phoned` | {other} is phoning you. |
+| `agent.premise_no_answer` | You are phoning {other}. You want to talk about this: {about} {other} does not pick up. You can leave a message, or leave it. |
+| `agent.premise_no_answer_home` | You want to talk to {other} about this: {about} {other} is keeping out of your way at home. You can say something in passing, or leave it. |
+| `agent.premise_kept_away` | {other} tried to talk to you this week. You kept away. |
+| `agent.premise_overheard` | {names} talked, and you were there to hear it. |
+| `agent.premise_home_1` | A weekday evening at home. Dinner is nearly ready. |
+| `agent.premise_home_2` | A weekday morning at home, half an hour before the first of you has to leave. |
+| `agent.premise_home_3` | Saturday morning at home. Nobody has to be anywhere yet. |
+| `agent.premise_home_4` | In the car together on the way back from the shops. |
+| `agent.premise_home_5` | Sunday evening at home. The week ahead has to be sorted out. |
+| `agent.premise_home_6` | Late evening at home. The dishes are still in the sink. |
+| `agent.plant_about` | something you found while clearing out the bureau |
+| `agent.plant_line` | I was clearing out the bureau and I found a ring of your father's, a silver one with a green stone. I had forgotten he had it. |
 | `coder.role` | You code the transcript of one scene into acts, using the guide below. You record what each person did toward each other person; you do not judge, interpret motives or advise. Use only the transcript. |
 | `coder.task` | Code every pair listed, actor first: {pairs}. For each pair, list the acts the actor made toward the target: kind (from the guide), intensity from 0 to 1 (how hard the act presses on the target: demand, blame, insistence or pulling away; not how loud or upset it sounds, so a calm statement that the target is at fault can be high), the turn number, and position (true only for a STAY-IN-CONTACT act in which the actor said plainly where they stand, without attack or demand; otherwise false). A line may say how it was said, after the speaker's name: read that manner with the words, since the same words said lightly and said cuttingly are not the same act or the same intensity. A pair with no act gets an empty list. Lines marked [held back] were not said or done: code them under held_back, with the kind the reaction would have been and its turn, and never as acts. Answer with one JSON object and nothing else. |
 | `coder.turn` | Turn {turn}. {line} |

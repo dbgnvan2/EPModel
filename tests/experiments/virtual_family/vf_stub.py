@@ -19,8 +19,8 @@ class StubTransport:
     text. Reflect calls keep the first reaction unless ``reflect`` is given; codings and the judge are built from the
     prompt's own pairs and turn numbers unless ``coding`` / ``judge`` override them."""
 
-    def __init__(self, turn=default_turn, reflect=None, coding=None, judge=None):
-        self.turn, self.reflect, self.coding, self.judge = turn, reflect, coding, judge
+    def __init__(self, turn=default_turn, reflect=None, coding=None, judge=None, intent=None):
+        self.turn, self.reflect, self.coding, self.judge, self.intent = turn, reflect, coding, judge, intent
         self.bodies = []
 
     def send(self, body):
@@ -36,6 +36,8 @@ class StubTransport:
             numbers = [int(x) for x in re.search(r"\(([\d, ]+)\)\s*$", user).group(1).split(",")]
             out = self.judge(body) if self.judge else {"turns": [{"turn": n, "in_character": True}
                                                                  for n in numbers]}
+        elif "contact" in props:
+            out = self.intent(body) if self.intent else {"contact": [], "avoid": []}
         elif "decision" in props:
             out = self.reflect(body) if self.reflect else {"decision": "keep", "thought": "r", "says": "kept",
                                                             "does": "stay", "aimed_at": "everyone"}
@@ -51,4 +53,4 @@ class StubTransport:
 
 def _is_turn(body):
     props = body["output_config"]["format"]["schema"]["properties"]
-    return not ({"pairs", "turns", "decision"} & set(props))
+    return "says" in props and "decision" not in props

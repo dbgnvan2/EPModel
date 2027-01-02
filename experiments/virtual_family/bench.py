@@ -16,7 +16,6 @@ import argparse
 import copy
 import dataclasses
 import functools
-import hashlib
 import json
 import sys
 from dataclasses import dataclass
@@ -30,9 +29,9 @@ from experiments.llm_agents.source import build, execute
 from experiments.virtual_family import agent, mediator
 from experiments.virtual_family.config import (VF_RUNS, Arm, Bench, Card, Settings, load_bench, load_cards, load_guide,
                                                load_llm, load_prompts, load_schema, load_wording)
+from experiments.virtual_family.scheduler import run_turns
 from src.bowen.engine.identifiers import PersonId
 from src.bowen.engine.objects import SCALE_MAX, SCALE_MIN
-from src.bowen.engine.observe import self_channel_weight
 from src.bowen.engine.params import EngineParams
 from src.bowen.engine.state import RunState
 
@@ -77,15 +76,6 @@ def probed(snap: Snapshot, person: str | None, probe: str | None, bench: Bench) 
     return dataclasses.replace(snap.state, people={**snap.state.people, me.id: me})
 
 
-def reflect_open(seed: int, week: int, person: str, scene: str, turn: int, weight: float) -> bool:
-    """Purpose: VF.12's draw, keyed by (bench seed, week, person, scene, turn), outside the engine's draw service.
-    Spec:    docs/virtual_family_spec.md#VF.12
-    Tests:   tests/experiments/virtual_family/test_vf_bench.py::test_vf12_reflect_draw_is_keyed
-    """
-    digest = hashlib.sha256(f"vf-reflect|{seed}|{week}|{person}|{scene}|{turn}".encode()).hexdigest()
-    return int(digest[:13], 16) / 16 ** 13 < weight
-
-
 def seats(state: RunState, snap: Snapshot, cards: Mapping[str, Card], arm: Arm, speakers: Sequence[str], model: str,
           seed: int) -> dict[str, agent.Seat]:
     names = {PersonId(k): v for k, v in snap.names.items()}
@@ -97,44 +87,15 @@ def seats(state: RunState, snap: Snapshot, cards: Mapping[str, Card], arm: Arm, 
 
 def play(caller: agent.Caller, snap: Snapshot, cards: Mapping[str, Card], bench: Bench, arm: Arm, seed: int,
          model: str, mediator_model: str, judge_model: str) -> dict:
-    """Purpose: one play (VF.47): turns round the speakers, first speaker first; the scene ends after `max_turns`,
-             when all but one speaker have left, or after two consecutive rounds of only "go quiet". Then the codings
-             and the judge.
+    """Purpose: one play (VF.47): the scene's turns (`scheduler.run_turns`), then the codings and the judge.
     Spec:    docs/virtual_family_spec.md#VF.47, #VF.48
     Tests:   tests/experiments/virtual_family/test_vf_bench.py::test_vf47_scene_end_rules
     """
     scene = bench.scenes[arm.scene]
     state = probed(snap, scene.probe, arm.probe, bench)
     table = seats(state, snap, cards, arm, scene.speakers, model, seed)
-    present, turns, quiet_rounds, end = list(scene.speakers), [], 0, ""
-    max_turns = bench.integer("max_turns")
-    while not end:
-        round_quiet = True
-        for person in [s for s in scene.speakers if s in present]:
-            n = len(turns) + 1
-            if n == 1 and scene.opening:
-                rec = {"turn": 1, "person": person, "room": False, "first": None, "decision": None, "held_back": "",
-                       "failed": False, "fixed": True, "thought": "", "says": scene.opening, "does": "stay",
-                       "aimed_at": "", "manner": "", "conviction": ""}
-            else:
-                me = state.people[PersonId(person)]
-                weight = self_channel_weight(me.functional_level, snap.params, me.systems_perspective)
-                room = arm.variant == "gate" and reflect_open(seed, snap.week, person, scene.name, n, weight)
-                user = agent.user_text(person, scene.premise, present, turns, snap.names, own=arm.own)
-                rec = agent.turn(caller, table[person], n, user, room)
-            turns.append(rec)
-            round_quiet = round_quiet and rec["does"] == agent.QUIET
-            if rec["does"] in agent.LEAVING:
-                present.remove(person)
-            if len(present) <= 1:
-                end = "left"
-            elif len(turns) >= max_turns:
-                end = "turns"
-            if end:
-                break
-        if not end:
-            quiet_rounds = quiet_rounds + 1 if round_quiet else 0
-            end = "quiet" if quiet_rounds >= 2 else ""
+    turns, end = run_turns(caller, table, state, snap.params, snap.names, speakers=scene.speakers, premise=scene.premise,
+                           opening=scene.opening, max_turns=bench.integer("max_turns"), own=arm.own)
     codings = [mediator.code(caller, turns, scene.speakers, snap.names, model=mediator_model, arm=arm.name, seed=seed,
                              week=snap.week, scene=scene.name, n=i) for i in range(1, CODINGS + 1)]
     rated = mediator.judge(caller, turns, cards, snap.names, model=judge_model, arm=arm.name, seed=seed,

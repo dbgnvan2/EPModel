@@ -1,6 +1,6 @@
 # The language-model family arm, Stage 2: family over time — plan
 
-Dec 30, 2026 · **steps 1–7 approved by the owner 2027-01-01; steps 8–9, the live steps and decisions 2–8 await the owner; nothing built, no money spent**. Contract: `docs/virtual_family_spec.md` §12 Stage 2.
+Dec 30, 2026 · **approved by the owner 2027-01-01: every recommendation in §8 and §9 is taken, and the work runs to the end of Stage 2. Offline steps being built; no money spent**. Contract: `docs/virtual_family_spec.md` §12 Stage 2.
 Exit gate: V2 at week 52, V5b, V7 and V9; every run completes and replays; the noise floor (VF.35) and the state-blind
 control (VF.37) run; pattern readouts neither all zero nor one pattern everywhere; cost measured.
 
@@ -133,7 +133,7 @@ Dry runs on `phase_c`, in memory, no model. "Excess" is acute anxiety above the 
 
 ## 8. Paper candidates
 
-None is in the steps above. "Take" means: add it in the step named, if the owner agrees.
+The owner agreed 2027-01-01. "Take" means: added in the step named.
 
 | Item | Recommendation |
 | --- | --- |
@@ -156,8 +156,8 @@ None is in the steps above. "Take" means: add it in the step named, if the owner
 
 ## 9. Decisions for the owner
 
-Decision 1 is made. Until the owner answers the rest, steps 1–7 are built on the recommendations for 3, 5 and 6, each kept as a
-setting in `stage2.md` so that a different answer changes configuration, not code. The paper candidates (8) are left out until the owner agrees to them.
+The owner, 2027-01-01: follow the recommendations and continue to the end of Stage 2. Decisions 1–6 and 8 are taken as recommended,
+with a Stage 2 cap of **$120** (the owner's figure) in place of $100, apart from the $80 cap of Stage 1. Decision 7 still needs two people.
 
 | # | Decision | Recommendation |
 | --- | --- | --- |

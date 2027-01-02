@@ -117,10 +117,12 @@ def _name(names: Mapping[PersonId, str], pid: PersonId | None, w: Mapping[str, s
 
 
 def brief(state: RunState, pid: PersonId, params: EngineParams, names: Mapping[PersonId, str],
-          carded: frozenset[str], variant: str, w: Mapping[str, str] | None = None, show_level: bool = True) -> str:
+          carded: frozenset[str], variant: str, w: Mapping[str, str] | None = None, show_level: bool = True,
+          week: int | None = None) -> str:
     """Purpose: the person's state this week in words (VF.11): anxiety band, level as feeling, belief and (words-only
              variant) pause (revision 6; `show_level` False gives the gate brief before it, the probe's control),
-             perspective, symptoms, each carded tie's side, and what reached them in the week just run.
+             perspective, symptoms, each carded tie's side, and what reached them in ``week``: by default the week
+             just run (the bench's snapshot); inside the engine's selection step, the week now running (VF.7).
     Spec:    docs/virtual_family_spec.md#VF.11
     Tests:   tests/experiments/virtual_family/test_vf_bench.py::test_vf11_brief_shows_no_number
     """
@@ -147,8 +149,8 @@ def brief(state: RunState, pid: PersonId, params: EngineParams, names: Mapping[P
             ties.append(w["tie.too_little" if little >= much else "tie.too_much"].format(other=name))
     if ties:
         lines += ["", w["heading.people"]] + ties
-    week = []
-    for d in state.store.delivered_at(pid, state.tick - 1) if state.tick > 0 else ():
+    read, week = state.tick - 1 if week is None else week, []
+    for d in state.store.delivered_at(pid, read) if read >= 0 else ():
         ev = state.store.event(d.event_id)
         target = next((t for t in ev.targets if t != pid), None)
         key = f"{'got' if d.role is DeliveryRole.TARGET else 'saw'}.{ev.kind}"

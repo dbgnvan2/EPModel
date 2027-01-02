@@ -14,10 +14,11 @@ import pytest
 from experiments.llm_agents.budget import BudgetStop, OverCap
 from experiments.llm_agents.cache import ResponseCache
 from experiments.llm_agents.client import NotReplayable
-from experiments.virtual_family import agent, bench as B, checks
+from experiments.virtual_family import agent, bench as B, checks, scheduler
 from experiments.virtual_family.config import (Scene, Settings, load_bench, load_cards, load_guide, load_llm,
                                                load_schema, load_wording)
 from src.bowen.ensemble.criteria import FAMILIES
+from src.bowen.engine import observe
 from src.bowen.engine.identifiers import PersonId
 from src.bowen.io.load import load_event_kinds, load_family
 from src.bowen.scenario.family import Relation
@@ -153,15 +154,15 @@ def test_vf16_no_other_agents_thought(snap, stub):
 
 def test_vf12_reflect_draw_is_keyed():
     args = (3, 3, "marta", "S1", 2, 0.5)
-    first = [B.reflect_open(*args) for _ in range(3)]
+    first = [scheduler.reflect_open(*args) for _ in range(3)]
     assert len(set(first)) == 1
     keys = [(s, 3, p, "S1", n, 0.5) for s in range(1, 6) for p in ("marta", "nadia") for n in range(1, 7)]
-    assert [B.reflect_open(*k) for k in keys] == [B.reflect_open(*k) for k in reversed(keys)][::-1]
+    assert [scheduler.reflect_open(*k) for k in keys] == [scheduler.reflect_open(*k) for k in reversed(keys)][::-1]
 
 
 def test_vf12_reflect_rate_matches_weight():
     for weight in (0.06, 0.18, 0.72):
-        rate = sum(B.reflect_open(s, 3, "ravi", "S2", 1, weight) for s in range(20_000)) / 20_000
+        rate = sum(scheduler.reflect_open(s, 3, "ravi", "S2", 1, weight) for s in range(20_000)) / 20_000
         assert abs(rate - weight) < 0.015, (weight, rate)
 
 
@@ -241,8 +242,8 @@ def test_vf12_reflect_calls_follow_the_draw(snap, stub, arm):
     reflects = sum(1 for b in t.bodies if "decision" in b["output_config"]["format"]["schema"]["properties"])
     a = BENCH.arms[arm]
     w = 0.0 if a.variant == "words" else None
-    expected = sum(1 for r in rec["turns"] if w is None and B.reflect_open(
-        2, snap.week, r["person"], a.scene, r["turn"], B.self_channel_weight(
+    expected = sum(1 for r in rec["turns"] if w is None and scheduler.reflect_open(
+        2, snap.week, r["person"], a.scene, r["turn"], observe.self_channel_weight(
             B.probed(snap, "ravi", a.probe, BENCH).people[PersonId(r["person"])].functional_level, snap.params,
             0.0)))
     assert reflects == expected == sum(r["room"] for r in rec["turns"])

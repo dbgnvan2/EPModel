@@ -19,8 +19,9 @@ class StubTransport:
     text. Reflect calls keep the first reaction unless ``reflect`` is given; codings and the judge are built from the
     prompt's own pairs and turn numbers unless ``coding`` / ``judge`` override them."""
 
-    def __init__(self, turn=default_turn, reflect=None, coding=None, judge=None, intent=None):
+    def __init__(self, turn=default_turn, reflect=None, coding=None, judge=None, intent=None, gist=None):
         self.turn, self.reflect, self.coding, self.judge, self.intent = turn, reflect, coding, judge, intent
+        self.gist = gist or (lambda label: f"gist of {label}")
         self.bodies = []
 
     def send(self, body):
@@ -38,6 +39,11 @@ class StubTransport:
                                                                  for n in numbers]}
         elif "contact" in props:
             out = self.intent(body) if self.intent else {"contact": [], "avoid": []}
+        elif "scenes" in props:
+            out = {"scenes": [{"scene": x, "gist": self.gist(x)} for x in re.findall(r"^\[(s\d+)\]", user, re.M)]}
+        elif "notes" in props:
+            listed = re.search(r"each of these people now: ([^.]+)\.", user).group(1)
+            out = {"notes": [{"person": x, "note": f"note on {x}"} for x in listed.split(", ")]}
         elif "decision" in props:
             out = self.reflect(body) if self.reflect else {"decision": "keep", "thought": "r", "says": "kept",
                                                             "does": "stay", "aimed_at": "everyone"}

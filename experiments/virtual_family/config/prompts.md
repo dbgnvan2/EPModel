@@ -68,6 +68,15 @@
 | `agent.premise_home_6` | Late evening at home. The dishes are still in the sink. |
 | `agent.plant_about` | something you found while clearing out the bureau |
 | `agent.plant_line` | I was clearing out the bureau and I found a ring of your father's, a silver one with a green stone. I had forgotten he had it. |
+| `agent.memory_heading` | What you remember |
+| `agent.memory_note` | {other}: {note} |
+| `agent.memory_last_week` | Last week |
+| `agent.memory_weeks_ago` | {n} weeks ago |
+| `agent.memory_scene` | With {names}: {gist} |
+| `agent.memory_scene_bare` | With {names}. |
+| `agent.gist` | The week is over. Below is each scene you were part of or saw. For each, write what you will remember of it, in at most two short sentences, in your own words and from your own side: what happened, and what stayed with you. Nobody else sees this. Answer with one JSON object and nothing else. scenes: a list with one entry for each scene below, each with scene (its label, such as s1) and gist. |
+| `agent.gist_scene` | [{scene}] {premise} |
+| `agent.tie_note` | Take stock of how things stand between you and each of these people now: {people}. For each, write one note in at most two short sentences, in your own words; where you have an earlier note, bring it up to date. Nobody else sees this. Answer with one JSON object and nothing else. notes: a list with one entry for each of these people, each with person (the name) and note. |
 | `coder.role` | You code the transcript of one scene into acts, using the guide below. You record what each person did toward each other person; you do not judge, interpret motives or advise. Use only the transcript. |
 | `coder.task` | Code every pair listed, actor first: {pairs}. For each pair, list the acts the actor made toward the target: kind (from the guide), intensity from 0 to 1 (how hard the act presses on the target: demand, blame, insistence or pulling away; not how loud or upset it sounds, so a calm statement that the target is at fault can be high), the turn number, and position (true only for a STAY-IN-CONTACT act in which the actor said plainly where they stand, without attack or demand; otherwise false). A line may say how it was said, after the speaker's name: read that manner with the words, since the same words said lightly and said cuttingly are not the same act or the same intensity. A pair with no act gets an empty list. Lines marked [held back] were not said or done: code them under held_back, with the kind the reaction would have been and its turn, and never as acts. Answer with one JSON object and nothing else. |
 | `coder.turn` | Turn {turn}. {line} |

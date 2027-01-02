@@ -33,6 +33,9 @@
 > * **This week**: one line per event delivered to the person this week, `got.<KIND>` when they were a target and
 >   `saw.<KIND>` when a witness. `{sender}` and `{target}` are names; an event with no sender (a life event) reads `name.someone` for it; a repeated line is said once with `again.twice`
 >   or `again.more`. Every kind in `config/bowen/event_kinds.md` has both rows (a test checks).
+> * **Felt change** (VF.14, VF.15; Stage 2, 2027-01-01): the person's acute anxiety at one week's choices against the
+>   week before, from the engine. A change of at least `felt.from` points reads `felt.calmer` or `felt.tenser`, else
+>   `felt.same`. It is said once for each remembered week and never reaches the state-blind arm (VF.37).
 
 | key | value |
 |---|---|
@@ -61,6 +64,10 @@
 | `tie.too_little` | You miss {other}; you would like more time with {other} than you are getting. |
 | `tie.too_much` | {other} has been too much for you lately; you want some room. |
 | `tie.apart` | You and {other} are not in touch at the moment. |
+| `felt.from` | 2 |
+| `felt.calmer` | By the week after, you felt calmer than you had. |
+| `felt.same` | By the week after, you felt much as you had. |
+| `felt.tenser` | By the week after, you felt more on edge than you had. |
 | `heading.state` | How you are this week |
 | `heading.people` | The people in your life, as you feel about them now |
 | `heading.week` | What happened to you this week |

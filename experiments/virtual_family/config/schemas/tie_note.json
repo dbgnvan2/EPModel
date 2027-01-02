@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "person": {"type": "string"},
+          "note": {"type": "string"}
+        },
+        "required": ["person", "note"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["notes"],
+  "additionalProperties": false
+}

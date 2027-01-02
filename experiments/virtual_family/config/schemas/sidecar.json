@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "properties": {
+    "week": {"type": "integer"},
+    "people": {"type": "array", "items": {
+      "type": "object",
+      "properties": {
+        "person": {"type": "string"}, "brief": {"type": "string"}, "band": {"type": "string"},
+        "excess": {"type": "number"}
+      },
+      "required": ["person", "brief", "band", "excess"], "additionalProperties": false}},
+    "intents": {"type": "array", "items": {
+      "type": "object",
+      "properties": {
+        "person": {"type": "string"}, "failed": {"type": "boolean"},
+        "contact": {"type": "array", "items": {
+          "type": "object", "properties": {"person": {"type": "string"}, "about": {"type": "string"}},
+          "required": ["person", "about"], "additionalProperties": false}},
+        "avoid": {"type": "array", "items": {"type": "string"}}
+      },
+      "required": ["person", "failed", "contact", "avoid"], "additionalProperties": false}},
+    "scenes": {"type": "array", "items": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string"}, "kind": {"type": "string", "enum": ["contact", "home", "unanswered"]},
+        "speakers": {"type": "array", "items": {"type": "string"}},
+        "witnesses": {"type": "array", "items": {"type": "string"}},
+        "premises": {"type": "object"},
+        "turns": {"type": "array", "items": {"type": "object"}},
+        "end": {"type": "string"},
+        "coding": {"type": "object"},
+        "coding_prompt_hash": {"type": "string"}
+      },
+      "required": ["id", "kind", "speakers", "witnesses", "premises", "turns", "end", "coding", "coding_prompt_hash"],
+      "additionalProperties": false}},
+    "dropped": {"type": "array", "items": {"type": "object"}},
+    "remembered": {"type": "array", "items": {
+      "type": "object",
+      "properties": {
+        "person": {"type": "string"}, "scene": {"type": "string"}, "gist": {"type": "string"}
+      },
+      "required": ["person", "scene", "gist"], "additionalProperties": false}},
+    "tie_notes": {"type": "array", "items": {
+      "type": "object",
+      "properties": {"person": {"type": "string"}, "about": {"type": "string"}, "note": {"type": "string"}},
+      "required": ["person", "about", "note"], "additionalProperties": false}},
+    "entries": {"type": "array", "items": {
+      "type": "object",
+      "properties": {
+        "actor": {"type": "string"}, "target": {"type": "string"}, "scene": {"type": "string"},
+        "outcome": {"type": "string", "enum": ["entered", "other", "illegal", "no_tie", "failed"]},
+        "kind": {}, "held_back": {"type": "boolean"}, "intensity": {}, "turn": {}, "position": {"type": "boolean"},
+        "slot": {}, "event": {}
+      },
+      "required": ["actor", "target", "scene", "outcome", "kind", "held_back", "intensity", "turn", "position", "slot",
+                   "event"],
+      "additionalProperties": false}}
+  },
+  "required": ["week", "people", "intents", "scenes", "dropped", "remembered", "tie_notes", "entries"],
+  "additionalProperties": false
+}

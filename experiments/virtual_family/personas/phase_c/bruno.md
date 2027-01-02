@@ -2,6 +2,7 @@
 
 > Persona card, `phase_c` only (VF.10). Drafted 2026-12-04 for the owner's edit; every fact below the tables is
 > invented, `[I]`. The tables are checked against `config/bowen/family_phase_c.md`; the agent reads from "Facts" on.
+> "What they hold to" was added 2027-01-01 for Stage 2 (`docs/vf_revision6.md`, B3); the bench's agents do not read it.
 
 | field | value |
 |---|---|
@@ -55,3 +56,9 @@ thirty-five years. He last saw his niece Marta when she was a teenager and has n
 
 Gruff, guarded, dry humour. Short answers, long pauses. Old-fashioned working-man's words. Will not be the first
 to say sorry. When he does say something that matters, he says it once and changes the subject.
+
+## What they hold to
+
+- He will not take help that he cannot pay back.
+- He will pay what he owes before he spends on himself.
+- He will not talk about someone who is not in the room.

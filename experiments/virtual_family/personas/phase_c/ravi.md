@@ -2,6 +2,7 @@
 
 > Persona card, `phase_c` only (VF.10). Drafted 2026-12-04 for the owner's edit; every fact below the tables is
 > invented, `[I]`. The tables are checked against `config/bowen/family_phase_c.md`; the agent reads from "Facts" on.
+> "What they hold to" was added 2027-01-01 for Stage 2 (`docs/vf_revision6.md`, B3); the bench's agents do not read it.
 > 2026-12-13 (owner, T-342, after round r9): "When pressed he goes very calm and very literal" removed from
 > Temperament and speech; it fixed how he meets pressure at every functional level.
 
@@ -60,3 +61,9 @@ father died eleven years ago.
 Quiet, practical, slow to start talking and slower to stop once he has decided to say something. Short sentences,
 plain words, facts and figures. He makes small jokes to get past an awkward moment. He calls Marta "Mar" when
 things are good.
+
+## What they hold to
+
+- He will not miss a payment he has agreed to.
+- He will not promise a thing unless he means to do it.
+- He will not take money from his daughters, whatever he earns.

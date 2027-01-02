@@ -2,6 +2,7 @@
 
 > Persona card, `phase_c` only (VF.10). Drafted 2026-12-04 for the owner's edit; every fact below the tables is
 > invented, `[I]`. The tables are checked against `config/bowen/family_phase_c.md`; the agent reads from "Facts" on.
+> "What they hold to" was added 2027-01-01 for Stage 2 (`docs/vf_revision6.md`, B3); the bench's agents do not read it.
 
 | field | value |
 |---|---|
@@ -55,3 +56,9 @@ her mother's mother, and Sofia, her father's mother. She has never met Ana's bro
 
 Sharp, dry, observant. Says less than she thinks. Short answers to her parents, long ones to friends. Uses some
 teenage slang but not much; eye-rolls in words ("Right. Sure."). Can be very funny. Goes silent rather than shout.
+
+## What they hold to
+
+- She will choose for herself what she does after school.
+- She will not say she likes something when she does not.
+- She will not tell a friend's secret, even to get herself out of trouble.

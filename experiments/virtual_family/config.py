@@ -319,7 +319,10 @@ def _md_tables(text: str) -> list[list[list[str]]]:
     return tables
 
 
-def load_card(path: Path) -> Card:
+HOLDS = "What they hold to"  # VF.10, Stage 2 (docs/vf_revision6.md, B3): `[I]`; the bench's agents never read it
+
+
+def load_card(path: Path, holds: bool = False) -> Card:
     raw = path.read_text(encoding="utf-8")
     tables = _md_tables(raw.split("\n## ", 1)[0])
     if len(tables) != 2 or tables[0][0] != ["field", "value"] or tables[1][0] != ["person", "to me"]:
@@ -328,14 +331,15 @@ def load_card(path: Path) -> Card:
     if start < 0:
         raise ConfigError(f"{path}: no Facts section")
     return Card(MappingProxyType(dict(r for r in tables[0][1:])), MappingProxyType(dict(r for r in tables[1][1:])),
-                raw[start:].strip())
+                (raw if holds else raw.split(f"\n## {HOLDS}\n", 1)[0])[start:].strip())
 
 
 @functools.lru_cache(maxsize=4)
-def load_cards(family: str) -> Mapping[str, Card]:
+def load_cards(family: str, holds: bool = False) -> Mapping[str, Card]:
+    """The family's cards; ``holds`` adds what each person holds to, which only Stage 2 shows."""
     cards = {}
     for path in sorted((PERSONAS / family).glob("*.md")):
-        card = load_card(path)
+        card = load_card(path, holds)
         if card.id != path.stem:
             raise ConfigError(f"{path}: id {card.id!r} is not the file's name")
         cards[card.id] = card
@@ -345,15 +349,19 @@ def load_cards(family: str) -> Mapping[str, Card]:
 @functools.lru_cache(maxsize=2)
 def load_facts(family: str, path: Path = CONFIG / "tests" / "facts.md") -> Mapping[str, tuple[tuple[int, str, str], ...]]:
     """V2's questions: person -> (number, fact as the card states it, question). Refused unless every fixed fact on every
-    card has exactly one."""
-    asked = {(r["person"], int(r["fact"])): r["question"] for r in _table(path, ("person", "fact", "question"))}
+    card has exactly one. Each person's last row is what they hold to (B3), asked with the question for ``holds``."""
+    asked = {(r["person"], r["fact"]): r["question"] for r in _table(path, ("person", "fact", "question"))}
+    holds = asked.pop(("all", "holds"), None)
     out = {}
-    for person, card in load_cards(family).items():
+    for person, card in load_cards(family, holds=True).items():
         facts = [x[2:].strip() for x in card.section("Fixed facts").splitlines() if x.startswith("- ")]
-        missing = [n for n in range(1, len(facts) + 1) if (person, n) not in asked]
+        missing = [n for n in range(1, len(facts) + 1) if (person, str(n)) not in asked]
         if missing:
             raise ConfigError(f"{path}: no question for {person}'s facts {missing}")
-        out[person] = tuple((n, fact, asked.pop((person, n))) for n, fact in enumerate(facts, start=1))
+        if holds is None or not card.section(HOLDS):
+            raise ConfigError(f"{path}: no question for what people hold to, or nothing on {person}'s card")
+        out[person] = tuple((n, fact, asked.pop((person, str(n)))) for n, fact in enumerate(facts, start=1))
+        out[person] += ((len(facts) + 1, " ".join(x[2:] for x in card.section(HOLDS).splitlines()), holds),)
     if asked:
         raise ConfigError(f"{path}: questions for facts no card has: {sorted(asked)}")
     return MappingProxyType(out)

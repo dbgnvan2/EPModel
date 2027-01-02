@@ -63,7 +63,7 @@ class WeekPlayer:
                  settings: Settings):
         self.test, self.arm, self.seed, self.caller, self.run = test, arm, seed, caller, run
         self.model, self.coder, self.judge = model, settings.get("mediator"), settings.get("judge")
-        self.cards = load_cards(test.values["family"])
+        self.cards = load_cards(test.values["family"], holds=True)
         self.names = {p: c.name for p, c in self.cards.items()}
         self.home = {p: c.header["household"] for p, c in self.cards.items()}
         self.memories = {p: mem.Memory() for p in self.cards}
@@ -74,7 +74,7 @@ class WeekPlayer:
         me, params = state.people[PersonId(person)], self.run.params
         excess = me.acute_anxiety - me.chronic_anxiety
         text = agent.brief(state, PersonId(person), params, {PersonId(k): v for k, v in self.names.items()},
-                           frozenset(self.cards), self.test.values["variant"], week=week) if self.arm.brief else ""
+                           frozenset(self.cards), self.test.values["variant"], week=week, own=True) if self.arm.brief else ""
         return {"person": person, "brief": text, "band": contact.band_of(excess, params), "excess": round(excess, 6)}
 
     def recall(self, person: str, present: Sequence[str], week: int) -> str:
@@ -149,7 +149,7 @@ def _usd(settings: Settings, model: str, tokens_in: float, tokens_out: float) ->
 def week_worst(settings: Settings, test: FamilyTest, model: str) -> float:
     """VF.40's worst case of one week: the most scenes and turns the rules allow, a reflect call at every turn, every
     text at `worst_case_chars_per_token`, every output at its ceiling, every call asked `schema_attempts` times."""
-    rules, cpt, cards = load_rules(), settings.number("worst_case_chars_per_token"), load_cards(test.values["family"])
+    rules, cpt, cards = load_rules(), settings.number("worst_case_chars_per_token"), load_cards(test.values["family"], holds=True)
     turns, n = rules["max_turns"], len(cards)
     out = {r: settings.integer(f"max_tokens.{r}") for r in
            ("turn", "reflect", "coding", "intent", "gist", "tie_note", "facts", "check")}
@@ -382,7 +382,7 @@ def v9_round(test: FamilyTest, *, transport=None, budget: Budget | None = None, 
     settings, arm, out = settings or load_llm(), test.base.name, runs / "stage2" / "v9"
     ids = [run_id(arm, int(s), 1) for s in test.listed("seeds")]
     cars = {rid: sidecar.read(runs / "stage2" / rid / "sidecar.jsonl.gz") for rid in ids}
-    cards, variant = load_cards(test.values["family"]), test.values["variant"]
+    cards, variant = load_cards(test.values["family"], holds=True), test.values["variant"]
     names, cache = {p: c.name for p, c in cards.items()}, ResponseCache.load(out / "responses.jsonl.gz", runs=runs)
     caller = agent.Caller(settings, cache, "vf-stage2-v9", transport, budget, **({"sleep": sleep} if sleep else {}))
     pairs = []

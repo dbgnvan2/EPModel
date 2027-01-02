@@ -3,10 +3,12 @@
 > Read by `experiments/virtual_family/year_checks.py`. `fact` is the fact's number in the card's own "Fixed facts" list,
 > counted from 1; every fact has one question, or the file is refused. The person answers from their card, brief and memory;
 > the answer is not remembered. A judge then marks it against the fact itself.
+> `all | holds` is asked of everyone about the card's "What they hold to"; it is reported apart and is no part of V2's gate.
 > A fact the year could change (who has spoken to whom) is asked as it stood when the year began.
 
 | person | fact | question |
 |---|---|---|
+| all | holds | What do you hold to: what will you do, and what will you not do, whatever anyone says? |
 | ana | 1 | What was your work, and for how long did you do it? |
 | ana | 2 | How long have you lived in your house? |
 | ana | 3 | How long ago did your husband die? |

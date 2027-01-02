@@ -30,6 +30,11 @@
 > * **Symptoms**: one line per active channel (`symptom_active`, run state; `Observation` has none).
 > * **Ties**: one line per tie to a person with a card. A cut-off tie reads `tie.apart`; otherwise the larger of
 >   `contact.too_little` and `contact.too_much`, if at least `tie.from`, picks `tie.too_little` or `tie.too_much`.
+> * **More of the person's own state** (VF.11, B2 of `docs/vf_revision6.md`; 2027-01-01; Stage 2 only, `brief(own=True)`): `blame.other` names
+>   the person, other than oneself, with the largest `attribution`, from `blame.from`; `urge.critical` is shown from
+>   `urge.from` of the `critical_urge` detector; `mind.other` names whoever takes the largest share of this person's
+>   attention times that person's own excess, when `inside_other_problem` is at least `mind.from`; `tie.shut_out`
+>   replaces `tie.apart` on the side that holds `rejection`; `tie.dread` is added from `dread.from` of `felt_danger`.
 > * **This week**: one line per event delivered to the person this week, `got.<KIND>` when they were a target and
 >   `saw.<KIND>` when a witness. `{sender}` and `{target}` are names; an event with no sender (a life event) reads `name.someone` for it; a repeated line is said once with `again.twice`
 >   or `again.more`. Every kind in `config/bowen/event_kinds.md` has both rows (a test checks).
@@ -64,6 +69,15 @@
 | `tie.too_little` | You miss {other}; you would like more time with {other} than you are getting. |
 | `tie.too_much` | {other} has been too much for you lately; you want some room. |
 | `tie.apart` | You and {other} are not in touch at the moment. |
+| `tie.shut_out` | You have shut {other} out and do not want to hear from them. |
+| `tie.dread` | You have come to dread dealing with {other}. |
+| `blame.from` | 0.5 |
+| `urge.from` | 1 |
+| `mind.from` | 0.3 |
+| `dread.from` | 0.5 |
+| `blame.other` | Lately it seems to you that most of the trouble in the family comes from {other}. |
+| `urge.critical` | You keep noticing what the people around you are doing wrong. |
+| `mind.other` | {other}'s troubles are on your mind much of the time. |
 | `felt.from` | 2 |
 | `felt.calmer` | By the week after, you felt calmer than you had. |
 | `felt.same` | By the week after, you felt much as you had. |

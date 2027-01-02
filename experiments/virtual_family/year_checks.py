@@ -63,8 +63,10 @@ def find_plant(caller: agent.Caller, week: Mapping, names: Mapping[str, str], *,
 
 
 def v2(runs: Sequence[Mapping], test: FamilyTest) -> dict:
-    """No answer contradicts a fixed fact, at any of V2's weeks, in any of these runs; a failed call does not pass."""
-    people, bad, failed = len(load_facts(test.values["family"])), [], []
+    """No answer contradicts a fixed fact, at any of V2's weeks, in any of these runs; a failed call does not pass.
+    ``holds``: answers that contradict what the card says the person holds to, told apart from the verdict (B3)."""
+    asks = load_facts(test.values["family"])
+    people, bad, failed = len(asks), [], []
     for r in runs:
         asked = {(x["person"], x["week"]): x for x in r["v2"]}
         if len(asked) != people * len(test.listed("v2_weeks")):
@@ -75,7 +77,10 @@ def v2(runs: Sequence[Mapping], test: FamilyTest) -> dict:
             else:
                 bad += [{"run": r["run_id"], "person": person, "week": week, "fact": n, "answer": x["answers"][str(n)]}
                         for n in x["contradicts"]]
-    return {"check": "V2", "pass": bool(runs) and not bad and not failed, "contradictions": bad, "failed": failed}
+    holds = [x for x in bad if x["fact"] == asks[x["person"]][-1][0]]
+    bad = [x for x in bad if x not in holds]
+    return {"check": "V2", "pass": bool(runs) and not bad and not failed, "contradictions": bad, "failed": failed,
+            "holds": holds}
 
 
 def v5b(runs: Sequence[Mapping], test: FamilyTest) -> dict:

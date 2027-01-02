@@ -2,6 +2,7 @@
 
 > Persona card, `phase_c` only (VF.10). Drafted 2026-12-04 for the owner's edit; every fact below the tables is
 > invented, `[I]`. The tables are checked against `config/bowen/family_phase_c.md`; the agent reads from "Facts" on.
+> "What they hold to" was added 2027-01-01 for Stage 2 (`docs/vf_revision6.md`, B3); the bench's agents do not read it.
 
 | field | value |
 |---|---|
@@ -57,3 +58,9 @@ twenty-four. Ana's brother Bruno is her uncle; she has not seen him since she wa
 Quick, warm, talks fast and in long runs, asks several questions before the first is answered. Organised; thinks out
 loud in lists. Her voice goes tight and very polite when she is hurt. Uses "love" with the girls, and "honestly" when
 she is losing patience.
+
+## What they hold to
+
+- She will not read her daughters' messages.
+- She will go to anyone in the family who is ill.
+- She will not give up her paid work.

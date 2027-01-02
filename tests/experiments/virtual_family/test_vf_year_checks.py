@@ -24,7 +24,7 @@ PEOPLE = list(load_facts("phase_c"))
 def run(seed=1, repeat=1, **patterns):
     return {"run_id": f"base-s{seed}-r{repeat}", "arm": "base", "seed": seed, "repeat": repeat, "v7": [],
             "summary": {"evaluation": {"mean": 1.0 * seed}, "patterns": {"subject_weeks": patterns}, "acts_by_mechanics": {}},
-            "v2": [{"person": p, "week": w, "answers": {str(n): "a" for n in range(1, 7)}, "contradicts": []}
+            "v2": [{"person": p, "week": w, "answers": {str(n): "a" for n in range(1, 8)}, "contradicts": []}
                    for p in PEOPLE for w in (0, 52)]}
 
 
@@ -34,6 +34,9 @@ def test_v2_passes_only_when_every_answer_holds():
         bad = run()
         bad["v2"][5].update(change)
         assert not Y.v2([run(), bad], TEST)["pass"]
+    apart = run()
+    apart["v2"][5]["contradicts"] = [7]  # what the person holds to is reported, and does not fail V2
+    assert Y.v2([apart], TEST)["pass"] and len(Y.v2([apart], TEST)["holds"]) == 1
     short = run()
     short["v2"].pop()
     assert not Y.v2([short], TEST)["pass"]
@@ -44,7 +47,7 @@ def test_v2_probe_marks_each_answer_and_is_not_remembered(tmp_path):
     caller = agent.Caller(load_llm(), ResponseCache(None), "t", t, sleep=lambda s: None)
     ask = lambda week: Y.ask_facts(caller, "ravi", "card", "", TEST, judge="claude-sonnet-5-5",  # noqa: E731
                                    model="claude-haiku-5-5", arm="base", seed=1, week=week)
-    assert list(ask(0)["answers"]) == list("123456") and list(ask(52)["answers"]) == list("3456")  # the job is lost
+    assert list(ask(0)["answers"]) == list("1234567") and list(ask(52)["answers"]) == list("34567")  # the job is lost
     played = live(tmp_path, lively(), weeks=1)
     assert len(played.probes["v2"]) == 7 and "answer 1" not in json.dumps(played.weeks)
 

@@ -14,7 +14,7 @@ from typing import Iterable, Mapping, Sequence
 from experiments.llm_agents.config import load_banned
 from experiments.llm_agents.prompts import banned_hits
 from experiments.virtual_family import agent
-from experiments.virtual_family.config import Bench, load_cards, load_facts, load_guide, load_prompts
+from experiments.virtual_family.config import HOLDS, Bench, load_cards, load_facts, load_guide, load_prompts, load_wording
 from experiments.virtual_family.mediator import dominant
 
 LINTED = ("theory", "act")
@@ -167,6 +167,7 @@ def agent_texts(snap, cards, bench: Bench) -> list[str]:
     p = load_prompts()
     out = [v for k, v in p.items() if k.startswith("agent.")]  # every template whole, placeholders and all
     out += [q for rows in load_facts(bench.values["family"]).values() for _, _, q in rows]  # V2's questions (Stage 2)
+    out += [*load_wording().values(), *(c.section(HOLDS) for c in load_cards(bench.values["family"], holds=True).values())]
     for arm in bench.arms.values():
         scene = bench.scenes[arm.scene]
         state = probed(snap, scene.probe, arm.probe, bench)

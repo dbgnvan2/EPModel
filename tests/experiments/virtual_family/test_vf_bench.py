@@ -15,11 +15,12 @@ from experiments.llm_agents.budget import BudgetStop, OverCap
 from experiments.llm_agents.cache import ResponseCache
 from experiments.llm_agents.client import NotReplayable
 from experiments.virtual_family import agent, bench as B, checks, scheduler
-from experiments.virtual_family.config import (Scene, Settings, load_bench, load_cards, load_guide, load_llm,
+from experiments.virtual_family.config import (HOLDS, Scene, Settings, load_bench, load_cards, load_guide, load_llm,
                                                load_schema, load_wording)
 from src.bowen.ensemble.criteria import FAMILIES
 from src.bowen.engine import observe
 from src.bowen.engine.identifiers import PersonId
+from src.bowen.engine.objects import TieState
 from src.bowen.io.load import load_event_kinds, load_family
 from src.bowen.scenario.family import Relation
 from vf_stub import StubTransport
@@ -84,6 +85,8 @@ def test_vf10_cards_match_the_family_file():
         person = fam.people[PersonId(pid)]
         assert card.name == fam.display_names[PersonId(pid)]
         assert int(card.header["age"]) == fam.ages_years[PersonId(pid)]
+        held = load_cards("phase_c", holds=True)[pid]  # B3: Stage 2's card is the bench's card and one section more
+        assert held.text.split(f"\n\n## {HOLDS}\n")[0] == card.text and 2 <= held.section(HOLDS).count("- ") <= 3
         assert card.header["sex"] == person.sex.value
         assert card.header["household"] == person.household_id
         assert set(card.relatives) == set(CARDS) - {pid}
@@ -127,6 +130,26 @@ def test_vf11_every_band_has_words(snap):
     assert all(f"{r}.{k}" in w for k in load_event_kinds().mechanisms for r in ("got", "saw"))
     text = agent.brief(snap.state, PersonId("marta"), snap.params, _names(snap), frozenset(CARDS), "gate")
     assert w["tie.too_little"].format(other="Ana") in text and w["tie.too_much"].format(other="Nadia") in text
+
+
+def test_vf11_own_state_reaches_the_brief_only_when_asked():
+    """Stage 2, B2: each row is shown from its threshold, and the bench's brief has none of them."""
+    snap = B.snapshot.__wrapped__(BENCH.integer("snapshot_seed"), 1)  # its own state, for it is changed here
+    w, state, pid = load_wording(), snap.state, PersonId("marta")
+    brief = lambda own: agent.brief(state, pid, snap.params, _names(snap), frozenset(CARDS), "gate", own=own)  # noqa: E731
+    me, ties = state.people[pid], {next(m.value for m in t.id.members() if m != pid): t for t in state.ties_of(pid)}
+    me.attribution, me.reactive_state = {}, {"critical_urge": 0.0, "inside_other_problem": 0.0, "evaluating": 0.0}
+    assert brief(True) == brief(False)
+    me.attribution = {pid: 0.9, PersonId("ravi"): 0.6}
+    me.reactive_state = {"critical_urge": 1.5, "inside_other_problem": 0.5, "evaluating": 0.0}
+    for other in state.people.values():
+        other.acute_anxiety = other.chronic_anxiety + (40 if other.id == PersonId("pia") else 0)
+    ties["ana"].tie_state, ties["ana"].rejection = TieState.CUT_OFF, {pid: 0.4}
+    ties["ravi"].felt_danger[pid] = 0.9
+    added = set(brief(True).splitlines()) - set(brief(False).splitlines())
+    assert added == {w["blame.other"].format(other="Ravi"), w["urge.critical"], w["mind.other"].format(other="Pia"),
+                     w["tie.shut_out"].format(other="Ana"), w["tie.dread"].format(other="Ravi")}
+    assert w["tie.apart"].format(other="Ana") in brief(False) and not re.search(r"\d", brief(True))
 
 
 # S1.4 -------------------------------------------------------------------------------------------------------------

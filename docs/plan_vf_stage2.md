@@ -42,7 +42,7 @@ depend on how Stage 1 ends. Step 8 waits for the owner's edits and for Stage 1's
 | 5 | Memory and the way back | VF.14–VF.16, VF.23 | `test_vf14_retrieval_stays_in_budget`, `test_vf15_felt_change_comes_from_the_engine`, `test_vf16_no_memory_of_an_unwitnessed_scene`, `test_vf23_symptom_and_event_reach_the_brief` |
 | 6 | `harness.py`: the run, records, resume, replay, cap checked before each week | VF.38–VF.40, VF.49 | `test_vf38_52_week_stub_run_replays`, `test_vf49_resume_equals_unbroken_run`, `test_vf49_a_dead_person_stops`, `test_vf40_stops_before_the_cap` |
 | 7 | V2, V5b, V7, V9's sheets, the noise floor, the state-blind arm, `report.py` | §10, VF.35–VF.37, VF.39 | Each check passes on a built good record and fails on a built bad one; `test_vf35_repeat_spread`; `test_vf37_blind_arm_shows_no_engine_state` |
-| 8 | The owner-edited wording: B2's five brief rows, B3's card field | VF.10, VF.11 | `test_vf11_every_band_has_words` and `test_vf10_cards_match_the_family_file`, extended; V10 over the new texts |
+| 8 | B2's five brief rows, B3's card field and V2's question on it (the wording stands for the owner's later edit) | VF.10, VF.11 | `test_vf11_every_band_has_words` and `test_vf10_cards_match_the_family_file`, extended; V10 over the new texts |
 | 9 | Full suite, one review pass, push. **Stop and report** | VF.8a | Suite green; hash unchanged |
 
 `phase_c` has no life course, so no one is born, dies or pairs in Stage 2. VF.49 is tested with a scripted event only.

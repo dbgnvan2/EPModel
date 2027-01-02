@@ -137,7 +137,8 @@ def report(test: FamilyTest, runs: Path = VF_RUNS, ratings: Mapping | None = Non
     invalid = [r["run_id"] for r in found if r["status"] == harness.INVALID]
     whole = not absent and not broken and not invalid
     verdict = {True: "pass", False: "fail"}
-    detail = {"V2": lambda c: f"{len(c['contradictions'])} contradictions, {len(c['failed'])} failed or missing",
+    detail = {"V2": lambda c: f"{len(c['contradictions'])} contradictions, {len(c['failed'])} failed or missing; "
+                                f"{len(c['holds'])} about what a person holds to, not in the verdict",
               "V5b": lambda c: f"conflict above zero in {c['wins']} seeds",
               "V7": lambda c: f"{sum(x['mentions'] for x in c['runs'].values())} mentions, "
                               f"{sum(len(x['leaks']) for x in c['runs'].values())} with no path",
@@ -154,9 +155,10 @@ def report(test: FamilyTest, runs: Path = VF_RUNS, ratings: Mapping | None = Non
     for title, items in (("Missing runs", absent), ("Runs that do not replay", broken), ("Invalid runs", invalid)):
         if items:
             out.append(f"{title}: {'; '.join(items)}.")
-    if checks[0]["contradictions"]:
+    against = checks[0]["contradictions"] + checks[0]["holds"]
+    if against:
         out += ["Contradictions found by V2:", table(("Run", "Person", "Week", "Fact", "Answer"), [
-            (c["run"], c["person"], c["week"], c["fact"], c["answer"]) for c in checks[0]["contradictions"]])]
+            (c["run"], c["person"], c["week"], c["fact"], c["answer"]) for c in against])]
     out += ["Five seeds are weak replication. The seeds share the family, its events and its cards; they differ in the "
             "reflect draws, the order of scenes and the model's own sampling."]
     complete = {r["seed"] for r in first} == {r["seed"] for r in base if r["repeat"] == 2} and first

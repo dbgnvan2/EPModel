@@ -28,6 +28,7 @@ from src.bowen.engine import contact
 from src.bowen.engine.events import Role as DeliveryRole
 from src.bowen.engine.identifiers import PersonId
 from src.bowen.engine.objects import TieState
+from src.bowen.engine.reactive import investment_share
 from src.bowen.engine.observe import observe
 from src.bowen.engine.params import EngineParams
 from src.bowen.engine.state import RunState
@@ -116,13 +117,33 @@ def _name(names: Mapping[PersonId, str], pid: PersonId | None, w: Mapping[str, s
     return names.get(pid, w["name.someone"]) if pid is not None else w["name.someone"]
 
 
+def _own(state, pid: PersonId, names: Mapping[PersonId, str], carded: frozenset[str], w: Mapping[str, str]) -> list[str]:
+    """B2's lines about the person alone: whom they blame, the urge to find fault, whose troubles are on their mind."""
+    me, lines = state.people[pid], []
+    near = {p: v for p, v in me.attribution.items() if p != pid and p.value in carded and state.people[p].alive}
+    top = max(sorted(near), key=near.get, default=None)
+    if top is not None and near[top] >= float(w["blame.from"]):
+        lines.append(w["blame.other"].format(other=names[top]))
+    felt = me.reactive_state or {}
+    if felt.get("critical_urge", 0.0) >= float(w["urge.from"]):
+        lines.append(w["urge.critical"])
+    if felt.get("inside_other_problem", 0.0) >= float(w["mind.from"]):
+        pull = {next(m for m in t.id.members() if m != pid): investment_share(state, pid, t.id) for t in state.ties_of(pid)}
+        pull = {p: share * contact.excess(state.people[p]) for p, share in pull.items() if state.people[p].alive}
+        top = max(sorted(pull), key=pull.get, default=None)
+        if top is not None and pull[top] > 0 and top.value in carded:
+            lines.append(w["mind.other"].format(other=names[top]))
+    return lines
+
+
 def brief(state: RunState, pid: PersonId, params: EngineParams, names: Mapping[PersonId, str],
           carded: frozenset[str], variant: str, w: Mapping[str, str] | None = None, show_level: bool = True,
-          week: int | None = None) -> str:
+          week: int | None = None, own: bool = False) -> str:
     """Purpose: the person's state this week in words (VF.11): anxiety band, level as feeling, belief and (words-only
              variant) pause (revision 6; `show_level` False gives the gate brief before it, the probe's control),
              perspective, symptoms, each carded tie's side, and what reached them in ``week``: by default the week
              just run (the bench's snapshot); inside the engine's selection step, the week now running (VF.7).
+             ``own`` adds B2's lines, which Stage 2 shows and the bench does not.
     Spec:    docs/virtual_family_spec.md#VF.11
     Tests:   tests/experiments/virtual_family/test_vf_bench.py::test_vf11_brief_shows_no_number
     """
@@ -135,6 +156,8 @@ def brief(state: RunState, pid: PersonId, params: EngineParams, names: Mapping[P
         lines.append(w["perspective.some"])
     lines += [w[f"symptom.{ch.name.lower()}"] for ch, on in sorted(me.symptom_active.items(), key=lambda x: x[0].name)
               if on]
+    if own:
+        lines += _own(state, pid, names, carded, w)
     ties = []
     for tie in sorted(state.ties_of(pid), key=lambda t: t.id):
         other = next(m for m in tie.id.members() if m != pid)
@@ -142,11 +165,13 @@ def brief(state: RunState, pid: PersonId, params: EngineParams, names: Mapping[P
             continue
         name = names[other]
         if tie.tie_state is TieState.CUT_OFF:
-            ties.append(w["tie.apart"].format(other=name))
+            ties.append(w["tie.shut_out" if own and tie.rejection.get(pid, 0.0) > 0 else "tie.apart"].format(other=name))
             continue
         little, much = contact.too_little(me, tie, params), contact.too_much(me, tie, params)
         if max(little, much) >= float(w["tie.from"]):
             ties.append(w["tie.too_little" if little >= much else "tie.too_much"].format(other=name))
+        if own and tie.felt_danger.get(pid, 0.0) >= float(w["dread.from"]):
+            ties.append(w["tie.dread"].format(other=name))
     if ties:
         lines += ["", w["heading.people"]] + ties
     read, week = state.tick - 1 if week is None else week, []

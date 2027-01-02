@@ -1,6 +1,6 @@
 # The language-model family arm, Stage 2: family over time — plan
 
-Dec 30, 2026 · **draft for the owner's approval; nothing built, no money spent**. Contract: `docs/virtual_family_spec.md` §12 Stage 2.
+Dec 30, 2026 · **steps 1–7 approved by the owner 2027-01-01; steps 8–9, the live steps and decisions 2–8 await the owner; nothing built, no money spent**. Contract: `docs/virtual_family_spec.md` §12 Stage 2.
 Exit gate: V2 at week 52, V5b, V7 and V9; every run completes and replays; the noise floor (VF.35) and the state-blind
 control (VF.37) run; pattern readouts neither all zero nor one pattern everywhere; cost measured.
 
@@ -156,9 +156,12 @@ None is in the steps above. "Take" means: add it in the step named, if the owner
 
 ## 9. Decisions for the owner
 
+Decision 1 is made. Until the owner answers the rest, steps 1–7 are built on the recommendations for 3, 5 and 6, each kept as a
+setting in `stage2.md` so that a different answer changes configuration, not code. The paper candidates (8) are left out until the owner agrees to them.
+
 | # | Decision | Recommendation |
 | --- | --- | --- |
-| 1 | Build steps 1–7 before Stage 1 closes? | **Yes.** They cost no model money and hold under any outcome except Stage 1 ending the project |
+| 1 | Build steps 1–7 before Stage 1 closes? | **Approved 2027-01-01.** They cost no model money and hold under any outcome except Stage 1 ending the project |
 | 2 | Which model plays, and what cap? | **Run L1 first** ($2.50). If Haiku passes Stage 1's checks, use Haiku with the Sonnet coder and set a separate Stage 2 cap of **$100** ($71 + $6, plus about 25% margin). If only Sonnet passes, do not start L4: choose between about $550 for the full set, or 3 scenes a week, 3 seeds and 9 runs for about $130–165 before margin, with weaker evidence |
 | 3 | The event schedule | **Ana's illness and Ravi's job loss** (§6), in place of the standard one |
 | 4 | B2's five brief rows and B3's "What they hold to" (`docs/vf_revision6.md` §8, questions 7 and 8) | **Accept both, for your edit before step 8.** B3: the solid self is what a person stands for and will or will not do (FTCP Ch. 16 ¶62, `[B]`). B2's blame row: the blamer looks outside the self, and more immaturity goes with more intense blaming (FTCP Ch. 8 ¶25, `[B]`). The wording is `[I]`. Adding them changes the prompts Stage 1 tested, so L2 is read with V6 in mind |

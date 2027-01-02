@@ -23,8 +23,8 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   than Y or N.
   The owner then said every turn is in character; recorded as Y in all 20 rows. The judge agrees on 20 of 20 (pass is
   17), so V1 passes for r3. V8 not started.
-- [ ] T-317 ⟨now⟩ **Which model goes forward.** Sonnet passes V3 and the judge gate, Haiku neither; Sonnet cost
-  $2.81 of the round's $4.02.
+- [x] T-317 ⟨now⟩ **Which model goes forward.** Sonnet passes V3 and the judge gate, Haiku neither; Sonnet cost
+  $2.81 of the round's $4.02. 2027-01-01: **Sonnet**; Haiku still fails V3 at revision 7 (r15, T-366).
 - [x] T-318 ⟨now⟩ **Round r2 (revision 1, Sonnet) still fails V4, V4w, V5a and V6.** No "hold" in 46 reflect
   calls (keep 30, change 16), and the words-only field is filled on every turn at both levels. V5a: Marta now opens
   with CONFLICT or PURSUE, but every scene ends in a reconciliation at turn 6 that the mediator codes STAY-IN-CONTACT
@@ -195,3 +195,8 @@ Both candidate models fail the Stage 1 exit gate on round r1 (`CHANGELOG.md`, 20
   Decided 2026-12-11, option 2: V4w now compares the share of the probe's coded reactive impulses (acted on
   plus held back) that were held back, smaller at the lower level in `most` seeds (`checks.v4w`). Set before
   r8 and read from r8 on; not computed on r1 to r7.
+- [ ] T-366 ⟨now⟩ **Round r15 (revision 7, Haiku, r14's arms, 10 seeds): V4, V5a, the judge and V10 pass; V3, V4w and V6 do
+  not.** 84 plays, 494 turns, one judge call failed (m7). $2.47 ($71.07 of $80). V3 5 of 10 by summed intensity (3 by count;
+  gate 8): raising anxiety does not change what Haiku does. V4 8 of 10, V4w 5 of 10, V5a 10 of 10. V6 calm 1 of 10. Judge
+  90.4%, repeat κ 0.86. So no model passes Stage 1: Sonnet fails V6 (5 of 10, r14), with V8 open. The owner decides whether
+  Stage 2's four-week trial (about $2.24, Sonnet) runs before Stage 1 closes, and how V6 is met. Haiku needs no V1 sheet.

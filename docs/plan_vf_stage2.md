@@ -1,6 +1,6 @@
 # The language-model family arm, Stage 2: family over time — plan
 
-Dec 30, 2026 · **approved by the owner 2027-01-01: every recommendation in §8 and §9 is taken, and the work runs to the end of Stage 2. Steps 1–9 are built; the live steps (§3) depend on Stage 1's result**. Contract: `docs/virtual_family_spec.md` §12 Stage 2.
+Dec 30, 2026 · **approved by the owner 2027-01-01: every recommendation in §8 and §9 is taken, and the work runs to the end of Stage 2. Steps 1–9 are built; L1 is run ($2.47): Haiku fails V3, V4w and V6, so no model has passed Stage 1 and no Stage 2 run has been paid for (T-366)**. Contract: `docs/virtual_family_spec.md` §12 Stage 2.
 Exit gate: V2 at week 52, V5b, V7 and V9; every run completes and replays; the noise floor (VF.35) and the state-blind
 control (VF.37) run; pattern readouts neither all zero nor one pattern everywhere; cost measured.
 
@@ -44,6 +44,9 @@ depend on how Stage 1 ends. Step 8 waits for the owner's edits and for Stage 1's
 | 7 | V2, V5b, V7, V9's sheets, the noise floor, the state-blind arm, `report.py` | §10, VF.35–VF.37, VF.39 | Each check passes on a built good record and fails on a built bad one; `test_vf35_repeat_spread`; `test_vf37_blind_arm_shows_no_engine_state` |
 | 8 | B2's five brief rows, B3's card field and V2's question on it (the wording stands for the owner's later edit) | VF.10, VF.11 | `test_vf11_every_band_has_words` and `test_vf10_cards_match_the_family_file`, extended; V10 over the new texts |
 | 9 | Full suite, one review pass, push. **Stop and report** | VF.8a | Suite green; hash unchanged |
+
+**L1's result, 2027-01-01 (r15, T-366).** Sonnet plays. It fails V6, so L2 waits for Stage 1 or for the owner to let it run first; the full Sonnet set
+does not fit the $120 cap (§5).
 
 `phase_c` has no life course, so no one is born, dies or pairs in Stage 2. VF.49 is tested with a scripted event only.
 

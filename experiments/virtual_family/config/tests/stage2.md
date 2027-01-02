@@ -28,7 +28,7 @@
 | `family` | phase_c |
 | `weeks` | 52 |
 | `seeds` | 1, 2, 3, 4, 5 |
-| `model` | claude-haiku-5-5 |
+| `model` | claude-sonnet-5-5 |
 | `variant` | gate |
 | `coach_ties` | off |
 | `event.1` | OWN_ILLNESS, ana, 8 |

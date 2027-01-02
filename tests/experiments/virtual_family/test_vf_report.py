@@ -36,7 +36,7 @@ def test_vf39_report_opens_with_the_framing_and_reads_the_runs(tmp_path):
     (one.parent / "base-s1-r2" / "run.json").unlink()
     got = rows(R.report(test, tmp_path))
     assert got["| Every run completes, is valid and replays"] == "fail" and got["| V2"] == "not complete (1 of 2 runs)"
-    test.values["model"] = "claude-sonnet-5-5"  # a run by another model is not read as one of this series (VF.44)
+    test.values["model"] = "claude-haiku-5-5"  # a run by another model is not read as one of this series (VF.44)
     assert rows(R.report(test, tmp_path))["| V2"] == "not complete (0 of 2 runs)"
     with pytest.raises(ValueError, match="another series"):
         H.run_set(test, [("base", 1, 1)], transport=lively(), runs=tmp_path, sleep=lambda s: None)

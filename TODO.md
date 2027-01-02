@@ -11,7 +11,6 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 
 - T-315 · 2026-12-05 · V4 words-only and V5a/V6: the agents de-escalate · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-316 · 2026-12-06 · Fill the V1 and V8 sheets · [record](docs/todo/2026-12-05_vf_bench_round1.md)
-- T-317 · 2026-12-05 · Which model goes forward · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-319 · 2026-12-05 · Round r3 (revision 2, Sonnet): V6 recovers part … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-321 · 2026-12-05 · Round r4 (revision 3, Sonnet): V5a 4 of … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-336 · 2026-12-07 · Two paper-method rules from 2026-12-07 apply to the … · [record](docs/todo/2026-12-09_vf_emotion_conviction.md)
@@ -25,6 +24,7 @@ moves to `docs/TODO_archive.md`. Until 2026-10-22 this file held every item's te
 - T-347 · 2026-12-05 · Round r13 (revision 6 and B1's two arms, … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-348 · 2026-12-19 · Revision 7 drafted: level shown through the week's … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 - T-349 · 2026-12-21 · Round r14 (revision 7, Sonnet, 10 seeds, no … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
+- T-366 · 2026-12-05 · Round r15 (revision 7, Haiku, r14's arms, 10 … · [record](docs/todo/2026-12-05_vf_bench_round1.md)
 
 ## Later (69)
 

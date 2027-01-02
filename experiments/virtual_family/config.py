@@ -200,6 +200,79 @@ def load_bench(path: Path = CONFIG / "tests" / "bench.md") -> Bench:
 
 
 @dataclass(frozen=True)
+class RunArm:
+    name: str
+    brief: bool
+    memory: bool
+
+
+@dataclass(frozen=True)
+class FamilyTest:
+    """`tests/stage2.md`: one test of 52-week runs (VF.32)."""
+
+    values: Mapping[str, str]
+    arms: Mapping[str, RunArm]
+    events: Mapping[str, tuple[str, str, int]]   # event.N -> (kind, person, week)
+
+    def number(self, key: str) -> float:
+        return float(self.values[key])
+
+    def integer(self, key: str) -> int:
+        return int(self.values[key])
+
+    def listed(self, key: str) -> tuple[str, ...]:
+        return _listed(self.values[key])
+
+    @property
+    def base(self) -> RunArm:
+        return next(iter(self.arms.values()))
+
+    def skipped_facts(self, week: int) -> set[tuple[str, int]]:
+        """V2's facts an event has made untrue by ``week``: (person, fact number)."""
+        if week <= self.events[self.values["v2_skip_event"]][2]:
+            return set()
+        return {(p, int(n)) for p, n in (x.split(":") for x in self.listed("v2_skip"))}
+
+
+TEST_KEYS = frozenset({"family", "weeks", "seeds", "model", "variant", "coach_ties", "gate_arms", "most", "invalid_share",
+                       "tie_note_weeks", "recent_scenes", "memory_chars", "v2_weeks", "v2_skip", "v2_skip_event",
+                       "plant_week", "plant_from", "plant_to", "plant_read_weeks", "max_concurrency"})
+MAX_WEEKS = 52  # VF.14's yearly note, for runs longer than this, is not built
+
+
+def load_test(path: Path = CONFIG / "tests" / "stage2.md") -> FamilyTest:
+    """Purpose: the test's file, read strictly; refused unless every arm differs from the first in exactly one setting.
+    Spec:    docs/virtual_family_spec.md#VF.32
+    Tests:   tests/experiments/virtual_family/test_vf_stage2_config.py::test_vf32_arms_differ_in_one_setting
+    """
+    values = _pairs(path, ("key", "value"))
+    on, arms, events = {"on": True, "off": False}, {}, {}
+    for key, value in values.items():
+        if key.startswith("arm."):
+            cells = _listed(value)
+            if len(cells) != 2 or not set(cells) <= set(on):
+                raise ConfigError(f"{path}: {key} is brief, memory, each on or off; got {value!r}")
+            arms[key[4:]] = RunArm(key[4:], *(on[c] for c in cells))
+        elif key.startswith("event."):
+            kind, person, week = _listed(value)
+            events[key] = (kind, person, int(week))
+    wanted = TEST_KEYS | {f"arm.{a}" for a in arms} | {f"repeats.{a}" for a in arms} | set(events)
+    if set(values) != wanted:
+        raise ConfigError(f"{path}: missing {sorted(wanted - set(values))}, unknown {sorted(set(values) - wanted)}")
+    test = FamilyTest(MappingProxyType(values), MappingProxyType(arms), MappingProxyType(events))
+    for arm in list(arms.values())[1:]:
+        differ = [f for f in ("brief", "memory") if getattr(arm, f) != getattr(test.base, f)]
+        if len(differ) != 1:
+            raise ConfigError(f"{path}: arm {arm.name!r} differs from {test.base.name!r} in {differ or 'nothing'}; "
+                              "arms differ in exactly one setting (VF.32)")
+    if values["coach_ties"] not in on or values["variant"] not in VARIANTS or not 0 < int(values["weeks"]) <= MAX_WEEKS:
+        raise ConfigError(f"{path}: coach_ties is on or off, variant one of {VARIANTS}, weeks 1 to {MAX_WEEKS}")
+    if not set(_listed(values["gate_arms"])) <= set(arms) or values["v2_skip_event"] not in events:
+        raise ConfigError(f"{path}: gate_arms or v2_skip_event names nothing in this file")
+    return test
+
+
+@dataclass(frozen=True)
 class Card:
     """One persona card (VF.10): the header, the relatives table, and the text the agent reads."""
 

@@ -20,6 +20,7 @@ Under `experiments/virtual_family/`; nothing under `src/bowen/` or `config/bowen
 | `scheduler.py` | Scenes from intents; the turn loop, moved out of `bench.py` so both use one | VF.46, VF.47 |
 | `memory.py` | Episodes, tie notes, retrieval, felt change | VF.14, VF.15, VF.23 |
 | `source.py`, `sidecar.py` | `FamilySource`: the week inside the engine's selection step; the text-and-coding log | VF.7, VF.21, VF.22 |
+| `family.py` | The engine's starting state for a run: events at the engine's sizes, coach ties off | VF.8, VF.32 |
 | `harness.py` | Runs arms and seeds week by week; resume, replay, cap | VF.32, VF.35, VF.37–VF.40, VF.49 |
 | `report.py` | The generated report, opening with VF.5's framing | VF.36, VF.39 |
 
@@ -105,14 +106,15 @@ Dry runs on `phase_c`, in memory, no model. "Excess" is acute anxiety above the 
 | Who acts | Events | Excess in the year | Ties cut off, of 8 between members |
 | --- | --- | --- | --- |
 | Reference policy | Standard: both parents lose a job every 4 weeks, size 120 | Median 117–173 at week 52, up to 452 | 8 by week 26 |
-| No one | Two events of ordinary size | At most 5 | 1, the one that starts cut off |
-| Each person, one friendly contact a week | The same two | Median 11–14, at most 23 | 1 |
+| No one | Two events of ordinary size | At most 9 | 1, the one that starts cut off |
+| Each person, one friendly contact a week | The same two | Median 11–14, at most 24 | 1 |
 | Each person, friendly contact on every tie | The same two | Median 34–38, at most 43 | 1 |
 
 - **The standard schedule cannot be used.** The brief would say "You lost your job" about 12 times in the year and contradict the
   cards' fixed facts, which V2 tests.
-- **Proposed schedule `[I]`:** Ana falls ill in week 8 (size 53, 12 weeks); Ravi loses his job in week 30 (size 47, one week). Sizes are
-  the engine's own table. After week 30, V2 skips Ravi's two job facts.
+- **Proposed schedule `[I]`:** Ana falls ill in week 8 (53 on the engine's event scale, over 12 weeks); Ravi loses his job in week 30 (47, in one
+  week). The engine turns these into 56 a week and 324 (`sized_intensity`). Corrected 2027-01-01: the first dry runs sent the scale values unconverted; the
+  table above is the re-run. After week 30, V2 skips Ravi's two job facts.
 - **Grounding.** Specific events usually generate the acute anxiety, and people's reactions to the disturbed balance carry the chronic anxiety (Kerr 1988,
   The Atlantic ¶206, `[K]`). Illness and financial setback are among the events to consider (FE Ch. 10 ¶111, `[K]`). The effects of a serious event can run for months or
   years (FTCP Ch. 15 ¶11–13, `[B]`). This supports few and real events; it gives no number, size or date.

@@ -117,7 +117,7 @@ def run_probe(probe_id: str, model: str, *, transport=None, settings: Settings |
         est = lambda r: (settings.number(f"estimate_input.{r}"), settings.number(f"estimate_output.{r}"))
         one = B._cost(settings, model, "turn", *est("turn")) + \
             B._cost(settings, settings.get("mediator"), "coding", *est("coding"))
-        cap, paid = settings.number("cap_stage12_usd"), B.spent(settings, runs)
+        cap, paid = settings.number("cap_stage12_usd"), B.spent(settings, runs / "bench")
         if paid + one * n * len(conditions()) > cap:
             raise OverCap(f"probe {probe_id} {model}: spent ${paid:.2f} + estimate "
                           f"${one * n * len(conditions()):.2f} > cap ${cap:.2f}")

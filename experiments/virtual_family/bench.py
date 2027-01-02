@@ -146,7 +146,7 @@ def play_worst(settings: Settings, bench: Bench, arm: Arm, model: str, cards: Ma
 
 
 def spent(settings: Settings, runs: Path = VF_RUNS) -> float:
-    """Every live call of the arm so far, from its response caches (D5's cap holds Stages 1 and 2 together)."""
+    """Every live call paid for under ``runs``, from its response caches."""
     total = 0.0
     for path in sorted(runs.rglob("responses.jsonl.gz")):
         for entry in ResponseCache.load(path, runs=runs).entries.values():
@@ -175,7 +175,7 @@ def run_round(round_id: str, model: str, *, transport=None, settings: Settings |
     cache = ResponseCache.load(out / "responses.jsonl.gz", runs=runs)
     budget = None
     if transport is not None:
-        cap, paid = settings.number("cap_stage12_usd"), spent(settings, runs)
+        cap, paid = settings.number("cap_stage12_usd"), spent(settings, runs / "bench")  # Stage 2 has its own cap
         estimate = sum(play_estimate(settings, bench, a, model) * len(bench.seeds_of(a.name)) for a in chosen)
         if paid + estimate > cap:
             raise OverCap(f"round {round_id} {model}: spent ${paid:.2f} + estimate ${estimate:.2f} > cap ${cap:.2f}")

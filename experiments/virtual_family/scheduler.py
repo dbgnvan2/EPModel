@@ -39,11 +39,13 @@ def fixed_turn(n: int, person: str, says: str = "", does: str = "stay") -> dict:
 
 
 def run_turns(caller: agent.Caller, table: Mapping[str, agent.Seat], state: RunState, params: EngineParams,
-              names: Mapping[str, str], *, speakers: Sequence[str], premise: str | Mapping[str, str], opening: str | None, max_turns: int,
-              own: bool = False) -> tuple[list[dict], str]:
+              names: Mapping[str, str], *, speakers: Sequence[str], premise: str | Mapping[str, str],
+              opening: str | None, max_turns: int,
+              own: bool = False, reflect: bool = True) -> tuple[list[dict], str]:
     """Purpose: a scene's turns and how it ended (VF.47): round the speakers, the first first; it ends after
              `max_turns`, when all but one speaker have left, or after two consecutive rounds of only "go quiet".
-             ``premise`` is one text for all, or one for each speaker.
+             ``premise`` is one text for all, or one for each speaker. ``reflect`` False never opens the gate: V9's
+             baseline is played with no engine state, and then ``state`` is not read.
     Spec:    docs/virtual_family_spec.md#VF.47
     Tests:   tests/experiments/virtual_family/test_vf_bench.py::test_vf47_scene_end_rules
     """
@@ -55,9 +57,11 @@ def run_turns(caller: agent.Caller, table: Mapping[str, agent.Seat], state: RunS
             if n == 1 and opening:
                 rec = fixed_turn(1, person, opening)
             else:
-                me = state.people[PersonId(person)]
-                weight = self_channel_weight(me.functional_level, params, me.systems_perspective)
-                room = seat.variant == "gate" and reflect_open(seat.seed, seat.week, person, seat.scene, n, weight)
+                room = False
+                if reflect and seat.variant == "gate":
+                    me = state.people[PersonId(person)]
+                    weight = self_channel_weight(me.functional_level, params, me.systems_perspective)
+                    room = reflect_open(seat.seed, seat.week, person, seat.scene, n, weight)
                 said = premise if isinstance(premise, str) else premise[person]
                 user = agent.user_text(person, said, present, turns, names, own=own)
                 rec = agent.turn(caller, seat, n, user, room)

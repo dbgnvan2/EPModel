@@ -16,13 +16,14 @@ Under `experiments/virtual_family/`; nothing under `src/bowen/` or `config/bowen
 | --- | --- | --- |
 | `config/tests/stage2.md` | The test: family, weeks, seeds, event schedule, models, arms | VF.32 |
 | `config/scheduler.md` | Scene rules and caps | VF.46, VF.47 |
-| `config/schemas/intent.json`, `gist.json`, `tie_note.json`, `sidecar.json` | Four new formats | VF.7, VF.14, VF.22 |
+| `config/schemas/`: `intent`, `gist`, `tie_note`, `sidecar`, `facts`, `fact_check`, `mentions` | Seven new formats | VF.7, VF.14, VF.22 |
 | `scheduler.py` | Scenes from intents; the turn loop, moved out of `bench.py` so both use one | VF.46, VF.47 |
 | `memory.py` | Episodes, tie notes, retrieval, felt change | VF.14, VF.15, VF.23 |
 | `source.py`, `sidecar.py` | `FamilySource`: the week inside the engine's selection step; the text-and-coding log | VF.7, VF.21, VF.22 |
 | `family.py` | The engine's starting state for a run: events at the engine's sizes, coach ties off | VF.8, VF.32 |
 | `harness.py` | Runs arms and seeds week by week; resume, replay, cap | VF.32, VF.35, VF.37–VF.40, VF.49 |
-| `report.py` | The generated report, opening with VF.5's framing | VF.36, VF.39 |
+| `year_checks.py`, `config/tests/facts.md` | V2, V5b, V7 and V9; the repeat spread and the direction counts | §10, VF.35, VF.36 |
+| `report.py` | The generated report, opening with VF.5's framing; each run's transcript and family diagram | VF.36, VF.39 |
 
 Changed: `agent.py` (intent, gist and tie-note calls; `brief` takes the week to read, because inside the engine's step it
 is this week and on the bench it is last week), `bench.py`, `checks.py`, `config.py`, `config/prompts.md`, `config/state_wording.md`.

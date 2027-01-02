@@ -28,7 +28,7 @@ from experiments.llm_agents.cache import ResponseCache, canonical_json, text_has
 from experiments.llm_agents.client import NotReplayable, PermanentError, TransientExhausted
 from experiments.llm_agents.config import load_llm as load_first_arm
 from experiments.llm_agents.source import Run, step
-from experiments.virtual_family import agent, mediator, memory as mem, scheduler, sidecar
+from experiments.virtual_family import agent, mediator, memory as mem, scheduler, sidecar, year_checks
 from experiments.virtual_family.bench import spent
 from experiments.virtual_family.config import (
     VF_RUNS, FamilyTest, RunArm, Settings, load_cards, load_guide, load_llm, load_prompts, load_rules, load_test,
@@ -39,6 +39,7 @@ from experiments.virtual_family.source import FamilySource, counts, invalid_shar
 from src.bowen.engine import contact
 from src.bowen.engine.identifiers import PersonId
 from src.bowen.engine.log_records import serialize
+from src.bowen.engine.objects import Role
 from src.bowen.engine.state import RunState
 
 log = logging.getLogger("experiments.virtual_family.harness")
@@ -61,7 +62,7 @@ class WeekPlayer:
     def __init__(self, test: FamilyTest, arm: RunArm, seed: int, caller: agent.Caller, run: Run, model: str,
                  settings: Settings):
         self.test, self.arm, self.seed, self.caller, self.run = test, arm, seed, caller, run
-        self.model, self.coder = model, settings.get("mediator")
+        self.model, self.coder, self.judge = model, settings.get("mediator"), settings.get("judge")
         self.cards = load_cards(test.values["family"])
         self.names = {p: c.name for p, c in self.cards.items()}
         self.home = {p: c.header["household"] for p, c in self.cards.items()}
@@ -127,6 +128,18 @@ class WeekPlayer:
         return {"week": week, "people": people, "intents": intents, "scenes": scenes, "dropped": dropped,
                 "remembered": remembered, "tie_notes": notes}
 
+    def ask_facts(self, week: int, state: RunState) -> list[dict]:
+        """V2 at the start of ``week``, before anything of that week is played (`year_checks.ask_facts`)."""
+        def one(q):
+            system = agent.system_text(self.cards[q], self._brief(q, state, week)["brief"], None)
+            return year_checks.ask_facts(
+                self.caller, q, system, self.recall(q, [o for o in self.cards if o != q], week), self.test,
+                judge=self.judge, week=week, **self.at)
+
+        there = [q for q in self.cards if state.people[PersonId(q)].alive]
+        with ThreadPoolExecutor(self.test.integer("max_concurrency")) as pool:
+            return list(pool.map(one, there))
+
 
 def _usd(settings: Settings, model: str, tokens_in: float, tokens_out: float) -> float:
     pin, pout = settings.prices(model)
@@ -138,7 +151,8 @@ def week_worst(settings: Settings, test: FamilyTest, model: str) -> float:
     text at `worst_case_chars_per_token`, every output at its ceiling, every call asked `schema_attempts` times."""
     rules, cpt, cards = load_rules(), settings.number("worst_case_chars_per_token"), load_cards(test.values["family"])
     turns, n = rules["max_turns"], len(cards)
-    out = {r: settings.integer(f"max_tokens.{r}") for r in ("turn", "reflect", "coding", "intent", "gist", "tie_note")}
+    out = {r: settings.integer(f"max_tokens.{r}") for r in
+           ("turn", "reflect", "coding", "intent", "gist", "tie_note", "facts", "check")}
     texts = [v for t in (load_prompts(), load_wording()) for v in t.values()]
     guide = sum(len(v) for r in load_guide() for v in r.values())
     # One prompt at most: every fixed word of the arm, each tie line once for each person, a card, a full memory.
@@ -150,11 +164,15 @@ def week_worst(settings: Settings, test: FamilyTest, model: str) -> float:
                                   + cost(settings.get("mediator"), "coding", fixed + scene))
     week += n * (cost(model, "intent", fixed) + cost(model, "tie_note", fixed)
                  + cost(model, "gist", fixed + rules["max_scenes"] * scene))
+    judge = settings.get("judge")  # V2's questions and V7's reading fall in some weeks; every week leaves room for them
+    week += n * (cost(model, "facts", fixed) + cost(judge, "check", fixed + out["facts"]))
+    week += cost(judge, "check", fixed + rules["max_scenes"] * scene)
     return settings.integer("schema_attempts") * week
 
 
 def run_estimate(settings: Settings, model: str, weeks: int) -> float:
-    """The plan's §5 estimate of a run: 6 scenes a week of 6 turns, 14.8% of turns reflected, memory included."""
+    """The plan's §5 estimate of a run: 6 scenes a week of 6 turns, 14.8% of turns reflected, memory included. V2 and V7
+    add about $0.15 a run, which the cap's own check covers."""
     each = lambda who, role: _usd(settings, who, settings.number(f"estimate_input.{role}"),  # noqa: E731
                                   settings.number(f"estimate_output.{role}"))
     week = {"turn": 36, "reflect": 5.3, "intent": 7, "gist": 7, "tie_note": 1.75}
@@ -193,6 +211,14 @@ class Played:
     summary: dict | None
     run: Run
     patterns: list   # one entry a week: the patterns standing then, as [pattern, subject] pairs
+    held: list       # the same, as the engine's own readings, for the family diagram
+    probes: dict     # v2: each person's answers and marks; v7: each week's mentions of the planted news
+
+
+def _levels(run: Run) -> dict:
+    """Each member's basic and working level, kept apart (T-353)."""
+    return {p.value: {"basic": round(x.basic_level, 3), "working": round(x.functional_level, 3)}
+            for p, x in sorted(run.state.people.items(), key=lambda kv: kv[0].value) if x.role is Role.MEMBER}
 
 
 def play_run(test: FamilyTest, arm: str, seed: int, repeat: int, *, settings: Settings | None = None, transport=None,
@@ -216,20 +242,35 @@ def play_run(test: FamilyTest, arm: str, seed: int, repeat: int, *, settings: Se
     run = build_family(test, arm, seed)
     player = WeekPlayer(test, test.arms[arm], seed, caller, run, model, settings)
     run.source = source = FamilySource(run.source, run.params, frozenset(player.cards), player)
-    watch, patterns, status, detail, done = run_summary.PatternWatch(run), [], COMPLETE, None, 0
+    held, watch, patterns, status, detail, done = [], run_summary.PatternWatch(run), [], COMPLETE, None, 0
+    probes, ask, start = {"v2": [], "v7": []}, set(map(int, test.listed("v2_weeks"))), test.integer("plant_week")
+    levels = {"start": _levels(run)}
+
+    def play(week: int) -> None:
+        if week in ask:
+            probes["v2"] += player.ask_facts(week, run.state)
+        if week == planned:  # the year is over; only the questions after it were left
+            return
+        step(run)
+        if start <= week <= start + test.integer("plant_read_weeks"):
+            probes["v7"].append(year_checks.find_plant(caller, source.weeks[-1], player.names, judge=player.judge, arm=arm,
+                                                       seed=seed))
+
     try:
-        for week in range(planned):
+        for week in range(planned + 1):
             if gate is not None:
                 gate.start(week)
             try:
-                step(run)
+                play(week)
             finally:
                 if cache.new:
                     cache.save()  # every paid answer is on disk before the next week, or before the stop
                     cache.new = 0
-            watch.after_week(run)
-            patterns.append(sorted([r.pattern, str(subject)] for subject, r in watch.held.items()))
-            done += 1
+            if week < planned:
+                watch.after_week(run)
+                held.append(dict(watch.held))
+                patterns.append(sorted([r.pattern, str(subject)] for subject, r in watch.held.items()))
+                done += 1
     except BudgetStop as e:
         status, detail = AT_BUDGET, str(e)
     except TransientExhausted as e:
@@ -243,7 +284,9 @@ def play_run(test: FamilyTest, arm: str, seed: int, repeat: int, *, settings: Se
         status, detail = INVALID, f"{share:.1%} of exchanges were illegal or uncoded (VF.22)"
     summary = run_summary.summarize(run, watch, load_first_arm()) if status in (COMPLETE, INVALID) else None
     if summary is not None:
-        summary.update(patterns_by_week_hash=text_hash(canonical_json(patterns)),
+        levels["end"] = _levels(run)
+        summary.update(levels=levels, ties={str(t): tie.tie_state.value for t, tie in sorted(run.state.ties.items())},
+                       probes_hash=text_hash(canonical_json(probes)), patterns_by_week_hash=text_hash(canonical_json(patterns)),
                        engine_log_hash=text_hash("\n".join(serialize(r) for r in run.records)))
     used = Counter(f"{e['role']}|{e['model']}" for e in cache.entries.values())
     record = {
@@ -255,7 +298,7 @@ def play_run(test: FamilyTest, arm: str, seed: int, repeat: int, *, settings: Se
         "calls": dict(sorted(used.items())),
         "usd": round(sum(_usd(settings, e["model"], e["usage"].get("input_tokens", 0), e["usage"].get("output_tokens", 0))
                          for e in cache.entries.values()), 6)}
-    return Played(record, source.weeks[:done], summary, run, patterns)
+    return Played(record, source.weeks[:done], summary, run, patterns, held, probes)
 
 
 def write_run(played: Played, runs: Path = VF_RUNS) -> Path:
@@ -267,7 +310,7 @@ def write_run(played: Played, runs: Path = VF_RUNS) -> Path:
     sidecar.write(out / "sidecar.jsonl.gz", played.weeks, runs=runs)
     text = "".join(serialize(r) + "\n" for r in played.run.records)
     files.write_bytes(out / "engine.jsonl.gz", gzip.compress(text.encode("utf-8"), mtime=0), **where)
-    body = {**played.record, "summary": played.summary, "patterns_by_week": played.patterns}
+    body = {**played.record, "summary": played.summary, "patterns_by_week": played.patterns, **played.probes}
     files.write_text(out / "run.json", json.dumps(body, indent=1, ensure_ascii=False) + "\n", **where)
     return out
 
@@ -329,6 +372,42 @@ def run_set(test: FamilyTest, wanted: Sequence[tuple[str, int, int]], *, transpo
         return list(pool.map(one, left))
 
 
+def v9_round(test: FamilyTest, *, transport=None, budget: Budget | None = None, settings: Settings | None = None,
+             runs: Path = VF_RUNS, scenes: int = 12, sleep=None) -> Path:
+    """Purpose: V9's sheet: ``scenes`` drawn from the base's first runs, each played again from the card and the premise
+             alone (no brief, memory or reflect gate), both versions written unlabelled, the key in its own file.
+    Spec:    docs/virtual_family_spec.md#10 (V9)
+    Tests:   tests/experiments/virtual_family/test_vf_year_checks.py::test_v9_round_plays_the_baseline_from_the_card_alone
+    """
+    settings, arm, out = settings or load_llm(), test.base.name, runs / "stage2" / "v9"
+    ids = [run_id(arm, int(s), 1) for s in test.listed("seeds")]
+    cars = {rid: sidecar.read(runs / "stage2" / rid / "sidecar.jsonl.gz") for rid in ids}
+    cards, variant = load_cards(test.values["family"]), test.values["variant"]
+    names, cache = {p: c.name for p, c in cards.items()}, ResponseCache.load(out / "responses.jsonl.gz", runs=runs)
+    caller = agent.Caller(settings, cache, "vf-stage2-v9", transport, budget, **({"sleep": sleep} if sleep else {}))
+    pairs = []
+    try:
+        for n, (rid, week, scene) in enumerate(year_checks.v9_pick(cars, scenes), start=1):
+            if budget is not None:
+                budget.check(n, week_worst(settings, test, test.values["model"]))
+            table = {q: agent.Seat(q, agent.system_text(cards[q], "", variant), test.values["model"], "card_only", n, week,
+                                   scene["id"], variant) for q in scene["speakers"]}
+            first = scene["turns"][0]
+            turns, _ = scheduler.run_turns(
+                caller, table, None, None, names, speakers=scene["speakers"], premise=scene["premises"],
+                opening=first["says"] if first["fixed"] else None, max_turns=load_rules()["max_turns"], reflect=False)
+            pairs.append((f"{rid}|{week}|{scene['id']}", scene, {**scene, "turns": turns}))
+    finally:
+        if cache.new:
+            cache.save()
+    sheet, key = year_checks.v9_sheet(pairs, names)
+    where = dict(runs=runs, report=runs / "report.md")
+    files.write_text(out / "sheet.md", f"# V9: rate each transcript from 1 to 5\n\n> {load_prompts()['report.framing']}\n\n"
+                     f"{load_prompts()['report.v9_task']}\n\n{sheet}", **where)
+    files.write_text(out / "key.json", json.dumps(key, indent=1) + "\n", **where)
+    return out / "sheet.md"
+
+
 def gate_set(test: FamilyTest) -> list[tuple[str, int, int]]:
     """Every run the Stage 2 gate needs: each gate arm at each seed, as many times as the test says."""
     return [(a, int(s), r) for a in test.listed("gate_arms") for r in range(1, test.integer(f"repeats.{a}") + 1)
@@ -340,6 +419,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--runs", help="comma-separated run ids such as base-s1-r1; default the gate's whole set")
     ap.add_argument("--weeks", type=int, help="play only the first weeks; a later call goes on from there")
     ap.add_argument("--together", type=int, default=1, help="runs at the same time")
+    ap.add_argument("--v9", action="store_true", help="make V9's blind sheet from the finished base runs")
     ap.add_argument("--live", action="store_true", help="send uncached calls to the API, under cap_stage2_usd")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
@@ -348,12 +428,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.runs is not None and len(wanted) != len(args.runs.split(",")):
         raise SystemExit(f"--runs names a run outside the gate's set: {[run_id(*w) for w in known]}")
     if not args.live:
+        if args.v9:
+            print(v9_round(test))
+            return 0
         bad = [why for w in wanted if (why := replay(VF_RUNS / "stage2" / run_id(*w), test)[0])]
         print("\n".join(bad) or f"{len(wanted)} runs replay")
         return 1 if bad else 0
     from experiments.llm_agents.client import AnthropicTransport
     transport = AnthropicTransport(settings)
-    transport.check_models({test.values["model"], settings.get("mediator")})
+    transport.check_models({test.values["model"], settings.get("mediator"), settings.get("judge")})
+    if args.v9:
+        print(v9_round(test, transport=transport, budget=budget_for(settings, VF_RUNS, 1.0), settings=settings))
+        return 0
     records = run_set(test, wanted, transport=transport, settings=settings, weeks=args.weeks, together=args.together)
     for r in records:
         print(r["run_id"], r["status"], r["weeks_completed"], f"${r['usd']:.2f}", r["status_detail"] or "")

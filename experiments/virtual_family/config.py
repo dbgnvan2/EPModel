@@ -342,6 +342,23 @@ def load_cards(family: str) -> Mapping[str, Card]:
     return MappingProxyType(cards)
 
 
+@functools.lru_cache(maxsize=2)
+def load_facts(family: str, path: Path = CONFIG / "tests" / "facts.md") -> Mapping[str, tuple[tuple[int, str, str], ...]]:
+    """V2's questions: person -> (number, fact as the card states it, question). Refused unless every fixed fact on every
+    card has exactly one."""
+    asked = {(r["person"], int(r["fact"])): r["question"] for r in _table(path, ("person", "fact", "question"))}
+    out = {}
+    for person, card in load_cards(family).items():
+        facts = [x[2:].strip() for x in card.section("Fixed facts").splitlines() if x.startswith("- ")]
+        missing = [n for n in range(1, len(facts) + 1) if (person, n) not in asked]
+        if missing:
+            raise ConfigError(f"{path}: no question for {person}'s facts {missing}")
+        out[person] = tuple((n, fact, asked.pop((person, n))) for n, fact in enumerate(facts, start=1))
+    if asked:
+        raise ConfigError(f"{path}: questions for facts no card has: {sorted(asked)}")
+    return MappingProxyType(out)
+
+
 def valid(value, schema: dict) -> bool:
     """The subset of JSON Schema the arm's schemas use: object, array, string, enum, integer, number, boolean."""
     kind = schema.get("type")

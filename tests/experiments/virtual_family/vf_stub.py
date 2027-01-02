@@ -37,6 +37,12 @@ class StubTransport:
             numbers = [int(x) for x in re.search(r"\(([\d, ]+)\)\s*$", user).group(1).split(",")]
             out = self.judge(body) if self.judge else {"turns": [{"turn": n, "in_character": True}
                                                                  for n in numbers]}
+        elif "answers" in props:
+            out = {"answers": [{"n": int(n), "answer": f"answer {n}"} for n in re.findall(r"^(\d+)\. ", user, re.M)]}
+        elif "facts" in props:
+            out = {"facts": [{"n": int(n), "contradicts": False} for n in re.findall(r"^(\d+)\. Fact", user, re.M)]}
+        elif "mentions" in props:
+            out = {"mentions": []}
         elif "contact" in props:
             out = self.intent(body) if self.intent else {"contact": [], "avoid": []}
         elif "scenes" in props:

@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "contradicts": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "n",
+          "contradicts"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "facts"
+  ],
+  "additionalProperties": false
+}
